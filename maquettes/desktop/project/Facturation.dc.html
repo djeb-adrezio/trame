@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Facturation et finances</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/47a0eca9adbd61f0b4f84ff219bf29f5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--bg-2)">
+  <dc-import name="TitleBar" hint-size="100%,44px"></dc-import>
+  <div class="shell" style="min-height: 0; flex: 1">
+    <div class="side" style="padding: 0"><dc-import name="Sidebar" active="facturation" hint-size="252px,1000px"></dc-import></div>
+    <main class="main">
+      <div class="content" style="max-width: none">
+        <div class="page-h">
+          <div class="col g6"><span class="eyebrow">Gestion · Exercice 2026</span><h1 class="h1">Facturation & finances</h1></div>
+          <div class="row g8 wrap">
+            <button class="btn"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>Export comptable</button>
+            <button class="btn btn-primary"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Facturer une échéance</button>
+          </div>
+        </div>
+
+        <div class="grid cols-auto-s">
+          <div class="card card-tight kpi"><span class="kpi-label">Facturé en novembre</span><span class="kpi-value">186 340 €</span><span class="kpi-foot">62 factures</span></div>
+          <div class="card card-tight kpi"><span class="kpi-label">Encaissé en novembre</span><span class="kpi-value">151 900 €</span><span class="kpi-foot">dont 128 k€ OPCO</span></div>
+          <div class="card card-tight kpi"><span class="kpi-label">Reste à encaisser</span><span class="kpi-value">418 620 €</span><span class="kpi-foot">tous financeurs</span></div>
+          <div class="card card-tight kpi"><span class="kpi-label">Retard de plus de 30 jours</span><span class="kpi-value c-rouge">96 400 €</span><span class="kpi-foot">14 factures</span></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+          <section class="card card-flush" style="flex: 999 1 640px">
+            <div class="row g8 wrap" style="padding: 12px 16px; border-bottom: 1px solid var(--line)">
+              <div class="seg"><button class="on">Toutes</button><button>OPCO</button><button>Région</button><button>CPF</button><button>Entreprises</button></div>
+              <div class="input-wrap" style="width: 220px; margin-left: auto"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><input class="input" aria-label="Rechercher une facture" placeholder="N°, financeur, apprenant"></div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>N°</th><th>Financeur</th><th>Objet</th><th class="r">Montant</th><th>Échéance</th><th>Statut</th></tr></thead>
+                <tbody>
+                  <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+                    <tr>
+                      <td class="mono">{{r.n}}</td>
+                      <td class="strong">{{r.f}}</td>
+                      <td class="muted">{{r.o}}</td>
+                      <td class="r num strong">{{r.m}}</td>
+                      <td class="muted num">{{r.d}}</td>
+                      <td><span class="{{r.b}}">{{r.s}}</span></td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="col g16" style="flex: 1 1 340px; min-width: 0">
+            <section class="card" style="gap: 10px">
+              <div class="card-h"><h2 class="h3">Encaissements 2026</h2><span class="xs faint">en k€</span></div>
+              <div class="bars" style="height: 110px" aria-label="Encaissements mensuels">
+                <sc-for list="{{months}}" as="m" hint-placeholder-count="11"><i style="height: {{m.h}}"></i></sc-for>
+              </div>
+              <div class="axis"><span>Janv.</span><span>Avr.</span><span>Juil.</span><span>Nov.</span></div>
+            </section>
+
+            <section class="boost">
+              <div class="boost-h"><span class="boost-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>Relances prêtes</div>
+              <span class="small" style="color: var(--text-2)">14 factures en retard, regroupées par financeur. Chaque relance joint les certificats de réalisation manquants.</span>
+              <div class="col g6 small">
+                <div class="row between"><span>Opco EP · 6 factures</span><span class="strong num">48 200 €</span></div>
+                <div class="row between"><span>Akto · 4 factures</span><span class="strong num">31 600 €</span></div>
+                <div class="row between"><span>Entreprises · 4 factures</span><span class="strong num">16 600 €</span></div>
+              </div>
+              <button class="btn btn-sm btn-mauve" style="align-self: flex-start">Relire et envoyer</button>
+            </section>
+
+            <section class="card" style="gap: 12px">
+              <div class="card-h"><h2 class="h3">Bilan pédagogique et financier</h2><span class="badge badge-outline">Exercice 2026</span></div>
+              <span class="small muted">Trame pré-remplit le BPF à partir des heures réalisées, des financeurs et des stagiaires. À transmettre avant le 31 mai 2027.</span>
+              <div class="progress"><span style="width: 82%"></span></div>
+              <div class="row between xs faint"><span>Cadres A à G complétés à 82 %</span><span>2 vérifications</span></div>
+              <button class="btn btn-sm" style="align-self: flex-start">Préparer le BPF</button>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = { paid: ['Payée', 'badge badge-ink'], sent: ['Envoyée', 'badge badge-roi'], late: ['En retard', 'badge badge-rouge'], draft: ['Brouillon', 'badge'], part: ['Partiel', 'badge badge-outline'] };
+    const rows = [
+      ['F-2026-1184', 'Opco EP', 'Échéance 2 · CAP Boulanger (8 contrats)', '32 400 €', '15/12/2026', 'sent'],
+      ['F-2026-1183', 'Opco Commerce', 'Échéance 3 · BTS MCO 2 (12 contrats)', '41 760 €', '10/12/2026', 'sent'],
+      ['F-2026-1171', 'Région Réunion', 'Titre pro DWWM · avance 30 %', '18 900 €', '30/11/2026', 'paid'],
+      ['F-2026-1166', 'Akto', 'Échéance 2 · BTS NDRC 1 (4 contrats)', '13 200 €', '28/10/2026', 'late'],
+      ['F-2026-1162', 'Mon Compte Formation', 'Excel perfectionnement · 3 stagiaires', '2 670 €', '25/11/2026', 'paid'],
+      ['F-2026-1158', 'Hôtel Les Filaos', 'SST · 10 salariés', '2 400 €', '20/10/2026', 'late'],
+      ['F-2026-1150', 'Opco EP', 'Échéance 1 · BP Coiffure (5 contrats)', '16 500 €', '12/10/2026', 'part'],
+      ['F-2026-1147', 'France Travail', 'AIF · Titre pro DWWM', '4 200 €', '05/10/2026', 'paid'],
+      ['F-2026-1185', 'Austral Mécanique', 'Reste à charge · rupture anticipée', '1 150 €', '—', 'draft']
+    ].map(([n, f, o, m, d, s]) => ({ n, f, o, m, d, s: st[s][0], b: st[s][1] }));
+    const vals = [88, 120, 96, 142, 110, 76, 64, 158, 171, 134, 152];
+    const months = vals.map((v) => ({ h: Math.round(v / 171 * 100) + '%' }));
+    return { rows, months };
+  }
+}
+</script>
+</body>
+</html>

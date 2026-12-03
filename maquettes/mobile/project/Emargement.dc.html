@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Émargement — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen">
+  <div class="m-safe"></div>
+  <div class="m-head">
+    <h1 class="m-title">Émarger</h1>
+    <div class="seg">
+      <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+        <button class="{{ m.cls }}" onClick="{{ m.pick }}" style="height: 38px">{{ m.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+  <div class="m-body" style="gap: 14px">
+    <div class="m-offline">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.3-1.7M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5M12 20h.01"></path></svg>
+      <span class="grow">Hors ligne. Votre émargement sera envoyé dès le retour du réseau.</span>
+      <span class="badge" style="background: #2A2A30; color: #FAFAFA">1 en attente</span>
+    </div>
+
+    <div class="m-card" style="flex-direction: row; align-items: center; gap: 12px; padding: 14px">
+      <span class="ic-box ic-soft-mauve"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2"></path></svg></span>
+      <span class="grow col g2"><span class="strong">Négociation &amp; vente conseil</span><span class="small muted">Jeu. 3 déc. · 13:30 – 17:00 · Salle 204</span></span>
+    </div>
+
+    <sc-if value="{{ isQr }}" hint-placeholder-val="{{ true }}">
+      <div class="col g12">
+        <div class="m-scan" style="height: 330px">
+          <div class="m-scan-frame"><i></i><i></i><i></i><i></i><span class="m-scan-line"></span></div>
+          <span class="small" style="position: absolute; bottom: 18px; color: #D4D4D8">Visez le QR code affiché en salle</span>
+        </div>
+        <div class="row g8 small muted"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"></path></svg>Position vérifiée · Lékol Pro, Site Sud</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSign }}" hint-placeholder-val="{{ false }}">
+      <div class="col g12">
+        <span class="label">Signez dans le cadre</span>
+        <div class="m-signpad" style="height: 230px">
+          <svg width="350" height="230" viewBox="0 0 350 230" aria-hidden="true"><path d="M60 150c18-40 30-70 40-62 10 8-14 62-2 64 14 2 26-46 40-44 12 2 2 40 14 40 16 0 22-34 36-30 12 4 0 28 12 30 18 2 34-22 56-24 18-2 30 10 46 4" fill="none" stroke="#0A0A0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <button class="btn btn-ghost btn-sm" style="position: absolute; top: 8px; right: 8px; height: 44px">Effacer</button>
+        </div>
+        <label class="check" style="min-height: 44px"><input type="checkbox" checked><span>J'atteste être présente à cette séance.</span></label>
+      </div>
+    </sc-if>
+  </div>
+  <div class="m-foot">
+    <sc-if value="{{ isSign }}" hint-placeholder-val="{{ false }}">
+      <a class="btn btn-primary m-btn" href="Accueil.dc.html">Valider ma signature</a>
+    </sc-if>
+    <sc-if value="{{ isQr }}" hint-placeholder-val="{{ true }}">
+      <button class="btn m-btn" onClick="{{ toSign }}">Le QR ne passe pas ? Signer à la main</button>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'qr' }; }
+  renderVals() {
+    const m = this.state.mode;
+    return {
+      modes: [['qr','QR code'],['sign','Signature']].map(([id, label]) => ({ label, cls: id === m ? 'on' : '', pick: () => this.setState({ mode: id }) })),
+      isQr: m === 'qr', isSign: m === 'sign',
+      toSign: () => this.setState({ mode: 'sign' })
+    };
+  }
+}
+</script>
+</body>
+</html>

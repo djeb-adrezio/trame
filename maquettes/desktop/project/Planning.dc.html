@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Planning et sessions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/47a0eca9adbd61f0b4f84ff219bf29f5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--bg-2)">
+  <dc-import name="TitleBar" hint-size="100%,44px"></dc-import>
+  <div class="shell" style="min-height: 0; flex: 1">
+    <div class="side" style="padding: 0"><dc-import name="Sidebar" active="planning" hint-size="252px,1000px"></dc-import></div>
+    <main class="main">
+      <div class="content" style="max-width: none">
+        <div class="page-h">
+          <div class="col g6"><span class="eyebrow">Pédagogie · Étape 7 du Fil</span><h1 class="h1">Planning & sessions</h1></div>
+          <div class="row g8 wrap">
+            <div class="row g4">
+              <button class="btn btn-icon btn-sm" aria-label="Semaine précédente"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+              <button class="btn btn-sm">Aujourd'hui</button>
+              <button class="btn btn-icon btn-sm" aria-label="Semaine suivante"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+            </div>
+            <span class="strong">30 nov. — 4 déc. 2026</span>
+            <div class="seg"><button>Jour</button><button class="on">Semaine</button><button>Mois</button><button>Salles</button><button>Formateurs</button></div>
+            <button class="btn btn-primary"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouvelle session</button>
+          </div>
+        </div>
+
+        <div class="alert alert-rouge" style="align-items: center">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.3A5 5 0 0 1 7 6.5a6.5 6.5 0 0 1 12.4 2.3A4 4 0 0 1 19 16.5M13 11l-3 5h4l-3 5"></path></svg>
+          <div class="col g2 grow">
+            <span class="alert-t">Pré-alerte cyclonique — vendredi 4 décembre</span>
+            <span class="small">18 sessions et 214 apprenants concernés. En cas de passage en alerte orange, les centres ferment : choisissez dès maintenant le plan de repli.</span>
+          </div>
+          <div class="row g8 wrap">
+            <button class="btn btn-sm btn-roi">Basculer en distanciel</button>
+            <button class="btn btn-sm btn-danger-ghost">Reporter les sessions</button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+          <!-- Agenda -->
+          <section class="card card-flush" style="flex: 999 1 720px">
+            <div class="table-wrap">
+              <div style="min-width: 820px">
+                <div style="display: grid; grid-template-columns: 64px repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--line); background: var(--bg-2)">
+                  <span></span>
+                  <sc-for list="{{days}}" as="d" hint-placeholder-count="5">
+                    <div class="col" style="padding: 10px 12px; border-left: 1px solid var(--line-2); line-height: 1.25">
+                      <span class="xs faint">{{d.dow}}</span>
+                      <span class="strong" style="color: {{d.color}}">{{d.num}}</span>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="display: grid; grid-template-columns: 64px repeat(5, minmax(0, 1fr))">
+                  <div class="col">
+                    <sc-for list="{{hours}}" as="h" hint-placeholder-count="11">
+                      <span class="xs faint mono" style="height: 56px; padding: 4px 8px 0 0; text-align: right">{{h}}</span>
+                    </sc-for>
+                  </div>
+                  <sc-for list="{{days}}" as="d" hint-placeholder-count="5">
+                    <div style="position: relative; height: 616px; border-left: 1px solid var(--line-2); background: {{d.bg}}">
+                      <sc-for list="{{d.ev}}" as="e" hint-placeholder-count="2">
+                        <a href="Emargement.dc.html" style="position: absolute; left: {{e.left}}; right: {{e.right}}; top: {{e.top}}; height: {{e.h}}; border-radius: 8px; padding: 6px 8px; background: {{e.bg}}; color: {{e.fg}}; border: 1px solid {{e.bd}}; overflow: hidden; display: flex; flex-direction: column; gap: 2px; font-size: 12px; line-height: 1.3">
+                          <span class="strong">{{e.t}}</span>
+                          <span style="opacity: .8">{{e.s}}</span>
+                          <span style="opacity: .8">{{e.r}}</span>
+                        </a>
+                      </sc-for>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panneau latéral -->
+          <aside class="col g16" style="flex: 1 1 300px; min-width: 0">
+            <section class="card" style="gap: 12px">
+              <div class="card-h"><h2 class="h3">Conflits détectés</h2><span class="badge badge-rouge">2</span></div>
+              <div class="card-sunk col g6" style="border-color: var(--rouge-line)">
+                <span class="small strong c-rouge">Salle Vanille réservée deux fois</span>
+                <span class="xs muted">Mardi 1ᵉʳ déc. 13 h – 17 h · BTS NDRC 1 et réunion Conseil de perfectionnement</span>
+                <button class="btn btn-sm btn-soft-mauve" style="align-self: flex-start"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Boost : déplacer en salle Combava</button>
+              </div>
+              <div class="card-sunk col g6" style="border-color: var(--rouge-line)">
+                <span class="small strong c-rouge">M. Lebon sur deux sites</span>
+                <span class="xs muted">Jeudi 3 déc. · Saint-Denis 8 h – 12 h et Saint-Pierre 11 h – 13 h (trajet 1 h 15)</span>
+                <button class="btn btn-sm" style="align-self: flex-start">Choisir un remplaçant</button>
+              </div>
+            </section>
+
+            <section class="card" style="gap: 10px">
+              <h2 class="h3">Filtres</h2>
+              <span class="label">Sites</span>
+              <label class="check"><input type="checkbox" checked> Saint-Denis</label>
+              <label class="check"><input type="checkbox" checked> Saint-Pierre</label>
+              <label class="check"><input type="checkbox" checked> Saint-Paul</label>
+              <label class="check"><input type="checkbox" checked> Saint-Benoît</label>
+              <label class="check"><input type="checkbox" checked> Distanciel</label>
+              <span class="label" style="margin-top: 6px">Formateur</span>
+              <select class="select" aria-label="Formateur"><option>Tous les formateurs</option></select>
+              <div class="legend" style="margin-top: 6px"><span><i class="sw" style="background: var(--ink)"></i>Présentiel</span><span><i class="sw" style="background: var(--roi)"></i>Distanciel</span><span><i class="sw" style="background: var(--rouge)"></i>Conflit</span><span><i class="sw" style="background: var(--bg-4)"></i>Examen</span></div>
+            </section>
+
+            <section class="card" style="gap: 10px">
+              <h2 class="h3">Occupation des salles</h2>
+              <div class="row g10 small"><span style="width: 120px">Saint-Denis</span><div class="progress"><span style="width: 86%"></span></div><span class="num strong">86 %</span></div>
+              <div class="row g10 small"><span style="width: 120px">Saint-Pierre</span><div class="progress"><span style="width: 71%"></span></div><span class="num strong">71 %</span></div>
+              <div class="row g10 small"><span style="width: 120px">Saint-Paul</span><div class="progress"><span style="width: 64%"></span></div><span class="num strong">64 %</span></div>
+              <div class="row g10 small"><span style="width: 120px">Saint-Benoît</span><div class="progress"><span style="width: 42%"></span></div><span class="num strong">42 %</span></div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = 56, start = 7;
+    const ev = (t, s, r, from, to, kind, col) => {
+      const st = {
+        pres: { bg: 'var(--ink)', fg: 'var(--on-ink)', bd: 'var(--ink)' },
+        dist: { bg: 'var(--roi-tint)', fg: 'var(--roi-2)', bd: 'var(--roi-line)' },
+        conf: { bg: 'var(--rouge-tint)', fg: 'var(--rouge-ink)', bd: 'var(--rouge)' },
+        exam: { bg: 'var(--bg-3)', fg: 'var(--text)', bd: 'var(--line)' }
+      }[kind];
+      const half = col === 'l' ? { left: '4px', right: '50%' } : (col === 'r' ? { left: '50%', right: '4px' } : { left: '4px', right: '4px' });
+      return { t, s, r, top: ((from - start) * H + 2) + 'px', h: ((to - from) * H - 4) + 'px', ...st, ...half };
+    };
+    const days = [
+      { dow: 'Lundi', num: '30', ev: [ev('BTS MCO 1', 'M. Lebon', 'St-Denis · Vanille', 8, 12, 'pres'), ev('CAP Boulanger 2', 'M. Turpin', 'St-Paul · Fournil', 13, 17, 'pres')] },
+      { dow: 'Mardi', num: '1', ev: [ev('SST initiale', 'Mme Técher', 'St-Pierre · Atelier 2', 8, 16.5, 'pres', 'l'), ev('BTS NDRC 1', 'Mme Nativel', 'St-Denis · Vanille', 13, 17, 'conf', 'r'), ev('Conseil de perf.', 'Direction', 'St-Denis · Vanille', 13, 15, 'conf', 'r')] },
+      { dow: 'Mercredi', num: '2', ev: [ev('Titre pro DWWM', 'M. Dijoux', 'Classe virtuelle', 8.5, 12.5, 'dist'), ev('BP Coiffure 1', 'Mme Clain', 'St-Benoît · Salon', 13, 17, 'pres')] },
+      { dow: 'Jeudi', num: '3', today: true, ev: [ev('BTS MCO 1', 'M. Lebon', 'St-Denis · Vanille', 8, 12, 'pres', 'l'), ev('BTS MCO 2', 'M. Lebon', 'St-Pierre · Combava', 11, 13, 'conf', 'r'), ev('CAP Boulanger 2', 'M. Turpin', 'St-Paul · Fournil', 13, 17, 'pres'), ev('Titre pro DWWM', 'M. Dijoux', 'Classe virtuelle', 13.5, 17.5, 'dist', 'r')] },
+      { dow: 'Vendredi', num: '4', cyclone: true, ev: [ev('Épreuve pratique CAP', 'Jury', 'St-Paul · Fournil', 7.5, 12, 'exam'), ev('BTS NDRC 2', 'Mme Nativel', 'Bascule distanciel proposée', 13, 17, 'dist')] }
+    ].map((d) => ({ ...d, color: d.today ? 'var(--mauve)' : 'var(--text)', bg: d.cyclone ? 'repeating-linear-gradient(135deg, var(--rouge-tint) 0 8px, var(--bg) 8px 16px)' : (d.today ? 'var(--bg)' : 'var(--bg)') }));
+    const hours = [];
+    for (let h = 7; h < 18; h++) hours.push(String(h).padStart(2, '0') + ':00');
+    return { days, hours };
+  }
+}
+</script>
+</body>
+</html>

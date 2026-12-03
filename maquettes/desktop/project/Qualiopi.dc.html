@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Qualiopi</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/47a0eca9adbd61f0b4f84ff219bf29f5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--bg-2)">
+  <dc-import name="TitleBar" hint-size="100%,44px"></dc-import>
+  <div class="shell" style="min-height: 0; flex: 1">
+    <div class="side" style="padding: 0"><dc-import name="Sidebar" active="qualiopi" hint-size="252px,1000px"></dc-import></div>
+    <main class="main">
+      <div class="content" style="max-width: none">
+        <div class="page-h">
+          <div class="col g6"><span class="eyebrow">Gestion · Référentiel national qualité</span><h1 class="h1">Qualiopi</h1></div>
+          <div class="row g8 wrap">
+            <button class="btn"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18"></path></svg>Planning d'audit</button>
+            <button class="btn btn-primary"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>Exporter le dossier d'audit</button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+          <section class="card card-ink" style="flex: 1 1 360px; gap: 18px; background: #0A0A0B; color: #FAFAFA">
+            <div class="row between"><span class="small" style="color: #B4B4BC">Préparation globale</span><span class="badge" style="background: #26262B; color: #FAFAFA">Apprentissage · Actions de formation</span></div>
+            <div class="row g20" style="align-items: flex-end">
+              <span class="display" style="font-size: 64px; line-height: 1; font-weight: 600">94 %</span>
+              <div class="col g4 small" style="color: #B4B4BC; padding-bottom: 8px"><span><span style="color: #FAFAFA" class="strong">30 / 32</span> indicateurs prouvés</span><span><span style="color: #FAFAFA" class="strong">1 284</span> preuves collectées</span></div>
+            </div>
+            <div style="height: 6px; border-radius: 999px; background: #26262B; overflow: hidden"><span style="display: block; height: 100%; width: 94%; background: #8B5CF6"></span></div>
+            <span class="small" style="color: #B4B4BC">Les preuves sont rattachées automatiquement à chaque étape du Fil : fiche publiée, test de positionnement, émargement, enquête, PV…</span>
+          </section>
+          <section class="card" style="flex: 1 1 300px; gap: 14px">
+            <span class="kpi-label">Prochain audit</span>
+            <span class="kpi-value">Surveillance · J-41</span>
+            <div class="col g6 small">
+              <div class="row between"><span class="muted">Date</span><span class="strong">13 et 14 janvier 2027</span></div>
+              <div class="row between"><span class="muted">Organisme certificateur</span><span class="strong">[Nom du certificateur]</span></div>
+              <div class="row between"><span class="muted">Sites audités</span><span class="strong">Saint-Denis, Saint-Paul</span></div>
+              <div class="row between"><span class="muted">Référente qualité</span><span class="strong">Cindy Clain</span></div>
+            </div>
+          </section>
+          <section class="boost" style="flex: 1 1 320px">
+            <div class="boost-h"><span class="boost-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>Manques détectés par Boost</div>
+            <div class="card card-tight" style="gap: 6px; border-color: var(--mauve-line)">
+              <div class="row between"><span class="small strong">Indicateur 22 — compétences des personnels</span><span class="badge badge-rouge">Manquant</span></div>
+              <span class="xs muted">Pas de preuve de formation 2026 pour 3 formateurs (MM. Dijoux, Turpin, Mme Clain).</span>
+              <button class="btn btn-sm btn-mauve" style="align-self: flex-start">Demander les attestations</button>
+            </div>
+            <div class="card card-tight" style="gap: 6px; border-color: var(--mauve-line)">
+              <div class="row between"><span class="small strong">Indicateur 30 — appréciations</span><span class="badge badge-roi">À consolider</span></div>
+              <span class="xs muted">Enquêtes à froid des entreprises : 38 % de réponses. Boost a préparé une relance et une synthèse.</span>
+              <button class="btn btn-sm btn-mauve" style="align-self: flex-start">Voir la synthèse</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 12px">
+          <sc-for list="{{crit}}" as="c" hint-placeholder-count="7">
+            <button class="card card-tight" style="text-align: left; cursor: pointer; gap: 8px; border-color: {{c.bd}}; background: {{c.bg}}">
+              <span class="row between"><span class="mono xs faint">Critère {{c.n}}</span><span class="xs strong" style="color: {{c.sc}}">{{c.ok}}</span></span>
+              <span class="small strong" style="min-height: 40px">{{c.t}}</span>
+              <span class="progress {{c.tone}}"><span style="width: {{c.w}}"></span></span>
+            </button>
+          </sc-for>
+        </div>
+
+        <section class="card card-flush">
+          <div class="row between wrap" style="padding: 14px 16px; border-bottom: 1px solid var(--line); gap: 10px">
+            <div class="col g2"><span class="h3">Critère 3 — Adaptation aux publics, accueil, suivi et évaluation</span><span class="xs faint">Indicateurs 9 à 16 · 13, 14 et 15 spécifiques aux CFA</span></div>
+            <div class="seg"><button class="on">Tous</button><button>Manquants</button><button>À renouveler</button></div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Ind.</th><th>Intitulé</th><th>Sources automatiques</th><th class="r">Preuves</th><th>Mise à jour</th><th>Statut</th></tr></thead>
+              <tbody>
+                <sc-for list="{{inds}}" as="r" hint-placeholder-count="8">
+                  <tr>
+                    <td class="mono strong">{{r.n}}</td>
+                    <td style="white-space: normal; min-width: 260px">{{r.t}}</td>
+                    <td><div class="row g4 wrap"><sc-for list="{{r.src}}" as="s" hint-placeholder-count="2"><span class="badge badge-outline">{{s}}</span></sc-for></div></td>
+                    <td class="r num strong">{{r.p}}</td>
+                    <td class="muted">{{r.d}}</td>
+                    <td><span class="{{r.b}}">{{r.st}}</span></td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const crit = [
+      ['1', 'Information du public', 3, 3], ['2', 'Objectifs et adaptation des prestations', 5, 5], ['3', 'Accueil, suivi et évaluation', 8, 8],
+      ['4', 'Moyens pédagogiques et techniques', 4, 4], ['5', 'Qualification des personnels', 1, 2], ['6', 'Environnement professionnel', 7, 7],
+      ['7', 'Appréciations et réclamations', 2, 3]
+    ].map(([n, t, a, b]) => {
+      const full = a === b, sel = n === '3';
+      return { n, t, ok: a + ' / ' + b, w: Math.round(a / b * 100) + '%', tone: full ? '' : 'rouge', sc: full ? 'var(--text-3)' : 'var(--rouge-ink)', bd: sel ? 'var(--ink)' : 'var(--line)', bg: sel ? 'var(--bg)' : 'var(--bg)' };
+    });
+    const ok = ['À jour', 'badge badge-ink'];
+    const inds = [
+      ['9', 'Information des publics sur les conditions de déroulement de la prestation', ['Convocations', 'Livret d’accueil'], 312, 'il y a 2 j', ok],
+      ['10', 'Adaptation de la prestation, de l’accompagnement et du suivi', ['Tests de positionnement', 'Entretiens'], 286, 'hier', ok],
+      ['11', 'Évaluation de l’atteinte des objectifs', ['Notes', 'Bulletins'], 1 * 214, 'aujourd’hui', ok],
+      ['12', 'Engagement des bénéficiaires et prévention des ruptures', ['Émargement', 'Alertes absences'], 148, 'aujourd’hui', ok],
+      ['13', 'Coordination entre CFA et entreprise (alternance)', ['Visites', 'Livret d’apprentissage'], 96, 'il y a 5 j', ['À renouveler', 'badge badge-roi']],
+      ['14', 'Accompagnement socio-professionnel et éducatif', ['Entretiens', 'Mobilité'], 64, 'il y a 9 j', ok],
+      ['15', 'Information des apprentis sur leurs droits, devoirs et la sécurité', ['Livret d’accueil', 'Émargement'], 312, 'sept. 2026', ok],
+      ['16', 'Conditions de présentation à la certification', ['Inscriptions examen', 'PV de session'], 58, 'il y a 4 j', ok]
+    ].map(([n, t, src, p, d, s]) => ({ n, t, src, p, d, st: s[0], b: s[1] }));
+    return { crit, inds };
+  }
+}
+</script>
+</body>
+</html>

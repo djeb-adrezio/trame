@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mon parcours — Portail apprenant</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3132ccb14f9018b711e1ba6a6b97ba08">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root shell">
+  <div class="side" style="padding: 0">
+    <dc-import name="PortalSide" role="apprenant" active="accueil" hint-size="100%,900px"></dc-import>
+  </div>
+  <div class="main">
+    <div class="content">
+      <div class="page-h">
+        <div class="col g4"><span class="eyebrow">BTS NDRC · 1re année · Saint-Denis</span><h1 class="h1">Bonjour Maëlys</h1></div>
+        <div class="row g8"><span class="badge badge-outline">En alternance chez Agence télécom</span><button class="btn btn-icon" type="button" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg></button></div>
+      </div>
+
+      <div class="split">
+        <section class="card card-ink" style="gap: 16px">
+          <span class="eyebrow" style="color: #A1A1AA">Prochain cours</span>
+          <div class="col g4"><span class="h2">Négociation-vente — atelier de mises en situation</span><span style="opacity: .75">Demain, vendredi 4 déc. · 08:00 – 12:00 · Salle 3 · avec David Rivière</span></div>
+          <div class="row g8 wrap">
+            <button class="btn" type="button" style="background: #fff; color: #0A0A0B; border-color: #fff"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"></path></svg>Émarger avec le QR code</button>
+            <button class="btn" type="button" style="background: transparent; color: #fff; border-color: #3F3F46">Ajouter à mon agenda</button>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-h"><h2 class="h3">Mon parcours</h2><span class="xs muted">Diplôme visé : juin 2028</span></div>
+          <div class="fil">
+            <sc-for list="{{ fil }}" as="s" hint-placeholder-count="9">
+              <div class="{{ s.cls }}" style="min-width: 54px">
+                <span class="fil-node"><sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
+                <span class="fil-label" style="font-size: 11px">{{ s.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div class="row g10"><span class="progress mauve"><span style="width: 22%"></span></span><span class="xs num muted">22 %</span></div>
+          <span class="xs muted">Formation en cours : 286 h réalisées sur [VOLUME TOTAL] h en centre</span>
+        </section>
+      </div>
+
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr))">
+        <section class="card">
+          <div class="card-h"><h2 class="h3">Ma semaine</h2><div class="row g4"><button class="btn btn-sm btn-icon" type="button" aria-label="Semaine précédente"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><span class="small strong" style="padding: 0 6px">30 nov. – 4 déc.</span><button class="btn btn-sm btn-icon" type="button" aria-label="Semaine suivante"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button></div></div>
+          <div class="list">
+            <sc-for list="{{ week }}" as="d" hint-placeholder-count="5">
+              <div class="list-item" style="align-items: flex-start">
+                <div class="col" style="width: 52px"><span class="xs faint">{{ d.day }}</span><span class="display strong" style="font-size: 20px">{{ d.n }}</span></div>
+                <div class="col grow g2"><span class="small strong">{{ d.t }}</span><span class="xs muted">{{ d.s }}</span></div>
+                <span class="{{ d.cls }}">{{ d.where }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-h"><h2 class="h3">Mes notes</h2><a class="small" href="Resultats.dc.html">Relevé complet</a></div>
+          <div class="row g16" style="align-items: flex-end"><span class="kpi-value">13,4</span><span class="small muted" style="padding-bottom: 4px">moyenne générale · semestre 1</span></div>
+          <div class="col g10">
+            <sc-for list="{{ notes }}" as="n" hint-placeholder-count="6">
+              <div class="col g4">
+                <div class="row between"><span class="small">{{ n.b }}</span><span class="small num strong">{{ n.v }}</span></div>
+                <span class="progress {{ n.tone }}" style="height: 4px"><span style="width: {{ n.w }}"></span></span>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-h"><h2 class="h3">Mon assiduité</h2><span class="badge badge-ink">96 %</span></div>
+          <div class="grid cols-auto-s" style="gap: 10px">
+            <div class="card-sunk col g2"><span class="xs muted">Heures suivies</span><span class="strong num">286 h</span></div>
+            <div class="card-sunk col g2"><span class="xs muted">Absences justifiées</span><span class="strong num">8 h</span></div>
+            <div class="card-sunk col g2"><span class="xs muted">Retards</span><span class="strong num">2</span></div>
+          </div>
+          <div class="alert alert-rouge">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>
+            <div class="col g2 grow"><span class="alert-t">Absence à justifier</span><span class="small">Mardi 1er déc., 13:00 – 17:00. Votre employeur sera informé sans justificatif sous 48 h.</span></div>
+            <button class="btn btn-sm btn-danger" type="button">Justifier</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-h"><h2 class="h3">Livret d'apprentissage</h2><span class="badge badge-mauve">À compléter</span></div>
+          <p class="small muted">Période du 2 au 27 novembre : décrivez vos missions en entreprise. Votre maître d'apprentissage, Jérôme Hoarau, validera ensuite.</p>
+          <div class="col g8">
+            <div class="row g10"><span class="avatar avatar-ink" style="width: 22px; height: 22px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px; stroke-width: 3"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="small">Octobre — validé par le tuteur et la formatrice référente</span></div>
+            <div class="row g10"><span class="avatar" style="width: 22px; height: 22px; background: var(--mauve-tint); color: var(--mauve)">2</span><span class="small strong">Novembre — à rédiger avant le 8 déc.</span></div>
+          </div>
+          <div class="row g8 wrap">
+            <button class="btn btn-primary btn-sm" type="button">Compléter mon livret</button>
+            <button class="boost-chip" type="button"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Aide à la rédaction</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-h"><h2 class="h3">Mes documents</h2><span class="xs muted">2 nouveaux</span></div>
+          <div class="list">
+            <sc-for list="{{ docs }}" as="d" hint-placeholder-count="5">
+              <div class="list-item">
+                <span class="ic-box ic-soft" style="width: 32px; height: 32px; border-radius: 8px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"></path></svg></span>
+                <div class="col grow"><span class="small strong">{{ d.t }}</span><span class="xs muted">{{ d.s }}</span></div>
+                <span class="{{ d.cls }}">{{ d.tag }}</span>
+                <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Télécharger"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg></button>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-h"><h2 class="h3">Messages</h2><a class="small" href="#">Tout voir</a></div>
+          <div class="list">
+            <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="3">
+              <div class="list-item" style="align-items: flex-start">
+                <span class="avatar">{{ m.ini }}</span>
+                <div class="col grow g2"><div class="row between"><span class="small strong">{{ m.who }}</span><span class="xs faint">{{ m.when }}</span></div><span class="small muted">{{ m.txt }}</span></div>
+              </div>
+            </sc-for>
+          </div>
+          <div class="row g8"><label for="rep" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Écrire un message</label><input id="rep" class="input" placeholder="Écrire à l'équipe pédagogique…"><button class="btn btn-primary btn-icon" type="button" aria-label="Envoyer"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"></path></svg></button></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const names = ["Découverte", "Pré-inscr.", "Candidature", "Admission", "Entreprise", "Contrat", "Formation", "Examen", "Certif."];
+    const fil = names.map((label, i) => ({ label, done: i < 6, cls: i < 6 ? "fil-step done" : (i === 6 ? "fil-step now" : "fil-step todo") }));
+    const week = [
+      { day: "LUN", n: "30", t: "En entreprise", s: "Agence télécom · Saint-Denis", where: "Entreprise", cls: "badge badge-outline" },
+      { day: "MAR", n: "1", t: "En entreprise", s: "Agence télécom · Saint-Denis", where: "Entreprise", cls: "badge badge-outline" },
+      { day: "MER", n: "2", t: "En entreprise", s: "Salon de l'alternance · Saint-Denis", where: "Entreprise", cls: "badge badge-outline" },
+      { day: "JEU", n: "3", t: "Culture éco. & Relation client à distance", s: "08:00 – 16:30 · Salles 2 et 5", where: "Centre", cls: "badge badge-ink" },
+      { day: "VEN", n: "4", t: "Négociation-vente · Anglais", s: "08:00 – 16:30 · Salle 3", where: "Centre", cls: "badge badge-ink" }
+    ];
+    const n = [["B1 · Négociation-vente", 14.5], ["B2 · Relation client à distance", 12.8], ["B3 · Animation de réseaux", 13.1], ["Culture générale", 11.5], ["Anglais", 15.2], ["Culture éco., juridique & managériale", 9.4]];
+    const notes = n.map((x) => ({ b: x[0], v: String(x[1]).replace(".", ",") + " / 20", w: Math.round(x[1] / 20 * 100) + "%", tone: x[1] < 10 ? "rouge" : "" }));
+    const docs = [
+      { t: "Contrat d'apprentissage", s: "Signé le 2 sept. 2026 · transmis à l'OPCO", tag: "Signé", cls: "badge badge-ink" },
+      { t: "Convocation — partiel de décembre", s: "Jeudi 17 déc. · Salle 5", tag: "Nouveau", cls: "badge badge-roi" },
+      { t: "Attestation d'inscription 2026-2027", s: "Pour la CAF et les transports", tag: "Nouveau", cls: "badge badge-roi" },
+      { t: "Règlement intérieur", s: "Version de septembre 2026", tag: "Lu", cls: "badge" },
+      { t: "Calendrier de l'alternance", s: "Année 2026-2027", tag: "PDF", cls: "badge" }
+    ];
+    const msgs = [
+      { ini: "DR", who: "David Rivière", when: "Hier", txt: "Pensez à apporter votre plan de découverte client pour l'atelier de vendredi." },
+      { ini: "CF", who: "Scolarité Lékol Pro", when: "Lun.", txt: "Votre attestation d'inscription est disponible dans vos documents." },
+      { ini: "JH", who: "Jérôme Hoarau", when: "28 nov.", txt: "Bravo pour la vente de mardi, on en reparle au point mensuel." }
+    ];
+    return { fil, week, notes, docs, msgs };
+  }
+}
+</script>
+</body>
+</html>

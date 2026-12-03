@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Fil — pipeline global</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/47a0eca9adbd61f0b4f84ff219bf29f5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--bg-2)">
+  <dc-import name="TitleBar" hint-size="100%,44px"></dc-import>
+  <div class="shell" style="min-height: 0; flex: 1">
+    <div class="side" style="padding: 0"><dc-import name="Sidebar" active="fil" hint-size="252px,1000px"></dc-import></div>
+    <main class="main">
+      <div class="content" style="max-width: none">
+        <div class="page-h">
+          <div class="col g6">
+            <span class="eyebrow">Pilotage · Rentrée 2026-2027</span>
+            <h1 class="h1">Le Fil</h1>
+            <p class="muted small">Chaque personne avance d'une étape à l'autre, du catalogue au diplôme. Glissez une carte pour la faire avancer : Trame vérifie les pièces et les preuves Qualiopi de l'étape.</p>
+          </div>
+          <div class="row g8 wrap">
+            <div class="seg"><button class="on">Colonnes</button><button>Liste</button><button>Entonnoir</button></div>
+            <button class="btn"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>Exporter</button>
+            <button class="btn btn-primary"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Ajouter une personne</button>
+          </div>
+        </div>
+
+        <div class="row g8 wrap">
+          <div class="input-wrap" style="width: 260px">
+            <svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg>
+            <input class="input" aria-label="Rechercher dans Le Fil" placeholder="Nom, formation, entreprise…">
+          </div>
+          <select class="select" aria-label="Formation" style="width: 210px"><option>Toutes les formations</option><option>BTS MCO</option><option>CAP Boulanger</option></select>
+          <button class="chip on">Tous les sites</button>
+          <button class="chip">Saint-Denis</button>
+          <button class="chip">Saint-Pierre</button>
+          <button class="chip">Saint-Paul</button>
+          <button class="chip">Saint-Benoît</button>
+          <span class="vr" style="height: 24px; align-self: center"></span>
+          <button class="chip">Apprentissage</button>
+          <button class="chip">Formation continue</button>
+          <button class="chip"><span class="dot dot-rouge"></span>En alerte</button>
+          <button class="chip">Mes dossiers</button>
+        </div>
+
+        <div class="table-wrap" style="padding-bottom: 8px">
+          <div style="display: flex; gap: 12px; align-items: flex-start; min-width: max-content">
+            <sc-for list="{{cols}}" as="c" hint-placeholder-count="9">
+              <section style="width: 268px; flex: none; display: flex; flex-direction: column; gap: 10px; background: var(--bg-3); border-radius: 14px; padding: 10px">
+                <header class="row between" style="padding: 4px 4px 2px">
+                  <div class="row g8">
+                    <span class="mono xs faint">{{c.n}}</span>
+                    <span class="small strong">{{c.title}}</span>
+                    <span class="badge" style="background: var(--bg)">{{c.count}}</span>
+                  </div>
+                  <button class="btn btn-ghost btn-icon btn-sm" aria-label="Options de la colonne"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M12 12h.01M19 12h.01M5 12h.01"></path></svg></button>
+                </header>
+                <div class="progress" style="height: 3px; background: var(--bg-4)"><span style="width: {{c.conv}}; background: {{c.bar}}"></span></div>
+                <span class="xs faint" style="padding: 0 4px">{{c.hint}}</span>
+                <sc-for list="{{c.cards}}" as="k" hint-placeholder-count="3">
+                  <a href="Apprenant.dc.html" class="card card-tight" style="gap: 10px; color: var(--text); border-color: {{k.border}}">
+                    <div class="row g10">
+                      <span class="avatar">{{k.ini}}</span>
+                      <div class="col grow" style="line-height: 1.3; min-width: 0"><span class="small strong truncate">{{k.name}}</span><span class="xs faint truncate">{{k.form}}</span></div>
+                    </div>
+                    <div class="row g6 wrap">
+                      <span class="badge badge-outline">{{k.site}}</span>
+                      <span class="{{k.fcls}}">{{k.fin}}</span>
+                    </div>
+                    <div class="row g6 xs" style="color: {{k.nextColor}}">
+                      <svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{k.nd}}"></path></svg>
+                      <span class="truncate">{{k.next}}</span>
+                    </div>
+                  </a>
+                </sc-for>
+                <button class="btn btn-ghost btn-sm" style="justify-content: flex-start; color: var(--text-3)">{{c.more}}</button>
+              </section>
+            </sc-for>
+          </div>
+        </div>
+
+        <div class="grid cols-auto" style="gap: 16px">
+          <div class="card card-tight row g12" style="flex-direction: row; align-items: center">
+            <span class="ic-box ic-soft-mauve"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>
+            <div class="col g2 grow"><span class="small strong">Goulot d'étranglement : « Entreprise »</span><span class="xs muted">19 admis attendent un employeur, délai moyen 34 jours. Boost propose 12 rapprochements.</span></div>
+          </div>
+          <div class="card card-tight row g12" style="flex-direction: row; align-items: center">
+            <span class="ic-box ic-soft"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-6"></path></svg></span>
+            <div class="col g2 grow"><span class="small strong">Pré-inscription → admission : 36 %</span><span class="xs muted">Sur les 90 derniers jours, tous sites confondus.</span></div>
+          </div>
+          <div class="card card-tight row g12" style="flex-direction: row; align-items: center">
+            <span class="ic-box ic-soft-rouge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg></span>
+            <div class="col g2 grow"><span class="small strong">7 dossiers bloqués depuis plus de 15 jours</span><span class="xs muted">Pièces manquantes ou action en attente d'un tiers.</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const N = {
+      clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',
+      alert: 'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01',
+      zap: 'M13 2 4 14h7l-1 8 9-12h-7z',
+      check: 'M20 6 9 17l-5-5',
+      cal: 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18'
+    };
+    const card = (name, form, site, fin, next, kind) => {
+      const ini = name.split(' ').map((w) => w[0]).join('').slice(0, 2);
+      const map = {
+        ok: { nd: N.check, nextColor: 'var(--text-3)', border: 'var(--line)' },
+        wait: { nd: N.clock, nextColor: 'var(--text-3)', border: 'var(--line)' },
+        alert: { nd: N.alert, nextColor: 'var(--rouge-ink)', border: 'var(--rouge-line)' },
+        boost: { nd: N.zap, nextColor: 'var(--mauve)', border: 'var(--line)' },
+        cal: { nd: N.cal, nextColor: 'var(--roi)', border: 'var(--line)' }
+      }[kind];
+      const fcls = fin.indexOf('OPCO') === 0 || fin.indexOf('Opco') === 0 || fin === 'Akto' ? 'badge' : (fin === 'CPF' ? 'badge badge-roi' : 'badge');
+      return { name, form, site, fin, next, ini, fcls, ...map };
+    };
+    const cols = [
+      { title: 'Découverte', count: 412, conv: '100%', hint: 'Visiteurs ayant consulté une fiche ce mois-ci', more: '+ 409 prospects', cards: [
+        card('Yannick Dijoux', 'Titre pro DWWM', 'Saint-Paul', 'CPF', 'A téléchargé le programme', 'ok'),
+        card('Cindy Clain', 'BTS NDRC', 'Saint-Denis', 'Apprentissage', 'Boost : relancer par SMS', 'boost'),
+        card('Teddy Begue', 'SST', 'Saint-Pierre', 'Entreprise', 'A demandé un devis', 'wait')
+      ]},
+      { title: 'Pré-inscription', count: 86, conv: '21%', hint: 'Formulaire du catalogue complété', more: '+ 83 pré-inscrits', cards: [
+        card('Océane Rivière', 'BTS MCO', 'Saint-Pierre', 'Apprentissage', 'Inviter au test de positionnement', 'boost'),
+        card('Johan Turpin', 'CAP Boulanger', 'Saint-Paul', 'Apprentissage', 'Pièce d’identité manquante', 'alert'),
+        card('Sarah Nativel', 'BP Coiffure', 'Saint-Benoît', 'Apprentissage', 'Pré-inscrite il y a 2 jours', 'wait')
+      ]},
+      { title: 'Candidature', count: 54, conv: '63%', hint: 'Dossier, test et entretien', more: '+ 51 candidatures', cards: [
+        card('Mélissa Maillot', 'BTS MCO', 'Saint-Denis', 'Apprentissage', 'Entretien lundi 7 déc. 9 h', 'cal'),
+        card('Ludovic Robert', 'Titre pro DWWM', 'Distanciel', 'CPF', 'Test : 74/100 · à valider', 'ok')
+      ]},
+      { title: 'Admission', count: 31, conv: '57%', hint: 'Admis, en attente d’entreprise ou de financement', more: '+ 29 admis', cards: [
+        card('Émilie Hoareau', 'BTS NDRC', 'Saint-Denis', 'Apprentissage', 'Admise · notification envoyée', 'ok'),
+        card('Anthony Lebon', 'CAP Boulanger', 'Saint-Pierre', 'Apprentissage', 'Adaptation handicap à prévoir', 'alert')
+      ]},
+      { title: 'Entreprise', count: 19, conv: '61%', hint: 'Recherche d’employeur en cours', more: '+ 17 en recherche', cards: [
+        card('Dylan Fontaine', 'BTS MCO', 'Saint-Benoît', 'Apprentissage', 'Sans entreprise depuis 41 jours', 'alert'),
+        card('Jessica Payet', 'BTS NDRC', 'Saint-Denis', 'Apprentissage', 'Boost : 3 entreprises compatibles', 'boost')
+      ]},
+      { title: 'Contrat', count: 12, conv: '63%', hint: 'CERFA, dépôt OPCO et prise en charge', more: '+ 10 contrats', cards: [
+        card('Kévin Grondin', 'BTS MCO', 'Saint-Denis', 'Opco EP', 'CERFA pré-rempli · à vérifier', 'boost'),
+        card('Laura Técher', 'CAP Boulanger', 'Saint-Paul', 'Opco EP', 'Dépôt hors délai (J+7)', 'alert')
+      ]},
+      { title: 'Formation', count: 312, conv: '100%', hint: 'En cours de parcours', more: '+ 309 en formation', cards: [
+        card('Mathieu Boyer', 'BTS MCO 2', 'Saint-Denis', 'Opco Commerce', 'Visite en entreprise le 10 déc.', 'cal'),
+        card('Sarah Hoarau', 'CAP Boulanger 2', 'Saint-Paul', 'Opco EP', '3 absences non justifiées', 'alert'),
+        card('Nicolas Grondin', 'Titre pro DWWM', 'Distanciel', 'Région Réunion', 'Assiduité 98 %', 'ok')
+      ]},
+      { title: 'Examen', count: 64, conv: '20%', hint: 'Inscrits à une session d’examen', more: '+ 62 candidats', cards: [
+        card('Coralie Sautron', 'CAP Boulanger 2', 'Saint-Paul', 'Opco EP', 'Épreuve pratique le 14 déc.', 'cal'),
+        card('Fabrice Hoarau', 'SST', 'Saint-Pierre', 'Entreprise', 'Évaluation certificative passée', 'ok')
+      ]},
+      { title: 'Certification', count: 148, conv: '100%', hint: 'Diplômés · suivi d’insertion à 6 mois', more: '+ 146 certifiés', cards: [
+        card('Aurélie Payet', 'BTS MCO', 'Saint-Denis', 'Opco Commerce', 'Relevé publié · enquête à 6 mois', 'ok'),
+        card('Jordan Maillot', 'Titre pro DWWM', 'Distanciel', 'CPF', 'En emploi · CDI', 'ok')
+      ]}
+    ].map((c, i) => ({ ...c, n: String(i + 1).padStart(2, '0'), bar: c.title === 'Entreprise' ? 'var(--rouge)' : (c.title === 'Formation' ? 'var(--mauve)' : 'var(--ink)') }));
+    return { cols };
+  }
+}
+</script>
+</body>
+</html>

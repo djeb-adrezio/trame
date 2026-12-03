@@ -1,0 +1,176 @@
+/**
+ * Boost — l'assistant IA de trame (Groq).
+ * Sans GROQ_API_KEY, chaque fonction renvoie une réponse de repli
+ * déterministe marquée `fallback: true` : l'interface reste utilisable.
+ * Chaque appel réel est journalisé dans la table ai_usage (quota par espace).
+ */
+import { aiUsage, getDb } from "@trame/db";
+import { env } from "@trame/env";
+import Groq from "groq-sdk";
+
+export const BOOST_MODEL = "llama-3.3-70b-versatile";
+export const BOOST_FAST_MODEL = "llama-3.1-8b-instant";
+
+const SYSTEM = `Tu es Boost, l'assistant de trame, logiciel de gestion pour les CFA et organismes de formation à La Réunion.
+Tu réponds toujours en français, de façon concise, concrète et professionnelle.
+Tu connais Qualiopi (7 critères, 32 indicateurs), l'apprentissage (CERFA FA13, NPEC, OPCO), le CPF et le contexte réunionnais.
+Tu ne inventes jamais de chiffres : tu t'appuies uniquement sur les données fournies. Si une donnée manque, dis-le.`;
+
+export type BoostContext = { organizationId?: string | null; userId?: string | null; feature: string };
+export type BoostResult<T = string> = { ok: boolean; fallback: boolean; data: T; model?: string; latencyMs?: number; error?: string };
+
+let client: Groq | null = null;
+export function boostEnabled(): boolean {
+  return !!env.GROQ_API_KEY;
+}
+function groq(): Groq {
+  client ??= new Groq({ apiKey: env.GROQ_API_KEY });
+  return client;
+}
+
+async function logUsage(ctx: BoostContext, model: string, tokensIn: number, tokensOut: number, latencyMs: number) {
+  try {
+    await getDb().insert(aiUsage).values({
+      organizationId: ctx.organizationId ?? null, userId: ctx.userId ?? null, feature: ctx.feature, model, tokensIn, tokensOut, latencyMs,
+    });
+  } catch (e) {
+    console.warn("[boost] journalisation impossible", (e as Error).message);
+  }
+}
+
+/** Réponse texte libre. */
+export async function boostText(ctx: BoostContext, prompt: string, opts: { system?: string; fast?: boolean; maxTokens?: number; fallback?: string } = {}): Promise<BoostResult<string>> {
+  const fallback = opts.fallback ?? "Boost n'est pas encore activé sur cette installation (clé Groq manquante).";
+  if (!boostEnabled()) return { ok: true, fallback: true, data: fallback };
+  const model = opts.fast ? BOOST_FAST_MODEL : BOOST_MODEL;
+  const t0 = Date.now();
+  try {
+    const res = await groq().chat.completions.create({
+      model,
+      temperature: 0.3,
+      max_completion_tokens: opts.maxTokens ?? 700,
+      messages: [
+        { role: "system", content: opts.system ? `${SYSTEM}\n\n${opts.system}` : SYSTEM },
+        { role: "user", content: prompt },
+      ],
+    });
+    const latencyMs = Date.now() - t0;
+    await logUsage(ctx, model, res.usage?.prompt_tokens ?? 0, res.usage?.completion_tokens ?? 0, latencyMs);
+    return { ok: true, fallback: false, data: res.choices[0]?.message?.content?.trim() ?? "", model, latencyMs };
+  } catch (e) {
+    return { ok: false, fallback: true, data: fallback, error: (e as Error).message };
+  }
+}
+
+/** Réponse JSON structurée (mode json_object). */
+export async function boostJson<T>(ctx: BoostContext, prompt: string, fallback: T, opts: { system?: string; fast?: boolean; maxTokens?: number } = {}): Promise<BoostResult<T>> {
+  if (!boostEnabled()) return { ok: true, fallback: true, data: fallback };
+  const model = opts.fast ? BOOST_FAST_MODEL : BOOST_MODEL;
+  const t0 = Date.now();
+  try {
+    const res = await groq().chat.completions.create({
+      model,
+      temperature: 0.2,
+      max_completion_tokens: opts.maxTokens ?? 900,
+      response_format: { type: "json_object" },
+      messages: [
+        { role: "system", content: `${SYSTEM}\n\nRéponds uniquement avec un objet JSON valide.${opts.system ? `\n${opts.system}` : ""}` },
+        { role: "user", content: prompt },
+      ],
+    });
+    const latencyMs = Date.now() - t0;
+    await logUsage(ctx, model, res.usage?.prompt_tokens ?? 0, res.usage?.completion_tokens ?? 0, latencyMs);
+    const raw = res.choices[0]?.message?.content ?? "{}";
+    return { ok: true, fallback: false, data: JSON.parse(raw) as T, model, latencyMs };
+  } catch (e) {
+    return { ok: false, fallback: true, data: fallback, error: (e as Error).message };
+  }
+}
+
+/** Flux de texte (pour les réponses longues affichées au fil de l'eau). */
+export async function boostStream(ctx: BoostContext, prompt: string, opts: { system?: string } = {}): Promise<ReadableStream<Uint8Array>> {
+  const enc = new TextEncoder();
+  if (!boostEnabled()) {
+    return new ReadableStream({ start(c) { c.enqueue(enc.encode("Boost n'est pas encore activé sur cette installation (clé Groq manquante).")); c.close(); } });
+  }
+  const t0 = Date.now();
+  const stream = await groq().chat.completions.create({
+    model: BOOST_MODEL, temperature: 0.3, stream: true,
+    messages: [
+      { role: "system", content: opts.system ? `${SYSTEM}\n\n${opts.system}` : SYSTEM },
+      { role: "user", content: prompt },
+    ],
+  });
+  let out = 0;
+  return new ReadableStream({
+    async start(c) {
+      try {
+        for await (const chunk of stream) {
+          const t = chunk.choices[0]?.delta?.content ?? "";
+          if (t) { out += t.length; c.enqueue(enc.encode(t)); }
+        }
+      } finally {
+        await logUsage(ctx, BOOST_MODEL, Math.round(prompt.length / 4), Math.round(out / 4), Date.now() - t0);
+        c.close();
+      }
+    },
+  });
+}
+
+/* ---------- Fonctions métier prêtes à l'emploi ---------- */
+
+/** Résumé d'une candidature + score de 0 à 100. */
+export function summarizeApplication(ctx: BoostContext, dossier: Record<string, unknown>) {
+  return boostJson<{ summary: string; score: number; strengths: string[]; risks: string[]; missing: string[] }>(
+    { ...ctx, feature: "candidature.resume" },
+    `Analyse ce dossier de candidature et renvoie {"summary": string (3 phrases max), "score": number 0-100, "strengths": string[], "risks": string[], "missing": string[] (pièces manquantes)}.\n\nDossier : ${JSON.stringify(dossier)}`,
+    { summary: "Résumé indisponible : Boost n'est pas activé.", score: 0, strengths: [], risks: [], missing: [] },
+  );
+}
+
+/** Briefing du jour pour un tableau de bord. */
+export function dailyBriefing(ctx: BoostContext, role: string, facts: Record<string, unknown>) {
+  const fallbackLines = Object.entries(facts).slice(0, 4).map(([k, v]) => `• ${k} : ${typeof v === "object" ? JSON.stringify(v) : String(v)}`);
+  return boostText(
+    { ...ctx, feature: "dashboard.briefing" },
+    `Rédige le briefing du jour (4 puces maximum, une action concrète par puce) pour une personne au rôle « ${role} ». Données : ${JSON.stringify(facts)}`,
+    { fast: true, maxTokens: 350, fallback: fallbackLines.join("\n") || "Rien d'urgent aujourd'hui." },
+  );
+}
+
+/** Pré-remplissage du CERFA FA13 à partir des données connues. */
+export function prefillCerfa(ctx: BoostContext, data: Record<string, unknown>) {
+  return boostJson<{ fields: Record<string, string>; warnings: string[] }>(
+    { ...ctx, feature: "contrat.cerfa" },
+    `À partir de ces données, propose les champs du CERFA FA13 (contrat d'apprentissage) que tu peux remplir et liste les points à vérifier. Format {"fields": {nom_du_champ: valeur}, "warnings": string[]}.\nDonnées : ${JSON.stringify(data)}`,
+    { fields: {}, warnings: ["Boost n'est pas activé : remplissage manuel."] },
+  );
+}
+
+/** Appréciation de bulletin. */
+export function reportCardComment(ctx: BoostContext, data: { name: string; grades: Array<{ subject: string; value: number | null; avg?: number | null }>; absences?: number }) {
+  const avg = data.grades.filter((g) => g.value != null).reduce((a, g, _, arr) => a + (g.value as number) / arr.length, 0);
+  return boostText(
+    { ...ctx, feature: "bulletin.appreciation" },
+    `Rédige une appréciation générale de bulletin (2 phrases, bienveillante et précise) pour ${data.name}. Notes : ${JSON.stringify(data.grades)}. Absences : ${data.absences ?? 0}.`,
+    { fast: true, maxTokens: 160, fallback: avg >= 12 ? "Semestre sérieux et régulier. Continuez ainsi." : "Des efforts à poursuivre ; l'équipe reste disponible pour vous accompagner." },
+  );
+}
+
+/** Proposition de preuves Qualiopi pour un indicateur. */
+export function qualiopiSuggestions(ctx: BoostContext, indicator: { number: number; title: string }, existing: string[]) {
+  return boostJson<{ suggestions: Array<{ title: string; why: string }> }>(
+    { ...ctx, feature: "qualiopi.preuves" },
+    `Pour l'indicateur Qualiopi n°${indicator.number} « ${indicator.title} », propose 3 preuves concrètes à produire, en tenant compte des preuves déjà présentes : ${JSON.stringify(existing)}. Format {"suggestions": [{"title": string, "why": string}]}.`,
+    { suggestions: [] },
+  );
+}
+
+/** Rédaction d'un message (relance, convocation, campagne). */
+export function draftMessage(ctx: BoostContext, intent: string, context: Record<string, unknown>) {
+  return boostText(
+    { ...ctx, feature: "message.redaction" },
+    `Rédige un message court (vouvoiement) pour : ${intent}. Contexte : ${JSON.stringify(context)}. Pas de formule d'objet, uniquement le corps.`,
+    { maxTokens: 400, fallback: "" },
+  );
+}

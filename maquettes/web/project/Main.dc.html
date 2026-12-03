@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Catalogue des formations — Lékol Pro</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3132ccb14f9018b711e1ba6a6b97ba08">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; background: var(--bg-2); display: flex; flex-direction: column">
+  <dc-import name="PublicHeader" active="catalogue" hint-size="100%,72px"></dc-import>
+
+  <section style="background: var(--bg); border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 40px; display: flex; flex-direction: column; gap: 22px">
+      <div class="row g8 wrap">
+        <span class="badge badge-outline"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>Certifié Qualiopi</span>
+        <span class="badge badge-outline">4 sites à La Réunion + distanciel</span>
+      </div>
+      <h1 class="display" style="font-size: clamp(34px, 5vw, 56px); line-height: 1.04; font-weight: 600; max-width: 820px">Trouvez la formation qui vous lance, près de chez vous.</h1>
+      <p class="muted" style="font-size: 17px; max-width: 640px">Alternance, formation continue, reconversion : comparez les parcours, vérifiez vos financements et pré-inscrivez-vous en quelques minutes.</p>
+      <form class="card" style="padding: 10px; flex-direction: row; flex-wrap: wrap; gap: 10px; align-items: center; box-shadow: var(--sh-2); max-width: 980px" role="search">
+        <div class="input-wrap grow" style="min-width: 240px">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg>
+          <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Rechercher une formation</label>
+          <input id="q" class="input input-lg" style="border: 0" placeholder="Métier, diplôme, compétence… ex. « commerce », « BTS »">
+        </div>
+        <div class="vr"></div>
+        <label for="site" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Site</label>
+        <select id="site" class="select input-lg" style="border: 0; width: 210px">
+          <option>Tous les sites</option><option>Saint-Denis</option><option>Saint-Pierre</option><option>Saint-Paul</option><option>Saint-Benoît</option><option>Distanciel</option>
+        </select>
+        <button class="btn btn-primary btn-lg" type="submit">Rechercher</button>
+      </form>
+      <div class="row g8 wrap">
+        <sc-for list="{{ quick }}" as="q" hint-placeholder-count="5">
+          <button class="{{ q.cls }}" type="button" onClick="{{ q.pick }}">{{ q.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <div style="max-width: 1280px; width: 100%; margin: 0 auto; padding: 32px 24px 56px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+    <aside style="flex: 1 1 260px; max-width: 300px; display: flex; flex-direction: column; gap: 22px" aria-label="Filtres">
+      <div class="row between">
+        <h2 class="h3">Filtres</h2>
+        <button class="btn btn-ghost btn-sm" type="button">Réinitialiser</button>
+      </div>
+      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+        <fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px">
+          <legend class="eyebrow" style="margin-bottom: 10px">{{ f.title }}</legend>
+          <sc-for list="{{ f.items }}" as="it" hint-placeholder-count="4">
+            <label class="check row between" style="width: 100%"><span class="row g8"><input type="checkbox" checked="{{ it.on }}">{{ it.label }}</span><span class="faint xs num">{{ it.n }}</span></label>
+          </sc-for>
+        </fieldset>
+      </sc-for>
+      <div class="field">
+        <label class="eyebrow" for="date">Démarrage</label>
+        <select id="date" class="select"><option>Dans les 3 prochains mois</option><option>Rentrée de septembre</option><option>Entrées permanentes</option><option>Toutes les dates</option></select>
+      </div>
+    </aside>
+
+    <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <div class="boost" style="flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px">
+        <span class="boost-mark" style="width: 36px; height: 36px; border-radius: 10px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>
+        <div class="grow" style="min-width: 220px">
+          <p class="strong" style="color: var(--mauve-2)">Quelle formation pour moi ?</p>
+          <p class="small muted">Décrivez votre situation : Boost vous propose les parcours et les financements adaptés.</p>
+        </div>
+        <div class="row g8 wrap">
+          <button class="boost-chip" type="button">Je suis demandeur d'emploi</button>
+          <button class="boost-chip" type="button">Je cherche une alternance dans le Sud</button>
+          <a class="btn btn-mauve btn-sm" href="Boost.dc.html">Demander à Boost</a>
+        </div>
+      </div>
+
+      <div class="row between wrap g12">
+        <p class="muted"><span class="strong" style="color: var(--text)">18 formations</span> correspondent à vos critères</p>
+        <div class="row g8">
+          <label class="small muted" for="sort">Trier par</label>
+          <select id="sort" class="select" style="width: 200px; height: 34px"><option>Prochaine session</option><option>Pertinence</option><option>Durée</option></select>
+        </div>
+      </div>
+
+      <div class="row g8 wrap">
+        <span class="chip on">Alternance<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></span>
+        <span class="chip on">Éligible CPF<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></span>
+        <span class="chip on">Saint-Denis<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></span>
+      </div>
+
+      <div class="grid cols-auto-l">
+        <sc-for list="{{ courses }}" as="c" hint-placeholder-count="6">
+          <article class="card" style="gap: 14px">
+            <div class="row between g8">
+              <span class="eyebrow">{{ c.domain }}</span>
+              <span class="{{ c.seatCls }}">{{ c.seats }}</span>
+            </div>
+            <div class="col g6">
+              <h3 class="h2" style="font-size: 19px">{{ c.title }}</h3>
+              <p class="small muted">{{ c.pitch }}</p>
+            </div>
+            <div class="row g6 wrap">
+              <span class="badge badge-ink">{{ c.level }}</span>
+              <sc-for list="{{ c.modes }}" as="m" hint-placeholder-count="2"><span class="badge badge-outline">{{ m }}</span></sc-for>
+            </div>
+            <div class="hr"></div>
+            <dl style="margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+              <div><dt class="xs faint">Prochaine session</dt><dd class="small strong" style="margin: 2px 0 0">{{ c.next }}</dd></div>
+              <div><dt class="xs faint">Durée</dt><dd class="small strong" style="margin: 2px 0 0">{{ c.duration }}</dd></div>
+              <div><dt class="xs faint">Site</dt><dd class="small strong" style="margin: 2px 0 0">{{ c.site }}</dd></div>
+            </dl>
+            <div class="row between wrap g8">
+              <div class="row g6 wrap"><sc-for list="{{ c.funds }}" as="fu" hint-placeholder-count="2"><span class="badge badge-roi">{{ fu }}</span></sc-for></div>
+              <a class="btn btn-sm" href="Fiche.dc.html">Voir la formation<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+
+      <nav class="row center g6" aria-label="Pagination">
+        <button class="btn btn-sm btn-icon" type="button" aria-label="Page précédente"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+        <button class="btn btn-sm btn-primary" type="button" aria-current="page">1</button>
+        <button class="btn btn-sm" type="button">2</button>
+        <button class="btn btn-sm" type="button">3</button>
+        <button class="btn btn-sm btn-icon" type="button" aria-label="Page suivante"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+      </nav>
+    </main>
+  </div>
+
+  <section style="background: var(--ink); color: var(--on-ink)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+      <div class="col g6" style="max-width: 640px">
+        <h2 class="h2">Vous êtes une entreprise et vous recrutez un alternant ?</h2>
+        <p style="opacity: .75">Déposez votre offre : nos chargés de relations entreprises vous présentent des candidats déjà positionnés et s'occupent du contrat avec votre OPCO.</p>
+      </div>
+      <a class="btn btn-lg" href="Offres.dc.html" style="background: #fff; color: #0A0A0B; border-color: #fff">Voir les offres d'alternance</a>
+    </div>
+  </section>
+
+  <footer style="background: var(--bg); border-top: 1px solid var(--line)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 36px 24px; display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr))">
+      <div class="col g8">
+        <div class="row g10"><span class="avatar avatar-ink avatar-sq" style="width: 34px; height: 34px">LP</span><span class="strong">Lékol Pro</span></div>
+        <p class="small muted">[ADRESSE DU SIÈGE] — 97400 Saint-Denis<br>[TÉLÉPHONE] · [E-MAIL DE CONTACT]</p>
+      </div>
+      <div class="col g6 small">
+        <span class="eyebrow">Accessibilité</span>
+        <p class="muted">Référent handicap : [NOM DU RÉFÉRENT] — nous adaptons les parcours et les épreuves à chaque situation.</p>
+      </div>
+      <div class="col g6 small">
+        <span class="eyebrow">Informations légales</span>
+        <a href="#">Mentions légales</a><a href="#">Conditions générales de vente</a><a href="#">Règlement intérieur</a><a href="#">Politique de confidentialité</a>
+      </div>
+      <div class="col g6 small">
+        <span class="eyebrow">Qualité</span>
+        <p class="muted">Certificat Qualiopi n° [N° DE CERTIFICAT] délivré au titre des actions de formation et des actions de formation par apprentissage.</p>
+      </div>
+    </div>
+    <div style="max-width: 1280px; margin: 0 auto; padding: 14px 24px 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px" class="xs faint">
+      <span>© 2026 Lékol Pro</span>
+      <span class="row g6">propulsé par
+        <svg width="14" height="14" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0A0A0B"></rect><path d="M9 10.5H23M16 10.5V18.6C16 21.4 17.6 23 20.4 23" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23.7" cy="23" r="2.1" fill="#8B5CF6"></circle></svg>
+        <span class="strong" style="color: var(--text-2)">trame</span></span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { quick: ["Alternance", "Éligible CPF"] }; }
+  renderVals() {
+    const sel = this.state.quick;
+    const labels = ["Alternance", "Formation continue", "Éligible CPF", "Démarre ce trimestre", "Reconversion", "100 % distanciel"];
+    const quick = labels.map((l) => ({
+      label: l,
+      cls: sel.indexOf(l) >= 0 ? "chip on" : "chip",
+      pick: () => this.setState({ quick: sel.indexOf(l) >= 0 ? sel.filter((x) => x !== l) : sel.concat([l]) })
+    }));
+    const filters = [
+      { title: "Domaine", items: [
+        { label: "Commerce & vente", n: 5, on: true }, { label: "Gestion & administration", n: 4, on: false },
+        { label: "Numérique", n: 3, on: false }, { label: "Hôtellerie-restauration", n: 3, on: false },
+        { label: "Santé & social", n: 2, on: false }, { label: "BTP & énergie", n: 1, on: false } ] },
+      { title: "Niveau visé", items: [
+        { label: "CAP — niveau 3", n: 3, on: false }, { label: "Bac — niveau 4", n: 4, on: false },
+        { label: "Bac+2 — niveau 5", n: 8, on: false }, { label: "Bac+3 — niveau 6", n: 3, on: false } ] },
+      { title: "Modalité", items: [
+        { label: "Alternance", n: 12, on: true }, { label: "Formation continue", n: 9, on: false }, { label: "VAE", n: 2, on: false } ] },
+      { title: "Financement", items: [
+        { label: "CPF", n: 10, on: true }, { label: "OPCO (apprentissage)", n: 12, on: false },
+        { label: "Région Réunion", n: 6, on: false }, { label: "France Travail", n: 7, on: false } ] },
+      { title: "Site", items: [
+        { label: "Saint-Denis", n: 8, on: true }, { label: "Saint-Pierre", n: 5, on: false },
+        { label: "Saint-Paul", n: 3, on: false }, { label: "Saint-Benoît", n: 2, on: false }, { label: "Distanciel", n: 4, on: false } ] }
+    ];
+    const courses = [
+      { domain: "Commerce & vente", title: "BTS Négociation et digitalisation de la relation client", pitch: "Prospecter, négocier et animer la relation client en présentiel comme en ligne.", level: "Niveau 5", modes: ["Alternance"], next: "14 sept. 2027", duration: "2 ans", site: "Saint-Denis", funds: ["OPCO"], seats: "6 places", seatCls: "badge" },
+      { domain: "Gestion & administration", title: "Titre professionnel Assistant(e) de direction", pitch: "Organiser l'activité d'une direction, gérer l'information et coordonner les projets.", level: "Niveau 5", modes: ["Alternance", "Continue"], next: "4 janv. 2027", duration: "12 mois", site: "Saint-Pierre", funds: ["OPCO", "CPF"], seats: "Plus que 3 places", seatCls: "badge badge-rouge" },
+      { domain: "Numérique", title: "Titre professionnel Développeur web et web mobile", pitch: "Concevoir des applications web accessibles, de la maquette à la mise en ligne.", level: "Niveau 5", modes: ["Continue"], next: "1er févr. 2027", duration: "8 mois", site: "Saint-Paul", funds: ["CPF", "Région"], seats: "12 places", seatCls: "badge" },
+      { domain: "Hôtellerie-restauration", title: "CAP Cuisine", pitch: "Les bases de la cuisine professionnelle, du produit péi à l'assiette.", level: "Niveau 3", modes: ["Alternance"], next: "14 sept. 2027", duration: "2 ans", site: "Saint-Benoît", funds: ["OPCO"], seats: "Liste d'attente", seatCls: "badge badge-roi" },
+      { domain: "Santé & social", title: "Titre pro Secrétaire assistant médico-administratif", pitch: "Accueillir les patients, gérer les dossiers médicaux et la facturation.", level: "Niveau 4", modes: ["Continue", "Alternance"], next: "15 mars 2027", duration: "10 mois", site: "Saint-Denis", funds: ["CPF", "France Travail"], seats: "9 places", seatCls: "badge" },
+      { domain: "Commerce & vente", title: "Bachelor Responsable du développement commercial", pitch: "Piloter une stratégie commerciale et manager une équipe de vente.", level: "Niveau 6", modes: ["Alternance"], next: "28 sept. 2027", duration: "1 an", site: "Saint-Denis", funds: ["OPCO"], seats: "4 places", seatCls: "badge" }
+    ];
+    return { quick, filters, courses };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Notes et résultats — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen soft">
+  <div class="m-safe"></div>
+  <div class="m-head">
+    <h1 class="m-title">Notes &amp; résultats</h1>
+  </div>
+  <div style="padding: 0 20px 14px; flex: none">
+    <div class="seg" style="width: 100%">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+        <button class="{{ t.cls }}" onClick="{{ t.pick }}" style="flex: 1; height: 40px">{{ t.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <sc-if value="{{ isNotes }}" hint-placeholder-val="{{ true }}">
+    <div class="m-body" style="gap: 14px">
+      <div class="m-card" style="flex-direction: row; align-items: center; gap: 16px">
+        <div class="col g4 grow">
+          <span class="small muted">Moyenne · semestre 3</span>
+          <span class="m-big num">14,2<span class="small faint" style="font-family: var(--font); letter-spacing: 0"> / 20</span></span>
+        </div>
+        <span class="badge badge-ink">+0,8 vs S2</span>
+      </div>
+      <div class="m-list">
+        <div class="m-row" style="flex-direction: column; align-items: stretch; gap: 8px">
+          <div class="row between"><span class="m-row-t">Relation client &amp; vente</span><span class="strong num">15,6</span></div>
+          <div class="progress"><span style="width: 78%"></span></div>
+        </div>
+        <div class="m-row" style="flex-direction: column; align-items: stretch; gap: 8px">
+          <div class="row between"><span class="m-row-t">Animation de l'offre</span><span class="strong num">14,8</span></div>
+          <div class="progress"><span style="width: 74%"></span></div>
+        </div>
+        <div class="m-row" style="flex-direction: column; align-items: stretch; gap: 8px">
+          <div class="row between"><span class="m-row-t">Gestion opérationnelle</span><span class="strong num">12,9</span></div>
+          <div class="progress"><span style="width: 64%"></span></div>
+        </div>
+        <div class="m-row" style="flex-direction: column; align-items: stretch; gap: 8px">
+          <div class="row between"><span class="m-row-t">Management de l'équipe</span><span class="strong num c-rouge">9,4</span></div>
+          <div class="progress rouge"><span style="width: 47%"></span></div>
+        </div>
+      </div>
+      <div class="col g8">
+        <span class="m-sec-t">Dernières notes</span>
+        <div class="m-list">
+          <div class="m-row"><span class="grow"><span class="m-row-t">Étude de cas — merchandising</span><span class="m-row-s">S. Grondin · 27 nov.</span></span><span class="strong num">16</span></div>
+          <div class="m-row"><span class="grow"><span class="m-row-t">QCM — droit du travail</span><span class="m-row-s">M. Técher · 24 nov.</span></span><span class="strong num">11,5</span></div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isExam }}" hint-placeholder-val="{{ false }}">
+    <div class="m-body" style="gap: 14px">
+      <div class="m-card ink" style="gap: 12px">
+        <div class="row between"><span class="xs" style="color: #B4B4BC; font-weight: 600; letter-spacing: .07em; text-transform: uppercase">Résultat publié</span><span class="badge" style="background: #FAFAFA; color: #0A0A0B">Validée</span></div>
+        <span class="h2" style="color: #FAFAFA">E5 — Animation et dynamisation de l'offre</span>
+        <div class="row g12" style="align-items: baseline"><span class="m-big num" style="color: #FAFAFA">15</span><span style="color: #B4B4BC">/ 20 · contrôle en cours de formation</span></div>
+        <span class="xs" style="color: #B4B4BC">Jury du 12 novembre 2026 · PV de session n° 2026-MCO-S-07</span>
+      </div>
+      <div class="m-list">
+        <a class="m-row" href="Documents.dc.html">
+          <span class="ic-box ic-soft"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"></path></svg></span>
+          <span class="grow"><span class="m-row-t">Relevé de notes · 2025-2026</span><span class="m-row-s">PDF signé · 2 pages</span></span>
+          <svg class="i m-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+        </a>
+        <a class="m-row" href="Documents.dc.html">
+          <span class="ic-box ic-soft"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9 7 23l5-3 5 3-1.2-9.1"></path></svg></span>
+          <span class="grow"><span class="m-row-t">Attestation de résultat E5</span><span class="m-row-s">Disponible depuis le 13 nov.</span></span>
+          <svg class="i m-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+        </a>
+      </div>
+      <div class="col g8">
+        <span class="m-sec-t">Épreuves à venir</span>
+        <div class="m-list">
+          <div class="m-row"><span class="grow"><span class="m-row-t">E4 — Relation client et vente conseil</span><span class="m-row-s">Épreuve orale · mai 2027</span></span><span class="badge badge-roi">Convoqué·e</span></div>
+          <div class="m-row"><span class="grow"><span class="m-row-t">E6 — Gestion de l'unité commerciale</span><span class="m-row-s">Épreuve écrite · juin 2027</span></span><span class="badge badge-outline">À venir</span></div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <div style="flex: none"><dc-import name="TabBar" role="apprenant" active="notes" hint-size="390px,84px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'notes' }; }
+  renderVals() {
+    const t = this.state.tab;
+    return {
+      tabs: [['notes','Mes notes'],['exam','Examens & relevés']].map(([id, label]) => ({ label, cls: id === t ? 'on' : '', pick: () => this.setState({ tab: id }) })),
+      isNotes: t === 'notes', isExam: t === 'exam'
+    };
+  }
+}
+</script>
+</body>
+</html>

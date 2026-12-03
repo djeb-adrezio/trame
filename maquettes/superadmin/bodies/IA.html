@@ -1,0 +1,82 @@
+<!--META {"title": "Console — Boost IA", "active": "ia", "crumb": ["Plateforme", "Boost IA"], "h": 1300} -->
+      <div class="page-h">
+        <div class="row g12"><span class="boost-mark" style="width: 40px; height: 40px; border-radius: 12px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span><div class="col g4"><span class="eyebrow">Plateforme · fournisseur Groq</span><h1 class="h1">Boost IA</h1></div></div>
+        <div class="row g10 wrap"><div class="seg" role="group" aria-label="Période"><button>7 jours</button><button class="on">30 jours</button></div><button class="btn btn-sm">Bac à sable</button></div>
+      </div>
+
+      <div class="grid cols-auto-s">
+        <div class="card kpi"><span class="kpi-label">Requêtes</span><span class="kpi-value">412 000</span><span class="kpi-foot"><span class="delta-up">+31 %</span>vs mois précédent</span></div>
+        <div class="card kpi"><span class="kpi-label">Coût fournisseur</span><span class="kpi-value">138 €</span><span class="kpi-foot">186 M de jetons traités</span></div>
+        <div class="card kpi"><span class="kpi-label">Revenu des options IA</span><span class="kpi-value">891 €</span><span class="kpi-foot">9 espaces Boost+</span></div>
+        <div class="card kpi"><span class="kpi-label">Latence médiane</span><span class="kpi-value">420 ms</span><span class="kpi-foot">p95 : 1,8 s</span></div>
+        <div class="card kpi"><span class="kpi-label">Suggestions acceptées</span><span class="kpi-value">71 %</span><span class="kpi-foot">Validées sans modification : 46 %</span></div>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Usage par fonctionnalité</h2><span class="small muted">Requêtes, 30 jours</span></div>
+          <div class="col g12">
+            <sc-for list="{{ uses }}" as="u" hint-placeholder-count="8">
+              <div class="col g6"><div class="row between small"><span>{{ u.label }}</span><span class="num strong">{{ u.n }}</span></div><div class="progress mauve"><span style="width: {{ u.pct }}"></span></div></div>
+            </sc-for>
+          </div>
+        </div>
+        <div class="col g16">
+          <div class="card">
+            <div class="card-h"><h2 class="h3">Modèles</h2><span class="small muted">Routage par tâche</span></div>
+            <div class="list">
+              <div class="list-item"><div class="grow"><p class="small strong">Rapide</p><p class="xs muted">Suggestions, résumés, chat du catalogue</p></div><select class="select" style="width: 190px; height: 32px" aria-label="Modèle rapide"><option>Groq · petit modèle</option></select></div>
+              <div class="list-item"><div class="grow"><p class="small strong">Rédaction</p><p class="xs muted">Fiches programme, e-mails, appréciations</p></div><select class="select" style="width: 190px; height: 32px" aria-label="Modèle rédaction"><option>Groq · grand modèle</option></select></div>
+              <div class="list-item"><div class="grow"><p class="small strong">Lecture de documents</p><p class="xs muted">Pièces d’identité, CERFA, justificatifs</p></div><select class="select" style="width: 190px; height: 32px" aria-label="Modèle vision"><option>Groq · modèle vision</option></select></div>
+              <div class="list-item"><div class="grow"><p class="small strong">Secours</p><p class="xs muted">Si limite de débit ou indisponibilité</p></div><span class="badge badge-roi">Bascule auto</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2 class="h3">Quotas mensuels par plan</h2><button class="btn btn-sm">Modifier</button></div>
+            <div class="grid" style="grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+              <div class="card-sunk col g2"><span class="xs muted">Essentiel</span><span class="strong num">2 000</span></div>
+              <div class="card-sunk col g2"><span class="xs muted">Pro</span><span class="strong num">8 000</span></div>
+              <div class="card-sunk col g2"><span class="xs c-mauve">Boost+</span><span class="strong num">20 000</span></div>
+              <div class="card-sunk col g2"><span class="xs muted">Réseau</span><span class="strong">Sur mesure</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Garde-fous</h2><span class="badge badge-ink">RGPD</span></div>
+          <div class="list">
+            <div class="list-item"><div class="grow"><p class="small strong">Pseudonymiser avant envoi</p><p class="xs muted">Noms, e-mails et numéros remplacés par des jetons</p></div><button class="switch on" aria-label="Pseudonymisation"></button></div>
+            <div class="list-item"><div class="grow"><p class="small strong">Validation humaine obligatoire</p><p class="xs muted">Rien n’est envoyé ni déposé sans clic de l’utilisateur</p></div><button class="switch on" aria-label="Validation humaine"></button></div>
+            <div class="list-item"><div class="grow"><p class="small strong">Exclure les données sensibles</p><p class="xs muted">Handicap, santé, aménagements : jamais transmis</p></div><button class="switch on" aria-label="Exclusion des données sensibles"></button></div>
+            <div class="list-item"><div class="grow"><p class="small strong">Aucune réutilisation pour l’entraînement</p><p class="xs muted">Engagement contractuel du fournisseur</p></div><span class="badge badge-ink"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Vérifié</span></div>
+            <div class="list-item"><div class="grow"><p class="small strong">Conserver les échanges 30 jours</p><p class="xs muted">Pour le support et l’amélioration des consignes</p></div><button class="switch on" aria-label="Conservation"></button></div>
+          </div>
+        </div>
+        <div class="card card-flush">
+          <div class="card-h" style="padding: 16px 20px"><h2 class="h3">Bibliothèque de consignes</h2><button class="btn btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouvelle</button></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Consigne</th><th>Version</th><th class="r">Acceptation</th><th></th></tr></thead>
+              <tbody>
+                <tr><td class="strong">Fiche programme conforme Qualiopi</td><td class="mono">v3</td><td class="r num">78 %</td><td class="r"><button class="btn btn-sm">Tester</button></td></tr>
+                <tr><td class="strong">Pré-remplissage CERFA apprentissage</td><td class="mono">v5</td><td class="r num">84 %</td><td class="r"><button class="btn btn-sm">Tester</button></td></tr>
+                <tr><td class="strong">Appréciation de bulletin</td><td class="mono">v2</td><td class="r num">63 %</td><td class="r"><button class="btn btn-sm">Tester</button></td></tr>
+                <tr><td class="strong">Score d’adéquation candidat</td><td class="mono">v4</td><td class="r num">69 %</td><td class="r"><button class="btn btn-sm">Tester</button></td></tr>
+                <tr><td class="strong">Relance employeur absence</td><td class="mono">v2</td><td class="r num">81 %</td><td class="r"><button class="btn btn-sm">Tester</button></td></tr>
+                <tr><td class="strong">Assistant du catalogue public</td><td class="mono">v6</td><td class="r num">—</td><td class="r"><button class="btn btn-sm">Tester</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-roi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01"></path></svg><div><p class="alert-t">Limite de débit atteinte 2 fois cette semaine</p><p class="small">Lundi 7 h 50 (émargements + appréciations en masse). La bascule vers le modèle de secours a absorbé les pics sans erreur visible.</p></div></div>
+<!--JS
+const U = [['Pré-remplissage CERFA et conventions',98400],['Rédaction d’e-mails et relances',81200],['Assistant du catalogue public',72600],['Fiches programme et objectifs',51300],['Appréciations de bulletins',44800],['Préparation d’audit Qualiopi',27900],['Score d’adéquation des candidatures',21700],['Résumés de dossiers',14100]];
+const max = U[0][1];
+const fmt = n => n.toLocaleString('fr-FR').replace(/ | /g, ' ');
+const uses = U.map(u => ({ label: u[0], n: fmt(u[1]), pct: Math.round(u[1] / max * 100) + '%' }));
+return { uses };
+JS-->

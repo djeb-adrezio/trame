@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Code de connexion — trame</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3132ccb14f9018b711e1ba6a6b97ba08">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; background: var(--bg-2); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; gap: 28px">
+  <div class="logo">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0A0A0B"></rect><path d="M9 10.5H23M16 10.5V18.6C16 21.4 17.6 23 20.4 23" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23.7" cy="23" r="2.1" fill="#8B5CF6"></circle></svg>
+    <span class="logo-word">trame</span>
+  </div>
+
+  <main class="card" style="width: 100%; max-width: 460px; padding: 32px; gap: 22px; box-shadow: var(--sh-2)">
+    <span class="ic-box ic-soft" style="width: 48px; height: 48px; border-radius: 14px"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"></path></svg></span>
+    <div class="col g6">
+      <h1 class="h1">Vérifiez vos e-mails</h1>
+      <p class="muted">Nous avons envoyé un code à 6 chiffres à <span class="strong" style="color: var(--text)">celine.fontaine@lekolpro.re</span>. Il expire dans 10 minutes.</p>
+    </div>
+
+    <fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <legend class="label" style="margin-bottom: 10px">Code de connexion</legend>
+      <div class="otp">
+        <sc-for list="{{ digits }}" as="d" hint-placeholder-count="6">
+          <input class="input" value="{{ d.v }}" aria-label="{{ d.label }}" inputmode="numeric" maxlength="1" style="border-color: {{ d.border }}">
+        </sc-for>
+      </div>
+      <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}">
+        <div class="alert alert-rouge" role="alert"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg><span class="small"><span class="strong">Code incorrect.</span> Il vous reste 2 essais avant un nouvel envoi.</span></div>
+      </sc-if>
+    </fieldset>
+
+    <label class="check"><input type="checkbox" checked>Faire confiance à cet appareil pendant 30 jours</label>
+
+    <a class="btn btn-primary btn-lg btn-block" href="ChoixEspace.dc.html">Valider et me connecter</a>
+
+    <div class="row between wrap g8 small">
+      <span class="muted">Pas reçu ? <span class="faint">Renvoyer dans 0:42</span></span>
+      <a href="Connexion.dc.html">Changer d'adresse</a>
+    </div>
+  </main>
+
+  <p class="xs faint" style="max-width: 420px; text-align: center">Le code fonctionne aussi depuis l'application mobile et le logiciel desktop trame. Ne le communiquez jamais : notre équipe ne vous le demandera pas.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"error":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const error = this.props.error ?? false;
+    const vals = ["4", "8", "2", "0", "7", ""];
+    const digits = vals.map((v, i) => ({ v, label: "Chiffre " + (i + 1), border: error ? "var(--rouge)" : (v ? "var(--ink)" : "var(--line)") }));
+    return { digits, error };
+  }
+}
+</script>
+</body>
+</html>

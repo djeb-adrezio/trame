@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tuteur — Suivi de l'apprentie — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen soft">
+  <div class="m-safe"></div>
+  <div class="m-head">
+    <div class="col g2">
+      <span class="small muted">Ti Kaz Déco · Saint-Pierre</span>
+      <h1 class="m-title">Mon apprentie</h1>
+    </div>
+    <a href="Profil.dc.html" aria-label="Mon profil" style="display: inline-flex"><span class="avatar" style="width: 44px; height: 44px; font-size: 13px">JH</span></a>
+  </div>
+  <div class="m-body" style="gap: 14px">
+    <div class="m-card" style="gap: 14px">
+      <div class="row g12">
+        <span class="avatar avatar-lg">MP</span>
+        <div class="col grow g2"><span class="strong" style="font-size: 16px">Maëva Payet</span><span class="small muted">BTS MCO · 2e année · Lékol Pro</span></div>
+        <a class="m-iconbtn" href="Messages.dc.html" aria-label="Écrire à Maëva"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"></path></svg></a>
+      </div>
+      <div class="m-fil"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i></div>
+      <div class="grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <div class="col g2"><span class="xs faint">Contrat</span><span class="small strong">jusqu'au 31/08/27</span></div>
+        <div class="col g2"><span class="xs faint">Assiduité CFA</span><span class="small strong">96 %</span></div>
+        <div class="col g2"><span class="xs faint">Moyenne</span><span class="small strong">14,2 / 20</span></div>
+      </div>
+    </div>
+
+    <sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}">
+      <div class="alert alert-rouge" style="flex-direction: column; gap: 10px">
+        <div class="row g10" style="align-items: flex-start">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>
+          <span class="small"><span class="alert-t">Absence au CFA mardi 1er déc. matin</span><br>Était-elle présente dans votre entreprise ?</span>
+        </div>
+        <div class="row g8">
+          <button class="btn grow" onClick="{{ answer }}" style="height: 44px">Oui, chez nous</button>
+          <button class="btn btn-danger grow" onClick="{{ answer }}" style="height: 44px">Non</button>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ answered }}" hint-placeholder-val="{{ false }}">
+      <div class="alert"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span class="small">Merci, le CFA a été informé.</span></div>
+    </sc-if>
+
+    <div class="col g8">
+      <span class="m-sec-t">À faire</span>
+      <div class="m-list">
+        <a class="m-row" href="TuteurEvaluation.dc.html">
+          <span class="ic-box ic-soft-roi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span>
+          <span class="grow"><span class="m-row-t">Évaluer la période 3 du livret</span><span class="m-row-s">2 compétences restantes · avant le 18 déc.</span></span>
+          <svg class="i m-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+        </a>
+        <div class="m-row">
+          <span class="ic-box ic-soft"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18"></path></svg></span>
+          <span class="grow"><span class="m-row-t">Visite du CFA</span><span class="m-row-s">Ven. 4 déc. · 10:00 · avec Sandrine Grondin</span></span>
+          <span class="badge badge-ink">Confirmée</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col g8">
+      <span class="m-sec-t">Cette semaine</span>
+      <div class="grid" style="grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+        <div class="m-day" style="height: 54px">Lun<b>C</b></div>
+        <div class="m-day" style="height: 54px">Mar<b>C</b></div>
+        <div class="m-day ent" style="height: 54px">Mer<b>E</b></div>
+        <div class="m-day on" style="height: 54px">Jeu<b>C</b></div>
+        <div class="m-day ent" style="height: 54px">Ven<b>E</b></div>
+        <div class="m-day ent" style="height: 54px">Sam<b>E</b></div>
+      </div>
+      <span class="xs faint">C : au centre de formation · E : dans votre entreprise</span>
+    </div>
+  </div>
+  <div style="flex: none"><dc-import name="TabBar" role="tuteur" active="home" hint-size="390px,84px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { done: false }; }
+  renderVals() {
+    return { pending: !this.state.done, answered: this.state.done, answer: () => this.setState({ done: true }) };
+  }
+}
+</script>
+</body>
+</html>

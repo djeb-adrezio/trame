@@ -1,0 +1,33 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-03T19:10:00Z"},"title":"Trame — Logiciel Desktop","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":1440,"h":900,"title":"Connexion & activation du poste","expand":"fill","is_interactive":true},
+"Sidebar.dc.html":{"x":1520,"y":0,"w":252,"h":1040,"title":"Composant — Barre latérale"},
+"TitleBar.dc.html":{"x":1852,"y":0,"w":1440,"h":44,"title":"Composant — Barre de titre"},
+"Etats.dc.html":{"x":1852,"y":164,"w":1440,"h":980,"title":"Toasts, notifications & états","expand":"fill"},
+"Dashboard.dc.html":{"x":0,"y":1524,"w":1440,"h":1300,"title":"Tableau de bord personnalisable","expand":"fill"},
+"LeFil.dc.html":{"x":1520,"y":1524,"w":1440,"h":1100,"title":"Le Fil — pipeline global","expand":"fill"},
+"Commandes.dc.html":{"x":3040,"y":1524,"w":1440,"h":900,"title":"Palette ⌘K & panneau Boost","expand":"fill"},
+"Recrutement.dc.html":{"x":0,"y":3204,"w":1440,"h":1050,"title":"Recrutement & candidatures","expand":"fill"},
+"Apprenant.dc.html":{"x":1520,"y":3204,"w":1440,"h":1400,"title":"Fiche apprenant 360°","expand":"fill"},
+"Contrats.dc.html":{"x":3040,"y":3204,"w":1440,"h":1300,"title":"Contrats & financements","expand":"fill"},
+"Catalogue.dc.html":{"x":0,"y":4984,"w":1440,"h":1150,"title":"Catalogue & offres","expand":"fill"},
+"Planning.dc.html":{"x":1520,"y":4984,"w":1440,"h":1150,"title":"Planning & sessions","expand":"fill"},
+"Emargement.dc.html":{"x":3040,"y":4984,"w":1440,"h":1100,"title":"Émargement & assiduité","expand":"fill"},
+"Evaluations.dc.html":{"x":4560,"y":4984,"w":1440,"h":1100,"title":"Évaluations & notes","expand":"fill"},
+"Examens.dc.html":{"x":0,"y":6514,"w":1440,"h":1200,"title":"Examens, jury & PV de session","expand":"fill"},
+"Qualiopi.dc.html":{"x":1520,"y":6514,"w":1440,"h":1300,"title":"Qualiopi","expand":"fill"},
+"Facturation.dc.html":{"x":0,"y":8194,"w":1440,"h":1100,"title":"Facturation & finances","expand":"fill"},
+"Documents.dc.html":{"x":1520,"y":8194,"w":1440,"h":1050,"title":"Documents & modèles","expand":"fill"},
+"Messagerie.dc.html":{"x":3040,"y":8194,"w":1440,"h":1000,"title":"Messagerie & campagnes","expand":"fill"},
+"Parametres.dc.html":{"x":4560,"y":8194,"w":1440,"h":1200,"title":"Paramètres de l'espace","expand":"fill"}
+},
+"order":["Main.dc.html","Sidebar.dc.html","TitleBar.dc.html","Etats.dc.html","Dashboard.dc.html","LeFil.dc.html","Commandes.dc.html","Recrutement.dc.html","Apprenant.dc.html","Contrats.dc.html","Catalogue.dc.html","Planning.dc.html","Emargement.dc.html","Evaluations.dc.html","Examens.dc.html","Qualiopi.dc.html","Facturation.dc.html","Documents.dc.html","Messagerie.dc.html","Parametres.dc.html"],
+"notes":{
+"rowA":{"x":0,"y":-260,"text":"Accès, composants & états","kind":"title1","maxW":3292},
+"rowB":{"x":0,"y":1264,"text":"Pilotage","kind":"title1","maxW":4480},
+"rowC":{"x":0,"y":2944,"text":"Recrutement & parcours de l'apprenant","kind":"title1","maxW":4480},
+"rowD":{"x":0,"y":4724,"text":"Pédagogie au quotidien","kind":"title1","maxW":6000},
+"rowE":{"x":0,"y":6254,"text":"Examens & qualité","kind":"title1","maxW":2960},
+"rowF":{"x":0,"y":7934,"text":"Gestion & administration","kind":"title1","maxW":6000}
+},
+"designSystems":[]}

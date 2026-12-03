@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Absences et justificatifs — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen soft">
+  <div class="m-safe"></div>
+  <div class="m-head-c">
+    <a class="m-iconbtn ghost" href="Accueil.dc.html" aria-label="Retour"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span class="m-head-t">Absences</span>
+    <span></span>
+  </div>
+  <div class="m-body" style="gap: 14px">
+    <div class="grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <div class="m-card" style="padding: 12px; gap: 2px"><span class="xs faint">Assiduité</span><span class="h2 num">96 %</span></div>
+      <div class="m-card" style="padding: 12px; gap: 2px; background: var(--rouge-tint); border-color: var(--rouge-line)"><span class="xs c-rouge">À justifier</span><span class="h2 num c-rouge">1</span></div>
+      <div class="m-card" style="padding: 12px; gap: 2px"><span class="xs faint">Justifiées</span><span class="h2 num">2</span></div>
+    </div>
+    <div class="m-list">
+      <button class="m-row" onClick="{{ open }}" style="background: var(--bg); border-left: 0; border-right: 0; border-top: 0; width: 100%; text-align: left">
+        <span class="dot dot-rouge"></span>
+        <span class="grow"><span class="m-row-t">Mar. 1er déc. · 08:00 – 12:00</span><span class="m-row-s">CEJM · 4 h</span></span>
+        <span class="badge badge-rouge">À justifier</span>
+      </button>
+      <div class="m-row">
+        <span class="dot dot-ink"></span>
+        <span class="grow"><span class="m-row-t">Lun. 16 nov. · journée</span><span class="m-row-s">Arrêt maladie · 7 h</span></span>
+        <span class="badge badge-ink">Justifiée</span>
+      </div>
+      <div class="m-row">
+        <span class="dot dot-ink"></span>
+        <span class="grow"><span class="m-row-t">Jeu. 22 oct. · 08:00 – 09:30</span><span class="m-row-s">Retard car jaune · 1 h 30</span></span>
+        <span class="badge badge-ink">Justifiée</span>
+      </div>
+    </div>
+    <p class="xs faint">Votre employeur et le CFA sont informés automatiquement de chaque absence, comme le prévoit votre contrat.</p>
+  </div>
+  <div style="flex: none"><dc-import name="TabBar" role="apprenant" active="home" hint-size="390px,84px"></dc-import></div>
+
+  <sc-if value="{{ sheet }}" hint-placeholder-val="{{ true }}">
+    <div class="m-scrim"></div>
+    <div class="m-sheet">
+      <span class="m-grab"></span>
+      <div class="row between">
+        <div class="col g2"><span class="h3" style="font-size: 17px">Justifier l'absence</span><span class="small muted">Mardi 1er déc. · 08:00 – 12:00</span></div>
+        <button class="m-iconbtn ghost" onClick="{{ close }}" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+      </div>
+      <div class="col g8">
+        <span class="label">Motif</span>
+        <div class="row g8 wrap">
+          <sc-for list="{{ motifs }}" as="m" hint-placeholder-count="4">
+            <button class="{{ m.cls }}" onClick="{{ m.pick }}">{{ m.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div class="col g8">
+        <span class="label">Justificatif</span>
+        <div class="row g10">
+          <div class="m-photo" style="width: 96px; height: 120px; flex-direction: column; gap: 6px; background: var(--bg-2)">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"></path></svg>
+            <span class="xs">Certificat.jpg</span>
+          </div>
+          <div class="col g8 grow">
+            <button class="btn" style="height: 52px; border-radius: 14px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg>Reprendre la photo</button>
+            <button class="btn" style="height: 52px; border-radius: 14px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg>Importer un fichier</button>
+          </div>
+        </div>
+        <span class="xs c-mauve row g6"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Boost a lu le document : certificat médical daté du 1er déc.</span>
+      </div>
+      <a class="btn btn-primary m-btn" href="Accueil.dc.html">Envoyer le justificatif</a>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sheet: true, motif: 'mal' }; }
+  renderVals() {
+    const st = this.state;
+    return {
+      sheet: st.sheet,
+      open: () => this.setState({ sheet: true }),
+      close: () => this.setState({ sheet: false }),
+      motifs: [['mal','Maladie'],['tr','Transport'],['rdv','Rendez-vous administratif'],['aut','Autre']].map(([id, label]) => ({ label, cls: id === st.motif ? 'm-pill on' : 'm-pill', pick: () => this.setState({ motif: id }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

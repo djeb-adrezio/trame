@@ -1,0 +1,37 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dépendances et builds
+node_modules/
+.pnpm-store/
+.next/
+out/
+dist/
+build/
+.turbo/
+.expo/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Données locales (Postgres embarqué, fichiers)
+.data/
+
+# Desktop (Tauri / Rust)
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/
+
+# Mobile
+apps/mobile/ios/
+apps/mobile/android/
+
+# Système
+.DS_Store
+Thumbs.db
+*.log
+
+# Notes privées (consignes, accès)
+CONSIGNES.local.md
+*.local.md

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Barre de titre Trame</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/47a0eca9adbd61f0b4f84ff219bf29f5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<header class="t-root" style="height: 44px; display: flex; align-items: center; gap: 12px; padding-left: 14px; background: var(--bg); border-bottom: 1px solid var(--line); font-family: var(--font); color: var(--text)">
+  <a href="Dashboard.dc.html" class="logo" aria-label="Trame — accueil" style="color: var(--text); gap: 8px">
+    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0A0A0B"></rect><path d="M9 10.5H23M16 10.5V18.6C16 21.4 17.6 23 20.4 23" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23.7" cy="23" r="2.1" fill="#8B5CF6"></circle></svg>
+    <span class="logo-word" style="font-size: 16px">trame</span>
+  </a>
+  <span class="vr" style="height: 20px; align-self: center"></span>
+  <button class="btn btn-ghost btn-sm" style="gap: 8px">
+    <span class="avatar avatar-sq" style="width: 20px; height: 20px; font-size: 9px; border-radius: 6px">LP</span>
+    <span class="strong">Lékol Pro — CFA</span>
+    <svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+  </button>
+  <button class="btn btn-ghost btn-sm muted">
+    <svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"></path></svg>
+    Tous les sites
+  </button>
+
+  <a href="Commandes.dc.html" class="btn btn-sm" style="flex: 0 1 420px; margin: 0 auto; justify-content: flex-start; color: var(--text-4); background: var(--bg-2)">
+    <svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg>
+    <span class="grow" style="text-align: left">Rechercher un apprenant, une session, une action…</span>
+    <span class="kbd">Ctrl K</span>
+  </a>
+
+  <sc-if value="{{online}}" hint-placeholder-val="{{ true }}">
+    <span class="badge badge-outline" title="Dernière synchronisation il y a 12 s"><span class="dot dot-ink"></span>Synchronisé</span>
+  </sc-if>
+  <sc-if value="{{offline}}" hint-placeholder-val="{{ false }}">
+    <span class="badge badge-rouge"><span class="dot dot-rouge"></span>Hors ligne · 14 actions en attente</span>
+  </sc-if>
+  <a href="Commandes.dc.html" class="btn btn-sm btn-soft-mauve" aria-label="Ouvrir Boost IA">
+    <svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>
+    Boost
+  </a>
+  <button class="btn btn-ghost btn-icon btn-sm" aria-label="Notifications, 6 non lues" style="position: relative">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>
+    <span style="position: absolute; top: 5px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--rouge)"></span>
+  </button>
+  <span class="avatar avatar-ink" style="width: 26px; height: 26px; font-size: 10px">NH</span>
+  <div class="win-ctl" style="margin-left: 4px">
+    <span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></span>
+    <span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"></path></svg></span>
+    <span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></span>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"offline":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":44}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const off = this.props.offline ?? false;
+    return { offline: off, online: !off };
+  }
+}
+</script>
+</body>
+</html>

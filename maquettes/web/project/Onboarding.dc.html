@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bienvenue — trame</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3132ccb14f9018b711e1ba6a6b97ba08">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; background: var(--bg-2); display: flex; flex-direction: column; align-items: center; padding: 36px 20px 56px; gap: 24px">
+  <div class="row between wrap g12" style="width: 100%; max-width: 880px">
+    <div class="logo">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0A0A0B"></rect><path d="M9 10.5H23M16 10.5V18.6C16 21.4 17.6 23 20.4 23" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23.7" cy="23" r="2.1" fill="#8B5CF6"></circle></svg>
+      <span class="logo-word">trame</span>
+      <span class="logo-tag">Lékol Pro</span>
+    </div>
+    <a class="small" href="Dashboard.dc.html">Passer pour l'instant</a>
+  </div>
+
+  <div class="col g8" style="width: 100%; max-width: 880px">
+    <div class="row g6">
+      <sc-for list="{{ bars }}" as="b" hint-placeholder-count="3"><span class="progress" style="height: 4px"><span style="width: {{ b.w }}"></span></span></sc-for>
+    </div>
+    <span class="xs faint">Étape {{ num }} sur 3 · {{ stepName }}</span>
+  </div>
+
+  <main class="card" style="width: 100%; max-width: 880px; padding: 32px; gap: 24px">
+    <sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+      <div class="col g20">
+        <div class="col g6"><h1 class="h1">Bienvenue Céline. Faisons connaissance.</h1><p class="muted">Ces informations apparaissent dans les échanges avec les apprenants et les entreprises.</p></div>
+        <div class="row g20 wrap" style="align-items: flex-start">
+          <div class="col g8" style="align-items: center">
+            <span class="avatar avatar-xl">CF</span>
+            <button class="btn btn-sm" type="button"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg>Ajouter une photo</button>
+          </div>
+          <div class="grid grow" style="grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); min-width: 260px">
+            <div class="field"><label class="label" for="n1">Prénom</label><input id="n1" class="input" value="Céline"></div>
+            <div class="field"><label class="label" for="n2">Nom</label><input id="n2" class="input" value="Fontaine"></div>
+            <div class="field"><label class="label" for="fn">Fonction</label><input id="fn" class="input" value="Chargée d'admission"></div>
+            <div class="field"><label class="label" for="site">Site principal</label><select id="site" class="select"><option>Saint-Denis</option><option>Saint-Pierre</option><option>Saint-Paul</option><option>Saint-Benoît</option></select></div>
+            <div class="field"><label class="label" for="tz">Fuseau horaire</label><select id="tz" class="select"><option>La Réunion (UTC+4)</option><option>Paris (UTC+1)</option><option>Mayotte (UTC+3)</option></select></div>
+            <div class="field"><label class="label" for="tel">Téléphone professionnel</label><input id="tel" class="input" value="0262 00 00 00"></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+      <div class="col g20">
+        <div class="col g6"><h1 class="h1">Comment voulez-vous être prévenue ?</h1><p class="muted">Vous pourrez ajuster ces choix à tout moment dans votre profil.</p></div>
+        <div class="table-wrap card card-flush">
+          <table class="table">
+            <thead><tr><th>Événement</th><th>E-mail</th><th>Mobile</th><th>SMS</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ notifs }}" as="n" hint-placeholder-count="6">
+                <tr>
+                  <td><div class="col"><span class="strong">{{ n.t }}</span><span class="xs muted">{{ n.d }}</span></div></td>
+                  <td><input type="checkbox" checked="{{ n.mail }}" aria-label="E-mail" style="width: 16px; height: 16px; accent-color: var(--ink)"></td>
+                  <td><input type="checkbox" checked="{{ n.push }}" aria-label="Notification mobile" style="width: 16px; height: 16px; accent-color: var(--ink)"></td>
+                  <td><input type="checkbox" checked="{{ n.sms }}" aria-label="SMS" style="width: 16px; height: 16px; accent-color: var(--ink)"></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <div class="row g12 wrap">
+          <span class="small muted">Résumé quotidien par e-mail</span>
+          <div class="seg"><button class="on" type="button">À 7 h 30</button><button type="button">À 17 h</button><button type="button">Jamais</button></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+      <div class="col g20">
+        <div class="col g6"><h1 class="h1">Travaillez où vous voulez</h1><p class="muted">Le même compte fonctionne sur le web, sur ordinateur et sur téléphone. Vos données restent synchronisées.</p></div>
+        <div class="grid cols-auto">
+          <div class="card-sunk col g10">
+            <span class="ic-box ic-ink"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v13H2zM8 21h8M12 17v4"></path></svg></span>
+            <span class="strong">Logiciel desktop</span>
+            <span class="small muted">Plus rapide pour la scolarité au quotidien, fonctionne hors connexion.</span>
+            <div class="row g8 wrap"><button class="btn btn-sm btn-primary" type="button">Windows</button><button class="btn btn-sm" type="button">macOS</button></div>
+          </div>
+          <div class="card-sunk col g10">
+            <span class="ic-box ic-ink"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01"></path></svg></span>
+            <span class="strong">Application mobile</span>
+            <span class="small muted">Émargement, validations et alertes dans la poche. Scannez le code avec votre téléphone.</span>
+            <div class="placeholder" style="width: 96px; height: 96px">QR code</div>
+          </div>
+          <div class="card-sunk col g10">
+            <span class="ic-box ic-soft-roi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18"></path></svg></span>
+            <span class="strong">Synchroniser l'agenda</span>
+            <span class="small muted">Vos entretiens et sessions apparaissent dans votre calendrier habituel.</span>
+            <div class="row g8 wrap"><button class="btn btn-sm" type="button">Google Agenda</button><button class="btn btn-sm" type="button">Outlook</button></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <div class="row between wrap g12" style="border-top: 1px solid var(--line); padding-top: 20px">
+      <button class="btn" type="button" onClick="{{ prev }}">Retour</button>
+      <sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" type="button" onClick="{{ next }}">Continuer</button></sc-if>
+      <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}"><a class="btn btn-primary" href="Dashboard.dc.html">Accéder à mon tableau de bord</a></sc-if>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { s: 0 }; }
+  renderVals() {
+    const s = this.state.s;
+    const names = ["Profil", "Notifications", "Applications"];
+    const bars = names.map((n, i) => ({ w: i <= s ? "100%" : "0%" }));
+    const notifs = [
+      { t: "Nouvelle pré-inscription", d: "Un prospect s'inscrit depuis le catalogue", mail: true, push: true, sms: false },
+      { t: "Pièce déposée par un candidat", d: "Document à vérifier dans le dossier", mail: false, push: true, sms: false },
+      { t: "Entretien réservé ou annulé", d: "Modification de votre agenda", mail: true, push: true, sms: false },
+      { t: "Contrat signé par l'entreprise", d: "Prêt à être transmis à l'OPCO", mail: true, push: true, sms: false },
+      { t: "Alerte cyclonique", d: "Fermeture ou bascule en distanciel des sites", mail: true, push: true, sms: true },
+      { t: "Mention de votre nom", d: "Dans un commentaire ou un message", mail: false, push: true, sms: false }
+    ];
+    return {
+      bars, notifs, num: s + 1, stepName: names[s],
+      s0: s === 0, s1: s === 1, s2: s === 2, notLast: s < 2,
+      next: () => this.setState({ s: Math.min(2, s + 1) }),
+      prev: () => this.setState({ s: Math.max(0, s - 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

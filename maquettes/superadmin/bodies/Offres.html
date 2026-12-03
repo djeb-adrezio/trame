@@ -1,0 +1,95 @@
+<!--META {"title": "Console — Offres, modules & feature flags", "active": "offres", "crumb": ["Produit", "Offres & modules"], "h": 1360} -->
+      <div class="page-h">
+        <div class="col g6"><span class="eyebrow">Produit</span><h1 class="h1">Offres, modules & feature flags</h1><p class="small muted">Les prix affichés sont une proposition de départ, modifiables à tout moment.</p></div>
+        <div class="row g10 wrap"><button class="btn btn-sm">Aperçu de la page tarifs</button><button class="btn btn-primary btn-sm">Publier les changements</button></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr))">
+        <div class="card" style="gap: 12px">
+          <div class="card-h"><h2 class="h2">Essentiel</h2><span class="badge">22 espaces</span></div>
+          <p class="display" style="font-size: 34px; font-weight: 600">149 € <span class="small muted">HT / mois</span></p>
+          <p class="small muted">Pour les petits organismes de formation qui démarrent.</p>
+          <div class="list"><div class="list-item small">150 apprenants actifs</div><div class="list-item small">10 sièges équipe</div><div class="list-item small">Boost : 2 000 requêtes / mois</div><div class="list-item small">Web + mobile</div></div>
+          <button class="btn btn-sm">Modifier</button>
+        </div>
+        <div class="card" style="gap: 12px; border-color: var(--mauve)">
+          <div class="card-h"><h2 class="h2">Pro</h2><span class="badge badge-mauve">Le plus choisi · 16</span></div>
+          <p class="display" style="font-size: 34px; font-weight: 600">349 € <span class="small muted">HT / mois</span></p>
+          <p class="small muted">CFA et OF établis, multi-formations, audit Qualiopi.</p>
+          <div class="list"><div class="list-item small">600 apprenants actifs</div><div class="list-item small">40 sièges équipe</div><div class="list-item small">Boost : 8 000 requêtes / mois</div><div class="list-item small">Web + mobile + desktop (15 postes)</div></div>
+          <button class="btn btn-sm">Modifier</button>
+        </div>
+        <div class="card" style="gap: 12px">
+          <div class="card-h"><h2 class="h2">Réseau</h2><span class="badge badge-roi">4 espaces</span></div>
+          <p class="display" style="font-size: 34px; font-weight: 600">Sur devis</p>
+          <p class="small muted">Multi-sites, groupements, hébergement dédié.</p>
+          <div class="list"><div class="list-item small">Apprenants et sièges illimités</div><div class="list-item small">Projet Neon dédié possible</div><div class="list-item small">Boost sur mesure, API & webhooks</div><div class="list-item small">Accompagnement et SLA</div></div>
+          <button class="btn btn-sm">Modifier</button>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="card card-flush">
+          <div class="card-h" style="padding: 16px 20px"><h2 class="h3">Modules par offre</h2><div class="legend"><span><span class="badge badge-ink" style="height: 18px">Inclus</span></span><span><span class="badge badge-mauve" style="height: 18px">Option</span></span></div></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Module</th><th>Essentiel</th><th>Pro</th><th>Réseau</th></tr></thead>
+              <tbody>
+                <sc-for list="{{ matrix }}" as="m" hint-placeholder-count="12">
+                  <tr><td class="small strong">{{ m.label }}</td><td><span class="{{ m.c0 }}">{{ m.t0 }}</span></td><td><span class="{{ m.c1 }}">{{ m.t1 }}</span></td><td><span class="{{ m.c2 }}">{{ m.t2 }}</span></td></tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="col g16">
+          <div class="card">
+            <div class="card-h"><h2 class="h3">Options payantes</h2><button class="btn btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Ajouter</button></div>
+            <div class="list">
+              <div class="list-item"><span class="grow small strong">Boost+ (20 000 requêtes)</span><span class="small num">99 € / mois</span></div>
+              <div class="list-item"><span class="grow small strong">Marque blanche du catalogue</span><span class="small num">49 € / mois</span></div>
+              <div class="list-item"><span class="grow small strong">Pack 1 000 SMS</span><span class="small num">69 €</span></div>
+              <div class="list-item"><span class="grow small strong">Siège supplémentaire</span><span class="small num">9 € / mois</span></div>
+              <div class="list-item"><span class="grow small strong">Poste desktop supplémentaire</span><span class="small num">5 € / mois</span></div>
+            </div>
+          </div>
+          <div class="boost">
+            <div class="boost-h"><span class="boost-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>Piste de Boost</div>
+            <p class="small">8 espaces Essentiel utilisent déjà l’émargement mobile plus de 20 fois par jour. Un plan intermédiaire « Essentiel + Desktop » pourrait éviter des départs vers des outils concurrents.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-flush">
+        <div class="card-h" style="padding: 16px 20px"><div class="col g2"><h2 class="h3">Feature flags</h2><span class="small muted">Déployer progressivement, ouvrir une bêta à quelques espaces, couper une fonction en un clic.</span></div><button class="btn btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouveau flag</button></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Clé</th><th>Description</th><th>Diffusion</th><th>Espaces</th><th>Actif</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ flags }}" as="f" hint-placeholder-count="7">
+                <tr><td class="mono">{{ f.key }}</td><td class="small">{{ f.desc }}</td><td style="min-width: 160px"><div class="col g4"><span class="xs">{{ f.mode }}</span><div class="progress {{ f.bar }}"><span style="width: {{ f.pct }}"></span></div></div></td><td class="small muted">{{ f.who }}</td><td><button class="{{ f.sw }}" aria-label="Activer {{ f.key }}"></button></td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
+<!--JS
+const M = [
+  ['Catalogue public & pré-inscription',0,0,0],['Recrutement & CRM',0,0,0],['Le Fil (parcours unique)',0,0,0],['Contrats, conventions & OPCO',0,0,0],
+  ['Planning & émargement',0,0,0],['Évaluations, examens & PV',0,0,0],['Qualiopi (preuves auto)',1,0,0],['Facturation & BPF',0,0,0],
+  ['Application desktop',1,0,0],['Marque blanche',1,1,0],['Packs SMS',1,1,1],['API & webhooks',2,1,0]
+];
+const tag = [['badge badge-ink','Inclus'],['badge badge-mauve','Option'],['badge','—']];
+const matrix = M.map(m => ({ label: m[0], c0: tag[m[1]][0], t0: tag[m[1]][1], c1: tag[m[2]][0], t1: tag[m[2]][1], c2: tag[m[3]][0], t2: tag[m[3]][1] }));
+const F = [
+  ['emargement_hors_ligne_v2','Émargement sans réseau avec file de synchro','Tous',100,'48 espaces',1,''],
+  ['boost_audit_qualiopi','Boost prépare la matrice de preuves d’audit','Progressif · 50 %',50,'24 espaces',1,'mauve'],
+  ['catalogue_assistant','Assistant conversationnel du catalogue public','Progressif · 25 %',25,'12 espaces',1,'mauve'],
+  ['livret_signature_mobile','Signature du livret par le tuteur sur mobile','Bêta',10,'Lékol Pro, Batiman Kréol',1,'roi'],
+  ['mode_cyclone','Bascule distanciel lors d’une vigilance cyclonique','Tous',100,'48 espaces',1,''],
+  ['import_cpf_auto','Import automatique des dossiers CPF','Bêta',6,'Formasud Océan, Vanille Santé',1,'roi'],
+  ['planning_ia','Planning généré par Boost à partir des contraintes','Désactivé',0,'—',0,'']
+];
+const flags = F.map(f => ({ key: f[0], desc: f[1], mode: f[2], pct: f[3] + '%', who: f[4], sw: f[5] ? 'switch on' : 'switch', bar: f[6] }));
+return { matrix, flags };
+JS-->

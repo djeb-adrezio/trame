@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Résultats d'examen — Portail apprenant</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3132ccb14f9018b711e1ba6a6b97ba08">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root shell">
+  <div class="side" style="padding: 0">
+    <dc-import name="PortalSide" role="apprenant" active="notes" hint-size="100%,900px"></dc-import>
+  </div>
+  <div class="main">
+    <div class="content">
+      <div class="page-h">
+        <div class="col g4"><span class="eyebrow">Session d'examen · juin 2028</span><h1 class="h1">Mes résultats</h1></div>
+        <span class="small muted">Publiés le 7 juillet 2028 après délibération du jury</span>
+      </div>
+
+      <section class="card card-ink" style="padding: 28px; gap: 20px">
+        <div class="row between wrap g16">
+          <div class="col g8">
+            <span class="badge" style="background: #fff; color: #0A0A0B; align-self: flex-start"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Admise</span>
+            <h2 class="display" style="font-size: clamp(28px, 3.6vw, 42px); line-height: 1.08; font-weight: 600">Félicitations Maëlys, vous êtes diplômée du BTS NDRC.</h2>
+            <p style="opacity: .75">Moyenne générale 13,76 / 20 · mention Assez bien · académie de La Réunion</p>
+          </div>
+          <div class="col g4" style="text-align: right">
+            <span class="xs" style="opacity: .6">Moyenne</span>
+            <span class="display num" style="font-size: 64px; line-height: 1; font-weight: 600">13,76</span>
+          </div>
+        </div>
+        <div class="fil" style="--line: #3F3F46; --bg: #0A0A0B; --ink: #FFFFFF; --on-ink: #0A0A0B; --text-2: #E4E4E7">
+          <sc-for list="{{ fil }}" as="s" hint-placeholder-count="9">
+            <div class="fil-step done" style="min-width: 60px"><span class="fil-node"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="fil-label" style="font-size: 11px">{{ s }}</span></div>
+          </sc-for>
+        </div>
+      </section>
+
+      <div class="split-2-1">
+        <section class="card card-flush">
+          <div class="card-h" style="padding: 18px 20px">
+            <h2 class="h3">Relevé de notes</h2>
+            <button class="btn btn-sm" type="button"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>Télécharger le relevé (PDF)</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Épreuve</th><th>Mode</th><th class="r">Coef.</th><th class="r">Note / 20</th><th class="r">Points</th></tr></thead>
+              <tbody>
+                <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+                  <tr><td><div class="col"><span class="strong">{{ r.code }} · {{ r.t }}</span></div></td><td><span class="badge badge-outline">{{ r.mode }}</span></td><td class="r num">{{ r.coef }}</td><td class="r num strong">{{ r.note }}</td><td class="r num muted">{{ r.pts }}</td></tr>
+                </sc-for>
+                <tr><td class="strong">Total</td><td></td><td class="r num strong">21</td><td class="r num strong">13,76</td><td class="r num strong">289</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="row between wrap g8" style="padding: 14px 20px; border-top: 1px solid var(--line); background: var(--bg-2)">
+            <span class="xs muted">Procès-verbal de session n° <span class="mono">PV-2028-NDRC-974-03</span> · jury du 6 juillet 2028</span>
+            <a class="xs" href="#">Contester une note</a>
+          </div>
+        </section>
+
+        <div class="col g16">
+          <section class="card">
+            <h2 class="h3">Mes justificatifs</h2>
+            <div class="list">
+              <sc-for list="{{ docs }}" as="d" hint-placeholder-count="5">
+                <div class="list-item">
+                  <span class="{{ d.ic }}" style="width: 32px; height: 32px; border-radius: 8px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ d.icon }}"></path></svg></span>
+                  <div class="col grow"><span class="small strong">{{ d.t }}</span><span class="xs muted">{{ d.s }}</span></div>
+                  <sc-if value="{{ d.ok }}" hint-placeholder-val="{{ true }}"><button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Télécharger"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg></button></sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+          <section class="card">
+            <h2 class="h3">Partager ma réussite</h2>
+            <p class="small muted">Un lien vérifiable que les recruteurs peuvent consulter.</p>
+            <div class="row g8"><span class="input mono truncate" style="display: flex; align-items: center; font-size: 12px">lekolpro.trame.re/v/MP-NDRC-2028</span><button class="btn btn-icon" type="button" aria-label="Copier le lien"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card-h"><div class="col g2"><h2 class="h3">Votre avis compte</h2><span class="xs muted">2 minutes · anonyme · nous aide à améliorer la formation</span></div><span class="badge badge-mauve">Enquête de fin de parcours</span></div>
+        <div class="split">
+          <div class="col g10">
+            <span class="label">Dans l'ensemble, êtes-vous satisfaite de votre formation ?</span>
+            <div class="row g6" role="radiogroup" aria-label="Note sur 5">
+              <sc-for list="{{ stars }}" as="s" hint-placeholder-count="5">
+                <button class="{{ s.cls }}" type="button" onClick="{{ s.pick }}" aria-label="{{ s.label }}" style="width: 44px; height: 44px; padding: 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="fill: {{ s.fill }}"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"></path></svg></button>
+              </sc-for>
+            </div>
+            <div class="field"><label class="label" for="cm">Un commentaire ?</label><textarea id="cm" class="textarea" placeholder="Ce qui vous a le plus aidée, ce qu'on pourrait améliorer…"></textarea></div>
+          </div>
+          <div class="col g10">
+            <span class="label">Et maintenant, quelle est votre situation ?</span>
+            <sc-for list="{{ after }}" as="a" hint-placeholder-count="4">
+              <label class="card card-tight" style="flex-direction: row; gap: 10px; align-items: center; cursor: pointer"><input type="radio" name="after" checked="{{ a.on }}" style="accent-color: var(--ink)"><span class="small">{{ a.t }}</span></label>
+            </sc-for>
+            <button class="btn btn-primary" type="button" style="align-self: flex-start">Envoyer mes réponses</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { stars: 4 }; }
+  renderVals() {
+    const fil = ["Découverte", "Pré-inscr.", "Candidature", "Admission", "Entreprise", "Contrat", "Formation", "Examen", "Certif."];
+    const raw = [
+      ["E1", "Culture générale et expression", "Ponctuel", 3, 12],
+      ["E2", "Communication en langue vivante étrangère", "CCF", 3, 15],
+      ["E3", "Culture économique, juridique et managériale", "Ponctuel", 3, 11],
+      ["E4", "Relation client et négociation-vente", "CCF", 5, 16],
+      ["E5", "Relation client à distance et digitalisation", "Ponctuel", 4, 14],
+      ["E6", "Relation client et animation de réseaux", "CCF", 3, 13]
+    ];
+    const rows = raw.map((r) => ({ code: r[0], t: r[1], mode: r[2], coef: r[3], note: r[4] + ",00", pts: r[3] * r[4] }));
+    const dl = "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3";
+    const file = "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6";
+    const award = "M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9 7 23l5-3 5 3-1.2-9.1";
+    const clock = "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2";
+    const docs = [
+      { t: "Relevé de notes officiel", s: "PDF signé électroniquement", icon: file, ic: "ic-box ic-ink", ok: true },
+      { t: "Attestation de réussite", s: "Valable en attendant le diplôme", icon: award, ic: "ic-box ic-ink", ok: true },
+      { t: "Certificat de réalisation", s: "Pour votre employeur et l'OPCO", icon: file, ic: "ic-box ic-soft", ok: true },
+      { t: "Attestation de fin de formation", s: "Compétences acquises par bloc", icon: file, ic: "ic-box ic-soft", ok: true },
+      { t: "Diplôme", s: "Délivré par le rectorat — envoi prévu [DATE]", icon: clock, ic: "ic-box ic-soft-roi", ok: false }
+    ];
+    const stars = [1, 2, 3, 4, 5].map((n) => ({ label: n + " sur 5", cls: "btn", fill: n <= this.state.stars ? "currentColor" : "none", pick: () => this.setState({ stars: n }) }));
+    const after = [
+      { t: "Embauchée dans mon entreprise d'apprentissage", on: true },
+      { t: "En emploi dans une autre entreprise", on: false },
+      { t: "Je poursuis mes études", on: false },
+      { t: "Je cherche un emploi", on: false }
+    ];
+    return { fil, rows, docs, stars, after };
+  }
+}
+</script>
+</body>
+</html>

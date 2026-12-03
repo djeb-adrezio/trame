@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Choisir un espace — trame</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3132ccb14f9018b711e1ba6a6b97ba08">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; background: var(--bg-2); display: flex; flex-direction: column; align-items: center; padding: 40px 20px; gap: 28px">
+  <div class="row between" style="width: 100%; max-width: 760px">
+    <div class="logo">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0A0A0B"></rect><path d="M9 10.5H23M16 10.5V18.6C16 21.4 17.6 23 20.4 23" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23.7" cy="23" r="2.1" fill="#8B5CF6"></circle></svg>
+      <span class="logo-word">trame</span>
+    </div>
+    <div class="row g10"><span class="avatar">CF</span><span class="small muted">celine.fontaine@lekolpro.re</span></div>
+  </div>
+
+  <main style="width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 20px">
+    <div class="col g6">
+      <h1 class="h1">Bonjour Céline, où travaillez-vous aujourd'hui ?</h1>
+      <p class="muted">Votre compte est rattaché à plusieurs centres. Chaque espace est totalement séparé : vous ne voyez que les données du centre choisi.</p>
+    </div>
+
+    <div class="col g10" role="radiogroup" aria-label="Espaces">
+      <sc-for list="{{ spaces }}" as="s" hint-placeholder-count="3">
+        <div class="card" style="gap: 12px; outline: {{ s.ol }}; outline-offset: -1px">
+          <button type="button" onClick="{{ s.pick }}" class="row g14" style="all: unset; display: flex; gap: 14px; align-items: center; cursor: pointer">
+            <span class="avatar avatar-sq avatar-lg" style="background: {{ s.bg }}; color: {{ s.fg }}">{{ s.ini }}</span>
+            <span class="col grow"><span class="strong">{{ s.name }}</span><span class="small muted">{{ s.meta }}</span></span>
+            <span class="{{ s.badgeCls }}">{{ s.badge }}</span>
+          </button>
+          <sc-if value="{{ s.on }}" hint-placeholder-val="{{ false }}">
+            <div class="col g8" style="padding-top: 4px">
+              <span class="eyebrow">Se connecter en tant que</span>
+              <div class="row g8 wrap">
+                <sc-for list="{{ s.roles }}" as="r" hint-placeholder-count="2"><button class="{{ r.cls }}" type="button" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <div class="row between wrap g12">
+      <label class="check"><input type="checkbox" checked>Ouvrir directement cet espace la prochaine fois</label>
+      <a class="btn btn-primary btn-lg" href="{{ target }}">Continuer<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sp: 0, role: 0 }; }
+  renderVals() {
+    const data = [
+      { ini: "LP", name: "Lékol Pro", meta: "CFA & organisme de formation · Saint-Denis, Saint-Pierre, Saint-Paul, Saint-Benoît", badge: "Dernier utilisé", badgeCls: "badge badge-ink", bg: "#0A0A0B", fg: "#FFFFFF",
+        roles: [{ label: "Chargée d'admission", to: "Dashboard.dc.html" }, { label: "Responsable pédagogique", to: "Dashboard.dc.html" }] },
+      { ini: "MS", name: "CFA des Métiers du Sud", meta: "CFA · Saint-Pierre", badge: "Formatrice vacataire", badgeCls: "badge badge-outline", bg: "#F4F4F5", fg: "#3F3F46",
+        roles: [{ label: "Formatrice", to: "Formateur.dc.html" }] },
+      { ini: "IS", name: "Institut Santé Est", meta: "Organisme de formation · Saint-Benoît", badge: "Invitation en attente", badgeCls: "badge badge-roi", bg: "#F4F4F5", fg: "#3F3F46",
+        roles: [{ label: "Accepter l'invitation", to: "Onboarding.dc.html" }] }
+    ];
+    const spaces = data.map((s, i) => {
+      const on = this.state.sp === i;
+      return {
+        ...s, on, ol: on ? "2px solid var(--ink)" : "none",
+        pick: () => this.setState({ sp: i, role: 0 }),
+        roles: s.roles.map((r, j) => ({ label: r.label, cls: on && this.state.role === j ? "chip on" : "chip", pick: () => this.setState({ role: j }) }))
+      };
+    });
+    const cur = data[this.state.sp].roles[this.state.role] || data[this.state.sp].roles[0];
+    return { spaces, target: cur.to };
+  }
+}
+</script>
+</body>
+</html>

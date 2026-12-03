@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Messagerie et campagnes</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/47a0eca9adbd61f0b4f84ff219bf29f5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--bg-2)">
+  <dc-import name="TitleBar" hint-size="100%,44px"></dc-import>
+  <div class="shell" style="min-height: 0; flex: 1">
+    <div class="side" style="padding: 0"><dc-import name="Sidebar" active="messagerie" hint-size="252px,1000px"></dc-import></div>
+    <main class="main">
+      <div class="content" style="max-width: none">
+        <div class="page-h">
+          <div class="col g6"><span class="eyebrow">Gestion · E-mail, SMS et notifications</span><h1 class="h1">Messagerie</h1></div>
+          <div class="row g8 wrap">
+            <div class="seg"><button class="on">Conversations</button><button>Campagnes</button><button>Modèles</button><button>Envois automatiques</button></div>
+            <button class="btn btn-primary"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Nouveau message</button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0; align-items: stretch; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg)">
+          <!-- Liste -->
+          <section style="flex: 1 1 300px; border-right: 1px solid var(--line); min-width: 0">
+            <div class="col g8" style="padding: 12px; border-bottom: 1px solid var(--line)">
+              <div class="input-wrap"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><input class="input" aria-label="Rechercher un message" placeholder="Rechercher"></div>
+              <div class="row g6 wrap"><button class="chip on">Tous</button><button class="chip">Apprenants</button><button class="chip">Employeurs</button><button class="chip">Non lus · 9</button></div>
+            </div>
+            <div class="list list-pad">
+              <sc-for list="{{threads}}" as="t" hint-placeholder-count="7">
+                <div class="list-item" style="align-items: flex-start; background: {{t.bg}}">
+                  <span class="avatar">{{t.ini}}</span>
+                  <div class="col g2 grow" style="min-width: 0">
+                    <div class="row between g8"><span class="small truncate" style="font-weight: {{t.fw}}">{{t.n}}</span><span class="xs faint">{{t.h}}</span></div>
+                    <span class="xs muted truncate">{{t.p}}</span>
+                    <div class="row g6"><span class="badge badge-outline" style="height: 18px; font-size: 10.5px">{{t.ch}}</span><sc-if value="{{t.unread}}" hint-placeholder-val="{{ false }}"><span class="dot dot-roi"></span></sc-if></div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <!-- Fil -->
+          <section style="flex: 999 1 520px; display: flex; flex-direction: column; min-width: 0">
+            <div class="row between" style="padding: 14px 18px; border-bottom: 1px solid var(--line)">
+              <div class="row g10"><span class="avatar">SP</span><div class="col" style="line-height: 1.3"><span class="strong">Sylvie Payet · Le Fournil Créole</span><span class="xs faint">Employeuse de Sarah Hoarau · CAP Boulanger 2</span></div></div>
+              <a href="Apprenant.dc.html" class="btn btn-sm">Voir le dossier</a>
+            </div>
+            <div class="col g16" style="flex: 1; padding: 20px 18px; background: var(--bg-2)">
+              <div class="row g10" style="align-items: flex-start; max-width: 80%">
+                <span class="avatar">SP</span>
+                <div class="card card-tight" style="gap: 4px"><span class="xs faint">E-mail · mardi 1ᵉʳ déc., 16 h 12</span><span class="small">Bonjour, Sarah me dit qu'elle n'a pas cours le lundi matin en décembre, pouvez-vous me confirmer son planning ?</span></div>
+              </div>
+              <div class="row g10" style="align-items: flex-start; max-width: 80%; align-self: flex-end; flex-direction: row-reverse">
+                <span class="avatar avatar-ink">NH</span>
+                <div class="card card-tight" style="gap: 4px; background: var(--ink); color: var(--on-ink); border-color: var(--ink)"><span class="xs" style="opacity: .7">E-mail · mardi 1ᵉʳ déc., 17 h 03 · ouvert</span><span class="small">Bonjour Madame Payet, Sarah a bien cours tous les lundis de 8 h à 12 h au fournil de Saint-Paul. Je vous joins son planning de décembre.</span><span class="xs" style="opacity: .7">planning_decembre_SHoarau.pdf</span></div>
+              </div>
+              <div class="row g8 center xs faint"><span class="hr" style="width: 60px"></span>Aujourd'hui<span class="hr" style="width: 60px"></span></div>
+              <div class="alert alert-mauve">
+                <span class="boost-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>
+                <div class="col g2 grow"><span class="alert-t">Boost a rédigé une réponse</span><span class="small">Sarah cumule 3 demi-journées d'absence non justifiées en novembre. Proposition : informer l'employeuse et proposer un point à trois.</span></div>
+              </div>
+            </div>
+            <div class="col g8" style="padding: 12px 18px 16px; border-top: 1px solid var(--line)">
+              <div class="row g8"><div class="seg"><button class="on">E-mail</button><button>SMS</button><button>Notification</button></div><span class="xs faint">Envoyé depuis contact@lekolpro.re</span></div>
+              <textarea class="textarea" aria-label="Réponse" style="min-height: 84px">Bonjour Madame Payet, Sarah a été absente le matin des 9, 16 et 23 novembre sans justificatif. Était-elle présente en entreprise ces jours-là ? Je vous propose un point avec elle jeudi prochain.</textarea>
+              <div class="row between"><div class="row g6"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Joindre un fichier"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"></path></svg></button><button class="btn btn-sm btn-soft-mauve"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Reformuler</button></div><button class="btn btn-primary btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"></path></svg>Envoyer</button></div>
+            </div>
+          </section>
+
+          <!-- Campagnes -->
+          <aside style="flex: 1 1 280px; border-left: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+            <div class="row between"><span class="h3">Campagnes récentes</span><button class="btn btn-ghost btn-sm">Toutes</button></div>
+            <sc-for list="{{camps}}" as="c" hint-placeholder-count="3">
+              <div class="card-sunk col g8">
+                <div class="row between"><span class="small strong">{{c.t}}</span><span class="{{c.b}}">{{c.s}}</span></div>
+                <span class="xs faint">{{c.a}}</span>
+                <div class="row g12 xs"><span><span class="strong num">{{c.e}}</span> <span class="muted">envoyés</span></span><span><span class="strong num">{{c.o}}</span> <span class="muted">ouverts</span></span><span><span class="strong num">{{c.c}}</span> <span class="muted">clics</span></span></div>
+              </div>
+            </sc-for>
+            <div class="card-sunk col g6">
+              <span class="small strong">Délivrabilité</span>
+              <div class="row between xs"><span class="muted">Domaine lekolpro.re</span><span class="badge badge-ink">Vérifié</span></div>
+              <div class="row between xs"><span class="muted">Rebonds (30 j)</span><span class="strong">0,4 %</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const threads = [
+      ['Sylvie Payet · Le Fournil Créole', 'Bonjour, Sarah me dit qu’elle n’a pas cours…', '16:12', 'E-mail', true, true],
+      ['Kelly Lauret', 'Je suis malade, j’envoie l’arrêt ce soir', '07:41', 'SMS', true],
+      ['Jean-Luc Lebreton · Kréol Distribution', 'Mathieu sera absent le 9 décembre pour…', 'hier', 'E-mail', false],
+      ['Océane Rivière', 'Merci pour la convocation, je serai là lundi', 'hier', 'Portail', false],
+      ['Opco EP', 'Accusé de réception · dépôt n° [référence]', 'lun.', 'E-mail', true],
+      ['Groupe BTS MCO 1', 'Rappel : visite de l’entreprise Ti Kaz jeudi', 'lun.', 'Notification', false],
+      ['Hôtel Les Filaos', 'Pouvez-vous nous renvoyer la convention signée ?', '27/11', 'E-mail', true]
+    ].map(([n, p, h, ch, unread, sel]) => ({ n, p, h, ch, unread, ini: n.split(' ').filter((w) => /^[A-ZÉ]/.test(w)).map((w) => w[0]).join('').slice(0, 2), fw: unread ? '600' : '500', bg: sel ? 'var(--mauve-tint)' : 'transparent' }));
+    return {
+      threads,
+      camps: [
+        { t: 'Portes ouvertes du 12 décembre', a: 'Prospects du catalogue · e-mail + SMS', s: 'Programmée', b: 'badge badge-roi', e: '1 240', o: '—', c: '—' },
+        { t: 'Relance pré-inscrits sans test', a: 'Automatique · tous les lundis', s: 'Active', b: 'badge badge-ink', e: '86', o: '61 %', c: '38 %' },
+        { t: 'Enquête de satisfaction à froid', a: 'Entreprises partenaires', s: 'Terminée', b: 'badge', e: '214', o: '52 %', c: '38 %' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

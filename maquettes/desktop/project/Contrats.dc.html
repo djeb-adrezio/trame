@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Contrats et financements</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/47a0eca9adbd61f0b4f84ff219bf29f5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--bg-2)">
+  <dc-import name="TitleBar" hint-size="100%,44px"></dc-import>
+  <div class="shell" style="min-height: 0; flex: 1">
+    <div class="side" style="padding: 0"><dc-import name="Sidebar" active="contrats" hint-size="252px,1000px"></dc-import></div>
+    <main class="main">
+      <div class="content" style="max-width: none">
+        <div class="page-h">
+          <div class="col g6"><span class="eyebrow">Parcours · Étape 6 du Fil</span><h1 class="h1">Contrats & financements</h1></div>
+          <div class="row g8 wrap">
+            <div class="seg"><button class="on">Apprentissage</button><button>Conventions OF</button><button>CPF · EDOF</button><button>Région / France Travail</button></div>
+            <button class="btn btn-primary"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouveau contrat</button>
+          </div>
+        </div>
+
+        <div class="grid cols-auto-s">
+          <div class="card card-tight kpi"><span class="kpi-label">Brouillons</span><span class="kpi-value">7</span></div>
+          <div class="card card-tight kpi"><span class="kpi-label">À vérifier (Boost)</span><span class="kpi-value c-mauve">2</span></div>
+          <div class="card card-tight kpi"><span class="kpi-label">Déposés, en instruction</span><span class="kpi-value c-roi">9</span></div>
+          <div class="card card-tight kpi"><span class="kpi-label">Hors délai de dépôt</span><span class="kpi-value c-rouge">2</span></div>
+          <div class="card card-tight kpi"><span class="kpi-label">Pris en charge (année)</span><span class="kpi-value">238</span></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+          <!-- Liste -->
+          <section class="card card-flush" style="flex: 1 1 400px">
+            <div class="row between" style="padding: 12px 16px; border-bottom: 1px solid var(--line)"><span class="h3">Contrats en cours de traitement</span><button class="btn btn-ghost btn-icon btn-sm" aria-label="Filtrer"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"></path></svg></button></div>
+            <div class="list list-pad">
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+                <div class="list-item" style="background: {{r.bg}}">
+                  <span class="avatar">{{r.ini}}</span>
+                  <div class="col grow" style="line-height: 1.3; min-width: 0"><span class="small strong truncate">{{r.name}}</span><span class="xs faint truncate">{{r.emp}} · {{r.opco}}</span></div>
+                  <span class="{{r.b}}">{{r.st}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <!-- CERFA -->
+          <section class="card" style="flex: 999 1 640px; gap: 18px">
+            <div class="card-h">
+              <div class="col g2"><span class="h2">CERFA FA13 — Kévin Grondin</span><span class="small muted">BTS MCO 1 · SARL Ti Kaz (Saint-Denis) · début le 07/12/2026</span></div>
+              <div class="row g8"><button class="btn btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path></svg>Aperçu PDF</button><button class="btn btn-sm btn-primary" disabled style="opacity: .45">Déposer à l'OPCO</button></div>
+            </div>
+
+            <div class="alert alert-mauve">
+              <span class="boost-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>
+              <div class="col g2 grow"><span class="alert-t">Boost a rempli 38 champs sur 40 depuis 4 pièces</span><span class="small">Pièce d'identité, extrait Kbis, fiche entreprise, dossier d'admission. Les champs surlignés viennent de Boost : vérifiez-les avant le dépôt.</span></div>
+            </div>
+
+            <div class="row g8 wrap">
+              <span class="chip"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"></path></svg>CNI_Grondin.pdf</span>
+              <span class="chip"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"></path></svg>Kbis_TiKaz.pdf</span>
+              <span class="chip"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"></path></svg>Fiche_entreprise.pdf</span>
+              <span class="chip" style="border-style: dashed; color: var(--rouge-ink); border-color: var(--rouge-line)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Diplôme du maître d'apprentissage</span>
+            </div>
+
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
+              <fieldset class="col g10" style="border: 0; padding: 0; margin: 0">
+                <legend class="eyebrow" style="margin-bottom: 10px">L'employeur</legend>
+                <sc-for list="{{emp}}" as="f" hint-placeholder-count="5">
+                  <div class="field"><label class="label">{{f.l}}</label><input class="input" value="{{f.v}}" aria-label="{{f.l}}" style="background: {{f.bg}}; border-color: {{f.bc}}"><span class="hint" style="color: {{f.hc}}">{{f.h}}</span></div>
+                </sc-for>
+              </fieldset>
+              <fieldset class="col g10" style="border: 0; padding: 0; margin: 0">
+                <legend class="eyebrow" style="margin-bottom: 10px">L'apprenti et le contrat</legend>
+                <sc-for list="{{app}}" as="f" hint-placeholder-count="5">
+                  <div class="field"><label class="label">{{f.l}}</label><input class="input" value="{{f.v}}" aria-label="{{f.l}}" style="background: {{f.bg}}; border-color: {{f.bc}}"><span class="hint" style="color: {{f.hc}}">{{f.h}}</span></div>
+                </sc-for>
+              </fieldset>
+            </div>
+
+            <hr class="hr">
+
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
+              <div class="col g12">
+                <span class="h3">Suivi du dépôt</span>
+                <div class="col">
+                  <div class="list-item"><span class="dot dot-ink"></span><span class="small grow">Brouillon créé depuis l'admission</span><span class="xs faint">01/12</span></div>
+                  <div class="list-item"><span class="dot dot-mauve"></span><span class="small grow">Pré-remplissage Boost</span><span class="xs faint">01/12</span></div>
+                  <div class="list-item"><span class="dot dot-mute"></span><span class="small grow faint">Signatures employeur et apprenti</span><span class="xs faint">—</span></div>
+                  <div class="list-item"><span class="dot dot-mute"></span><span class="small grow faint">Dépôt OPCO via DECA</span><span class="xs faint">avant le 12/12</span></div>
+                  <div class="list-item"><span class="dot dot-mute"></span><span class="small grow faint">Accord de prise en charge</span><span class="xs faint">—</span></div>
+                </div>
+              </div>
+              <div class="col g12">
+                <div class="card-h"><span class="h3">Échéancier de facturation OPCO</span><span class="badge badge-outline">NPEC : [montant] €</span></div>
+                <div class="table-wrap card-sunk" style="padding: 0">
+                  <table class="table">
+                    <thead><tr><th>Échéance</th><th>Part</th><th class="r">Montant</th></tr></thead>
+                    <tbody>
+                      <tr><td>Avance au démarrage</td><td class="muted">à l'accord</td><td class="r num">[montant] €</td></tr>
+                      <tr><td>2ᵉ échéance</td><td class="muted">à 7 mois</td><td class="r num">[montant] €</td></tr>
+                      <tr><td>3ᵉ échéance</td><td class="muted">à 10 mois</td><td class="r num">[montant] €</td></tr>
+                      <tr><td>Solde de l'année</td><td class="muted">à 12 mois</td><td class="r num">[montant] €</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <span class="xs faint">Calendrier repris de l'accord de prise en charge, ajustable selon l'OPCO.</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = {
+      draft: ['Brouillon', 'badge'], check: ['À vérifier', 'badge badge-mauve'], sent: ['En instruction', 'badge badge-roi'],
+      ok: ['Pris en charge', 'badge badge-ink'], late: ['Hors délai', 'badge badge-rouge'], ko: ['Refusé', 'badge badge-rouge']
+    };
+    const rows = [
+      ['Kévin Grondin', 'SARL Ti Kaz', 'Opco EP', 'check', true], ['Laura Técher', 'Boulangerie Le Fournil Créole', 'Opco EP', 'late'],
+      ['Jessica Payet', 'Kréol Digital', 'Atlas', 'check'], ['Anthony Lebon', 'Austral Mécanique', 'Opco Mobilités', 'ko'],
+      ['Émilie Hoareau', 'Hôtel Les Filaos', 'Akto', 'sent'], ['Cindy Clain', 'Pharmacie des Lataniers', 'Opco EP', 'draft'],
+      ['Yohan Payet', 'Bourbon Bâtiment', 'Constructys', 'sent'], ['Marine Fontaine', 'Kréol Distribution', 'Opco Commerce', 'ok']
+    ].map(([name, emp, opco, s, sel]) => ({ name, emp, opco, ini: name.split(' ').map((w) => w[0]).join(''), st: st[s][0], b: st[s][1], bg: sel ? 'var(--mauve-tint)' : 'transparent' }));
+    const f = (l, v, kind, h) => ({
+      l, v, h: h || '',
+      bg: kind === 'boost' ? 'var(--mauve-tint)' : (kind === 'err' ? 'var(--rouge-tint)' : 'var(--bg)'),
+      bc: kind === 'boost' ? 'var(--mauve-line)' : (kind === 'err' ? 'var(--rouge)' : 'var(--line)'),
+      hc: kind === 'err' ? 'var(--rouge-ink)' : 'var(--text-4)'
+    });
+    return {
+      rows,
+      emp: [
+        f('Raison sociale', 'SARL Ti Kaz', 'boost', 'Depuis le Kbis'),
+        f('SIRET', '[SIRET de l’établissement]', 'boost', 'Depuis le Kbis'),
+        f('Code IDCC de la convention collective', 'Boulangerie-pâtisserie artisanale', 'boost', 'Suggéré par Boost'),
+        f('Maître d’apprentissage', 'Marie-Claude Grondin, gérante', 'boost'),
+        f('Diplôme du maître d’apprentissage', 'Non renseigné', 'err', 'Pièce manquante : demandez-la à l’employeur')
+      ],
+      app: [
+        f('Nom et prénom', 'GRONDIN Kévin', 'boost', 'Depuis la pièce d’identité'),
+        f('Date de naissance', '14/03/2005 · 21 ans', 'boost'),
+        f('Diplôme préparé', 'BTS Management commercial opérationnel', 'normal'),
+        f('Dates du contrat', '07/12/2026 → 06/12/2028', 'normal'),
+        f('Rémunération 1ʳᵉ année', '53 % du SMIC', 'err', 'Boost : 55 % attendu pour un apprenti de 21 ans et plus')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

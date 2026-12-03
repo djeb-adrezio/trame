@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Espace candidat — Lékol Pro</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3132ccb14f9018b711e1ba6a6b97ba08">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; background: var(--bg-2); display: flex; flex-direction: column">
+  <header style="background: var(--bg); border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 24px; min-height: 64px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+      <a class="row g10" href="Main.dc.html" style="color: var(--text)"><span class="avatar avatar-ink avatar-sq" style="width: 32px; height: 32px">LP</span><span class="strong">Lékol Pro</span><span class="badge badge-outline">Espace candidat</span></a>
+      <div class="row g8">
+        <button class="btn btn-ghost btn-icon" type="button" aria-label="Notifications, 2 non lues"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg></button>
+        <span class="avatar">MP</span>
+      </div>
+    </div>
+  </header>
+
+  <div style="max-width: 1180px; width: 100%; margin: 0 auto; padding: 28px 24px 56px; display: flex; flex-direction: column; gap: 20px">
+    <div class="alert alert-ink" role="status">
+      <span class="toast-ic" style="background: #fff; color: #0A0A0B; width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+      <div class="col g2 grow"><span class="alert-t">Pré-inscription envoyée, Maëlys.</span><span class="small" style="opacity: .8">Un e-mail de confirmation vient de partir à maelys.payet@exemple.re. Votre dossier porte le numéro <span class="mono">CAND-2027-0418</span>.</span></div>
+    </div>
+
+    <div class="page-h">
+      <div class="col g4">
+        <span class="eyebrow">BTS NDRC · rentrée 14 sept. 2027 · Saint-Denis</span>
+        <h1 class="h1">Suivi de ma candidature</h1>
+      </div>
+      <span class="badge badge-mauve"><span class="dot"></span>Candidature en cours d'étude</span>
+    </div>
+
+    <div class="card">
+      <div class="fil" aria-label="Le Fil — votre parcours">
+        <sc-for list="{{ fil }}" as="s" hint-placeholder-count="9">
+          <div class="{{ s.cls }}">
+            <span class="fil-node"><sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
+            <span class="fil-label">{{ s.label }}</span>
+            <span class="fil-sub">{{ s.sub }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <h2 class="h3">À faire maintenant <span class="faint" style="font-weight: 500">· 3 actions</span></h2>
+
+        <article class="card" style="flex-direction: row; flex-wrap: wrap; gap: 16px; align-items: center">
+          <span class="ic-box ic-soft-mauve"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"></path></svg></span>
+          <div class="col g2 grow" style="min-width: 220px"><span class="strong">Passer le test de positionnement</span><span class="small muted">Français, logique et culture commerciale · environ 30 minutes · à faire avant le 18 déc.</span></div>
+          <a class="btn btn-primary" href="#">Commencer le test</a>
+        </article>
+
+        <article class="card">
+          <div class="row g16 wrap" style="align-items: center">
+            <span class="ic-box ic-soft-roi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18"></path></svg></span>
+            <div class="col g2 grow" style="min-width: 220px"><span class="strong">Réserver mon entretien de motivation</span><span class="small muted">Avec Céline Fontaine, chargée d'admission · 30 minutes · sur site à Saint-Denis ou en visio</span></div>
+          </div>
+          <div class="grid cols-auto-s" style="gap: 8px">
+            <sc-for list="{{ slots }}" as="s" hint-placeholder-count="6">
+              <button class="{{ s.cls }}" type="button" onClick="{{ s.pick }}" style="height: auto; padding: 10px; flex-direction: column; gap: 2px"><span class="strong small">{{ s.day }}</span><span class="xs">{{ s.time }} · {{ s.mode }}</span></button>
+            </sc-for>
+          </div>
+          <div class="row between wrap g8">
+            <span class="small muted">{{ slotLabel }}</span>
+            <button class="btn btn-primary btn-sm" type="button">Confirmer ce créneau</button>
+          </div>
+        </article>
+
+        <article class="card" style="flex-direction: row; flex-wrap: wrap; gap: 16px; align-items: center">
+          <span class="ic-box ic-soft-rouge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg></span>
+          <div class="col g2 grow" style="min-width: 220px"><span class="strong">Compléter mes pièces</span><span class="small muted">Il manque : dernier diplôme ou relevé de notes de terminale.</span></div>
+          <button class="btn" type="button">Déposer le document</button>
+        </article>
+
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Offres d'alternance qui vous correspondent</h2><a class="small" href="Offres.dc.html">Voir toutes les offres</a></div>
+          <div class="list">
+            <sc-for list="{{ offers }}" as="o" hint-placeholder-count="3">
+              <div class="list-item wrap">
+                <span class="avatar avatar-sq">{{ o.ini }}</span>
+                <div class="col grow" style="min-width: 200px"><span class="strong small">{{ o.job }}</span><span class="xs muted">{{ o.company }} · {{ o.city }}</span></div>
+                <span class="badge badge-mauve">{{ o.match }}</span>
+                <a class="btn btn-sm" href="Offres.dc.html">Postuler</a>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </main>
+
+      <aside style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 16px">
+        <div class="card">
+          <span class="eyebrow">Historique</span>
+          <ol class="col" style="margin: 0; padding: 0; list-style: none">
+            <sc-for list="{{ history }}" as="h" hint-placeholder-count="4">
+              <li class="row g10" style="align-items: flex-start; padding: 8px 0"><span class="{{ h.dot }}" style="margin-top: 7px"></span><div class="col"><span class="small">{{ h.t }}</span><span class="xs faint">{{ h.d }}</span></div></li>
+            </sc-for>
+          </ol>
+        </div>
+        <div class="card">
+          <span class="eyebrow">Votre interlocutrice</span>
+          <div class="row g12"><span class="avatar avatar-lg">CF</span><div class="col"><span class="strong">Céline Fontaine</span><span class="small muted">Chargée d'admission</span></div></div>
+          <div class="card-sunk small">« Bonjour Maëlys, merci pour votre dossier ! Pensez à passer le test avant l'entretien, je l'aurai sous les yeux. »</div>
+          <a class="btn btn-block" href="#"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"></path></svg>Répondre</a>
+        </div>
+        <div class="card card-tight row g12">
+          <span class="ic-box ic-soft"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01"></path></svg></span>
+          <span class="small muted grow">Suivez votre candidature sur l'app mobile trame et recevez les alertes.</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { slot: 1 }; }
+  renderVals() {
+    const filNames = [["Découverte", "Fait"], ["Pré-inscription", "3 déc."], ["Candidature", "En cours"], ["Admission", ""], ["Entreprise", ""], ["Contrat", ""], ["Formation", ""], ["Examen", ""], ["Certification", ""]];
+    const fil = filNames.map((n, i) => ({ label: n[0], sub: n[1], done: i < 2, cls: i < 2 ? "fil-step done" : (i === 2 ? "fil-step now" : "fil-step todo") }));
+    const raw = [
+      { day: "Lun. 14 déc.", time: "09:00", mode: "Sur site" },
+      { day: "Lun. 14 déc.", time: "14:30", mode: "Visio" },
+      { day: "Mar. 15 déc.", time: "10:00", mode: "Sur site" },
+      { day: "Mer. 16 déc.", time: "08:30", mode: "Visio" },
+      { day: "Jeu. 17 déc.", time: "15:00", mode: "Sur site" },
+      { day: "Ven. 18 déc.", time: "11:00", mode: "Visio" }
+    ];
+    const slots = raw.map((s, i) => ({ ...s, cls: this.state.slot === i ? "btn btn-primary" : "btn", pick: () => this.setState({ slot: i }) }));
+    const sel = raw[this.state.slot];
+    const offers = [
+      { ini: "AT", job: "Chargé(e) de clientèle en alternance", company: "Agence télécom", city: "Saint-Denis", match: "Très proche de votre profil" },
+      { ini: "DA", job: "Assistant(e) commercial(e)", company: "Distributeur alimentaire", city: "Le Port", match: "Proche" },
+      { ini: "BM", job: "Vendeur(se) conseil", company: "Enseigne de bricolage", city: "Sainte-Marie", match: "Proche" }
+    ];
+    const history = [
+      { t: "Pré-inscription envoyée", d: "Aujourd'hui, 14:36", dot: "dot dot-ink" },
+      { t: "Dossier attribué à Céline Fontaine", d: "Aujourd'hui, 14:36", dot: "dot dot-ink" },
+      { t: "Pièce manquante signalée : diplôme", d: "Aujourd'hui, 14:37", dot: "dot dot-rouge" },
+      { t: "Compte candidat créé", d: "Aujourd'hui, 14:20", dot: "dot dot-mute" }
+    ];
+    return { fil, slots, offers, history, slotLabel: "Créneau choisi : " + sel.day + " à " + sel.time + " (" + sel.mode.toLowerCase() + ")" };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Toasts, notifications et états</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/47a0eca9adbd61f0b4f84ff219bf29f5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; background: var(--bg-2); padding: 40px; display: flex; flex-direction: column; gap: 28px">
+  <div class="page-h">
+    <div class="col g6">
+      <span class="eyebrow">Logiciel desktop · Retours système</span>
+      <h1 class="h1">Toasts, notifications & états</h1>
+    </div>
+    <p class="muted small" style="max-width: 460px">Noir pour une action réussie, mauve pour Boost IA, bleu roi pour une information ou un traitement en cours, rouge pour une alerte. Jamais de vert.</p>
+  </div>
+
+  <div class="grid cols-auto-l" style="gap: 20px">
+    <!-- Toasts -->
+    <section class="card" style="gap: 16px">
+      <div class="card-h"><h2 class="h3">Toasts (coin inférieur droit, 5 s)</h2><span class="badge">4 variantes</span></div>
+
+      <div class="toast toast-dark">
+        <span class="toast-ic" style="background: #FFFFFF; color: #0A0A0B"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+        <div class="col g2 grow"><span class="strong">Contrat déposé auprès de l'OPCO</span><span class="small" style="color: #B4B4BC">Kévin Grondin · Opco EP · accusé reçu</span></div>
+        <button class="btn btn-ghost btn-sm" style="color: #FAFAFA">Annuler</button>
+      </div>
+
+      <div class="toast">
+        <span class="toast-ic ic-mauve"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>
+        <div class="col g2 grow"><span class="strong">Boost a pré-rempli le CERFA</span><span class="small muted">38 champs remplis depuis 4 pièces. 2 à vérifier.</span></div>
+        <a href="Contrats.dc.html" class="btn btn-sm btn-soft-mauve">Vérifier</a>
+      </div>
+
+      <div class="toast">
+        <span class="toast-ic ic-roi"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"></path></svg></span>
+        <div class="col g6 grow">
+          <span class="strong">Génération de 42 attestations…</span>
+          <div class="progress roi"><span style="width: 64%"></span></div>
+          <span class="xs faint">27 / 42 · vous pouvez continuer à travailler</span>
+        </div>
+      </div>
+
+      <div class="toast">
+        <span class="toast-ic ic-rouge"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg></span>
+        <div class="col g2 grow"><span class="strong">Dépôt refusé par DECA</span><span class="small muted">SIRET de l'employeur introuvable. Corrigez et redéposez.</span></div>
+        <button class="btn btn-ghost btn-icon btn-sm" aria-label="Fermer"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+      </div>
+    </section>
+
+    <!-- Notifications système -->
+    <section class="card" style="gap: 16px">
+      <div class="card-h"><h2 class="h3">Notifications système (Windows / macOS)</h2><span class="badge badge-outline">Hors application</span></div>
+      <div style="border-radius: 12px; background: #1F1F23; color: #FAFAFA; padding: 14px 16px; display: flex; gap: 12px; box-shadow: var(--sh-2)">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="flex: none"><rect width="32" height="32" rx="9" fill="#FFFFFF"></rect><path d="M9 10.5H23M16 10.5V18.6C16 21.4 17.6 23 20.4 23" fill="none" stroke="#0A0A0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23.7" cy="23" r="2.1" fill="#8B5CF6"></circle></svg>
+        <div class="col g2 grow">
+          <div class="row between"><span class="small strong">Trame</span><span class="xs" style="color: #8E8E98">maintenant</span></div>
+          <span class="small strong">Alerte cyclonique orange — Préfecture</span>
+          <span class="small" style="color: #B4B4BC">18 sessions de demain concernées. Basculer en distanciel ou reporter ?</span>
+          <div class="row g8" style="margin-top: 6px"><a href="Planning.dc.html" class="btn btn-sm" style="background: #2C2C31; border-color: #3A3A40; color: #FAFAFA">Ouvrir le planning</a></div>
+        </div>
+      </div>
+      <div style="border-radius: 12px; background: #1F1F23; color: #FAFAFA; padding: 14px 16px; display: flex; gap: 12px; box-shadow: var(--sh-2)">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="flex: none"><rect width="32" height="32" rx="9" fill="#FFFFFF"></rect><path d="M9 10.5H23M16 10.5V18.6C16 21.4 17.6 23 20.4 23" fill="none" stroke="#0A0A0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23.7" cy="23" r="2.1" fill="#8B5CF6"></circle></svg>
+        <div class="col g2 grow">
+          <div class="row between"><span class="small strong">Trame</span><span class="xs" style="color: #8E8E98">il y a 4 min</span></div>
+          <span class="small strong">Nouvelle pré-inscription</span>
+          <span class="small" style="color: #B4B4BC">Océane Rivière · BTS MCO · Saint-Pierre</span>
+        </div>
+      </div>
+      <div class="card-sunk col g8">
+        <span class="label">Réglages de notification</span>
+        <div class="row between small"><span>Alertes critiques (cyclone, dépôt refusé)</span><span class="switch on" aria-hidden="true"></span></div>
+        <div class="row between small"><span>Nouvelles pré-inscriptions</span><span class="switch on" aria-hidden="true"></span></div>
+        <div class="row between small"><span>Résumé quotidien Boost à 7 h 30</span><span class="switch on mauve" aria-hidden="true"></span></div>
+      </div>
+    </section>
+
+    <!-- Hors ligne & synchro -->
+    <section class="card" style="gap: 16px">
+      <div class="card-h"><h2 class="h3">Hors ligne & synchronisation</h2><span class="badge badge-outline">Barre de titre</span></div>
+      <div class="col g8">
+        <div class="row g8 wrap">
+          <span class="badge badge-outline"><span class="dot dot-ink"></span>Synchronisé</span>
+          <span class="badge badge-roi"><span class="dot dot-roi"></span>Synchronisation… 32 %</span>
+          <span class="badge badge-rouge"><span class="dot dot-rouge"></span>Hors ligne · 14 actions en attente</span>
+        </div>
+      </div>
+      <div class="alert alert-rouge">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>
+        <div class="col g2 grow">
+          <span class="alert-t">Connexion perdue depuis 09 h 12</span>
+          <span class="small">Vous pouvez continuer : émargements, notes et absences sont enregistrés sur ce poste puis envoyés au retour du réseau.</span>
+        </div>
+      </div>
+      <div class="card-sunk col g10">
+        <span class="label">File d'attente locale</span>
+        <div class="row between small"><span>Émargement BTS MCO 1 — matin</span><span class="badge">22 signatures</span></div>
+        <div class="row between small"><span>Notes Bloc 2 — CAP Boulanger</span><span class="badge">14 notes</span></div>
+        <div class="row between small"><span>Justificatif d'absence (photo)</span><span class="badge">1 fichier</span></div>
+      </div>
+      <div class="alert alert-ink">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+        <span>Réseau rétabli — 37 éléments synchronisés, aucun conflit.</span>
+      </div>
+    </section>
+
+    <!-- Confirmation destructive -->
+    <section class="card" style="gap: 16px">
+      <div class="card-h"><h2 class="h3">Confirmation d'action sensible</h2><span class="badge badge-rouge">Irréversible</span></div>
+      <div class="modal" style="box-shadow: none">
+        <div class="col g10 p20">
+          <span class="ic-box ic-soft-rouge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg></span>
+          <h3 class="h3">Rompre le contrat de Dylan Fontaine ?</h3>
+          <p class="small muted">La rupture sera notifiée à l'employeur et à l'OPCO. La facturation s'arrêtera au dernier jour de présence. Saisissez RUPTURE pour confirmer.</p>
+          <input class="input" aria-label="Confirmation" value="RUPTURE">
+        </div>
+        <div class="row g8 p16" style="justify-content: flex-end; border-top: 1px solid var(--line); background: var(--bg-2)">
+          <button class="btn">Annuler</button>
+          <button class="btn btn-danger">Confirmer la rupture</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vides & chargement -->
+    <section class="card" style="gap: 16px">
+      <div class="card-h"><h2 class="h3">État vide</h2></div>
+      <div class="empty">
+        <span class="ic-box ic-soft"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"></path></svg></span>
+        <span class="strong" style="color: var(--text)">Aucune feuille à signer aujourd'hui</span>
+        <span class="small">Les feuilles d'émargement apparaissent ici 15 minutes avant chaque demi-journée.</span>
+        <a href="Planning.dc.html" class="btn btn-sm" style="margin-top: 6px">Voir le planning</a>
+      </div>
+    </section>
+
+    <section class="card" style="gap: 16px">
+      <div class="card-h"><h2 class="h3">Chargement</h2></div>
+      <div class="col g12" aria-hidden="true">
+        <div class="row g12"><span class="avatar" style="background: var(--bg-3)"></span><div class="col g6 grow"><span style="height: 10px; width: 60%; border-radius: 6px; background: var(--bg-3)"></span><span style="height: 8px; width: 40%; border-radius: 6px; background: var(--bg-3)"></span></div></div>
+        <div class="row g12"><span class="avatar" style="background: var(--bg-3)"></span><div class="col g6 grow"><span style="height: 10px; width: 72%; border-radius: 6px; background: var(--bg-3)"></span><span style="height: 8px; width: 30%; border-radius: 6px; background: var(--bg-3)"></span></div></div>
+        <div class="row g12"><span class="avatar" style="background: var(--bg-3)"></span><div class="col g6 grow"><span style="height: 10px; width: 50%; border-radius: 6px; background: var(--bg-3)"></span><span style="height: 8px; width: 45%; border-radius: 6px; background: var(--bg-3)"></span></div></div>
+      </div>
+      <div class="row g8 small muted">
+        <svg class="i i-sm c-mauve" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>
+        Boost rédige les appréciations… 12 sur 24
+      </div>
+      <div class="progress mauve"><span style="width: 50%"></span></div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Console — Créer un espace</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/cf1747ba4c807999e8b962e79b26b281">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root theme-dark shell">
+  <aside class="side">
+    <div class="row g10" style="padding: 4px 8px 14px">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFFFFF"></rect><path d="M9 10.5H23M16 10.5V18.6C16 21.4 17.6 23 20.4 23" fill="none" stroke="#0A0A0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23.7" cy="23" r="2.1" fill="#7C3AED"></circle></svg>
+      <span class="logo-word">trame</span><span class="logo-tag">Console</span>
+    </div>
+    <nav class="col g2" aria-label="Navigation console">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="16">
+        <sc-if value="{{ n.sec }}" hint-placeholder-val="{{ false }}"><div class="nav-sec">{{ n.label }}</div></sc-if>
+        <sc-if value="{{ n.link }}" hint-placeholder-val="{{ true }}"><a class="{{ n.cls }}" href="{{ n.href }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ n.d }}"></path></svg><span>{{ n.label }}</span><span class="count">{{ n.count }}</span></a></sc-if>
+      </sc-for>
+    </nav>
+    <div class="grow"></div>
+    <div class="card card-tight" style="gap: 10px">
+      <div class="row between"><span class="small strong">Environnement</span><span class="badge badge-outline"><span class="dot dot-ink"></span>Production</span></div>
+      <div class="row g10"><span class="avatar avatar-ink">SA</span><div class="col grow" style="min-width: 0"><span class="small strong truncate">Super admin</span><span class="xs faint truncate">admin@trame.re</span></div><a class="btn btn-icon btn-sm btn-ghost" href="Connexion.dc.html" aria-label="Se déconnecter"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></a></div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="row g6 small"><span class="faint">Console</span><svg class="i i-sm faint" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg><span class="faint">Espaces</span><svg class="i i-sm faint" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg><span class="strong">Créer un espace</span></div>
+      <div class="grow"></div>
+      <div class="input-wrap" style="width: 320px; max-width: 100%"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><input class="input" aria-label="Recherche globale" placeholder="Espace, licence, utilisateur, facture…"><span class="kbd" style="position: absolute; right: 8px">Ctrl K</span></div>
+      <button class="btn btn-icon btn-ghost" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg></button>
+      <a class="btn btn-primary btn-sm" href="NouvelEspace.dc.html"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouvel espace</a>
+    </header>
+    <div class="content">
+      <div class="page-h">
+        <div class="col g6"><span class="eyebrow">Création manuelle</span><h1 class="h1">Créer un espace</h1><p class="small muted">Les espaces payés en ligne sont créés automatiquement ; cet assistant sert aux contrats signés hors ligne, aux réseaux et aux essais accompagnés.</p></div>
+        <a class="btn btn-sm" href="Espaces.dc.html">Annuler</a>
+      </div>
+
+      <div class="row g20 wrap" style="align-items: flex-start">
+        <nav class="card" style="flex: 1 1 220px; max-width: 280px; gap: 4px; padding: 12px" aria-label="Étapes">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+            <button class="nav-item" style="border: 0; background: {{ s.bg }}; color: {{ s.color }}; width: 100%; text-align: left" onClick="{{ s.go }}">
+              <span class="avatar" style="width: 24px; height: 24px; font-size: 11px; background: {{ s.dotBg }}; color: {{ s.dotFg }}">{{ s.n }}</span>
+              <span class="col"><span class="small strong">{{ s.label }}</span><span class="xs faint">{{ s.sub }}</span></span>
+            </button>
+          </sc-for>
+        </nav>
+
+        <div class="col g16" style="flex: 999 1 520px; min-width: 0">
+          <sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+            <div class="card" style="padding: 24px; gap: 18px">
+              <div class="col g4"><h2 class="h2">Organisme</h2><p class="small muted">Identité légale de l’espace. Le SIRET suffit pour pré-remplir le reste.</p></div>
+              <div class="row g8" style="align-items: flex-end">
+                <div class="field grow"><label class="label" for="ne-siret">SIRET</label><input id="ne-siret" class="input mono" value="901 482 337 00015"></div>
+                <button class="btn btn-mauve"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Pré-remplir</button>
+              </div>
+              <div class="alert alert-mauve"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg><p class="small">Boost a retrouvé la raison sociale, l’adresse et le numéro de déclaration d’activité dans les registres publics. Vérifiez avant de continuer.</p></div>
+              <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr))">
+                <div class="field"><label class="label" for="ne-rs">Raison sociale</label><input id="ne-rs" class="input" value="Lagon Bleu Compétences"></div>
+                <div class="field"><label class="label" for="ne-nda">N° de déclaration d’activité</label><input id="ne-nda" class="input mono" value="04 97 •••• 97"></div>
+                <div class="field"><label class="label" for="ne-com">Commune du siège</label><select id="ne-com" class="select"><option>Saint-Leu</option><option>Saint-Denis</option><option>Saint-Pierre</option></select></div>
+                <div class="field"><label class="label" for="ne-q">Échéance Qualiopi</label><input id="ne-q" class="input" value="14/09/2028"></div>
+              </div>
+              <div class="field"><span class="label">Type d’organisme</span>
+                <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 10px">
+                  <label class="card card-tight" style="gap: 4px"><span class="row g8"><input type="radio" name="ne-type"><span class="strong small">CFA</span></span><span class="xs muted">Apprentissage, contrats OPCO, UAI</span></label>
+                  <label class="card card-tight" style="gap: 4px; border-color: var(--ink)"><span class="row g8"><input type="radio" name="ne-type" checked><span class="strong small">Organisme de formation</span></span><span class="xs muted">Formation continue, CPF, conventions</span></label>
+                  <label class="card card-tight" style="gap: 4px"><span class="row g8"><input type="radio" name="ne-type"><span class="strong small">CFA + OF</span></span><span class="xs muted">Les deux activités dans un même espace</span></label>
+                </div>
+              </div>
+              <div class="field"><span class="label">Sites de formation</span><div class="row g8 wrap"><span class="chip on">Saint-Leu</span><span class="chip on">Saint-Pierre</span><button class="chip"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Ajouter un site</button></div></div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+            <div class="card" style="padding: 24px; gap: 18px">
+              <div class="col g4"><h2 class="h2">Offre & licence</h2><p class="small muted">La licence porte le plan, les sièges, les modules et les activations desktop.</p></div>
+              <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px">
+                <label class="card" style="gap: 8px"><span class="row between"><span class="strong">Essentiel</span><input type="radio" name="ne-plan"></span><span class="display" style="font-size: 26px; font-weight: 600">149 € <span class="small muted">/ mois HT</span></span><span class="xs muted">150 apprenants · 10 sièges · Boost standard</span></label>
+                <label class="card" style="gap: 8px; border-color: var(--mauve)"><span class="row between"><span class="strong">Pro</span><input type="radio" name="ne-plan" checked></span><span class="display" style="font-size: 26px; font-weight: 600">349 € <span class="small muted">/ mois HT</span></span><span class="xs muted">600 apprenants · 40 sièges · desktop · Boost étendu</span></label>
+                <label class="card" style="gap: 8px"><span class="row between"><span class="strong">Réseau</span><input type="radio" name="ne-plan"></span><span class="display" style="font-size: 26px; font-weight: 600">Sur devis</span><span class="xs muted">Multi-sites, illimité, hébergement dédié possible</span></label>
+              </div>
+              <div class="field"><span class="label">Options</span>
+                <div class="col g8">
+                  <label class="check"><input type="checkbox" checked>Boost+ — quota IA étendu (+99 €)</label>
+                  <label class="check"><input type="checkbox">Packs SMS convocations & relances</label>
+                  <label class="check"><input type="checkbox" checked>Marque blanche du catalogue public</label>
+                  <label class="check"><input type="checkbox">API & webhooks</label>
+                </div>
+              </div>
+              <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr))">
+                <div class="field"><label class="label" for="ne-seats">Sièges</label><input id="ne-seats" class="input" value="40"></div>
+                <div class="field"><label class="label" for="ne-act">Activations desktop</label><input id="ne-act" class="input" value="15"></div>
+                <div class="field"><label class="label" for="ne-cycle">Facturation</label><select id="ne-cycle" class="select"><option>Mensuelle</option><option>Annuelle (2 mois offerts)</option></select></div>
+                <div class="field"><label class="label" for="ne-promo">Code promo</label><input id="ne-promo" class="input mono" value="LANSMAN2027"></div>
+              </div>
+              <div class="row between card-sunk"><div class="col"><span class="small strong">Période d’essai</span><span class="xs muted">14 jours, sans moyen de paiement</span></div><button class="switch on" aria-label="Période d’essai"></button></div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+            <div class="card" style="padding: 24px; gap: 18px">
+              <div class="col g4"><h2 class="h2">Hébergement & isolation</h2><p class="small muted">Dans tous les cas, l’espace ne voit que ses propres données.</p></div>
+              <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px">
+                <label class="card" style="gap: 8px; border-color: var(--ink)"><span class="row g8"><input type="radio" name="ne-host" checked><span class="strong">Mutualisé</span><span class="badge">Recommandé</span></span><span class="small muted">Base partagée, isolation par identifiant d’espace et Row Level Security. Mise en service immédiate.</span></label>
+                <label class="card" style="gap: 8px"><span class="row g8"><input type="radio" name="ne-host"><span class="strong">Dédié</span><span class="badge badge-roi">Réseau</span></span><span class="small muted">Projet Neon séparé, sauvegardes et montée en charge propres. Création en 2 minutes environ.</span></label>
+              </div>
+              <div class="field"><label class="label" for="ne-sub">Adresse de l’espace</label><div class="row g8"><input id="ne-sub" class="input mono grow" value="lagonbleu"><span class="mono muted">.trame.re</span></div><span class="hint">Disponible. Le catalogue public sera servi sur lagonbleu.trame.re/formations.</span></div>
+              <div class="field"><label class="label" for="ne-dom">Domaine personnalisé (facultatif)</label><input id="ne-dom" class="input mono" placeholder="formations.exemple.re"></div>
+              <div class="field"><span class="label">Données de départ</span>
+                <div class="row g8 wrap"><span class="chip on">Espace vide</span><span class="chip">Importer des fichiers CSV / Excel</span><span class="chip">Modèle « CFA multi-sites »</span><span class="chip">Modèle « OF formation continue »</span></div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+            <div class="card" style="padding: 24px; gap: 18px">
+              <div class="col g4"><h2 class="h2">Administrateur & accès</h2><p class="small muted">La première personne invitée reçoit tous les droits sur l’espace.</p></div>
+              <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr))">
+                <div class="field"><label class="label" for="ne-fn">Prénom et nom</label><input id="ne-fn" class="input" value="Anaïs Maillot"></div>
+                <div class="field"><label class="label" for="ne-em">E-mail</label><input id="ne-em" class="input" value="direction@lagonbleu.re"></div>
+              </div>
+              <div class="field"><span class="label">Méthodes de connexion autorisées</span>
+                <div class="col g8">
+                  <div class="row between card-sunk"><span class="small">Code à usage unique par e-mail</span><button class="switch on" aria-label="Code par e-mail"></button></div>
+                  <div class="row between card-sunk"><span class="small">Google</span><button class="switch on" aria-label="Google"></button></div>
+                  <div class="row between card-sunk"><span class="small">Microsoft</span><button class="switch on" aria-label="Microsoft"></button></div>
+                  <div class="row between card-sunk"><span class="small">E-mail et mot de passe</span><button class="switch" aria-label="Mot de passe"></button></div>
+                  <div class="row between card-sunk"><span class="small">Double facteur obligatoire pour l’équipe</span><button class="switch on" aria-label="Double facteur"></button></div>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+            <div class="card" style="padding: 24px; gap: 18px">
+              <div class="col g4"><h2 class="h2">Récapitulatif</h2><p class="small muted">Tout peut être modifié ensuite depuis la fiche de l’espace.</p></div>
+              <div class="list">
+                <div class="list-item"><span class="grow small muted">Organisme</span><span class="small strong">Lagon Bleu Compétences · OF · Saint-Leu</span></div>
+                <div class="list-item"><span class="grow small muted">Offre</span><span class="small strong">Pro + Boost+ + Marque blanche · mensuel · essai 14 j</span></div>
+                <div class="list-item"><span class="grow small muted">Hébergement</span><span class="small strong">Mutualisé · lagonbleu.trame.re</span></div>
+                <div class="list-item"><span class="grow small muted">Administrateur</span><span class="small strong">Anaïs Maillot · direction@lagonbleu.re</span></div>
+                <div class="list-item"><span class="grow small muted">Clé de licence</span><span class="mono strong">TRM-LB4C-8N2K-QX7D</span></div>
+              </div>
+              <div class="col g8">
+                <label class="check"><input type="checkbox" checked>Envoyer l’e-mail de bienvenue et l’invitation</label>
+                <label class="check"><input type="checkbox" checked>Programmer la facture à la fin de l’essai</label>
+                <label class="check"><input type="checkbox">Réserver un rendez-vous de prise en main</label>
+              </div>
+            </div>
+          </sc-if>
+
+          <div class="row between">
+            <button class="btn" onClick="{{ prev }}" disabled="{{ isFirst }}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Précédent</button>
+            <span class="small muted">Étape {{ step }} sur 5</span>
+            <sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" onClick="{{ next }}">Continuer<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button></sc-if>
+            <sc-if value="{{ isLast }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Créer l’espace</button></sc-if>
+          </div>
+        </div>
+
+        <aside class="col g12" style="flex: 1 1 260px; max-width: 320px">
+          <div class="card" style="gap: 12px">
+            <h2 class="h3">Ce qui sera créé</h2>
+            <div class="list">
+              <div class="list-item"><span class="ic-box ic-soft"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4"></path></svg></span><span class="small">Espace isolé + catalogue public</span></div>
+              <div class="list-item"><span class="ic-box ic-soft"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a4.5 4.5 0 1 1-6.4 6.4 4.5 4.5 0 0 1 6.4-6.4zM10.6 13.4 21 3M17 7l3 3M15 9l2 2"></path></svg></span><span class="small">Clé de licence et droits</span></div>
+              <div class="list-item"><span class="ic-box ic-soft"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"></path></svg></span><span class="small">Invitation via Resend</span></div>
+              <div class="list-item"><span class="ic-box ic-soft"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"></path></svg></span><span class="small">Référentiel Qualiopi pré-chargé</span></div>
+            </div>
+          </div>
+          <div class="sticky-note small">Chaque création est inscrite au journal d’audit avec votre identité et l’heure.</div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {"step": 1};
+  }
+  renderVals() {
+    const ACTIVE = 'espaces';
+    const NAV = [
+      ['s','Pilotage'],
+      ['overview','Vue d’ensemble','VueEnsemble.dc.html','M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',''],
+      ['revenus','Revenus & facturation','Revenus.dc.html','M4 10h12M4 14h9M19 6a7.7 8 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2',''],
+      ['trafic','Trafic & activité','Trafic.dc.html','M22 12h-4l-3 9L9 3l-3 9H2',''],
+      ['s','Clients'],
+      ['espaces','Espaces','Espaces.dc.html','M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4','48'],
+      ['licences','Licences','Licences.dc.html','M10.6 13.4a4.5 4.5 0 1 1-6.4 6.4 4.5 4.5 0 0 1 6.4-6.4zM10.6 13.4 21 3M17 7l3 3M15 9l2 2','61'],
+      ['auto','Automatisations','Automatisations.dc.html','M13 2 4 14h7l-1 8 9-12h-7z',''],
+      ['s','Plateforme'],
+      ['ia','Boost IA','IA.dc.html','M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M6 5h12v14H6zM10 9h4v6h-4z',''],
+      ['sante','Santé & infrastructure','Sante.dc.html','M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01',''],
+      ['support','Support','Support.dc.html','M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z','7'],
+      ['securite','Sécurité & RGPD','Securite.dc.html','M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',''],
+      ['s','Produit'],
+      ['offres','Offres & modules','Offres.dc.html','M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5',''],
+      ['comms','Communication','Communication.dc.html','M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8','']
+    ];
+    const nav = NAV.map(n => n[0] === 's'
+      ? { sec: true, link: false, label: n[1] }
+      : { sec: false, link: true, label: n[1], href: n[2], d: n[3], count: n[4], cls: n[0] === ACTIVE ? 'nav-item on' : 'nav-item' });
+    const extra = (() => {
+      const step = this.state.step;
+      const L = [['Organisme','SIRET, type, sites'],['Offre & licence','Plan, options, essai'],['Hébergement','Mutualisé ou dédié'],['Administrateur','Invitation, connexion'],['Récapitulatif','Vérifier et créer']];
+      const steps = L.map((l, i) => {
+        const n = i + 1, on = n === step, done = n < step;
+        return {
+          n: done ? '✓' : String(n), label: l[0], sub: l[1],
+          bg: on ? 'var(--bg-3)' : 'transparent', color: on ? 'var(--text)' : 'var(--text-3)',
+          dotBg: on ? 'var(--mauve)' : (done ? 'var(--ink)' : 'var(--bg-4)'), dotFg: (on || done) ? (on ? '#fff' : 'var(--on-ink)') : 'var(--text-3)',
+          go: () => this.setState({ step: n })
+        };
+      });
+      return {
+        steps, step,
+        s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5,
+        isFirst: step === 1, isLast: step === 5, notLast: step < 5,
+        next: () => this.setState({ step: Math.min(5, step + 1) }),
+        prev: () => this.setState({ step: Math.max(1, step - 1) })
+      };
+    })();
+    return Object.assign({ nav }, extra);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formateur — Émargement du groupe — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen">
+  <div class="m-safe"></div>
+  <div class="m-head-c">
+    <a class="m-iconbtn ghost" href="FormateurSeance.dc.html" aria-label="Retour"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span class="m-head-t">Appel · 13:30</span>
+    <span></span>
+  </div>
+  <div style="padding: 0 20px 12px; flex: none" class="col g12">
+    <div class="seg" style="width: 100%">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+        <button class="{{ t.cls }}" onClick="{{ t.pick }}" style="flex: 1; height: 40px">{{ t.label }}</button>
+      </sc-for>
+    </div>
+    <div class="grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <div class="card-sunk col g2" style="padding: 10px 12px"><span class="xs faint">Présents</span><span class="h2 num">{{ nP }}</span></div>
+      <div class="card-sunk col g2" style="padding: 10px 12px"><span class="xs faint">Retards</span><span class="h2 num c-roi">{{ nR }}</span></div>
+      <div class="card-sunk col g2" style="padding: 10px 12px"><span class="xs faint">Absents</span><span class="h2 num c-rouge">{{ nA }}</span></div>
+    </div>
+  </div>
+
+  <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+    <div class="m-body flush" style="gap: 0; border-top: 1px solid var(--line)">
+      <sc-for list="{{ people }}" as="p" hint-placeholder-count="8">
+        <div class="m-row" style="padding: 8px 20px; min-height: 58px">
+          <span class="avatar" style="width: 36px; height: 36px">{{ p.ini }}</span>
+          <span class="grow"><span class="m-row-t" style="font-size: 14px">{{ p.name }}</span><span class="m-row-s">{{ p.how }}</span></span>
+          <div class="row g4">
+            <button class="{{ p.cP }}" onClick="{{ p.setP }}" aria-label="Présent">P</button>
+            <button class="{{ p.cR }}" onClick="{{ p.setR }}" aria-label="En retard">R</button>
+            <button class="{{ p.cA }}" onClick="{{ p.setA }}" aria-label="Absent">A</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isQr }}" hint-placeholder-val="{{ false }}">
+    <div class="m-body" style="align-items: center; gap: 16px; padding-top: 8px">
+      <div style="padding: 18px; border-radius: 24px; border: 1px solid var(--line); background: #FFFFFF">
+        <div style="display: grid; grid-template-columns: repeat(21, 10px); grid-auto-rows: 10px">
+          <sc-for list="{{ qr }}" as="c" hint-placeholder-count="441">
+            <span style="background: {{ c.bg }}"></span>
+          </sc-for>
+        </div>
+      </div>
+      <div class="col g4" style="align-items: center; text-align: center">
+        <span class="strong">Les apprenants scannent depuis leur app</span>
+        <span class="small muted">Le code change toutes les 30 secondes · valable en salle 204 uniquement</span>
+      </div>
+      <div class="row g8 small"><span class="muted">Code de secours</span><span class="mono strong" style="font-size: 18px; letter-spacing: .2em">4821</span></div>
+    </div>
+  </sc-if>
+
+  <div class="m-foot">
+    <span class="xs faint">À la clôture, les absences sont notifiées à l'employeur et au référent parcours.</span>
+    <a class="btn btn-primary m-btn" href="FormateurSeance.dc.html">Clôturer l'émargement</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { tab: 'list', st: { 0: 'P', 1: 'P', 2: 'R', 3: 'P', 4: 'A', 5: 'P', 6: 'P', 7: 'P', 8: 'P', 9: 'P', 10: 'P', 11: 'P', 12: 'P', 13: 'P' } };
+  }
+  renderVals() {
+    const N = ['Maëva Payet','Kévin Rivière','Laura Técher','Dylan Fontaine','Chloé Maillot','Jordan Lebon','Anaïs Clain','Mathis Dijoux','Emma Turpin','Ryan Nativel','Léa Ethève','Thomas Sautron','Inès Baret','Noah Grondin'];
+    const HOW = { 0: 'QR · 13:24', 1: 'QR · 13:27', 2: 'Arrivée 13:48', 3: 'Signature · 13:29', 4: 'Non émargé', 5: 'QR · 13:22' };
+    const st = this.state.st;
+    const set = (i, v) => () => this.setState({ st: { ...this.state.st, [i]: v } });
+    const btn = (on, kind) => 'm-rate' + (on ? ' on' : '') ;
+    const people = N.map((name, i) => {
+      const v = st[i];
+      const ini = name.split(' ').map(w => w[0]).join('');
+      return {
+        name, ini, how: HOW[i] || (v === 'A' ? 'Non émargé' : 'QR · 13:2' + (i % 10)),
+        cP: btn(v === 'P'), cR: btn(v === 'R'), cA: v === 'A' ? 'm-rate on' : 'm-rate',
+        setP: set(i, 'P'), setR: set(i, 'R'), setA: set(i, 'A')
+      };
+    });
+    const vals = Object.values(st);
+    const finder = (x, y) => {
+      const inF = (fx, fy) => x >= fx && x < fx + 7 && y >= fy && y < fy + 7;
+      for (const [fx, fy] of [[0,0],[14,0],[0,14]]) {
+        if (inF(fx, fy)) { const dx = x - fx, dy = y - fy; return dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4); }
+      }
+      return null;
+    };
+    const qr = [];
+    for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+      const f = finder(x, y);
+      const sep = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
+      const on = f !== null ? f : (sep ? false : ((x * 7 + y * 13 + x * y * 3) % 5 < 2));
+      qr.push({ bg: on ? '#0A0A0B' : '#FFFFFF' });
+    }
+    return {
+      tabs: [['list','Liste d\'appel'],['qr','QR en salle']].map(([id, label]) => ({ label, cls: id === this.state.tab ? 'on' : '', pick: () => this.setState({ tab: id }) })),
+      isList: this.state.tab === 'list', isQr: this.state.tab === 'qr',
+      people,
+      nP: vals.filter(v => v === 'P').length, nR: vals.filter(v => v === 'R').length, nA: vals.filter(v => v === 'A').length,
+      qr
+    };
+  }
+}
+</script>
+</body>
+</html>

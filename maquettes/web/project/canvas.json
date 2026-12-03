@@ -1,0 +1,49 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-12-03T19:05:00Z"},
+  "title": "Trame — Application Web",
+  "launch": {"view": "canvas", "page": "pub"},
+  "pages": [
+    {"id": "pub", "name": "Public & inscription"},
+    {"id": "auth", "name": "Authentification"},
+    {"id": "portails", "name": "Portails"},
+    {"id": "kit", "name": "Composants web"}
+  ],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 2100, "title": "Catalogue public", "page": "pub", "expand": "fill", "is_interactive": true},
+    "Fiche.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 2900, "title": "Fiche formation", "page": "pub", "expand": "fill", "is_interactive": true},
+    "PreInscription.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 1500, "title": "Pré-inscription", "page": "pub", "expand": "fill", "is_interactive": true},
+    "Candidat.dc.html": {"x": 4560, "y": 0, "w": 1440, "h": 1500, "title": "Confirmation & espace candidat", "page": "pub", "expand": "fill", "is_interactive": true},
+    "Offres.dc.html": {"x": 6080, "y": 0, "w": 1440, "h": 1600, "title": "Offres d'alternance", "page": "pub", "expand": "fill", "is_interactive": true},
+
+    "Connexion.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 900, "title": "Connexion", "page": "auth", "expand": "fill", "is_interactive": true},
+    "CodeOTP.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 900, "title": "Code OTP", "page": "auth", "expand": "fill", "is_interactive": true},
+    "LienMagique.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 900, "title": "Mot de passe oublié / lien magique", "page": "auth", "expand": "fill", "is_interactive": true},
+    "ChoixEspace.dc.html": {"x": 4560, "y": 0, "w": 1440, "h": 900, "title": "Choix d'espace & de rôle", "page": "auth", "expand": "fill", "is_interactive": true},
+    "Onboarding.dc.html": {"x": 6080, "y": 0, "w": 1440, "h": 1100, "title": "Onboarding premier accès", "page": "auth", "expand": "fill", "is_interactive": true},
+
+    "Dashboard.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1500, "title": "Tableau de bord personnalisable", "page": "portails", "expand": "fill", "is_interactive": true},
+    "Apprenant.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1700, "title": "Portail apprenant", "page": "portails", "expand": "fill", "is_interactive": true},
+    "Resultats.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 1600, "title": "Résultats & relevé de notes", "page": "portails", "expand": "fill", "is_interactive": true},
+    "Entreprise.dc.html": {"x": 4560, "y": 0, "w": 1440, "h": 1700, "title": "Portail entreprise / maître d'apprentissage", "page": "portails", "expand": "fill", "is_interactive": true},
+    "Formateur.dc.html": {"x": 6080, "y": 0, "w": 1440, "h": 1600, "title": "Portail formateur", "page": "portails", "expand": "fill", "is_interactive": true},
+    "Boost.dc.html": {"x": 7600, "y": 0, "w": 1440, "h": 900, "title": "Assistant Boost IA", "page": "portails", "expand": "fill", "is_interactive": true},
+
+    "Composants.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 2000, "title": "Composants web", "page": "kit", "expand": "fill"},
+    "PublicHeader.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 72, "title": "Composant — en-tête catalogue (marque blanche)", "page": "kit"},
+    "PortalSide.dc.html": {"x": 1520, "y": 192, "w": 260, "h": 900, "title": "Composant — menu des portails", "page": "kit"}
+  },
+  "order": [
+    "Main.dc.html", "Fiche.dc.html", "PreInscription.dc.html", "Candidat.dc.html", "Offres.dc.html",
+    "Connexion.dc.html", "CodeOTP.dc.html", "LienMagique.dc.html", "ChoixEspace.dc.html", "Onboarding.dc.html",
+    "Dashboard.dc.html", "Apprenant.dc.html", "Resultats.dc.html", "Entreprise.dc.html", "Formateur.dc.html", "Boost.dc.html",
+    "Composants.dc.html", "PublicHeader.dc.html", "PortalSide.dc.html"
+  ],
+  "notes": {
+    "t_pub": {"x": 0, "y": -320, "text": "Public & inscription — du catalogue à la candidature", "kind": "title1", "maxW": 7520, "page": "pub"},
+    "t_auth": {"x": 0, "y": -320, "text": "Authentification — OTP, Google, Microsoft, e-mail", "kind": "title1", "maxW": 7520, "page": "auth"},
+    "t_portails": {"x": 0, "y": -320, "text": "Portails — équipe, apprenant, entreprise, formateur", "kind": "title1", "maxW": 9040, "page": "portails"},
+    "t_kit": {"x": 0, "y": -320, "text": "Composants web partagés", "kind": "title1", "maxW": 2960, "page": "kit"}
+  },
+  "designSystems": []
+}

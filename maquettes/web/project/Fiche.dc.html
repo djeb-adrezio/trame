@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>BTS NDRC — Fiche formation</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3132ccb14f9018b711e1ba6a6b97ba08">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; background: var(--bg-2); display: flex; flex-direction: column">
+  <dc-import name="PublicHeader" active="catalogue" hint-size="100%,72px"></dc-import>
+
+  <section style="background: var(--bg); border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 28px 24px 36px; display: flex; flex-direction: column; gap: 18px">
+      <nav class="row g6 small muted wrap" aria-label="Fil d'Ariane">
+        <a href="Main.dc.html">Formations</a><span aria-hidden="true">/</span><a href="Main.dc.html">Commerce &amp; vente</a><span aria-hidden="true">/</span><span style="color: var(--text)">BTS NDRC</span>
+      </nav>
+      <div class="row g6 wrap">
+        <span class="badge badge-ink">Niveau 5 — Bac+2</span>
+        <span class="badge badge-outline">Alternance</span>
+        <span class="badge badge-outline">Diplôme d'État</span>
+        <span class="badge badge-outline">Inscrit au RNCP</span>
+      </div>
+      <h1 class="display" style="font-size: clamp(30px, 4vw, 46px); line-height: 1.08; font-weight: 600; max-width: 880px">BTS Négociation et digitalisation de la relation client</h1>
+      <p class="muted" style="font-size: 16.5px; max-width: 760px">Devenez le commercial qui gère toute la relation client : prospection terrain, vente à distance, animation de communautés en ligne et de réseaux de partenaires.</p>
+      <div class="grid cols-auto-s" style="max-width: 920px; gap: 12px">
+        <sc-for list="{{ facts }}" as="f" hint-placeholder-count="5">
+          <div class="card-sunk col g4">
+            <span class="row g6 xs faint"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ f.d }}"></path></svg>{{ f.k }}</span>
+            <span class="strong small">{{ f.v }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <div style="max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 24px; position: sticky; top: 0; z-index: 2; background: var(--bg-2)">
+    <nav class="tabs" aria-label="Sections de la fiche">
+      <a class="tab on" href="#objectifs">Objectifs</a>
+      <a class="tab" href="#programme">Programme</a>
+      <a class="tab" href="#admission">Admission</a>
+      <a class="tab" href="#financement">Tarifs &amp; financements</a>
+      <a class="tab" href="#resultats">Résultats</a>
+      <a class="tab" href="#debouches">Débouchés</a>
+      <a class="tab" href="#offres">Offres d'alternance</a>
+    </nav>
+  </div>
+
+  <div style="max-width: 1280px; width: 100%; margin: 0 auto; padding: 28px 24px 56px; display: flex; flex-wrap: wrap-reverse; gap: 28px; align-items: flex-start">
+    <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+      <section id="objectifs" class="card">
+        <h2 class="h2">Objectifs de la formation</h2>
+        <p class="muted">À l'issue du parcours, vous serez capable de :</p>
+        <ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr))">
+          <sc-for list="{{ goals }}" as="g" hint-placeholder-count="4">
+            <li class="row g10" style="align-items: flex-start"><span class="ic-box ic-ink" style="width: 24px; height: 24px; border-radius: 7px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>{{ g }}</span></li>
+          </sc-for>
+        </ul>
+      </section>
+
+      <section id="programme" class="card">
+        <div class="card-h">
+          <h2 class="h2">Programme par blocs de compétences</h2>
+          <a class="btn btn-sm" href="#"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>Programme détaillé (PDF)</a>
+        </div>
+        <div class="col">
+          <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="6">
+            <details class="list-item" style="display: block" open="{{ b.open }}">
+              <summary class="row between g12" style="cursor: pointer; list-style: none">
+                <span class="row g12"><span class="badge badge-outline num">{{ b.code }}</span><span class="strong">{{ b.title }}</span></span>
+                <span class="small faint">{{ b.kind }}</span>
+              </summary>
+              <p class="small muted" style="margin-top: 8px; padding-left: 56px">{{ b.desc }}</p>
+            </details>
+          </sc-for>
+        </div>
+        <div class="card-sunk small muted">Modalités pédagogiques : cours en face à face, ateliers de mise en situation, plateforme en ligne et projets menés avec votre entreprise. Évaluation en contrôle en cours de formation et en épreuves ponctuelles.</div>
+      </section>
+
+      <section id="admission" class="card">
+        <h2 class="h2">Prérequis &amp; admission</h2>
+        <div class="split">
+          <div class="col g10">
+            <span class="eyebrow">Prérequis</span>
+            <ul class="col g6" style="margin: 0; padding-left: 18px">
+              <li>Être titulaire d'un bac ou d'un titre de niveau 4</li>
+              <li>Avoir entre 16 et 29 ans révolus pour l'apprentissage (sans limite d'âge pour les personnes en situation de handicap)</li>
+              <li>Goût pour le contact et la vente</li>
+            </ul>
+          </div>
+          <div class="col g10">
+            <span class="eyebrow">Délais d'accès</span>
+            <p class="muted">Réponse sous [X] jours ouvrés après l'entretien. Entrée possible jusqu'à 3 mois après le début de la session, dès la signature du contrat.</p>
+          </div>
+        </div>
+        <div class="col g10">
+          <span class="eyebrow">Les étapes de votre admission</span>
+          <ol class="grid cols-auto-s" style="margin: 0; padding: 0; list-style: none; gap: 10px">
+            <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+              <li class="card-sunk col g6"><span class="avatar avatar-ink" style="width: 24px; height: 24px">{{ s.n }}</span><span class="strong small">{{ s.t }}</span><span class="xs muted">{{ s.d }}</span></li>
+            </sc-for>
+          </ol>
+        </div>
+        <div class="alert alert-roi">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01"></path></svg>
+          <div class="col g2"><span class="alert-t">Accessibilité et handicap</span><span class="small">Notre référent handicap, [NOM DU RÉFÉRENT], étudie avec vous les aménagements du parcours et des épreuves. Contact : [E-MAIL DU RÉFÉRENT].</span></div>
+        </div>
+      </section>
+
+      <section id="financement" class="card">
+        <h2 class="h2">Tarifs &amp; financements</h2>
+        <div class="grid cols-auto">
+          <div class="card-sunk col g8">
+            <span class="badge badge-ink" style="align-self: flex-start">Apprentissage</span>
+            <span class="display" style="font-size: 26px; font-weight: 600">0 € pour vous</span>
+            <p class="small muted">Le coût est pris en charge par l'OPCO de votre employeur. Vous êtes salarié(e) et rémunéré(e) pendant toute la formation.</p>
+          </div>
+          <div class="card-sunk col g8">
+            <span class="badge badge-outline" style="align-self: flex-start">Formation continue</span>
+            <span class="display" style="font-size: 26px; font-weight: 600">[TARIF] €</span>
+            <p class="small muted">Finançable par le CPF, France Travail, la Région Réunion ou Transitions Pro selon votre situation.</p>
+          </div>
+          <div class="card-sunk col g8">
+            <span class="badge badge-roi" style="align-self: flex-start">Pour l'employeur</span>
+            <span class="display" style="font-size: 26px; font-weight: 600">Aide à l'embauche</span>
+            <p class="small muted">Aide de l'État au recrutement d'un apprenti selon les montants en vigueur : [MONTANT EN VIGUEUR].</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultats" class="card">
+        <div class="card-h">
+          <h2 class="h2">Indicateurs de résultats</h2>
+          <span class="xs faint">Dernière mise à jour : [DATE] · promotion [ANNÉE]</span>
+        </div>
+        <div class="grid cols-auto-s">
+          <sc-for list="{{ results }}" as="r" hint-placeholder-count="5">
+            <div class="kpi card-sunk"><span class="kpi-label">{{ r.k }}</span><span class="kpi-value">{{ r.v }}</span><span class="kpi-foot">{{ r.s }}</span></div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section id="debouches" class="card">
+        <h2 class="h2">Débouchés &amp; poursuite d'études</h2>
+        <div class="row g8 wrap">
+          <span class="chip">Commercial(e) terrain</span><span class="chip">Chargé(e) de clientèle</span><span class="chip">Conseiller(ère) en vente à distance</span><span class="chip">Animateur(trice) de réseau</span><span class="chip">Community manager commercial</span>
+        </div>
+        <p class="small muted">Poursuite possible en <a href="Main.dc.html">Bachelor Responsable du développement commercial</a> (niveau 6) au sein du centre.</p>
+      </section>
+
+      <section id="offres" class="card">
+        <div class="card-h">
+          <h2 class="h2">Entreprises qui recrutent pour cette formation</h2>
+          <a class="btn btn-sm" href="Offres.dc.html">Toutes les offres</a>
+        </div>
+        <div class="grid cols-auto">
+          <sc-for list="{{ offers }}" as="o" hint-placeholder-count="3">
+            <a class="card-sunk col g6" href="Offres.dc.html" style="color: var(--text)">
+              <span class="row g8"><span class="avatar avatar-sq">{{ o.ini }}</span><span class="strong small">{{ o.company }}</span></span>
+              <span class="small">{{ o.job }}</span>
+              <span class="row g6 xs faint"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"></path></svg>{{ o.city }}</span>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+    </main>
+
+    <aside style="flex: 1 1 320px; max-width: 400px; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 56px" aria-label="Sessions et inscription">
+      <div class="card" style="box-shadow: var(--sh-2)">
+        <h2 class="h3">Prochaines sessions</h2>
+        <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+          <legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Choisir une session</legend>
+          <sc-for list="{{ sessions }}" as="s" hint-placeholder-count="3">
+            <label class="{{ s.cls }}" style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 10px; cursor: pointer; border: 1px solid var(--line)">
+              <input type="radio" name="session" checked="{{ s.on }}" onChange="{{ s.pick }}" style="accent-color: var(--ink)">
+              <span class="col grow"><span class="strong small">{{ s.date }}</span><span class="xs muted">{{ s.site }}</span></span>
+              <span class="{{ s.badgeCls }}">{{ s.seats }}</span>
+            </label>
+          </sc-for>
+        </fieldset>
+        <a class="btn btn-primary btn-lg btn-block" href="PreInscription.dc.html">Me pré-inscrire</a>
+        <a class="btn btn-block" href="#"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>Télécharger la plaquette</a>
+        <p class="xs faint" style="text-align: center">Pré-inscription gratuite et sans engagement.</p>
+      </div>
+      <div class="card card-tight row g12">
+        <span class="avatar avatar-lg">CF</span>
+        <div class="col g2 grow">
+          <span class="strong small">Une question ?</span>
+          <span class="xs muted">Votre conseillère formation vous rappelle sous 48 h.</span>
+        </div>
+        <a class="btn btn-sm" href="#">Être rappelé</a>
+      </div>
+      <div class="boost">
+        <div class="boost-h"><span class="boost-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>Boost répond à vos questions</div>
+        <p class="small" style="color: var(--text-2)">« Puis-je faire ce BTS si je travaille déjà ? » · « Qui paie ma formation ? »</p>
+        <a class="btn btn-soft-mauve btn-sm" href="Boost.dc.html" style="align-self: flex-start">Poser une question</a>
+      </div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { session: 0 }; }
+  renderVals() {
+    const facts = [
+      { k: "Durée", v: "2 ans", d: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2" },
+      { k: "Rythme", v: "2 j centre / 3 j entreprise", d: "M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18" },
+      { k: "Site", v: "Saint-Denis", d: "M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" },
+      { k: "Coût apprenti", v: "Gratuit, rémunéré", d: "M4 10h12M4 14h9M19 6a7.7 8 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2" },
+      { k: "Certificateur", v: "Ministère de l'Éducation nationale", d: "M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9 7 23l5-3 5 3-1.2-9.1" }
+    ];
+    const goals = [
+      "Prospecter, négocier et conclure des ventes auprès de particuliers et de professionnels",
+      "Gérer la relation client à distance : téléphone, chat, réseaux sociaux, e-commerce",
+      "Animer un réseau de distributeurs, de partenaires ou de vendeurs à domicile",
+      "Analyser ses résultats commerciaux et proposer des actions d'amélioration"
+    ];
+    const blocks = [
+      { code: "B1", title: "Relation client et négociation-vente", kind: "Bloc professionnel", open: true, desc: "Ciblage et prospection, négociation, organisation de l'activité commerciale, valorisation de l'offre." },
+      { code: "B2", title: "Relation client à distance et digitalisation", kind: "Bloc professionnel", open: false, desc: "Vente à distance, e-relation, animation de la relation client numérique et des communautés." },
+      { code: "B3", title: "Relation client et animation de réseaux", kind: "Bloc professionnel", open: false, desc: "Animation de réseaux de distributeurs, de partenaires et de vente directe." },
+      { code: "B4", title: "Culture générale et expression", kind: "Enseignement général", open: false, desc: "Communication écrite et orale, synthèse de documents, argumentation." },
+      { code: "B5", title: "Communication en langue vivante étrangère (anglais)", kind: "Enseignement général", open: false, desc: "Compréhension et expression en situation professionnelle." },
+      { code: "B6", title: "Culture économique, juridique et managériale", kind: "Enseignement général", open: false, desc: "Analyse de l'environnement économique et juridique de l'entreprise." }
+    ];
+    const steps = [
+      { n: 1, t: "Pré-inscription en ligne", d: "10 minutes, depuis votre téléphone" },
+      { n: 2, t: "Test de positionnement", d: "En ligne, environ 30 minutes" },
+      { n: 3, t: "Entretien de motivation", d: "Sur site ou en visio" },
+      { n: 4, t: "Admission & contrat", d: "Nous vous aidons à trouver votre entreprise" }
+    ];
+    const results = [
+      { k: "Taux de réussite", v: "[TAUX] %", s: "à l'examen" },
+      { k: "Satisfaction", v: "[NOTE]/5", s: "apprenants en fin de parcours" },
+      { k: "Insertion à 6 mois", v: "[TAUX] %", s: "source InserJeunes" },
+      { k: "Poursuite d'études", v: "[TAUX] %", s: "après le diplôme" },
+      { k: "Taux de rupture", v: "[TAUX] %", s: "des contrats" }
+    ];
+    const offers = [
+      { ini: "DA", company: "Distributeur alimentaire", job: "Assistant(e) commercial(e) en alternance", city: "Le Port" },
+      { ini: "CA", company: "Concession automobile", job: "Conseiller(ère) commercial(e) junior", city: "Sainte-Clotilde" },
+      { ini: "AT", company: "Agence télécom", job: "Chargé(e) de clientèle en alternance", city: "Saint-Denis" }
+    ];
+    const raw = [
+      { date: "Rentrée 14 sept. 2027", site: "Saint-Denis · présentiel", seats: "6 places", badgeCls: "badge" },
+      { date: "Entrée décalée 4 janv. 2027", site: "Saint-Denis · présentiel", seats: "3 places", badgeCls: "badge badge-rouge" },
+      { date: "Rentrée 13 sept. 2027", site: "Saint-Pierre · présentiel", seats: "Liste d'attente", badgeCls: "badge badge-roi" }
+    ];
+    const sessions = raw.map((s, i) => ({
+      ...s,
+      on: this.state.session === i,
+      cls: this.state.session === i ? "card-sunk" : "",
+      pick: () => this.setState({ session: i })
+    }));
+    return { facts, goals, blocks, steps, results, offers, sessions };
+  }
+}
+</script>
+</body>
+</html>

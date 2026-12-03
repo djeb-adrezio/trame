@@ -1,0 +1,75 @@
+<!--META {"title": "Console — Support", "active": "support", "crumb": ["Plateforme", "Support"], "h": 1300} -->
+      <div class="page-h">
+        <div class="col g6"><span class="eyebrow">Plateforme</span><h1 class="h1">Support & prise en main</h1></div>
+        <div class="row g10 wrap"><span class="badge">Délai de 1re réponse : 1 h 12</span><span class="badge badge-ink">Satisfaction 4,8 / 5</span><button class="btn btn-sm">Base de connaissances</button></div>
+      </div>
+
+      <div class="row g16 wrap" style="align-items: stretch">
+        <div class="card card-flush" style="flex: 1 1 300px; max-width: 380px">
+          <div style="padding: 14px 16px; border-bottom: 1px solid var(--line)" class="col g10">
+            <div class="input-wrap"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><input class="input" aria-label="Rechercher un ticket" placeholder="Rechercher…"></div>
+            <div class="row g6 wrap"><button class="chip on">Ouverts · 7</button><button class="chip">Mes tickets</button><button class="chip">Résolus</button></div>
+          </div>
+          <div class="list">
+            <sc-for list="{{ tickets }}" as="t" hint-placeholder-count="7">
+              <a href="#" class="col g4" style="padding: 12px 16px; border-bottom: 1px solid var(--line-2); background: {{ t.bg }}; color: var(--text)">
+                <div class="row between g8"><span class="xs faint">{{ t.space }}</span><span class="xs faint">{{ t.time }}</span></div>
+                <span class="small strong">{{ t.title }}</span>
+                <div class="row g6"><span class="{{ t.prCls }}">{{ t.pr }}</span><span class="badge badge-outline">{{ t.app }}</span></div>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+
+        <div class="card" style="flex: 999 1 420px; min-width: 0; gap: 16px">
+          <div class="card-h">
+            <div class="col g2"><span class="xs faint mono">#2318 · Académie Lagon Hôtellerie</span><h2 class="h3">Impossible de télécharger les relevés de notes en lot</h2></div>
+            <div class="row g8"><span class="badge badge-rouge">Priorité haute</span><button class="btn btn-sm">Assigner</button><button class="btn btn-primary btn-sm">Résoudre</button></div>
+          </div>
+          <div class="col g12">
+            <div class="row g10" style="align-items: flex-start"><span class="avatar">CS</span><div class="card-sunk grow col g6"><div class="row between"><span class="small strong">Clara Sautron · scolarité</span><span class="xs faint">16:02</span></div><p class="small">Bonjour, quand je lance le téléchargement des relevés pour les 3 classes de BTS Hôtellerie (342 apprenants), la page tourne puis affiche une erreur. Le jury est lundi, c’est urgent.</p><span class="chip" style="align-self: flex-start"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"></path></svg>capture-erreur.png</span></div></div>
+            <div class="row g10" style="align-items: flex-start"><span class="avatar avatar-ink">SA</span><div class="card-sunk grow col g6" style="border-style: dashed"><div class="row between"><span class="small strong">Note interne</span><span class="xs faint">16:20</span></div><p class="small">Lié à l’erreur « délai dépassé » des lots de plus de 300 relevés (voir Santé). Correctif en cours : découpage en lots de 100.</p></div></div>
+          </div>
+          <div class="boost">
+            <div class="boost-h"><span class="boost-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>Réponse proposée par Boost</div>
+            <p class="small">Bonjour Clara, merci pour votre signalement. Le téléchargement échoue au-delà de 300 relevés : en attendant le correctif prévu demain matin, vous pouvez les générer classe par classe depuis Examens › Relevés. Nous vous confirmons dès que le lot complet fonctionne, bien avant le jury de lundi.</p>
+            <div class="row g8 wrap"><button class="btn btn-mauve btn-sm">Utiliser cette réponse</button><button class="btn btn-sm">Raccourcir</button><button class="btn btn-sm">Plus formel</button></div>
+          </div>
+          <div class="field">
+            <label class="label" for="sp-reply">Votre réponse</label>
+            <textarea id="sp-reply" class="textarea" placeholder="Écrire une réponse au client…"></textarea>
+            <div class="row between"><div class="row g6"><button class="btn btn-icon btn-sm btn-ghost" aria-label="Joindre un fichier"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg></button><label class="check small"><input type="checkbox">Note interne</label></div><button class="btn btn-primary btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"></path></svg>Envoyer</button></div>
+          </div>
+        </div>
+
+        <aside class="col g16" style="flex: 1 1 280px; max-width: 340px">
+          <div class="card" style="gap: 14px">
+            <div class="row g10"><span class="avatar avatar-sq avatar-lg">AL</span><div class="col"><span class="strong">Académie Lagon Hôtellerie</span><span class="xs muted">CFA · Pro · Saint-Gilles-les-Bains</span></div></div>
+            <div class="alert alert-rouge" style="padding: 10px 12px"><p class="small">2 factures impayées · 698 €</p></div>
+            <a class="btn btn-sm btn-block" href="EspaceDetail.dc.html">Ouvrir la fiche espace</a>
+          </div>
+          <div class="card" style="gap: 14px">
+            <div class="col g2"><h2 class="h3">Accès accompagné</h2><p class="xs muted">Ouvrir l’espace du client pour reproduire le problème.</p></div>
+            <div class="field"><label class="label" for="sp-why">Motif</label><select id="sp-why" class="select"><option>Ticket #2318 · reproduction d’erreur</option></select></div>
+            <div class="field"><label class="label" for="sp-dur">Durée</label><select id="sp-dur" class="select"><option>30 minutes</option><option>1 heure</option></select></div>
+            <div class="row between"><span class="small">Lecture seule</span><button class="switch on" aria-label="Lecture seule"></button></div>
+            <div class="row between"><span class="small">Prévenir l’administrateur de l’espace</span><button class="switch on" aria-label="Prévenir l’administrateur"></button></div>
+            <button class="btn btn-roi btn-block"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"></path></svg>Ouvrir l’espace en accès support</button>
+            <p class="xs faint">Un bandeau bleu « Accès support en cours » est affiché chez le client pendant toute la session.</p>
+          </div>
+        </aside>
+      </div>
+<!--JS
+const T = [
+  ['Académie Lagon Hôtellerie','16:02','Impossible de télécharger les relevés de notes en lot',2,'Web',1],
+  ['CFA Batiman Kréol','15:40','Activation refusée sur un nouveau poste',2,'Desktop',0],
+  ['Institut Vanille Santé','14:18','Signature du tuteur : lien expiré',1,'Mobile',0],
+  ['Formasud Océan','11:05','Importer les stagiaires depuis un fichier Excel',1,'Web',0],
+  ['Ti Kaz Compétences','09:47','Aide pour préparer l’audit Qualiopi',1,'Web',0],
+  ['Lékol Pro','hier','Tarifs de l’option SMS',0,'Commercial',0],
+  ['Kréol Santé Formation','hier','Logo du catalogue flou sur mobile',0,'Web',0]
+];
+const pr = [['badge','Basse'],['badge badge-roi','Normale'],['badge badge-rouge','Haute']];
+const tickets = T.map(t => ({ space: t[0], time: t[1], title: t[2], prCls: pr[t[3]][0], pr: pr[t[3]][1], app: t[4], bg: t[5] ? 'var(--bg-3)' : 'transparent' }));
+return { tickets };
+JS-->

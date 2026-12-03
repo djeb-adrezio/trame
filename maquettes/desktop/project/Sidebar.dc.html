@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Barre latérale Trame</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/47a0eca9adbd61f0b4f84ff219bf29f5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<nav class="t-root" aria-label="Navigation principale" style="display: flex; flex-direction: column; gap: 2px; padding: 16px 12px; background: var(--bg); min-height: 1000px; font-family: var(--font); color: var(--text)">
+  <sc-for list="{{sections}}" as="sec" hint-placeholder-count="4">
+    <div class="nav-sec">{{sec.title}}</div>
+    <sc-for list="{{sec.items}}" as="item" hint-placeholder-count="4">
+      <a href="{{item.href}}" class="{{item.cls}}">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{item.d}}"></path></svg>
+        <span>{{item.label}}</span>
+        <span class="{{item.countCls}}" style="margin-left: auto">{{item.count}}</span>
+      </a>
+    </sc-for>
+  </sc-for>
+
+  <div style="flex: 1; min-height: 24px"></div>
+
+  <div class="boost" style="padding: 14px; gap: 8px">
+    <div class="boost-h"><span class="boost-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>Boost IA</div>
+    <p class="small" style="color: var(--text-2)">4 suggestions prêtes : relances d'absence, 2 CERFA à vérifier, preuve Qualiopi manquante.</p>
+    <a href="Commandes.dc.html" class="btn btn-sm btn-mauve" style="align-self: flex-start">Ouvrir Boost</a>
+  </div>
+
+  <a href="Parametres.dc.html" class="{{settingsCls}}" style="margin-top: 8px">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></svg>
+    <span>Paramètres</span>
+  </a>
+  <div class="row g10" style="padding: 10px; border-top: 1px solid var(--line); margin-top: 6px">
+    <span class="avatar avatar-ink">NH</span>
+    <div class="col grow" style="line-height: 1.3">
+      <span class="small strong truncate">Nathalie Hoarau</span>
+      <span class="xs faint truncate">Direction · Saint-Denis</span>
+    </div>
+    <button class="btn btn-ghost btn-icon btn-sm" aria-label="Se déconnecter"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></button>
+  </div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["dashboard","fil","recrutement","apprenants","contrats","catalogue","planning","emargement","evaluations","examens","qualiopi","facturation","documents","messagerie","parametres"],"default":"dashboard"},"$preview":{"width":252,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'dashboard';
+    const I = {
+      grid: 'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
+      kanban: 'M3 3h18v18H3zM9 3v18M15 3v18',
+      users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+      cap: 'M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 3 9 3 12 0v-5',
+      briefcase: 'M3 7h18v13H3zM16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M3 13h18',
+      book: 'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z',
+      calendar: 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18',
+      clipboard: 'M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4',
+      pen: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
+      award: 'M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9 7 23l5-3 5 3-1.2-9.1',
+      shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+      euro: 'M4 10h12M4 14h9M19 6a7.7 8 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2',
+      file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8',
+      mail: 'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6'
+    };
+    const raw = [
+      { title: 'Pilotage', items: [
+        { id: 'dashboard', label: 'Tableau de bord', d: I.grid, href: 'Dashboard.dc.html' },
+        { id: 'fil', label: 'Le Fil', d: I.kanban, href: 'LeFil.dc.html' }
+      ]},
+      { title: 'Parcours', items: [
+        { id: 'recrutement', label: 'Recrutement', d: I.users, href: 'Recrutement.dc.html', count: '24' },
+        { id: 'apprenants', label: 'Apprenants', d: I.cap, href: 'Apprenant.dc.html', count: '312' },
+        { id: 'contrats', label: 'Contrats & financements', d: I.briefcase, href: 'Contrats.dc.html', count: '5', alert: true }
+      ]},
+      { title: 'Pédagogie', items: [
+        { id: 'catalogue', label: 'Catalogue & offres', d: I.book, href: 'Catalogue.dc.html' },
+        { id: 'planning', label: 'Planning & sessions', d: I.calendar, href: 'Planning.dc.html' },
+        { id: 'emargement', label: 'Émargement', d: I.clipboard, href: 'Emargement.dc.html', count: '3', alert: true },
+        { id: 'evaluations', label: 'Évaluations & notes', d: I.pen, href: 'Evaluations.dc.html' },
+        { id: 'examens', label: 'Examens & PV', d: I.award, href: 'Examens.dc.html' }
+      ]},
+      { title: 'Gestion', items: [
+        { id: 'qualiopi', label: 'Qualiopi', d: I.shield, href: 'Qualiopi.dc.html' },
+        { id: 'facturation', label: 'Facturation', d: I.euro, href: 'Facturation.dc.html' },
+        { id: 'documents', label: 'Documents & modèles', d: I.file, href: 'Documents.dc.html' },
+        { id: 'messagerie', label: 'Messagerie', d: I.mail, href: 'Messagerie.dc.html', count: '9' }
+      ]}
+    ];
+    const sections = raw.map((s) => ({
+      title: s.title,
+      items: s.items.map((it) => ({
+        ...it,
+        count: it.count || '',
+        cls: it.id === active ? 'nav-item on' : 'nav-item',
+        countCls: it.alert ? 'badge badge-rouge' : 'count'
+      }))
+    }));
+    sections.forEach((s) => s.items.forEach((it) => { if (it.alert) it.countCls = 'badge badge-rouge'; }));
+    return {
+      sections,
+      settingsCls: active === 'parametres' ? 'nav-item on' : 'nav-item'
+    };
+  }
+}
+</script>
+</body>
+</html>

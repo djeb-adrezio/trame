@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Documents et modèles</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/47a0eca9adbd61f0b4f84ff219bf29f5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--bg-2)">
+  <dc-import name="TitleBar" hint-size="100%,44px"></dc-import>
+  <div class="shell" style="min-height: 0; flex: 1">
+    <div class="side" style="padding: 0"><dc-import name="Sidebar" active="documents" hint-size="252px,1000px"></dc-import></div>
+    <main class="main">
+      <div class="content" style="max-width: none">
+        <div class="page-h">
+          <div class="col g6"><span class="eyebrow">Gestion · Modèles, génération et signature</span><h1 class="h1">Documents & modèles</h1></div>
+          <div class="row g8 wrap">
+            <button class="btn"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg>Importer un modèle Word</button>
+            <button class="btn btn-primary"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouveau modèle</button>
+          </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px">
+          <sc-for list="{{models}}" as="m" hint-placeholder-count="8">
+            <button class="card card-tight" style="text-align: left; cursor: pointer; gap: 10px; border-color: {{m.bd}}">
+              <span class="row between"><span class="ic-box ic-soft" style="width: 32px; height: 32px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"></path></svg></span><span class="badge badge-outline">{{m.tag}}</span></span>
+              <span class="small strong">{{m.t}}</span>
+              <span class="xs faint">{{m.s}}</span>
+            </button>
+          </sc-for>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+          <section class="card" style="flex: 999 1 640px; gap: 18px">
+            <div class="card-h"><div class="col g2"><span class="h2">Génération en masse</span><span class="small muted">Certificat de réalisation · novembre 2026</span></div><span class="badge badge-roi">Étape 2 sur 3</span></div>
+            <div class="fil">
+              <div class="fil-step done"><span class="fil-node"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="fil-label">Modèle</span></div>
+              <div class="fil-step now"><span class="fil-node"></span><span class="fil-label">Destinataires</span></div>
+              <div class="fil-step todo"><span class="fil-node"></span><span class="fil-label">Signature & envoi</span></div>
+            </div>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px">
+              <div class="field"><label class="label">Groupes</label><select class="select"><option>Tous les apprentis · 4 sites</option></select></div>
+              <div class="field"><label class="label">Période</label><select class="select"><option>Novembre 2026</option></select></div>
+              <div class="field"><label class="label">Financeur</label><select class="select"><option>Tous les OPCO</option></select></div>
+            </div>
+            <div class="card-sunk col g10">
+              <div class="row between small"><span><span class="strong num">238</span> certificats à générer</span><span class="muted">heures calculées depuis les émargements</span></div>
+              <div class="row between small c-rouge"><span class="row g8"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>4 feuilles non clôturées : les heures de ces demi-journées seront exclues</span><a href="Emargement.dc.html" class="small">Voir</a></div>
+            </div>
+            <div class="col g8">
+              <span class="label">Envoi automatique après signature</span>
+              <label class="check"><input type="checkbox" checked> Déposer sur l'espace de l'OPCO</label>
+              <label class="check"><input type="checkbox" checked> Copie au portail de l'apprenant</label>
+              <label class="check"><input type="checkbox"> Copie à l'employeur</label>
+            </div>
+            <div class="row g8" style="justify-content: flex-end"><button class="btn">Retour</button><button class="btn btn-primary">Continuer</button></div>
+          </section>
+
+          <aside class="col g16" style="flex: 1 1 340px; min-width: 0">
+            <section class="card" style="gap: 12px">
+              <h2 class="h3">Aperçu</h2>
+              <div class="card-sunk col g8" aria-hidden="true" style="padding: 20px; background: var(--bg); border-color: var(--line)">
+                <div class="row between"><span class="logo-word" style="font-size: 14px">Lékol Pro</span><span class="xs faint">Saint-Denis, le 03/12/2026</span></div>
+                <span class="small strong" style="margin-top: 8px">Certificat de réalisation</span>
+                <span class="xs muted">Apprenti : <span class="mono">prenom_nom</span></span>
+                <span style="height: 6px; width: 92%; background: var(--bg-4); border-radius: 3px"></span>
+                <span style="height: 6px; width: 70%; background: var(--bg-4); border-radius: 3px"></span>
+                <span style="height: 6px; width: 84%; background: var(--bg-4); border-radius: 3px"></span>
+                <span class="xs muted" style="margin-top: 6px">Heures réalisées : <span class="mono">heures_mois</span></span>
+                <span style="height: 6px; width: 60%; background: var(--bg-4); border-radius: 3px"></span>
+              </div>
+            </section>
+            <section class="card" style="gap: 10px">
+              <div class="card-h"><h2 class="h3">Signatures en cours</h2><span class="badge">7</span></div>
+              <div class="list">
+                <div class="list-item"><span class="small grow">Convention · Hôtel Les Filaos (SST)</span><span class="badge badge-roi">1 / 2</span></div>
+                <div class="list-item"><span class="small grow">Contrat · Kévin Grondin</span><span class="badge badge-roi">0 / 3</span></div>
+                <div class="list-item"><span class="small grow">PV de session · CAP Boulanger</span><span class="badge badge-roi">2 / 3</span></div>
+                <div class="list-item"><span class="small grow">Avenant · Marine Fontaine</span><span class="badge badge-ink">Signé</span></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1050}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const models = [
+      ['Convention de formation', 'OF · entreprise', 'Utilisé 48 fois cette année'],
+      ['Convocation', 'Tous', 'Session, examen, entretien'],
+      ['Certificat de réalisation', 'OPCO', 'Heures issues de l’émargement', true],
+      ['Attestation d’assiduité', 'Tous', 'Pour France Travail et la CAF'],
+      ['Attestation de fin de formation', 'Tous', 'Générée à la certification'],
+      ['Livret d’accueil', 'Qualiopi', 'Ind. 9 et 15 · version 2026'],
+      ['Règlement intérieur', 'Qualiopi', 'Signature à l’entrée'],
+      ['Programme de formation', 'Catalogue', 'Synchronisé avec la fiche']
+    ].map(([t, tag, s, sel]) => ({ t, tag, s, bd: sel ? 'var(--ink)' : 'var(--line)' }));
+    return { models };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Direction — Tableau de bord — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen soft">
+  <div class="m-safe"></div>
+  <div class="m-head">
+    <div class="col g2">
+      <button class="row g4 small muted" style="background: none; border: 0; padding: 0; min-height: 24px">Lékol Pro · Site Sud<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+      <h1 class="m-title">Pilotage</h1>
+    </div>
+    <button class="{{ editCls }}" onClick="{{ toggle }}" style="height: 44px; border-radius: 12px">{{ editLabel }}</button>
+  </div>
+  <div class="m-body" style="gap: 12px">
+    <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
+      <div class="alert alert-roi small" style="padding: 10px 12px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01" style="stroke-width: 3"></path></svg><span>Glissez pour réordonner, retirez ce qui ne vous sert pas.</span></div>
+    </sc-if>
+    <div class="grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+        <div class="m-card" style="padding: 14px; gap: 4px; position: relative; border-color: {{ k.border }}; background: {{ k.bg }}">
+          <span class="xs {{ k.lc }}">{{ k.label }}</span>
+          <span class="h2 num {{ k.vc }}" style="font-size: 24px">{{ k.value }}</span>
+          <span class="xs faint">{{ k.foot }}</span>
+          <sc-if value="{{ k.edit }}" hint-placeholder-val="{{ false }}">
+            <button class="m-iconbtn" aria-label="Retirer le widget" style="position: absolute; top: -10px; right: -10px; width: 30px; height: 30px; background: var(--ink); color: var(--on-ink); border-color: var(--ink)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <a class="boost" href="Boost.dc.html" style="flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; color: var(--text)">
+      <span class="boost-mark" style="width: 30px; height: 30px; border-radius: 9px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>
+      <span class="grow small"><span class="strong c-mauve">4 apprenants à risque de décrochage</span><br>Absences répétées et notes en baisse. Voir l'analyse.</span>
+    </a>
+
+    <div class="m-card" style="padding: 14px; gap: 6px">
+      <div class="row between"><span class="strong small">Alertes absences</span><a class="m-link" href="DirectionValidations.dc.html">Tout voir</a></div>
+      <div class="list small">
+        <div class="list-item" style="padding: 8px 0"><span class="dot dot-rouge"></span><span class="grow">Dylan Fontaine · CAP Cuisine</span><span class="strong c-rouge">5 abs.</span></div>
+        <div class="list-item" style="padding: 8px 0"><span class="dot dot-rouge"></span><span class="grow">Chloé Maillot · BTS MCO 2</span><span class="strong c-rouge">4 abs.</span></div>
+        <div class="list-item" style="padding: 8px 0"><span class="dot dot-mute"></span><span class="grow">Thomas Sautron · TP Dév. web</span><span class="strong">3 abs.</span></div>
+      </div>
+    </div>
+
+    <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
+      <button class="btn" style="height: 48px; border-style: dashed; border-radius: 14px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Ajouter un widget</button>
+    </sc-if>
+  </div>
+  <div style="flex: none"><dc-import name="TabBar" role="direction" active="home" hint-size="390px,84px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { edit: false }; }
+  renderVals() {
+    const e = this.state.edit;
+    const K = [
+      { label: 'Apprenants actifs', value: '312', foot: '+18 depuis la rentrée', lc: 'faint', vc: '', border: '#E4E4E7', bg: '#FFFFFF' },
+      { label: 'Présence cette semaine', value: '94 %', foot: 'Objectif 95 %', lc: 'faint', vc: '', border: '#E4E4E7', bg: '#FFFFFF' },
+      { label: 'Contrats à déposer', value: '7', foot: 'dont 2 hors délai OPCO', lc: 'c-rouge', vc: 'c-rouge', border: '#F9CFCF', bg: '#FEF2F2' },
+      { label: 'Préparation Qualiopi', value: '86 %', foot: 'Audit de surveillance en mars', lc: 'c-mauve', vc: 'c-mauve', border: '#DDD0FB', bg: '#F5F0FF' }
+    ];
+    return {
+      editing: e,
+      editLabel: e ? 'Terminer' : 'Personnaliser',
+      editCls: e ? 'btn btn-primary btn-sm' : 'btn btn-sm',
+      toggle: () => this.setState({ edit: !e }),
+      kpis: K.map(k => ({ ...k, edit: e }))
+    };
+  }
+}
+</script>
+</body>
+</html>

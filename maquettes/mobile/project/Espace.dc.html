@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Choix de l'espace — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen soft">
+  <div class="m-safe"></div>
+  <div class="m-head">
+    <div class="col g4">
+      <span class="eyebrow">Connecté·e · s.grondin@lekolpro.re</span>
+      <h1 class="m-title">Où travaillez-vous aujourd'hui ?</h1>
+    </div>
+  </div>
+  <div class="m-body" style="gap: 18px">
+    <div class="col g8">
+      <span class="m-sec-t">Espace</span>
+      <sc-for list="{{ spaces }}" as="s" hint-placeholder-count="2">
+        <button class="{{ s.cls }}" onClick="{{ s.pick }}" style="flex-direction: row; align-items: center; gap: 12px; text-align: left; cursor: pointer; width: 100%; min-height: 72px; border-width: 1.5px; border-color: {{ s.border }}">
+          <span class="avatar avatar-sq" style="width: 42px; height: 42px">{{ s.ini }}</span>
+          <span class="grow col g2">
+            <span class="strong">{{ s.name }}</span>
+            <span class="small muted">{{ s.meta }}</span>
+          </span>
+          <sc-if value="{{ s.on }}" hint-placeholder-val="{{ false }}">
+            <span class="ic-box ic-ink" style="width: 24px; height: 24px; border-radius: 50%"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M20 6 9 17l-5-5"></path></svg></span>
+          </sc-if>
+        </button>
+      </sc-for>
+    </div>
+    <div class="col g8">
+      <span class="m-sec-t">Votre rôle dans cet espace</span>
+      <div class="m-list">
+        <sc-for list="{{ roles }}" as="r" hint-placeholder-count="4">
+          <button class="m-row" onClick="{{ r.pick }}" style="background: var(--bg); border-left: 0; border-right: 0; border-top: 0; width: 100%; text-align: left; cursor: pointer">
+            <span class="{{ r.icCls }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ r.d }}"></path></svg></span>
+            <span class="grow"><span class="m-row-t">{{ r.label }}</span><span class="m-row-s">{{ r.sub }}</span></span>
+            <span class="{{ r.radio }}"></span>
+          </button>
+        </sc-for>
+      </div>
+      <p class="xs faint">Un même compte peut cumuler plusieurs rôles et plusieurs centres. Vous changez d'espace à tout moment depuis votre profil.</p>
+    </div>
+  </div>
+  <div class="m-foot">
+    <a class="btn btn-primary m-btn" href="{{ next }}">Continuer</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { space: 'sud', role: 'formateur' }; }
+  renderVals() {
+    const S = [
+      { id: 'sud', ini: 'LP', name: 'Lékol Pro', meta: 'CFA · Site Sud, Saint-Pierre' },
+      { id: 'krea', ini: 'KF', name: 'Kréa Formation', meta: 'Organisme de formation · Saint-Denis' }
+    ];
+    const R = [
+      { id: 'apprenant', label: 'Apprenant·e', sub: 'Vue de démonstration', d: 'M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 3 9 3 12 0v-5', next: 'Accueil.dc.html' },
+      { id: 'formateur', label: 'Formatrice', sub: 'BTS MCO · 3 groupes', d: 'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z', next: 'FormateurSeance.dc.html' },
+      { id: 'tuteur', label: 'Tuteur entreprise', sub: 'Vue de démonstration', d: 'M3 7h18v13H3zM16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M3 13h18', next: 'TuteurSuivi.dc.html' },
+      { id: 'direction', label: 'Direction pédagogique', sub: 'Pilotage du site Sud', d: 'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z', next: 'DirectionTableau.dc.html' }
+    ];
+    const st = this.state;
+    const cur = R.find(r => r.id === st.role);
+    return {
+      spaces: S.map(s => ({ ...s, on: s.id === st.space, cls: 'm-card', border: s.id === st.space ? '#0A0A0B' : '#E4E4E7', pick: () => this.setState({ space: s.id }) })),
+      roles: R.map(r => ({ ...r,
+        icCls: r.id === st.role ? 'ic-box ic-ink' : 'ic-box ic-soft',
+        radio: r.id === st.role ? 'switch on' : 'switch',
+        pick: () => this.setState({ role: r.id }) })),
+      next: cur ? cur.next : 'Accueil.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Notifications — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen">
+  <div class="m-safe"></div>
+  <div class="m-head-c">
+    <a class="m-iconbtn ghost" href="Accueil.dc.html" aria-label="Retour"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span class="m-head-t">Notifications</span>
+    <button class="m-iconbtn ghost" onClick="{{ readAll }}" aria-label="Tout marquer comme lu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+  </div>
+  <div style="padding: 0 20px 10px; flex: none">
+    <div class="seg" style="width: 100%">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+        <button class="{{ t.cls }}" onClick="{{ t.pick }}" style="flex: 1; height: 40px">{{ t.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+  <div class="m-body flush" style="gap: 0">
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+      <div class="col">
+        <span class="m-sec-t" style="padding: 14px 20px 6px">{{ g.title }}</span>
+        <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="2">
+          <a class="m-row" href="{{ n.href }}" style="padding: 12px 20px; align-items: flex-start; min-height: 72px">
+            <span class="{{ n.ic }}" style="width: 34px; height: 34px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 17px; height: 17px"><path d="{{ n.d }}"></path></svg></span>
+            <span class="grow"><span class="m-row-t" style="font-size: 14px">{{ n.t }}</span><span class="m-row-s">{{ n.s }}</span></span>
+            <span class="col g6" style="align-items: flex-end"><span class="xs faint">{{ n.time }}</span><sc-if value="{{ n.unread }}" hint-placeholder-val="{{ false }}"><span class="dot dot-mauve"></span></sc-if></span>
+          </a>
+        </sc-for>
+      </div>
+    </sc-for>
+  </div>
+  <div style="flex: none"><dc-import name="TabBar" role="apprenant" active="home" hint-size="390px,84px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'all', read: false }; }
+  renderVals() {
+    const P = {
+      alert: 'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01',
+      zap: 'M13 2 4 14h7l-1 8 9-12h-7z',
+      pin: 'M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+      award: 'M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9 7 23l5-3 5 3-1.2-9.1',
+      cal: 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18',
+      file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8',
+      cyc: 'M6 16.3A5 5 0 0 1 7 6.5a6.5 6.5 0 0 1 12.4 2.3A4 4 0 0 1 19 16.5M13 11l-3 5h4l-3 5'
+    };
+    const st = this.state;
+    const G = [
+      { title: 'Aujourd\'hui', items: [
+        { ic: 'ic-box ic-soft-rouge', d: P.alert, t: 'Absence à justifier', s: 'Mardi 1er déc., 08:00 – 12:00. Justifiez-la avant le 8 déc.', time: '08:02', unread: true, href: 'Absences.dc.html' },
+        { ic: 'ic-box ic-soft-mauve', d: P.zap, t: 'Boost a préparé un quiz E4', s: '15 questions tirées de vos cours de négociation.', time: '07:30', unread: true, href: 'Boost.dc.html' },
+        { ic: 'ic-box ic-soft-roi', d: P.pin, t: 'Changement de salle', s: 'Lundi 7 déc. : Culture générale en salle 112.', time: '07:12', unread: true, href: 'Planning.dc.html' }
+      ]},
+      { title: 'Hier', items: [
+        { ic: 'ic-box ic-ink', d: P.award, t: 'Nouvelle note publiée', s: 'Étude de cas — merchandising : 16 / 20', time: '17:48', unread: false, href: 'Notes.dc.html' },
+        { ic: 'ic-box ic-soft-roi', d: P.cal, t: 'Visite en entreprise confirmée', s: 'Vendredi 4 déc. à 10:00 chez Ti Kaz Déco.', time: '15:20', unread: false, href: 'Planning.dc.html' }
+      ]},
+      { title: 'Cette semaine', items: [
+        { ic: 'ic-box ic-soft', d: P.file, t: 'Relevé de notes disponible', s: 'Année 2025-2026, signé électroniquement.', time: 'Lun.', unread: false, href: 'Notes.dc.html' },
+        { ic: 'ic-box ic-soft-roi', d: P.cyc, t: 'Saison cyclonique', s: 'Consignes du centre en cas d\'alerte orange ou rouge.', time: 'Lun.', unread: false, href: 'AlerteCyclone.dc.html' }
+      ]}
+    ];
+    const groups = G.map(g => ({ title: g.title, items: g.items.map(n => ({ ...n, unread: n.unread && !st.read })).filter(n => st.tab === 'all' || n.unread) })).filter(g => g.items.length);
+    return {
+      tabs: [['all','Toutes'],['unread','Non lues']].map(([id, label]) => ({ label, cls: id === st.tab ? 'on' : '', pick: () => this.setState({ tab: id }) })),
+      groups,
+      readAll: () => this.setState({ read: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

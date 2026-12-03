@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formateur — Séance du jour — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen soft">
+  <div class="m-safe"></div>
+  <div class="m-head">
+    <div class="col g2">
+      <span class="small muted">Jeudi 3 décembre · Site Sud</span>
+      <h1 class="m-title">Bonjour Sandrine</h1>
+    </div>
+    <a href="Profil.dc.html" aria-label="Mon profil" style="display: inline-flex"><span class="avatar" style="width: 44px; height: 44px; font-size: 13px">SG</span></a>
+  </div>
+  <div class="m-body" style="gap: 14px">
+    <div class="m-card ink" style="gap: 14px">
+      <div class="row between">
+        <span class="xs" style="color: #B4B4BC; font-weight: 600; letter-spacing: .07em; text-transform: uppercase">Séance suivante · 13:30</span>
+        <span class="badge" style="background: #1E1631; color: #C4B5FD">Séquence 6 / 12</span>
+      </div>
+      <div class="col g4">
+        <span class="h2" style="color: #FAFAFA">Négociation &amp; vente conseil</span>
+        <span class="small" style="color: #B4B4BC">BTS MCO 2e année · Salle 204 · 14 apprenants</span>
+        <span class="small" style="color: #D4D4D8">Objectif : traiter les objections prix</span>
+      </div>
+      <div class="row g8">
+        <a class="btn grow" href="FormateurAppel.dc.html" style="background: #FAFAFA; color: #0A0A0B; border-color: #FAFAFA; height: 48px; border-radius: 12px">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"></path></svg>Faire l'appel
+        </a>
+        <a class="btn grow" href="FormateurAppel.dc.html" style="background: transparent; color: #FAFAFA; border-color: #3F3F46; height: 48px; border-radius: 12px">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"></path></svg>Afficher le QR
+        </a>
+      </div>
+    </div>
+
+    <div class="boost">
+      <div class="boost-h"><span class="boost-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>Boost pour cette séance</div>
+      <div class="row g6 wrap">
+        <a class="boost-chip" href="Boost.dc.html" style="height: 40px">Quiz de fin de séance</a>
+        <a class="boost-chip" href="Boost.dc.html" style="height: 40px">Résumé pour les absents</a>
+        <a class="boost-chip" href="Boost.dc.html" style="height: 40px">Jeu de rôle client</a>
+      </div>
+    </div>
+
+    <a class="alert alert-rouge" href="FormateurAppel.dc.html" style="align-items: center">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>
+      <span class="grow small"><span class="alert-t">Émargement du matin incomplet</span><br>1 signature manquante · Gestion de l'UC</span>
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+    </a>
+
+    <div class="col g8">
+      <span class="m-sec-t">Aujourd'hui</span>
+      <div class="m-list">
+        <div class="m-row">
+          <span class="num small faint" style="width: 44px">08:00</span>
+          <span class="grow"><span class="m-row-t">Gestion de l'unité commerciale</span><span class="m-row-s">BTS MCO 1re année · 13 / 14 présents</span></span>
+          <span class="badge badge-ink">Clôturée</span>
+        </div>
+        <div class="m-row">
+          <span class="num small faint" style="width: 44px">13:30</span>
+          <span class="grow"><span class="m-row-t">Négociation &amp; vente conseil</span><span class="m-row-s">BTS MCO 2e année · Salle 204</span></span>
+          <span class="badge badge-mauve">À venir</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="flex: none"><dc-import name="TabBar" role="formateur" active="home" hint-size="390px,84px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

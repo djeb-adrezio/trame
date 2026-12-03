@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Console — Santé & infrastructure</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/cf1747ba4c807999e8b962e79b26b281">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root theme-dark shell">
+  <aside class="side">
+    <div class="row g10" style="padding: 4px 8px 14px">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFFFFF"></rect><path d="M9 10.5H23M16 10.5V18.6C16 21.4 17.6 23 20.4 23" fill="none" stroke="#0A0A0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23.7" cy="23" r="2.1" fill="#7C3AED"></circle></svg>
+      <span class="logo-word">trame</span><span class="logo-tag">Console</span>
+    </div>
+    <nav class="col g2" aria-label="Navigation console">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="16">
+        <sc-if value="{{ n.sec }}" hint-placeholder-val="{{ false }}"><div class="nav-sec">{{ n.label }}</div></sc-if>
+        <sc-if value="{{ n.link }}" hint-placeholder-val="{{ true }}"><a class="{{ n.cls }}" href="{{ n.href }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ n.d }}"></path></svg><span>{{ n.label }}</span><span class="count">{{ n.count }}</span></a></sc-if>
+      </sc-for>
+    </nav>
+    <div class="grow"></div>
+    <div class="card card-tight" style="gap: 10px">
+      <div class="row between"><span class="small strong">Environnement</span><span class="badge badge-outline"><span class="dot dot-ink"></span>Production</span></div>
+      <div class="row g10"><span class="avatar avatar-ink">SA</span><div class="col grow" style="min-width: 0"><span class="small strong truncate">Super admin</span><span class="xs faint truncate">admin@trame.re</span></div><a class="btn btn-icon btn-sm btn-ghost" href="Connexion.dc.html" aria-label="Se déconnecter"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></a></div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="row g6 small"><span class="faint">Console</span><svg class="i i-sm faint" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg><span class="faint">Plateforme</span><svg class="i i-sm faint" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg><span class="strong">Santé & infrastructure</span></div>
+      <div class="grow"></div>
+      <div class="input-wrap" style="width: 320px; max-width: 100%"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><input class="input" aria-label="Recherche globale" placeholder="Espace, licence, utilisateur, facture…"><span class="kbd" style="position: absolute; right: 8px">Ctrl K</span></div>
+      <button class="btn btn-icon btn-ghost" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg></button>
+      <a class="btn btn-primary btn-sm" href="NouvelEspace.dc.html"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouvel espace</a>
+    </header>
+    <div class="content">
+      <div class="page-h">
+        <div class="col g6"><span class="eyebrow">Plateforme</span><h1 class="h1">Santé & infrastructure</h1></div>
+        <div class="row g10 wrap"><button class="btn btn-sm">Page de statut publique</button><button class="btn btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18"></path></svg>Programmer une maintenance</button></div>
+      </div>
+
+      <div class="card card-ink" style="flex-direction: row; align-items: center; flex-wrap: wrap; gap: 16px">
+        <span class="ic-box" style="background: var(--on-ink); color: var(--ink)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+        <div class="grow"><p class="strong">Tous les services sont opérationnels</p><p class="small" style="opacity: .7">Dernier incident résolu le 21 novembre (lenteur des PDF, 18 min)</p></div>
+        <div class="col" style="align-items: flex-end"><span class="display num" style="font-size: 26px; font-weight: 600">99,98 %</span><span class="xs" style="opacity: .7">disponibilité sur 90 jours</span></div>
+      </div>
+
+      <div class="card card-flush">
+        <div class="card-h" style="padding: 16px 20px"><h2 class="h3">Services</h2><div class="legend"><span><i class="sw" style="background: var(--ink)"></i>Normal</span><span><i class="sw" style="background: var(--roi)"></i>Dégradé</span><span><i class="sw" style="background: var(--rouge)"></i>Panne</span></div></div>
+        <div class="list list-pad">
+          <sc-for list="{{ services }}" as="s" hint-placeholder-count="9">
+            <div class="list-item" style="flex-wrap: wrap">
+              <div class="col" style="width: 230px"><span class="small strong">{{ s.name }}</span><span class="xs muted">{{ s.sub }}</span></div>
+              <div class="row grow" style="gap: 2px; min-width: 260px; height: 26px">
+                <sc-for list="{{ s.ticks }}" as="t" hint-placeholder-count="45"><span class="grow" style="height: 100%; border-radius: 2px; background: {{ t.c }}"></span></sc-for>
+              </div>
+              <span class="small num" style="width: 70px; text-align: right">{{ s.up }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div class="grid cols-auto-l">
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Base de données Neon</h2><span class="badge badge-outline">UE · Francfort</span></div>
+          <div class="grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+            <div class="card-sunk col g2"><span class="xs muted">Calcul (autoscaling)</span><span class="strong num">1,5 CU <span class="xs faint">/ 0,25–4</span></span></div>
+            <div class="card-sunk col g2"><span class="xs muted">Connexions actives</span><span class="strong num">186</span></div>
+            <div class="card-sunk col g2"><span class="xs muted">Taille mutualisée</span><span class="strong num">84 Go</span></div>
+            <div class="card-sunk col g2"><span class="xs muted">Projets dédiés</span><span class="strong num">2</span></div>
+            <div class="card-sunk col g2"><span class="xs muted">Branches de prévisualisation</span><span class="strong num">5</span></div>
+            <div class="card-sunk col g2"><span class="xs muted">Restauration possible</span><span class="strong num">7 jours</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Tâches en file d’attente</h2></div>
+          <div class="list">
+            <div class="list-item"><span class="grow small">Génération de PDF (relevés, attestations)</span><span class="badge badge-roi">12 en cours</span></div>
+            <div class="list-item"><span class="grow small">Envois d’e-mails (Resend)</span><span class="badge">0</span></div>
+            <div class="list-item"><span class="grow small">Synchronisation hors ligne (mobile, desktop)</span><span class="badge">3</span></div>
+            <div class="list-item"><span class="grow small">Exports de données</span><span class="badge">1</span></div>
+            <div class="list-item"><span class="grow small">Notifications push</span><span class="badge">0</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Versions des applications</h2><button class="btn btn-sm">Publier</button></div>
+          <div class="list">
+            <div class="list-item"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"></path></svg><span class="grow small">Web</span><span class="mono">2.4.1</span><span class="badge badge-ink">100 %</span></div>
+            <div class="list-item"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v13H2zM8 21h8M12 17v4"></path></svg><span class="grow small">Desktop Windows / macOS</span><span class="mono">2.4.1</span><span class="badge">78 %</span></div>
+            <div class="list-item"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01"></path></svg><span class="grow small">iOS</span><span class="mono">2.4.0</span><span class="badge">64 %</span></div>
+            <div class="list-item"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01"></path></svg><span class="grow small">Android</span><span class="mono">2.4.0</span><span class="badge">58 %</span></div>
+          </div>
+          <div class="row between card-sunk"><span class="small">Version minimale imposée</span><span class="mono">2.2.0</span></div>
+        </div>
+      </div>
+
+      <div class="card card-flush">
+        <div class="card-h" style="padding: 16px 20px"><h2 class="h3">Erreurs les plus fréquentes · 7 jours</h2><button class="btn btn-sm">Toutes les erreurs</button></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Erreur</th><th>Application</th><th class="r">Occurrences</th><th class="r">Espaces touchés</th><th>Dernière</th><th>État</th></tr></thead>
+            <tbody>
+              <tr><td class="strong">Délai dépassé · relevés de notes en lot (plus de 300)</td><td>Web</td><td class="r num">14</td><td class="r num">2</td><td>il y a 3 h</td><td><span class="badge badge-rouge">À corriger</span></td></tr>
+              <tr><td class="strong">Signature refusée · lien expiré</td><td>Mobile</td><td class="r num">6</td><td class="r num">4</td><td>hier</td><td><span class="badge badge-roi">En cours</span></td></tr>
+              <tr><td class="strong">Rebond e-mail · domaine académique filtrant</td><td>E-mails</td><td class="r num">23</td><td class="r num">3</td><td>il y a 40 min</td><td><span class="badge">Surveillé</span></td></tr>
+              <tr><td class="strong">Conflit de synchronisation · émargement en double</td><td>Mobile</td><td class="r num">3</td><td class="r num">1</td><td>02/12</td><td><span class="badge badge-ink">Résolu</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  renderVals() {
+    const ACTIVE = 'sante';
+    const NAV = [
+      ['s','Pilotage'],
+      ['overview','Vue d’ensemble','VueEnsemble.dc.html','M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',''],
+      ['revenus','Revenus & facturation','Revenus.dc.html','M4 10h12M4 14h9M19 6a7.7 8 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2',''],
+      ['trafic','Trafic & activité','Trafic.dc.html','M22 12h-4l-3 9L9 3l-3 9H2',''],
+      ['s','Clients'],
+      ['espaces','Espaces','Espaces.dc.html','M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4','48'],
+      ['licences','Licences','Licences.dc.html','M10.6 13.4a4.5 4.5 0 1 1-6.4 6.4 4.5 4.5 0 0 1 6.4-6.4zM10.6 13.4 21 3M17 7l3 3M15 9l2 2','61'],
+      ['auto','Automatisations','Automatisations.dc.html','M13 2 4 14h7l-1 8 9-12h-7z',''],
+      ['s','Plateforme'],
+      ['ia','Boost IA','IA.dc.html','M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M6 5h12v14H6zM10 9h4v6h-4z',''],
+      ['sante','Santé & infrastructure','Sante.dc.html','M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01',''],
+      ['support','Support','Support.dc.html','M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z','7'],
+      ['securite','Sécurité & RGPD','Securite.dc.html','M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',''],
+      ['s','Produit'],
+      ['offres','Offres & modules','Offres.dc.html','M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5',''],
+      ['comms','Communication','Communication.dc.html','M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8','']
+    ];
+    const nav = NAV.map(n => n[0] === 's'
+      ? { sec: true, link: false, label: n[1] }
+      : { sec: false, link: true, label: n[1], href: n[2], d: n[3], count: n[4], cls: n[0] === ACTIVE ? 'nav-item on' : 'nav-item' });
+    const extra = (() => {
+      const S = [
+        ['Application web','Next.js · catalogue et portails','99,99 %',[]],
+        ['API','Routes serveur et authentification','99,98 %',[31]],
+        ['Base Neon mutualisée','Postgres · RLS','100 %',[]],
+        ['Projets Neon dédiés','2 projets','100 %',[]],
+        ['E-mails transactionnels','Resend','99,95 %',[12,13]],
+        ['Boost IA','Groq + secours','99,90 %',[40,44]],
+        ['Stockage de fichiers','Pièces, PDF, signatures','100 %',[]],
+        ['Génération de PDF','Relevés, attestations, PV','99,93 %',[38]],
+        ['Notifications push','iOS et Android','100 %',[]]
+      ];
+      const services = S.map((s, si) => ({
+        name: s[0], sub: s[1], up: s[2],
+        ticks: Array.from({ length: 45 }, (_, i) => ({ c: s[3].indexOf(i) >= 0 ? (si === 7 && i === 38 ? 'var(--rouge)' : 'var(--roi)') : 'var(--ink)' }))
+      }));
+      return { services };
+    })();
+    return Object.assign({ nav }, extra);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Offres d'alternance — Lékol Pro</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3132ccb14f9018b711e1ba6a6b97ba08">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; background: var(--bg-2); display: flex; flex-direction: column">
+  <dc-import name="PublicHeader" active="alternance" hint-size="100%,72px"></dc-import>
+
+  <section style="background: var(--bg); border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 18px">
+      <div class="row between wrap g16" style="align-items: flex-end">
+        <div class="col g8" style="max-width: 720px">
+          <span class="eyebrow">Entreprises partenaires</span>
+          <h1 class="display" style="font-size: clamp(30px, 4vw, 44px); line-height: 1.08; font-weight: 600">Les entreprises de l'île qui recrutent en alternance</h1>
+          <p class="muted">Chaque offre est liée à une formation du centre. Candidatez en un clic avec votre profil : votre CV et votre test de positionnement sont joints automatiquement.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Je suis">
+          <button class="on" type="button">Je cherche une entreprise</button>
+          <button type="button">Je recrute un alternant</button>
+        </div>
+      </div>
+      <div class="row g10 wrap">
+        <div class="input-wrap" style="flex: 2 1 260px">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg>
+          <label for="oq" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Rechercher une offre</label>
+          <input id="oq" class="input" placeholder="Poste, entreprise, mot-clé">
+        </div>
+        <label style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)" for="of">Formation</label>
+        <select id="of" class="select" style="flex: 1 1 200px"><option>Toutes les formations</option><option>BTS NDRC</option><option>TP Assistant(e) de direction</option><option>CAP Cuisine</option><option>Bachelor RDC</option></select>
+        <label style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)" for="oz">Zone</label>
+        <select id="oz" class="select" style="flex: 1 1 160px"><option>Toute l'île</option><option>Nord</option><option>Ouest</option><option>Sud</option><option>Est</option></select>
+        <button class="btn btn-primary" type="button">Rechercher</button>
+      </div>
+    </div>
+  </section>
+
+  <div style="max-width: 1280px; width: 100%; margin: 0 auto; padding: 24px 24px 56px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+    <div style="flex: 1 1 380px; max-width: 480px; display: flex; flex-direction: column; gap: 10px">
+      <p class="small muted"><span class="strong" style="color: var(--text)">{{ count }} offres</span> · mises à jour aujourd'hui</p>
+      <sc-for list="{{ offers }}" as="o" hint-placeholder-count="6">
+        <button class="{{ o.cls }}" type="button" onClick="{{ o.pick }}" style="text-align: left; cursor: pointer; font: inherit; color: inherit; width: 100%; outline: {{ o.ol }}; outline-offset: -1px">
+          <div class="row g12" style="align-items: flex-start">
+            <span class="avatar avatar-sq">{{ o.ini }}</span>
+            <div class="col g4 grow">
+              <span class="strong">{{ o.job }}</span>
+              <span class="small muted">{{ o.company }} · {{ o.city }}</span>
+              <div class="row g6 wrap" style="margin-top: 4px"><span class="badge badge-outline">{{ o.course }}</span><span class="badge">{{ o.start }}</span></div>
+            </div>
+            <span class="xs faint">{{ o.age }}</span>
+          </div>
+        </button>
+      </sc-for>
+    </div>
+
+    <article class="card" style="flex: 999 1 480px; min-width: 0; position: sticky; top: 16px; gap: 18px">
+      <div class="row between wrap g12" style="align-items: flex-start">
+        <div class="row g12">
+          <span class="avatar avatar-lg avatar-sq">{{ cur.ini }}</span>
+          <div class="col g2"><h2 class="h2">{{ cur.job }}</h2><span class="muted">{{ cur.company }} · {{ cur.city }}</span></div>
+        </div>
+        <button class="btn btn-icon" type="button" aria-label="Enregistrer l'offre"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"></path></svg></button>
+      </div>
+      <div class="grid cols-auto-s" style="gap: 10px">
+        <div class="card-sunk col g2"><span class="xs faint">Formation associée</span><span class="small strong">{{ cur.course }}</span></div>
+        <div class="card-sunk col g2"><span class="xs faint">Début du contrat</span><span class="small strong">{{ cur.start }}</span></div>
+        <div class="card-sunk col g2"><span class="xs faint">Rythme</span><span class="small strong">2 j centre / 3 j entreprise</span></div>
+        <div class="card-sunk col g2"><span class="xs faint">Rémunération</span><span class="small strong">Selon barème apprentissage</span></div>
+      </div>
+      <div class="col g8">
+        <h3 class="h3">Vos missions</h3>
+        <ul class="col g6" style="margin: 0; padding-left: 18px">
+          <sc-for list="{{ cur.missions }}" as="m" hint-placeholder-count="4"><li>{{ m }}</li></sc-for>
+        </ul>
+      </div>
+      <div class="col g8">
+        <h3 class="h3">Profil recherché</h3>
+        <p class="muted">{{ cur.profile }}</p>
+      </div>
+      <div class="boost">
+        <div class="boost-h"><span class="boost-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>Boost a comparé cette offre à votre profil</div>
+        <p class="small" style="color: var(--text-2)">Votre expérience en boutique et votre aisance à l'oral correspondent aux missions. Point à travailler : la prospection téléphonique — un atelier est prévu en première semaine.</p>
+      </div>
+      <div class="row g10 wrap">
+        <a class="btn btn-primary btn-lg" href="Candidat.dc.html">Candidater en un clic</a>
+        <a class="btn btn-lg" href="Fiche.dc.html">Voir la formation</a>
+      </div>
+      <p class="xs faint">Votre CV, votre résultat au test de positionnement et votre lettre de motivation seront transmis. Vous pouvez les relire avant l'envoi.</p>
+    </article>
+  </div>
+
+  <section style="background: var(--bg); border-top: 1px solid var(--line)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+      <div class="col g6" style="max-width: 620px">
+        <span class="eyebrow">Employeurs</span>
+        <h2 class="h2">Déposez une offre en 5 minutes</h2>
+        <p class="muted">Nous présélectionnons les candidats, préparons le CERFA et le transmettons à votre OPCO. Vous signez en ligne.</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="Entreprise.dc.html">Déposer une offre d'alternance</a>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 0 }; }
+  renderVals() {
+    const raw = [
+      { ini: "AT", job: "Chargé(e) de clientèle en alternance", company: "Agence télécom", city: "Saint-Denis", course: "BTS NDRC", start: "Sept. 2027", age: "Il y a 2 j",
+        missions: ["Accueillir et conseiller les clients en agence", "Gérer les demandes reçues par chat et réseaux sociaux", "Proposer les offres adaptées et conclure les ventes", "Suivre la satisfaction après la vente"],
+        profile: "Bon relationnel, envie d'apprendre le métier de la vente multicanale. Permis B apprécié mais pas obligatoire." },
+      { ini: "DA", job: "Assistant(e) commercial(e)", company: "Distributeur alimentaire", city: "Le Port", course: "BTS NDRC", start: "Sept. 2027", age: "Il y a 4 j",
+        missions: ["Préparer les tournées des commerciaux", "Relancer les clients professionnels", "Mettre à jour le fichier clients", "Participer aux salons professionnels"],
+        profile: "Organisé(e), à l'aise au téléphone et avec les tableurs." },
+      { ini: "CR", job: "Commis de cuisine", company: "Restaurant de bord de mer", city: "Saint-Gilles-les-Bains", course: "CAP Cuisine", start: "Sept. 2027", age: "Il y a 5 j",
+        missions: ["Préparer les mises en place", "Réaliser les entrées et desserts", "Respecter les règles d'hygiène", "Participer à la réception des produits"],
+        profile: "Motivé(e) et ponctuel(le), goût pour les produits locaux." },
+      { ini: "CE", job: "Assistant(e) de direction", company: "Cabinet d'expertise comptable", city: "Saint-Pierre", course: "TP Assistant(e) de direction", start: "Janv. 2027", age: "Il y a 1 sem.",
+        missions: ["Gérer l'agenda des associés", "Rédiger les courriers et comptes rendus", "Organiser les réunions clients", "Suivre les tableaux de bord"],
+        profile: "Rigueur, discrétion et très bonne orthographe." },
+      { ini: "BM", job: "Vendeur(se) conseil", company: "Enseigne de bricolage", city: "Sainte-Marie", course: "BTS NDRC", start: "Sept. 2027", age: "Il y a 1 sem.",
+        missions: ["Conseiller les clients en rayon", "Mettre en valeur les produits", "Réaliser les devis", "Animer les opérations commerciales"],
+        profile: "Curieux(se), bricoleur(se) dans l'âme, esprit d'équipe." },
+      { ini: "IT", job: "Chargé(e) de développement commercial", company: "ESN locale", city: "Saint-Denis", course: "Bachelor RDC", start: "Oct. 2027", age: "Il y a 2 sem.",
+        missions: ["Prospecter les entreprises de l'île", "Construire les propositions commerciales", "Suivre le portefeuille clients", "Analyser les résultats mensuels"],
+        profile: "Titulaire d'un bac+2 commercial, aisance à l'écrit comme à l'oral." }
+    ];
+    const offers = raw.map((o, i) => ({ ...o, cls: "card card-tight", ol: this.state.sel === i ? "2px solid var(--ink)" : "none", pick: () => this.setState({ sel: i }) }));
+    return { offers, cur: raw[this.state.sel], count: raw.length };
+  }
+}
+</script>
+</body>
+</html>

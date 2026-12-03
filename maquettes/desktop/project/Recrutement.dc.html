@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Recrutement et candidatures</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/47a0eca9adbd61f0b4f84ff219bf29f5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--bg-2)">
+  <dc-import name="TitleBar" hint-size="100%,44px"></dc-import>
+  <div class="shell" style="min-height: 0; flex: 1">
+    <div class="side" style="padding: 0"><dc-import name="Sidebar" active="recrutement" hint-size="252px,1000px"></dc-import></div>
+    <main class="main">
+      <div class="content" style="max-width: none">
+        <div class="page-h">
+          <div class="col g6">
+            <span class="eyebrow">Parcours · Étapes 2 à 4 du Fil</span>
+            <h1 class="h1">Recrutement</h1>
+          </div>
+          <div class="row g8 wrap">
+            <button class="btn"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"></path></svg>Tests de positionnement</button>
+            <button class="btn"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18"></path></svg>Créneaux d'entretien</button>
+            <button class="btn btn-primary"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouvelle candidature</button>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab on">Toutes <span class="badge">54</span></button>
+          <button class="tab">Nouvelles <span class="badge badge-roi">12</span></button>
+          <button class="tab">Test à passer <span class="badge">9</span></button>
+          <button class="tab">Entretien planifié <span class="badge">14</span></button>
+          <button class="tab">Décision à prendre <span class="badge badge-mauve">8</span></button>
+          <button class="tab">Liste d'attente <span class="badge">11</span></button>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+          <section class="card card-flush" style="flex: 999 1 560px">
+            <div class="row g8 wrap" style="padding: 12px 16px; border-bottom: 1px solid var(--line)">
+              <div class="input-wrap" style="width: 240px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><input class="input" aria-label="Rechercher une candidature" placeholder="Rechercher"></div>
+              <select class="select" aria-label="Formation" style="width: 180px"><option>Toutes formations</option></select>
+              <select class="select" aria-label="Site" style="width: 150px"><option>Tous les sites</option></select>
+              <button class="btn btn-sm btn-soft-mauve" style="margin-left: auto"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Trier par adéquation</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Candidat</th><th>Formation</th><th>Source</th><th>Étape</th><th class="r">Adéquation</th><th>Reçue</th></tr></thead>
+                <tbody>
+                  <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+                    <tr class="{{r.sel}}">
+                      <td><div class="row g10"><span class="avatar">{{r.ini}}</span><div class="col" style="line-height: 1.3"><span class="strong">{{r.name}}</span><span class="xs faint">{{r.age}} · {{r.site}}</span></div></div></td>
+                      <td>{{r.form}}</td>
+                      <td class="muted">{{r.src}}</td>
+                      <td><span class="{{r.bcls}}">{{r.step}}</span></td>
+                      <td class="r"><div class="row g8" style="justify-content: flex-end"><div class="progress mauve" style="width: 64px"><span style="width: {{r.scoreW}}"></span></div><span class="num strong">{{r.score}}</span></div></td>
+                      <td class="muted num">{{r.date}}</td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Fiche candidat -->
+          <aside class="card" style="flex: 1 1 380px; gap: 18px">
+            <div class="row g12">
+              <span class="avatar avatar-lg">OR</span>
+              <div class="col grow" style="line-height: 1.35">
+                <span class="h2">Océane Rivière</span>
+                <span class="small muted">19 ans · Saint-Pierre · Bac pro Commerce</span>
+              </div>
+              <button class="btn btn-ghost btn-icon btn-sm" aria-label="Plus d'actions"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M12 12h.01M19 12h.01M5 12h.01"></path></svg></button>
+            </div>
+
+            <div class="fil">
+              <div class="fil-step done"><span class="fil-node"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="fil-label">Pré-inscrite</span></div>
+              <div class="fil-step now"><span class="fil-node"></span><span class="fil-label">Candidature</span></div>
+              <div class="fil-step todo"><span class="fil-node"></span><span class="fil-label">Admission</span></div>
+              <div class="fil-step todo"><span class="fil-node"></span><span class="fil-label">Entreprise</span></div>
+            </div>
+
+            <div class="boost">
+              <div class="row between">
+                <div class="boost-h"><span class="boost-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>Adéquation au BTS MCO</div>
+                <span class="display c-mauve" style="font-size: 26px; font-weight: 600">86<span class="small">/100</span></span>
+              </div>
+              <div class="col g6 small" style="color: var(--text-2)">
+                <span class="row g8"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Bac pro Commerce, mention bien</span>
+                <span class="row g8"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>2 stages en grande distribution (Saint-Pierre)</span>
+                <span class="row g8"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01"></path></svg>Pas encore d'entreprise : 4 offres compatibles dans le Sud</span>
+              </div>
+              <span class="xs faint">Score indicatif calculé à partir du dossier. La décision reste humaine.</span>
+            </div>
+
+            <div class="col g10">
+              <div class="card-h"><span class="h3">Test de positionnement</span><span class="badge badge-ink">74 / 100</span></div>
+              <div class="col g8">
+                <div class="row g10 small"><span style="width: 150px">Expression écrite</span><div class="progress"><span style="width: 78%"></span></div><span class="num strong">78</span></div>
+                <div class="row g10 small"><span style="width: 150px">Calcul commercial</span><div class="progress"><span style="width: 66%"></span></div><span class="num strong">66</span></div>
+                <div class="row g10 small"><span style="width: 150px">Mise en situation</span><div class="progress"><span style="width: 80%"></span></div><span class="num strong">80</span></div>
+              </div>
+            </div>
+
+            <div class="card-sunk row g12">
+              <span class="ic-box ic-soft-roi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18"></path></svg></span>
+              <div class="col g2 grow"><span class="small strong">Entretien lundi 7 décembre, 9 h 00</span><span class="xs muted">Saint-Pierre · Salle Combava · avec Mme Técher</span></div>
+              <button class="btn btn-sm">Déplacer</button>
+            </div>
+
+            <div class="col g8">
+              <span class="h3">Pièces du dossier</span>
+              <div class="row between small"><span class="row g8"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Pièce d'identité</span><span class="faint">vérifiée</span></div>
+              <div class="row between small"><span class="row g8"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>CV et lettre de motivation</span><span class="faint">reçus</span></div>
+              <div class="row between small"><span class="row g8"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Relevés de notes du bac</span><span class="faint">reçus</span></div>
+              <div class="row between small c-rouge"><span class="row g8"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>Attestation de recensement (JDC)</span><button class="btn btn-sm btn-danger-ghost">Relancer</button></div>
+            </div>
+
+            <div class="row g8 wrap">
+              <button class="btn btn-primary grow">Admettre</button>
+              <button class="btn">Liste d'attente</button>
+              <button class="btn btn-danger-ghost">Refuser</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1050}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const steps = {
+      new: ['Nouvelle', 'badge badge-roi'], test: ['Test à passer', 'badge'], itw: ['Entretien planifié', 'badge badge-outline'],
+      dec: ['Décision', 'badge badge-mauve'], wait: ['Liste d’attente', 'badge']
+    };
+    const raw = [
+      ['Océane Rivière', '19 ans', 'Saint-Pierre', 'BTS MCO', 'Catalogue public', 'itw', 86, '28/11', true],
+      ['Mélissa Maillot', '20 ans', 'Saint-Denis', 'BTS MCO', 'Salon Info Sup', 'itw', 81, '27/11'],
+      ['Ludovic Robert', '34 ans', 'Distanciel', 'Titre pro DWWM', 'Mon Compte Formation', 'dec', 79, '25/11'],
+      ['Johan Turpin', '17 ans', 'Saint-Paul', 'CAP Boulanger', 'Catalogue public', 'test', 72, '02/12'],
+      ['Cindy Clain', '18 ans', 'Saint-Denis', 'BTS NDRC', 'Mission locale', 'new', 70, '03/12'],
+      ['Sarah Nativel', '18 ans', 'Saint-Benoît', 'BP Coiffure', 'Catalogue public', 'new', 68, '03/12'],
+      ['Teddy Begue', '27 ans', 'Saint-Pierre', 'SST', 'Entreprise', 'dec', 66, '24/11'],
+      ['Kelly Lauret', '22 ans', 'Saint-Paul', 'BTS NDRC', 'France Travail', 'test', 61, '01/12'],
+      ['Florian Valama', '19 ans', 'Saint-Benoît', 'CAP Boulanger', 'Parrainage', 'wait', 58, '19/11'],
+      ['Inès Mussard', '21 ans', 'Saint-Denis', 'BTS MCO', 'Catalogue public', 'wait', 55, '18/11']
+    ];
+    const rows = raw.map(([name, age, site, form, src, st, score, date, sel]) => ({
+      name, age, site, form, src, date, score,
+      ini: name.split(' ').map((w) => w[0]).join(''),
+      step: steps[st][0], bcls: steps[st][1],
+      scoreW: score + '%', sel: sel ? 'sel' : ''
+    }));
+    return { rows };
+  }
+}
+</script>
+</body>
+</html>

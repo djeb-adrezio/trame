@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Direction — Alerte cyclonique — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen">
+  <div class="m-safe"></div>
+  <div class="m-head-c">
+    <a class="m-iconbtn ghost" href="DirectionTableau.dc.html" aria-label="Retour"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span class="m-head-t">Alerte cyclonique</span>
+    <span></span>
+  </div>
+  <div class="m-body" style="gap: 14px">
+    <div class="row g12">
+      <span class="ic-box ic-rouge" style="width: 48px; height: 48px; border-radius: 14px"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.3A5 5 0 0 1 7 6.5a6.5 6.5 0 0 1 12.4 2.3A4 4 0 0 1 19 16.5M13 11l-3 5h4l-3 5"></path></svg></span>
+      <div class="col g2"><span class="strong">Niveau annoncé par la préfecture</span><span class="small muted">Appliqué aux 3 sites · à partir de vendredi 4 déc.</span></div>
+    </div>
+    <div class="seg" style="width: 100%">
+      <sc-for list="{{ levels }}" as="l" hint-placeholder-count="3">
+        <button class="{{ l.cls }}" onClick="{{ l.pick }}" style="flex: 1; height: 40px">{{ l.label }}</button>
+      </sc-for>
+    </div>
+    <div class="{{ impactCls }}" style="flex-direction: column; gap: 6px">
+      <span class="alert-t small">{{ impactTitle }}</span>
+      <div class="grid small" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px">
+        <span>23 séances</span><span>287 apprenants</span><span>14 formateurs</span><span>196 employeurs</span>
+      </div>
+    </div>
+    <div class="col g8">
+      <span class="label">Que fait-on des séances ?</span>
+      <div class="m-list">
+        <sc-for list="{{ actions }}" as="a" hint-placeholder-count="3">
+          <button class="m-row" onClick="{{ a.pick }}" style="background: var(--bg); border-left: 0; border-right: 0; border-top: 0; width: 100%; text-align: left; min-height: 56px">
+            <span class="grow"><span class="m-row-t" style="font-size: 14px">{{ a.label }}</span><span class="m-row-s">{{ a.sub }}</span></span>
+            <span class="{{ a.radio }}"></span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    <div class="col g6">
+      <div class="row between"><span class="label">Message envoyé à tous</span><span class="xs c-mauve row g4"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Rédigé par Boost</span></div>
+      <div class="card-sunk small">{{ message }}</div>
+      <span class="xs faint">Notification, SMS et e-mail · apprenants, formateurs, tuteurs</span>
+    </div>
+  </div>
+  <div class="m-foot">
+    <a class="btn btn-danger m-btn" href="DirectionTableau.dc.html">Déclencher et prévenir 497 personnes</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { lvl: 'orange', act: 'dist' }; }
+  renderVals() {
+    const st = this.state;
+    const L = [['pre','Pré-alerte'],['orange','Orange'],['rouge','Rouge']];
+    const A = [
+      ['dist','Basculer en distanciel','Les cours ont lieu en visio, l\'émargement se fait dans l\'app'],
+      ['rep','Reporter les séances','Boost propose de nouveaux créneaux sans conflit'],
+      ['ferm','Fermer le centre','Aucune séance, entreprises prévenues']
+    ];
+    const msgs = {
+      dist: 'Alerte cyclonique orange : vendredi 4 déc., tous les cours de Lékol Pro passent à distance. Le lien de chaque séance est dans votre planning Trame. Restez à l\'abri.',
+      rep: 'Alerte cyclonique orange : les cours du vendredi 4 déc. sont reportés. Vos nouveaux horaires arrivent dans votre planning Trame. Restez à l\'abri.',
+      ferm: 'Alerte cyclonique : Lékol Pro est fermé vendredi 4 déc. Aucun cours n\'est maintenu. Restez à l\'abri et suivez les consignes de la préfecture.'
+    };
+    return {
+      levels: L.map(([id, label]) => ({ label, cls: id === st.lvl ? 'on' : '', pick: () => this.setState({ lvl: id, act: id === 'rouge' ? 'ferm' : st.act }) })),
+      actions: A.map(([id, label, sub]) => ({ label, sub, radio: id === st.act ? 'switch on' : 'switch', pick: () => this.setState({ act: id }) })),
+      impactCls: st.lvl === 'pre' ? 'alert alert-roi' : 'alert alert-rouge',
+      impactTitle: st.lvl === 'rouge' ? 'Alerte rouge : confinement, fermeture obligatoire' : (st.lvl === 'orange' ? 'Alerte orange : déplacements déconseillés' : 'Pré-alerte : préparez la bascule'),
+      message: msgs[st.act].replace('orange', st.lvl === 'rouge' ? 'rouge' : (st.lvl === 'pre' ? '(pré-alerte)' : 'orange'))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Assistant Boost — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen">
+  <div class="m-safe"></div>
+  <div class="row g10" style="padding: 0 12px 12px; border-bottom: 1px solid var(--line); flex: none">
+    <a class="m-iconbtn ghost" href="Accueil.dc.html" aria-label="Retour"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span class="boost-mark" style="width: 36px; height: 36px; border-radius: 11px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>
+    <span class="col grow"><span class="strong">Boost</span><span class="xs faint">Assistant IA · connaît votre parcours</span></span>
+    <button class="m-iconbtn ghost" aria-label="Nouvelle conversation"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+  </div>
+  <div class="m-body" style="gap: 12px; padding-top: 14px; justify-content: flex-end">
+    <div class="m-bub me">Prépare-moi un quiz pour l'épreuve E4, sur le traitement des objections.</div>
+    <div class="m-bub ai" style="max-width: 92%; display: flex; flex-direction: column; gap: 10px">
+      <span>Voici un quiz de 15 questions tiré de vos cours avec Sandrine Grondin. On commence :</span>
+      <div style="background: var(--bg); border: 1px solid var(--mauve-line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+        <div class="row between"><span class="xs faint">Question 1 / 15</span><span class="xs strong c-mauve">{{ score }}</span></div>
+        <span class="strong small">Un client dit « C'est trop cher ». Quelle est la première étape de la méthode vue en cours ?</span>
+        <sc-for list="{{ options }}" as="o" hint-placeholder-count="3">
+          <button class="{{ o.cls }}" onClick="{{ o.pick }}" style="height: auto; min-height: 44px; justify-content: flex-start; text-align: left; white-space: normal; padding: 8px 12px; border-radius: 10px">{{ o.label }}</button>
+        </sc-for>
+        <sc-if value="{{ answered }}" hint-placeholder-val="{{ false }}">
+          <span class="xs muted">{{ feedback }}</span>
+        </sc-if>
+      </div>
+    </div>
+    <div class="row g6 wrap">
+      <button class="boost-chip" style="height: 40px">Question suivante</button>
+      <button class="boost-chip" style="height: 40px">Ajouter à mes révisions</button>
+    </div>
+    <span class="xs faint" style="text-align: center">Boost peut se tromper. Vérifiez les informations importantes.</span>
+  </div>
+  <div class="m-compose">
+    <button class="m-iconbtn ghost" aria-label="Dicter" style="color: var(--mauve)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3"></path></svg></button>
+    <label for="ask" style="position: absolute; left: -9999px">Demander à Boost</label>
+    <input id="ask" class="input grow" placeholder="Demandez à Boost…">
+    <button class="m-iconbtn" aria-label="Envoyer" style="background: var(--mauve); color: #FFFFFF; border-color: var(--mauve)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"></path></svg></button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { pick: null }; }
+  renderVals() {
+    const O = ['Baisser le prix immédiatement', 'Accueillir l\'objection et la reformuler', 'Présenter un produit moins cher'];
+    const good = 1, p = this.state.pick;
+    return {
+      options: O.map((label, i) => ({ label,
+        cls: p === null ? 'btn' : (i === good ? 'btn btn-primary' : (i === p ? 'btn btn-danger-ghost' : 'btn')),
+        pick: () => this.setState({ pick: i }) })),
+      answered: p !== null,
+      feedback: p === good ? 'Exact : on écoute, on reformule, puis on argumente sur la valeur.' : 'Pas tout à fait : on accueille d\'abord l\'objection et on la reformule.',
+      score: p === null ? 'Score 0' : (p === good ? 'Score 1' : 'Score 0')
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Console — Communication</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/cf1747ba4c807999e8b962e79b26b281">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root theme-dark shell">
+  <aside class="side">
+    <div class="row g10" style="padding: 4px 8px 14px">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFFFFF"></rect><path d="M9 10.5H23M16 10.5V18.6C16 21.4 17.6 23 20.4 23" fill="none" stroke="#0A0A0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23.7" cy="23" r="2.1" fill="#7C3AED"></circle></svg>
+      <span class="logo-word">trame</span><span class="logo-tag">Console</span>
+    </div>
+    <nav class="col g2" aria-label="Navigation console">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="16">
+        <sc-if value="{{ n.sec }}" hint-placeholder-val="{{ false }}"><div class="nav-sec">{{ n.label }}</div></sc-if>
+        <sc-if value="{{ n.link }}" hint-placeholder-val="{{ true }}"><a class="{{ n.cls }}" href="{{ n.href }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ n.d }}"></path></svg><span>{{ n.label }}</span><span class="count">{{ n.count }}</span></a></sc-if>
+      </sc-for>
+    </nav>
+    <div class="grow"></div>
+    <div class="card card-tight" style="gap: 10px">
+      <div class="row between"><span class="small strong">Environnement</span><span class="badge badge-outline"><span class="dot dot-ink"></span>Production</span></div>
+      <div class="row g10"><span class="avatar avatar-ink">SA</span><div class="col grow" style="min-width: 0"><span class="small strong truncate">Super admin</span><span class="xs faint truncate">admin@trame.re</span></div><a class="btn btn-icon btn-sm btn-ghost" href="Connexion.dc.html" aria-label="Se déconnecter"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></a></div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="row g6 small"><span class="faint">Console</span><svg class="i i-sm faint" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg><span class="faint">Produit</span><svg class="i i-sm faint" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg><span class="strong">Communication</span></div>
+      <div class="grow"></div>
+      <div class="input-wrap" style="width: 320px; max-width: 100%"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><input class="input" aria-label="Recherche globale" placeholder="Espace, licence, utilisateur, facture…"><span class="kbd" style="position: absolute; right: 8px">Ctrl K</span></div>
+      <button class="btn btn-icon btn-ghost" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg></button>
+      <a class="btn btn-primary btn-sm" href="NouvelEspace.dc.html"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouvel espace</a>
+    </header>
+    <div class="content">
+      <div class="page-h">
+        <div class="col g6"><span class="eyebrow">Produit</span><h1 class="h1">Communication</h1><p class="small muted">Annonces dans les applications, notes de version et e-mails envoyés aux espaces clients.</p></div>
+        <div class="tabs" style="border: 0"><button class="tab on">Nouvelle annonce</button><button class="tab">Historique</button><button class="tab">Notes de version</button><button class="tab">Modèles d’e-mails</button></div>
+      </div>
+
+      <div class="split">
+        <div class="card" style="gap: 16px">
+          <h2 class="h3">Rédiger une annonce</h2>
+          <div class="field"><label class="label" for="cm-t">Titre</label><input id="cm-t" class="input" value="Nouveau : signature du livret par le tuteur sur mobile"></div>
+          <div class="field"><label class="label" for="cm-b">Message</label><textarea id="cm-b" class="textarea">Les maîtres d’apprentissage peuvent désormais compléter et signer le livret d’apprentissage depuis leur téléphone, sans créer de mot de passe. Activez-le dans Paramètres › Entreprises.</textarea></div>
+          <div class="row g8 wrap"><button class="btn btn-soft-mauve btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Raccourcir avec Boost</button><button class="btn btn-soft-mauve btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Ton plus chaleureux</button></div>
+          <div class="field"><span class="label">Type</span><div class="row g8 wrap"><button class="chip on">Nouveauté</button><button class="chip">Maintenance</button><button class="chip">Alerte</button><button class="chip">Commercial</button></div></div>
+          <div class="field"><span class="label">Destinataires</span>
+            <div class="row g8 wrap"><button class="chip">Tous les espaces</button><button class="chip on">Plans Pro et Réseau</button><button class="chip">CFA uniquement</button><button class="chip">Espaces choisis…</button></div>
+            <span class="hint">20 espaces · administrateurs et responsables pédagogiques (214 personnes)</span>
+          </div>
+          <div class="field"><span class="label">Canaux</span>
+            <div class="col g8">
+              <div class="row between card-sunk"><span class="small">Bandeau dans le web et le desktop</span><button class="switch on" aria-label="Bandeau"></button></div>
+              <div class="row between card-sunk"><span class="small">Notification push mobile</span><button class="switch" aria-label="Push"></button></div>
+              <div class="row between card-sunk"><span class="small">E-mail via Resend</span><button class="switch on" aria-label="E-mail"></button></div>
+            </div>
+          </div>
+          <div class="row g8 wrap"><div class="field grow"><label class="label" for="cm-d">Envoi</label><select id="cm-d" class="select"><option>Lundi 7 décembre, 8:00 (UTC+4)</option><option>Maintenant</option></select></div></div>
+          <div class="row g8" style="justify-content: flex-end"><button class="btn">Enregistrer le brouillon</button><button class="btn btn-primary">Programmer</button></div>
+        </div>
+
+        <div class="col g16">
+          <div class="card" style="gap: 14px">
+            <div class="card-h"><h2 class="h3">Aperçu · application web</h2><div class="seg" role="group" aria-label="Thème de l’aperçu"><button class="on">Clair</button><button>Sombre</button></div></div>
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #FAFAFA; color: #0A0A0B" class="col">
+              <div class="row g10" style="background: #F5F0FF; border-bottom: 1px solid #DDD0FB; padding: 10px 14px; color: #5B21B6">
+                <span class="badge" style="background: #6D28D9; color: #fff">Nouveau</span>
+                <span class="small grow"><span class="strong">Signature du livret par le tuteur sur mobile.</span> Activez-le dans Paramètres › Entreprises.</span>
+                <span class="small strong" style="color: #5B21B6">Découvrir</span>
+              </div>
+              <div class="row g12" style="padding: 16px; gap: 12px">
+                <div style="width: 120px; height: 140px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E4E4E7"></div>
+                <div class="col g8 grow"><div style="height: 14px; width: 40%; background: #E4E4E7; border-radius: 4px"></div><div style="height: 60px; background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 8px"></div><div style="height: 60px; background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 8px"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="gap: 14px">
+            <h2 class="h3">Aperçu · e-mail</h2>
+            <div style="border-radius: 12px; border: 1px solid var(--line); background: #FFFFFF; color: #0A0A0B; padding: 24px" class="col g12">
+              <div class="row g8"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0A0A0B"></rect><path d="M9 10.5H23M16 10.5V18.6C16 21.4 17.6 23 20.4 23" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23.7" cy="23" r="2.1" fill="#8B5CF6"></circle></svg><span class="logo-word" style="font-size: 16px; color: #0A0A0B">trame</span></div>
+              <p class="strong" style="font-size: 17px">Nouveau : signature du livret par le tuteur sur mobile</p>
+              <p class="small" style="color: #52525B">Les maîtres d’apprentissage peuvent désormais compléter et signer le livret depuis leur téléphone, sans créer de mot de passe.</p>
+              <span class="btn btn-sm" style="align-self: flex-start; background: #0A0A0B; color: #FFFFFF; border-color: #0A0A0B">Activer la fonction</span>
+              <p class="xs" style="color: #6B6B73">Vous recevez cet e-mail en tant qu’administrateur d’un espace trame. Se désabonner des nouveautés.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-flush">
+        <div class="card-h" style="padding: 16px 20px"><h2 class="h3">Derniers envois</h2></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Annonce</th><th>Type</th><th>Cible</th><th>Canaux</th><th>Date</th><th class="r">Ouverture</th></tr></thead>
+            <tbody>
+              <tr><td class="strong">Saison cyclonique : le mode distanciel est prêt</td><td><span class="badge badge-rouge">Alerte</span></td><td>Tous les espaces</td><td class="small muted">Bandeau, push, e-mail</td><td>16/11/2026</td><td class="r num">88 %</td></tr>
+              <tr><td class="strong">Version 2.4 : émargement hors ligne amélioré</td><td><span class="badge badge-mauve">Nouveauté</span></td><td>Tous les espaces</td><td class="small muted">Bandeau, e-mail</td><td>01/12/2026</td><td class="r num">61 %</td></tr>
+              <tr><td class="strong">Maintenance dimanche 3 h – 4 h</td><td><span class="badge badge-roi">Maintenance</span></td><td>Tous les espaces</td><td class="small muted">Bandeau</td><td>22/11/2026</td><td class="r num">—</td></tr>
+              <tr><td class="strong">Préparez votre BPF avec Boost</td><td><span class="badge">Commercial</span></td><td>Plan Essentiel</td><td class="small muted">E-mail</td><td>05/11/2026</td><td class="r num">47 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  renderVals() {
+    const ACTIVE = 'comms';
+    const NAV = [
+      ['s','Pilotage'],
+      ['overview','Vue d’ensemble','VueEnsemble.dc.html','M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',''],
+      ['revenus','Revenus & facturation','Revenus.dc.html','M4 10h12M4 14h9M19 6a7.7 8 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2',''],
+      ['trafic','Trafic & activité','Trafic.dc.html','M22 12h-4l-3 9L9 3l-3 9H2',''],
+      ['s','Clients'],
+      ['espaces','Espaces','Espaces.dc.html','M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4','48'],
+      ['licences','Licences','Licences.dc.html','M10.6 13.4a4.5 4.5 0 1 1-6.4 6.4 4.5 4.5 0 0 1 6.4-6.4zM10.6 13.4 21 3M17 7l3 3M15 9l2 2','61'],
+      ['auto','Automatisations','Automatisations.dc.html','M13 2 4 14h7l-1 8 9-12h-7z',''],
+      ['s','Plateforme'],
+      ['ia','Boost IA','IA.dc.html','M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M6 5h12v14H6zM10 9h4v6h-4z',''],
+      ['sante','Santé & infrastructure','Sante.dc.html','M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01',''],
+      ['support','Support','Support.dc.html','M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z','7'],
+      ['securite','Sécurité & RGPD','Securite.dc.html','M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',''],
+      ['s','Produit'],
+      ['offres','Offres & modules','Offres.dc.html','M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5',''],
+      ['comms','Communication','Communication.dc.html','M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8','']
+    ];
+    const nav = NAV.map(n => n[0] === 's'
+      ? { sec: true, link: false, label: n[1] }
+      : { sec: false, link: true, label: n[1], href: n[2], d: n[3], count: n[4], cls: n[0] === ACTIVE ? 'nav-item on' : 'nav-item' });
+    const extra = (() => {
+      return {};
+    })();
+    return Object.assign({ nav }, extra);
+  }
+}
+</script>
+</body>
+</html>

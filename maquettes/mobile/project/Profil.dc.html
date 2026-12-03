@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Profil et paramètres — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen soft">
+  <div class="m-safe"></div>
+  <div class="m-head-c">
+    <a class="m-iconbtn ghost" href="Accueil.dc.html" aria-label="Retour"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span class="m-head-t">Profil</span>
+    <span></span>
+  </div>
+  <div class="m-body" style="gap: 14px">
+    <div class="row g12">
+      <span class="avatar avatar-lg">MP</span>
+      <div class="col grow g2"><span class="strong" style="font-size: 17px">Maëva Payet</span><span class="small muted">maeva.payet@gmail.com</span></div>
+    </div>
+    <a class="m-card" href="Espace.dc.html" style="flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; color: var(--text)">
+      <span class="avatar avatar-sq avatar-ink" style="width: 36px; height: 36px">LP</span>
+      <span class="grow col"><span class="strong small">Lékol Pro · Site Sud</span><span class="xs faint">Apprenante · BTS MCO 2e année</span></span>
+      <span class="small strong c-roi">Changer</span>
+    </a>
+    <sc-for list="{{ sections }}" as="s" hint-placeholder-count="3">
+      <div class="col g6">
+        <span class="m-sec-t">{{ s.title }}</span>
+        <div class="m-list">
+          <sc-for list="{{ s.rows }}" as="r" hint-placeholder-count="2">
+            <button class="m-row" onClick="{{ r.toggle }}" style="background: var(--bg); border-left: 0; border-right: 0; border-top: 0; width: 100%; text-align: left; min-height: 54px">
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><path d="{{ r.d }}"></path></svg>
+              <span class="grow"><span class="m-row-t" style="font-size: 14px; font-weight: 500">{{ r.label }}</span><sc-if value="{{ r.hasSub }}" hint-placeholder-val="{{ false }}"><span class="m-row-s">{{ r.sub }}</span></sc-if></span>
+              <sc-if value="{{ r.isSwitch }}" hint-placeholder-val="{{ true }}"><span class="{{ r.sw }}"></span></sc-if>
+              <sc-if value="{{ r.isValue }}" hint-placeholder-val="{{ false }}"><span class="small muted">{{ r.value }}</span></sc-if>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+    <a class="btn btn-danger-ghost" href="Main.dc.html" style="height: 48px; border-radius: 14px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg>Se déconnecter</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { bio: true, push: true, sms: true, off: true }; }
+  renderVals() {
+    const st = this.state;
+    const sw = (k, label, d, sub) => ({ label, d, sub: sub || '', hasSub: !!sub, isSwitch: true, isValue: false, sw: st[k] ? 'switch on' : 'switch', toggle: () => this.setState({ [k]: !st[k] }) });
+    const val = (label, d, value) => ({ label, d, value, sub: '', hasSub: false, isSwitch: false, isValue: true, sw: '', toggle: () => {} });
+    return {
+      sections: [
+        { title: 'Sécurité', rows: [
+          sw('bio', 'Face ID', 'M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01'),
+          val('Comptes liés', 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7', 'Google')
+        ]},
+        { title: 'Notifications', rows: [
+          sw('push', 'Notifications de l\'app', 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0'),
+          sw('sms', 'SMS urgents', 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01', 'Alertes cycloniques, changements de dernière minute')
+        ]},
+        { title: 'Préférences', rows: [
+          sw('off', 'Mode hors ligne', 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3', 'Planning et documents des 7 prochains jours'),
+          val('Langue', 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20', 'Français')
+        ]}
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

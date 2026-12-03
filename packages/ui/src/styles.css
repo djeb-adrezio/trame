@@ -1,0 +1,43 @@
+/*
+ * Thème trame pour Tailwind v4.
+ * Dans une app : @import "tailwindcss"; @import "@trame/ui/styles.css";
+ * puis @source "../../../packages/ui/src"; pour que les classes des composants soient vues.
+ */
+@import "./trame.css";
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-text-4: var(--text-4);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-bg-4: var(--bg-4);
+  --color-mauve: var(--mauve);
+  --color-mauve-tint: var(--mauve-tint);
+  --color-mauve-line: var(--mauve-line);
+  --color-roi: var(--roi);
+  --color-roi-tint: var(--roi-tint);
+  --color-rouge: var(--rouge);
+  --color-rouge-ink: var(--rouge-ink);
+  --color-rouge-tint: var(--rouge-tint);
+  --color-emeraude: var(--emeraude);
+  --color-emeraude-ink: var(--emeraude-ink);
+  --color-emeraude-tint: var(--emeraude-tint);
+  --font-sans: var(--font);
+  --font-display: var(--display);
+  --font-mono: var(--mono);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+  --shadow-1: var(--sh-1);
+  --shadow-2: var(--sh-2);
+}
+
+html, body { background: var(--bg-2); }

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>En-tête du catalogue — Lékol Pro</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3132ccb14f9018b711e1ba6a6b97ba08">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<header class="t-root" style="background: var(--bg); border-bottom: 1px solid var(--line); width: 100%">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; min-height: 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+    <a href="Main.dc.html" class="row g10" style="color: var(--text)" aria-label="Lékol Pro — accueil du catalogue">
+      <span class="avatar avatar-ink avatar-sq" style="width: 34px; height: 34px">LP</span>
+      <span class="col" style="line-height: 1.15"><span class="strong" style="font-size: 15px">Lékol Pro</span><span class="xs faint">Centre de formation &amp; CFA</span></span>
+    </a>
+    <nav class="row g4 wrap" aria-label="Navigation principale" style="flex: 1 1 auto">
+      <sc-for list="{{ links }}" as="l" hint-placeholder-count="4">
+        <a class="{{ l.cls }}" href="{{ l.href }}">{{ l.label }}</a>
+      </sc-for>
+    </nav>
+    <div class="row g8">
+      <a class="btn btn-ghost" href="Connexion.dc.html">Se connecter</a>
+      <a class="btn btn-primary" href="PreInscription.dc.html">Me pré-inscrire</a>
+    </div>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["catalogue","alternance","entreprises","contact"],"default":"catalogue"},"$preview":{"width":1440,"height":72}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? "catalogue";
+    const base = [
+      { id: "catalogue", label: "Formations", href: "Main.dc.html" },
+      { id: "alternance", label: "Offres d'alternance", href: "Offres.dc.html" },
+      { id: "entreprises", label: "Entreprises", href: "Offres.dc.html" },
+      { id: "contact", label: "Nous contacter", href: "#" }
+    ];
+    const links = base.map((l) => ({ ...l, cls: l.id === active ? "nav-item on" : "nav-item" }));
+    return { links };
+  }
+}
+</script>
+</body>
+</html>

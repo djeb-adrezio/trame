@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Trame Desktop — Connexion</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/47a0eca9adbd61f0b4f84ff219bf29f5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--bg)">
+  <div class="win-bar" style="border-bottom: 1px solid var(--line)">
+    <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0A0A0B"></rect><path d="M9 10.5H23M16 10.5V18.6C16 21.4 17.6 23 20.4 23" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23.7" cy="23" r="2.1" fill="#8B5CF6"></circle></svg>
+    <span>Trame — Connexion</span>
+    <div class="win-ctl">
+      <span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></span>
+      <span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"></path></svg></span>
+      <span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></span>
+    </div>
+  </div>
+
+  <div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 0">
+    <!-- Panneau marque -->
+    <section class="card-ink" style="flex: 1 1 520px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 48px 56px; background: #0A0A0B; color: #FAFAFA">
+      <div class="logo" style="color: #FAFAFA">
+        <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFFFFF"></rect><path d="M9 10.5H23M16 10.5V18.6C16 21.4 17.6 23 20.4 23" fill="none" stroke="#0A0A0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23.7" cy="23" r="2.1" fill="#8B5CF6"></circle></svg>
+        <span class="logo-word" style="font-size: 24px">trame</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 28px; max-width: 520px">
+        <h1 class="display" style="font-size: 44px; line-height: 1.05; font-weight: 600">Le fil conducteur de votre centre de formation.</h1>
+        <p style="color: #B4B4BC; font-size: 15px; line-height: 1.6">Du premier clic sur votre catalogue jusqu'au relevé de notes : candidatures, contrats, planning, émargement, examens et Qualiopi, au même endroit.</p>
+
+        <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0">
+          <sc-for list="{{steps}}" as="s" hint-placeholder-count="9">
+            <li style="display: flex; align-items: center; gap: 14px; height: 30px">
+              <span style="width: 10px; height: 10px; border-radius: 50%; background: {{s.color}}; flex: none"></span>
+              <span style="font-size: 13.5px; color: {{s.text}}">{{s.label}}</span>
+            </li>
+          </sc-for>
+        </ol>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; color: #8E8E98; font-size: 12.5px">
+        <span>Version 2.4.0 · Windows 11</span>
+        <span>·</span>
+        <span>Données hébergées en France</span>
+        <span>·</span>
+        <span>Heure de La Réunion (UTC+4)</span>
+      </div>
+    </section>
+
+    <!-- Panneau formulaire -->
+    <section style="flex: 1 1 520px; display: flex; align-items: center; justify-content: center; padding: 48px 32px; background: var(--bg)">
+      <div style="width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <h2 class="h1">Connexion</h2>
+          <p class="muted">Choisissez votre espace puis votre méthode de connexion.</p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="espace">Espace de travail</label>
+          <div class="input-wrap">
+            <svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4"></path></svg>
+            <select id="espace" class="select" style="padding-left: 36px">
+              <option>Lékol Pro — CFA (lekolpro.trame.re)</option>
+              <option>Lékol Pro — Formation continue</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="seg" style="width: 100%">
+          <button class="{{tabEmail}}" style="flex: 1" onClick="{{goEmail}}">Code par e-mail</button>
+          <button class="{{tabPwd}}" style="flex: 1" onClick="{{goPwd}}">Mot de passe</button>
+          <button class="{{tabKey}}" style="flex: 1" onClick="{{goKey}}">Clé de licence</button>
+        </div>
+
+        <sc-if value="{{isEmail}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <div class="field">
+              <label class="label" for="mail">Adresse e-mail professionnelle</label>
+              <input id="mail" class="input input-lg" type="email" value="n.hoarau@lekolpro.re">
+            </div>
+            <button class="btn btn-primary btn-lg btn-block" onClick="{{goOtp}}">Recevoir un code à usage unique</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isOtp}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <div class="alert alert-roi">
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"></path></svg>
+              <div>Code envoyé à <span class="strong">n.hoarau@lekolpro.re</span>. Il expire dans 10 minutes.</div>
+            </div>
+            <div class="field">
+              <span class="label">Code à 6 chiffres</span>
+              <div class="otp">
+                <input class="input" aria-label="Chiffre 1" value="4">
+                <input class="input" aria-label="Chiffre 2" value="8">
+                <input class="input" aria-label="Chiffre 3" value="2">
+                <input class="input" aria-label="Chiffre 4" value="">
+                <input class="input" aria-label="Chiffre 5" value="">
+                <input class="input" aria-label="Chiffre 6" value="">
+              </div>
+            </div>
+            <button class="btn btn-primary btn-lg btn-block">Se connecter</button>
+            <div class="row between small">
+              <button class="btn btn-ghost btn-sm" onClick="{{goEmail}}">Changer d'adresse</button>
+              <span class="faint">Renvoyer le code dans 0:42</span>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isPwd}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <div class="field">
+              <label class="label" for="mail2">Adresse e-mail</label>
+              <input id="mail2" class="input input-lg" type="email" value="n.hoarau@lekolpro.re">
+            </div>
+            <div class="field">
+              <div class="row between"><label class="label" for="pwd">Mot de passe</label><a class="small" href="#">Mot de passe oublié ?</a></div>
+              <input id="pwd" class="input input-lg" type="password" value="motdepasse">
+            </div>
+            <label class="check"><input type="checkbox" checked> Rester connecté sur ce poste</label>
+            <button class="btn btn-primary btn-lg btn-block">Se connecter</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isKey}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <p class="muted small">Chaque poste installé consomme un siège de votre licence. La clé vous a été transmise par e-mail lors de la souscription.</p>
+            <div class="field">
+              <label class="label" for="key">Clé de licence</label>
+              <input id="key" class="input input-lg mono" style="letter-spacing: .08em; font-size: 15px" value="TRM-7Q4K-M2XD-9LPA">
+              <span class="hint">Format : TRM-XXXX-XXXX-XXXX</span>
+            </div>
+            <div class="card-sunk" style="display: flex; flex-direction: column; gap: 8px">
+              <div class="row between small"><span class="muted">Licence</span><span class="strong">Pro · 25 sièges</span></div>
+              <div class="row between small"><span class="muted">Sièges utilisés</span><span class="strong num">18 / 25</span></div>
+              <div class="row between small"><span class="muted">Poste</span><span class="mono">ACCUEIL-STDENIS-02</span></div>
+            </div>
+            <button class="btn btn-primary btn-lg btn-block">Activer ce poste</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{showSso}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <div class="row g12"><hr class="hr grow"><span class="faint small">ou</span><hr class="hr grow"></div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+              <button class="btn btn-lg">
+                <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"></path><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"></path><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"></path><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"></path></svg>
+                Google
+              </button>
+              <button class="btn btn-lg">
+                <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path fill="#F25022" d="M0 0h8.5v8.5H0z"></path><path fill="#7FBA00" d="M9.5 0H18v8.5H9.5z"></path><path fill="#00A4EF" d="M0 9.5h8.5V18H0z"></path><path fill="#FFB900" d="M9.5 9.5H18V18H9.5z"></path></svg>
+                Microsoft
+              </button>
+            </div>
+          </div>
+        </sc-if>
+
+        <div class="card-sunk row g12" style="align-items: flex-start">
+          <span class="ic-box ic-soft" style="width: 32px; height: 32px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a4.5 4.5 0 1 1-6.4 6.4 4.5 4.5 0 0 1 6.4-6.4zM10.6 13.4 21 3M17 7l3 3M15 9l2 2"></path></svg></span>
+          <div class="col g2 small">
+            <span class="strong">Nouveau poste ?</span>
+            <span class="muted">Activez-le une fois avec votre clé de licence, puis connectez-vous normalement.</span>
+          </div>
+        </div>
+
+        <p class="xs faint">En vous connectant, vous acceptez les conditions d'utilisation de Trame. Session protégée, déconnexion automatique après 30 minutes d'inactivité.</p>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'email' }; }
+  renderVals() {
+    const m = this.state.mode;
+    const set = (v) => () => this.setState({ mode: v });
+    const labels = ['Découverte','Pré-inscription','Candidature','Admission','Entreprise','Contrat','Formation','Examen','Certification'];
+    const steps = labels.map((l, i) => ({
+      label: l,
+      color: i < 6 ? '#FAFAFA' : (i === 6 ? '#8B5CF6' : '#3F3F46'),
+      text: i <= 6 ? '#FAFAFA' : '#8E8E98'
+    }));
+    return {
+      steps,
+      isEmail: m === 'email', isOtp: m === 'otp', isPwd: m === 'pwd', isKey: m === 'key',
+      showSso: m === 'email' || m === 'pwd',
+      tabEmail: (m === 'email' || m === 'otp') ? 'on' : '',
+      tabPwd: m === 'pwd' ? 'on' : '',
+      tabKey: m === 'key' ? 'on' : '',
+      goEmail: set('email'), goOtp: set('otp'), goPwd: set('pwd'), goKey: set('key')
+    };
+  }
+}
+</script>
+</body>
+</html>

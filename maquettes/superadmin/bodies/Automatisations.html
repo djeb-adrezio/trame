@@ -1,0 +1,86 @@
+<!--META {"title": "Console — Automatisations", "active": "auto", "crumb": "Automatisations", "h": 1300} -->
+      <div class="page-h">
+        <div class="col g6"><span class="eyebrow">Clients</span><h1 class="h1">Automatisations</h1><p class="small muted">Créer les espaces et les licences sans intervention, relancer, alerter. Chaque exécution est tracée.</p></div>
+        <div class="row g10 wrap"><button class="btn btn-sm">Historique complet</button><button class="btn btn-primary btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouvelle règle</button></div>
+      </div>
+
+      <div class="card" style="gap: 18px">
+        <div class="card-h"><div class="col g2"><h2 class="h3">Flux · Paiement en ligne → espace prêt à l’emploi</h2><span class="small muted">Déclenché 9 fois ce mois · durée moyenne 38 s</span></div><div class="row g8"><span class="badge badge-ink">Actif</span><button class="btn btn-sm">Modifier</button></div></div>
+        <div class="row g8 wrap" style="align-items: stretch">
+          <sc-for list="{{ flow }}" as="f" hint-placeholder-count="6">
+            <div class="row g8" style="flex: 1 1 170px; align-items: center">
+              <div class="card card-tight grow" style="gap: 8px; border-color: {{ f.border }}">
+                <span class="ic-box {{ f.ic }}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ f.d }}"></path></svg></span>
+                <span class="eyebrow">{{ f.kind }}</span>
+                <span class="small strong">{{ f.title }}</span>
+                <span class="xs muted">{{ f.sub }}</span>
+              </div>
+              <sc-if value="{{ f.arrow }}" hint-placeholder-val="{{ true }}"><svg class="i i-sm faint" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div class="card card-flush">
+        <div class="card-h" style="padding: 16px 20px"><h2 class="h3">Règles</h2><span class="small muted">7 règles · toutes actives</span></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Règle</th><th>Déclencheur</th><th>Actions</th><th class="r">Exécutions 30 j</th><th class="r">Succès</th><th>Active</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ rules }}" as="r" hint-placeholder-count="7">
+                <tr>
+                  <td class="strong">{{ r.name }}</td>
+                  <td><span class="badge badge-outline">{{ r.trigger }}</span></td>
+                  <td class="muted small">{{ r.actions }}</td>
+                  <td class="r num">{{ r.runs }}</td>
+                  <td class="r num {{ r.okCls }}">{{ r.ok }}</td>
+                  <td><button class="{{ r.sw }}" aria-label="Activer la règle {{ r.name }}"></button></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Dernières exécutions</h2><a class="small" href="Securite.dc.html">Journal d’audit</a></div>
+          <div class="list">
+            <div class="list-item"><span class="badge badge-ink">Succès</span><div class="grow"><p class="small strong">Ylang Formation — espace et licence créés</p><p class="xs muted">Aujourd’hui 19:18 · 41 s · invitation envoyée</p></div></div>
+            <div class="list-item"><span class="badge badge-rouge">Échec</span><div class="grow"><p class="small strong">Sous-domaine « saintpierre » déjà utilisé</p><p class="xs muted">Hier 10:02 · paiement reçu, espace en attente</p></div><a class="btn btn-sm" href="NouvelEspace.dc.html">Finir à la main</a></div>
+            <div class="list-item"><span class="badge badge-ink">Succès</span><div class="grow"><p class="small strong">Ti Kaz Compétences — e-mail fin d’essai J-5</p><p class="xs muted">Hier 08:00 · ouvert 2 fois</p></div></div>
+            <div class="list-item"><span class="badge badge-ink">Succès</span><div class="grow"><p class="small strong">Kap Avenir Formation — passage en lecture seule</p><p class="xs muted">02/12 · données conservées 90 jours</p></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Connexions</h2><span class="small muted">Webhooks entrants et sortants</span></div>
+          <div class="list">
+            <div class="list-item"><span class="ic-box ic-soft"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h12M4 14h9M19 6a7.7 8 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"></path></svg></span><div class="grow"><p class="small strong">Stripe</p><p class="xs muted">checkout.session.completed, invoice.payment_failed</p></div><span class="badge badge-ink">Opérationnel</span></div>
+            <div class="list-item"><span class="ic-box ic-soft"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"></path></svg></span><div class="grow"><p class="small strong">Resend</p><p class="xs muted">Envois, ouvertures, rebonds</p></div><span class="badge badge-ink">Opérationnel</span></div>
+            <div class="list-item"><span class="ic-box ic-soft"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01"></path></svg></span><div class="grow"><p class="small strong">Neon</p><p class="xs muted">Création de projets dédiés via l’API</p></div><span class="badge badge-ink">Opérationnel</span></div>
+            <div class="list-item"><span class="ic-box ic-soft-rouge"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.3A5 5 0 0 1 7 6.5a6.5 6.5 0 0 1 12.4 2.3A4 4 0 0 1 19 16.5M13 11l-3 5h4l-3 5"></path></svg></span><div class="grow"><p class="small strong">Vigilance cyclonique</p><p class="xs muted">Bulletins officiels pour La Réunion, toutes les 30 min</p></div><span class="badge badge-roi">Veille</span></div>
+          </div>
+        </div>
+      </div>
+<!--JS
+const F = [
+  ['Déclencheur','Paiement réussi','Stripe Checkout · plan choisi','M4 10h12M4 14h9M19 6a7.7 8 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2','ic-soft-roi','var(--roi-line)'],
+  ['Action','Créer l’espace','Mutualisé · modèle selon CFA / OF','M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4','ic-soft','var(--line)'],
+  ['Action','Générer la licence','Plan, sièges, postes desktop','M10.6 13.4a4.5 4.5 0 1 1-6.4 6.4 4.5 4.5 0 0 1 6.4-6.4zM10.6 13.4 21 3M17 7l3 3M15 9l2 2','ic-soft','var(--line)'],
+  ['Action','Inviter l’administrateur','E-mail Resend + lien de connexion','M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6','ic-soft','var(--line)'],
+  ['Boost','Personnaliser l’accueil','Catalogue de départ suggéré','M13 2 4 14h7l-1 8 9-12h-7z','ic-soft-mauve','var(--mauve-line)'],
+  ['Suivi','Parcours de prise en main','E-mails J+1, J+3, J+7','M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18','ic-soft','var(--line)']
+];
+const flow = F.map((f, i) => ({ kind: f[0], title: f[1], sub: f[2], d: f[3], ic: f[4], border: f[5], arrow: i < F.length - 1 }));
+const RR = [
+  ['Paiement en ligne → espace','Paiement Stripe','Espace, licence, invitation, prise en main','9','89 %',1],
+  ['Essai gratuit depuis trame.re','Formulaire web','Espace essai 14 j, invitation','14','100 %',1],
+  ['Fin d’essai','J-5 et J-1','E-mail + proposition de plan','11','100 %',1],
+  ['Impayé prolongé','Facture J+30','Lecture seule, e-mail gérant','1','100 %',1],
+  ['Quota presque atteint','Apprenants > 90 %','Proposition rédigée par Boost','3','100 %',1],
+  ['Clé non activée','Licence J+14','Relance du canal revendeur','5','100 %',1],
+  ['Vigilance cyclonique','Alerte orange / rouge','Bannière et bascule distanciel proposée','0','—',1]
+];
+const rules = RR.map(r => ({ name: r[0], trigger: r[1], actions: r[2], runs: r[3], ok: r[4], okCls: r[4] === '89 %' ? 'c-rouge' : '', sw: r[5] ? 'switch on' : 'switch' }));
+return { flow, rules };
+JS-->

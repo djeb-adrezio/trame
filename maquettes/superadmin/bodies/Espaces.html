@@ -1,0 +1,87 @@
+<!--META {"title": "Console — Espaces clients", "active": "espaces", "crumb": "Espaces", "h": 1240} -->
+      <div class="page-h">
+        <div class="col g6"><span class="eyebrow">Clients</span><h1 class="h1">Espaces</h1><p class="muted small">Chaque espace est une entité isolée : ses données, ses utilisateurs, son catalogue. Aucun espace ne voit les autres.</p></div>
+        <div class="row g10 wrap">
+          <button class="btn btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>Exporter CSV</button>
+          <a class="btn btn-sm" href="Automatisations.dc.html"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Création automatique</a>
+          <a class="btn btn-primary btn-sm" href="NouvelEspace.dc.html"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Créer un espace</a>
+        </div>
+      </div>
+
+      <div class="row g8 wrap">
+        <button class="chip on">Tous · 48</button>
+        <button class="chip">Actifs · 42</button>
+        <button class="chip">Essai · 6</button>
+        <button class="chip">Impayés · 1</button>
+        <button class="chip">Lecture seule · 1</button>
+        <span class="vr" style="margin: 0 4px"></span>
+        <button class="chip">CFA</button>
+        <button class="chip">Organisme de formation</button>
+        <button class="chip">Hébergement dédié</button>
+        <div class="grow"></div>
+        <div class="input-wrap" style="width: 280px; max-width: 100%"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><input class="input" aria-label="Rechercher un espace" placeholder="Nom, SIRET, NDA, sous-domaine…"></div>
+      </div>
+
+      <div class="alert alert-ink" style="align-items: center">
+        <span class="small strong">2 espaces sélectionnés</span>
+        <div class="grow"></div>
+        <button class="btn btn-sm">Envoyer une annonce</button>
+        <button class="btn btn-sm">Changer de plan</button>
+        <button class="btn btn-sm">Prolonger l’essai</button>
+      </div>
+
+      <div class="card card-flush">
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th><input type="checkbox" aria-label="Tout sélectionner"></th><th>Espace</th><th>Type</th><th>Commune</th><th>Plan</th><th>Hébergement</th><th>Apprenants</th><th class="r">Util.</th><th class="r">Revenu / mois</th><th>Statut</th><th></th></tr></thead>
+            <tbody>
+              <sc-for list="{{ rows }}" as="t" hint-placeholder-count="12">
+                <tr class="{{ t.rowCls }}">
+                  <td><input type="checkbox" aria-label="Sélectionner" checked="{{ t.sel }}"></td>
+                  <td><a href="EspaceDetail.dc.html" class="row g10" style="color: var(--text)"><span class="avatar avatar-sq">{{ t.ini }}</span><span class="col"><span class="strong">{{ t.name }}</span><span class="xs faint mono">{{ t.sub }}.trame.re</span></span></a></td>
+                  <td>{{ t.type }}</td>
+                  <td class="muted">{{ t.city }}</td>
+                  <td>{{ t.plan }}</td>
+                  <td><span class="{{ t.hostCls }}">{{ t.host }}</span></td>
+                  <td style="min-width: 150px"><div class="col g4"><span class="xs num">{{ t.learners }}</span><div class="progress {{ t.barCls }}"><span style="width: {{ t.pct }}"></span></div></div></td>
+                  <td class="r num">{{ t.users }}</td>
+                  <td class="r num strong">{{ t.mrr }}</td>
+                  <td><span class="{{ t.stCls }}">{{ t.st }}</span></td>
+                  <td class="r"><div class="row g4" style="justify-content: flex-end"><a class="btn btn-sm btn-ghost" href="Support.dc.html" aria-label="Se connecter en tant qu’administrateur de l’espace"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"></path></svg></a><a class="btn btn-sm btn-ghost" href="EspaceDetail.dc.html" aria-label="Ouvrir la fiche"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></div></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <div class="row between" style="padding: 12px 20px; border-top: 1px solid var(--line)"><span class="small muted">12 sur 48 espaces</span><div class="row g6"><button class="btn btn-sm">Précédent</button><button class="btn btn-sm">Suivant</button></div></div>
+      </div>
+<!--JS
+const R = [
+  ['LP','Lékol Pro','lekolpro','CFA + OF','Saint-Denis','Pro + Boost+','Mutualisé',548,600,38,'448 €','Actif',0,1],
+  ['BK','CFA Batiman Kréol','batimankreol','CFA','Le Port','Réseau','Dédié · Neon',1240,0,86,'1 490 €','Actif',0,0],
+  ['MS','Maison des Métiers du Sud','mms','CFA','Le Tampon','Réseau','Dédié · Neon',980,0,64,'1 290 €','Actif',0,0],
+  ['FO','Formasud Océan','formasud','OF','Saint-Pierre','Essentiel','Mutualisé',141,150,12,'149 €','Actif',0,0],
+  ['KS','Kréol Santé Formation','kreolsante','OF','Saint-André','Essentiel','Mutualisé',146,150,9,'149 €','Actif',0,0],
+  ['NL','Numérik Lizé','numeriklize','OF','Sainte-Clotilde','Essentiel','Mutualisé',139,150,8,'149 €','Actif',0,0],
+  ['IV','Institut Vanille Santé','vanillesante','OF','Saint-Benoît','Pro','Mutualisé',318,600,22,'349 €','Actif',0,0],
+  ['AL','Académie Lagon Hôtellerie','lagon','CFA','Saint-Gilles-les-Bains','Pro','Mutualisé',402,600,27,'349 €','Impayé J+44',2,1],
+  ['YF','Ylang Formation','ylang','OF','Mamoudzou','Essentiel','Mutualisé',0,150,1,'149 €','Nouveau',3,0],
+  ['TK','Ti Kaz Compétences','tikaz','OF','Saint-Paul','Essai · Pro','Mutualisé',38,600,5,'0 €','Essai · J-5',1,0],
+  ['RV','Ravine Verte Formation','ravineverte','OF','Saint-Joseph','Essai · Essentiel','Mutualisé',12,150,3,'0 €','Essai · J-2',1,0],
+  ['KA','Kap Avenir Formation','kapavenir','OF','Saint-André','Essentiel','Mutualisé',64,150,6,'0 €','Lecture seule',4,0]
+];
+const st = ['badge badge-ink','badge badge-roi','badge badge-rouge','badge badge-mauve','badge badge-outline'];
+const rows = R.map(r => {
+  const ratio = r[8] ? r[7] / r[8] : 0.35;
+  return {
+    ini: r[0], name: r[1], sub: r[2], type: r[3], city: r[4], plan: r[5], host: r[6],
+    hostCls: r[6].indexOf('Dédié') === 0 ? 'badge badge-roi' : 'badge',
+    learners: r[8] ? (r[7] + ' / ' + r[8]) : (r[7] + ' · illimité'),
+    pct: Math.round(Math.min(1, ratio) * 100) + '%',
+    barCls: ratio >= 0.9 ? 'rouge' : '',
+    users: r[9], mrr: r[10], st: r[11], stCls: st[r[12]],
+    sel: !!r[13], rowCls: r[13] ? 'sel' : ''
+  };
+});
+return { rows };
+JS-->

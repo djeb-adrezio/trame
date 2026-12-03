@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Planning — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen soft">
+  <div class="m-safe"></div>
+  <div class="m-head">
+    <div class="col g2">
+      <span class="small muted">Semaine 49 · déc. 2026</span>
+      <h1 class="m-title">Planning</h1>
+    </div>
+    <div class="row g8">
+      <button class="m-iconbtn" aria-label="Semaine précédente"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+      <button class="m-iconbtn" aria-label="Semaine suivante"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+    </div>
+  </div>
+  <div class="m-body" style="gap: 14px">
+    <div class="m-week">
+      <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+        <button class="{{ d.cls }}" onClick="{{ d.pick }}" aria-label="{{ d.aria }}">{{ d.l }}<b>{{ d.n }}</b></button>
+      </sc-for>
+    </div>
+    <div class="legend"><span><i class="sw" style="background: var(--ink)"></i>Centre</span><span><i class="sw" style="background: var(--roi)"></i>Entreprise</span><span><i class="sw" style="background: var(--mauve)"></i>En cours</span></div>
+    <div class="row between"><span class="m-sec-t">{{ title }}</span><span class="xs faint">{{ hours }}</span></div>
+    <div class="col g10">
+      <sc-for list="{{ events }}" as="e" hint-placeholder-count="2">
+        <div class="m-slot">
+          <span class="m-slot-h">{{ e.h }}</span>
+          <div class="{{ e.cls }}">
+            <div class="row between g8"><span class="strong">{{ e.t }}</span><span class="{{ e.badgeCls }}">{{ e.badge }}</span></div>
+            <span class="small muted">{{ e.s }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div class="alert alert-roi" style="margin-top: auto">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18"></path></svg>
+      <span class="small">Synchronisez ce planning avec Google Agenda ou Outlook depuis votre profil.</span>
+    </div>
+  </div>
+  <div style="flex: none"><dc-import name="TabBar" role="apprenant" active="cal" hint-size="390px,84px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { d: 3 }; }
+  renderVals() {
+    const C = (h, t, s, badge, kind) => ({ h, t, s, badge,
+      cls: kind === 'ent' ? 'm-ev ent' : (kind === 'now' ? 'm-ev now' : 'm-ev'),
+      badgeCls: kind === 'ent' ? 'badge badge-roi' : (kind === 'now' ? 'badge badge-mauve' : (kind === 'abs' ? 'badge badge-rouge' : 'badge badge-outline')) });
+    const D = [
+      { l: 'Lun', n: 30, full: 'Lundi 30 novembre', ent: false, ev: [C('08:00','Culture générale et expression','Salle 112 · L. Técher','Centre'), C('13:30','Anglais professionnel','Salle 112 · J. Clain','Centre')] },
+      { l: 'Mar', n: 1, full: 'Mardi 1er décembre', ent: false, ev: [C('08:00','Culture éco., juridique et managériale','Salle 204 · Absence à justifier','Absente','abs'), C('13:30','Développement de la relation client','Salle 204 · S. Grondin','Centre')] },
+      { l: 'Mer', n: 2, full: 'Mercredi 2 décembre', ent: true, ev: [C('08:30','Ti Kaz Déco · Saint-Pierre','Tuteur : Johan Hoarau','Entreprise','ent')] },
+      { l: 'Jeu', n: 3, full: 'Jeudi 3 décembre', ent: false, ev: [C('08:00','Gestion de l\'unité commerciale','Salle 204 · M. Técher','Centre'), C('13:30','Négociation & vente conseil','Salle 204 · S. Grondin · dans 25 min','En cours','now')] },
+      { l: 'Ven', n: 4, full: 'Vendredi 4 décembre', ent: true, ev: [C('08:30','Ti Kaz Déco · Saint-Pierre','Visite de suivi du CFA à 10:00','Entreprise','ent')] },
+      { l: 'Sam', n: 5, full: 'Samedi 5 décembre', ent: true, ev: [C('09:00','Ti Kaz Déco · Saint-Pierre','Inventaire de fin d\'année','Entreprise','ent')] },
+      { l: 'Dim', n: 6, full: 'Dimanche 6 décembre', ent: false, ev: [] }
+    ];
+    const sel = this.state.d;
+    const day = D[sel];
+    return {
+      days: D.map((d, i) => ({ l: d.l, n: d.n, aria: d.full, cls: 'm-day' + (i === sel ? ' on' : (d.ent ? ' ent' : '')), pick: () => this.setState({ d: i }) })),
+      title: day.full,
+      hours: day.ev.length ? day.ev.length + (day.ev.length > 1 ? ' créneaux' : ' créneau') : 'Repos',
+      events: day.ev
+    };
+  }
+}
+</script>
+</body>
+</html>

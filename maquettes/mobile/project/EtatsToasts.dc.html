@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>États et toasts mobiles — Trame</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="width: 1260px; height: 844px; padding: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; background: var(--bg-2)">
+
+  <div class="col g16">
+    <div class="col g4"><span class="eyebrow">Toasts</span><span class="h2">Retours d'action</span></div>
+    <div class="toast toast-dark" style="width: 100%; align-items: center">
+      <span class="toast-ic" style="background: #FAFAFA; color: #0A0A0B"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.6"><path d="M20 6 9 17l-5-5"></path></svg></span>
+      <span class="grow small"><span class="strong">Émargement enregistré</span><br><span style="color: #B4B4BC">Négociation · 13:24</span></span>
+    </div>
+    <div class="toast" style="width: 100%; align-items: center; border-color: var(--mauve-line)">
+      <span class="toast-ic ic-mauve"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>
+      <span class="grow small"><span class="strong">Boost a terminé</span><br><span class="muted">Votre quiz E4 est prêt.</span></span>
+      <button class="btn btn-soft-mauve btn-sm" style="height: 40px">Ouvrir</button>
+    </div>
+    <div class="toast" style="width: 100%; align-items: center; border-color: var(--roi-line)">
+      <span class="toast-ic ic-roi"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01"></path></svg></span>
+      <span class="grow small"><span class="strong">Changement de salle</span><br><span class="muted">Lundi : salle 112 au lieu de 204.</span></span>
+    </div>
+    <div class="toast" style="width: 100%; align-items: center; border-color: var(--rouge-line)">
+      <span class="toast-ic ic-rouge"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg></span>
+      <span class="grow small"><span class="strong c-rouge">Envoi impossible</span><br><span class="muted">Le fichier dépasse 10 Mo.</span></span>
+      <button class="btn btn-sm" style="height: 40px">Réessayer</button>
+    </div>
+    <div class="alert alert-rouge" style="align-items: center">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.3A5 5 0 0 1 7 6.5a6.5 6.5 0 0 1 12.4 2.3A4 4 0 0 1 19 16.5M13 11l-3 5h4l-3 5"></path></svg>
+      <span class="small grow"><span class="alert-t">Alerte cyclonique orange</span><br>Cours à distance vendredi 4 déc.</span>
+    </div>
+  </div>
+
+  <div class="col g16">
+    <div class="col g4"><span class="eyebrow">Réseau &amp; synchronisation</span><span class="h2">États de l'app</span></div>
+    <div class="m-offline">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.3-1.7M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5M12 20h.01"></path></svg>
+      <span class="grow">Hors ligne · 2 actions en attente</span>
+    </div>
+    <div class="m-card" style="padding: 14px; gap: 8px">
+      <div class="row between small"><span class="row g6 strong c-roi"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"></path></svg>Synchronisation…</span><span class="faint">2 / 3</span></div>
+      <div class="progress roi"><span style="width: 66%"></span></div>
+    </div>
+    <div class="m-card" style="padding: 14px; flex-direction: row; align-items: center; gap: 10px">
+      <span class="ic-box ic-ink" style="width: 28px; height: 28px; border-radius: 50%"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.6"><path d="M20 6 9 17l-5-5"></path></svg></span>
+      <span class="small grow"><span class="strong">Tout est synchronisé</span><br><span class="muted">Il y a 1 min</span></span>
+    </div>
+    <div class="m-card" style="padding: 14px; gap: 10px">
+      <span class="xs faint">Chargement</span>
+      <div class="row g10"><span style="width: 40px; height: 40px; border-radius: 12px; background: var(--bg-3)"></span><span class="col g6 grow"><span style="height: 10px; width: 70%; border-radius: 5px; background: var(--bg-3)"></span><span style="height: 10px; width: 45%; border-radius: 5px; background: var(--bg-3)"></span></span></div>
+      <div class="row g10"><span style="width: 40px; height: 40px; border-radius: 12px; background: var(--bg-3)"></span><span class="col g6 grow"><span style="height: 10px; width: 60%; border-radius: 5px; background: var(--bg-3)"></span><span style="height: 10px; width: 35%; border-radius: 5px; background: var(--bg-3)"></span></span></div>
+    </div>
+    <div class="empty" style="background: var(--bg); padding: 20px">
+      <svg class="i i-xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18"></path></svg>
+      <span class="strong" style="color: var(--text)">Aucun cours aujourd'hui</span>
+      <span class="small">Profitez-en pour réviser avec Boost.</span>
+    </div>
+    <div class="alert alert-rouge" style="flex-direction: column; gap: 8px">
+      <span class="small"><span class="alert-t">Impossible de charger vos notes</span><br>Le serveur ne répond pas.</span>
+      <button class="btn btn-sm" style="height: 40px; align-self: flex-start">Réessayer</button>
+    </div>
+  </div>
+
+  <div class="col g16">
+    <div class="col g4"><span class="eyebrow">Commandes tactiles</span><span class="h2">Boutons ≥ 44 px</span></div>
+    <button class="btn btn-primary m-btn">Action principale</button>
+    <button class="btn btn-mauve m-btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Lancer Boost</button>
+    <button class="btn btn-roi m-btn">Signer le document</button>
+    <button class="btn btn-danger m-btn">Déclencher l'alerte</button>
+    <button class="btn m-btn">Action secondaire</button>
+    <div class="row g10 wrap">
+      <button class="m-iconbtn" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg><span class="pip"></span></button>
+      <span class="switch on" role="img" aria-label="Interrupteur activé"></span>
+      <span class="switch" role="img" aria-label="Interrupteur désactivé"></span>
+      <button class="m-rate on">3</button>
+      <button class="m-rate">4</button>
+    </div>
+    <div class="row g6 wrap">
+      <span class="badge badge-ink">Validée</span>
+      <span class="badge badge-mauve">En cours</span>
+      <span class="badge badge-roi">À signer</span>
+      <span class="badge badge-rouge">À justifier</span>
+      <span class="badge badge-outline">À venir</span>
+    </div>
+    <div class="col g6">
+      <span class="xs faint">Fil compact (étape en cours en mauve)</span>
+      <div class="m-fil"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1260,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

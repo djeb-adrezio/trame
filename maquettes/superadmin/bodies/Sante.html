@@ -1,0 +1,93 @@
+<!--META {"title": "Console — Santé & infrastructure", "active": "sante", "crumb": ["Plateforme", "Santé & infrastructure"], "h": 1300} -->
+      <div class="page-h">
+        <div class="col g6"><span class="eyebrow">Plateforme</span><h1 class="h1">Santé & infrastructure</h1></div>
+        <div class="row g10 wrap"><button class="btn btn-sm">Page de statut publique</button><button class="btn btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18"></path></svg>Programmer une maintenance</button></div>
+      </div>
+
+      <div class="card card-ink" style="flex-direction: row; align-items: center; flex-wrap: wrap; gap: 16px">
+        <span class="ic-box" style="background: var(--on-ink); color: var(--ink)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+        <div class="grow"><p class="strong">Tous les services sont opérationnels</p><p class="small" style="opacity: .7">Dernier incident résolu le 21 novembre (lenteur des PDF, 18 min)</p></div>
+        <div class="col" style="align-items: flex-end"><span class="display num" style="font-size: 26px; font-weight: 600">99,98 %</span><span class="xs" style="opacity: .7">disponibilité sur 90 jours</span></div>
+      </div>
+
+      <div class="card card-flush">
+        <div class="card-h" style="padding: 16px 20px"><h2 class="h3">Services</h2><div class="legend"><span><i class="sw" style="background: var(--ink)"></i>Normal</span><span><i class="sw" style="background: var(--roi)"></i>Dégradé</span><span><i class="sw" style="background: var(--rouge)"></i>Panne</span></div></div>
+        <div class="list list-pad">
+          <sc-for list="{{ services }}" as="s" hint-placeholder-count="9">
+            <div class="list-item" style="flex-wrap: wrap">
+              <div class="col" style="width: 230px"><span class="small strong">{{ s.name }}</span><span class="xs muted">{{ s.sub }}</span></div>
+              <div class="row grow" style="gap: 2px; min-width: 260px; height: 26px">
+                <sc-for list="{{ s.ticks }}" as="t" hint-placeholder-count="45"><span class="grow" style="height: 100%; border-radius: 2px; background: {{ t.c }}"></span></sc-for>
+              </div>
+              <span class="small num" style="width: 70px; text-align: right">{{ s.up }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div class="grid cols-auto-l">
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Base de données Neon</h2><span class="badge badge-outline">UE · Francfort</span></div>
+          <div class="grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+            <div class="card-sunk col g2"><span class="xs muted">Calcul (autoscaling)</span><span class="strong num">1,5 CU <span class="xs faint">/ 0,25–4</span></span></div>
+            <div class="card-sunk col g2"><span class="xs muted">Connexions actives</span><span class="strong num">186</span></div>
+            <div class="card-sunk col g2"><span class="xs muted">Taille mutualisée</span><span class="strong num">84 Go</span></div>
+            <div class="card-sunk col g2"><span class="xs muted">Projets dédiés</span><span class="strong num">2</span></div>
+            <div class="card-sunk col g2"><span class="xs muted">Branches de prévisualisation</span><span class="strong num">5</span></div>
+            <div class="card-sunk col g2"><span class="xs muted">Restauration possible</span><span class="strong num">7 jours</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Tâches en file d’attente</h2></div>
+          <div class="list">
+            <div class="list-item"><span class="grow small">Génération de PDF (relevés, attestations)</span><span class="badge badge-roi">12 en cours</span></div>
+            <div class="list-item"><span class="grow small">Envois d’e-mails (Resend)</span><span class="badge">0</span></div>
+            <div class="list-item"><span class="grow small">Synchronisation hors ligne (mobile, desktop)</span><span class="badge">3</span></div>
+            <div class="list-item"><span class="grow small">Exports de données</span><span class="badge">1</span></div>
+            <div class="list-item"><span class="grow small">Notifications push</span><span class="badge">0</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Versions des applications</h2><button class="btn btn-sm">Publier</button></div>
+          <div class="list">
+            <div class="list-item"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"></path></svg><span class="grow small">Web</span><span class="mono">2.4.1</span><span class="badge badge-ink">100 %</span></div>
+            <div class="list-item"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v13H2zM8 21h8M12 17v4"></path></svg><span class="grow small">Desktop Windows / macOS</span><span class="mono">2.4.1</span><span class="badge">78 %</span></div>
+            <div class="list-item"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01"></path></svg><span class="grow small">iOS</span><span class="mono">2.4.0</span><span class="badge">64 %</span></div>
+            <div class="list-item"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01"></path></svg><span class="grow small">Android</span><span class="mono">2.4.0</span><span class="badge">58 %</span></div>
+          </div>
+          <div class="row between card-sunk"><span class="small">Version minimale imposée</span><span class="mono">2.2.0</span></div>
+        </div>
+      </div>
+
+      <div class="card card-flush">
+        <div class="card-h" style="padding: 16px 20px"><h2 class="h3">Erreurs les plus fréquentes · 7 jours</h2><button class="btn btn-sm">Toutes les erreurs</button></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Erreur</th><th>Application</th><th class="r">Occurrences</th><th class="r">Espaces touchés</th><th>Dernière</th><th>État</th></tr></thead>
+            <tbody>
+              <tr><td class="strong">Délai dépassé · relevés de notes en lot (plus de 300)</td><td>Web</td><td class="r num">14</td><td class="r num">2</td><td>il y a 3 h</td><td><span class="badge badge-rouge">À corriger</span></td></tr>
+              <tr><td class="strong">Signature refusée · lien expiré</td><td>Mobile</td><td class="r num">6</td><td class="r num">4</td><td>hier</td><td><span class="badge badge-roi">En cours</span></td></tr>
+              <tr><td class="strong">Rebond e-mail · domaine académique filtrant</td><td>E-mails</td><td class="r num">23</td><td class="r num">3</td><td>il y a 40 min</td><td><span class="badge">Surveillé</span></td></tr>
+              <tr><td class="strong">Conflit de synchronisation · émargement en double</td><td>Mobile</td><td class="r num">3</td><td class="r num">1</td><td>02/12</td><td><span class="badge badge-ink">Résolu</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+<!--JS
+const S = [
+  ['Application web','Next.js · catalogue et portails','99,99 %',[]],
+  ['API','Routes serveur et authentification','99,98 %',[31]],
+  ['Base Neon mutualisée','Postgres · RLS','100 %',[]],
+  ['Projets Neon dédiés','2 projets','100 %',[]],
+  ['E-mails transactionnels','Resend','99,95 %',[12,13]],
+  ['Boost IA','Groq + secours','99,90 %',[40,44]],
+  ['Stockage de fichiers','Pièces, PDF, signatures','100 %',[]],
+  ['Génération de PDF','Relevés, attestations, PV','99,93 %',[38]],
+  ['Notifications push','iOS et Android','100 %',[]]
+];
+const services = S.map((s, si) => ({
+  name: s[0], sub: s[1], up: s[2],
+  ticks: Array.from({ length: 45 }, (_, i) => ({ c: s[3].indexOf(i) >= 0 ? (si === 7 && i === 38 ? 'var(--rouge)' : 'var(--roi)') : 'var(--ink)' }))
+}));
+return { services };
+JS-->

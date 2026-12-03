@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fiche formation — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen">
+  <div class="m-safe"></div>
+  <div class="m-head-c">
+    <a class="m-iconbtn ghost" href="Catalogue.dc.html" aria-label="Retour au catalogue"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span class="m-head-t small muted">Lékol Pro · Site Sud</span>
+    <button class="m-iconbtn ghost" aria-label="Enregistrer la formation"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"></path></svg></button>
+  </div>
+  <div class="m-body" style="gap: 16px">
+    <div class="col g10">
+      <div class="row g6 wrap"><span class="badge badge-outline">Alternance</span><span class="badge badge-ink">0 € pour l'apprenti</span><span class="badge badge-outline">RNCP [n°]</span></div>
+      <h1 class="m-title" style="font-size: 25px">BTS Management Commercial Opérationnel</h1>
+      <p class="small muted">Prendre en charge la relation client et animer une unité commerciale, en magasin ou en agence.</p>
+    </div>
+    <div class="grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <div class="card-sunk col g2"><span class="xs faint">Niveau</span><span class="strong">Bac+2 · niveau 5</span></div>
+      <div class="card-sunk col g2"><span class="xs faint">Durée</span><span class="strong">24 mois · 1 350 h</span></div>
+      <div class="card-sunk col g2"><span class="xs faint">Rythme</span><span class="strong">2 j centre / 3 j entreprise</span></div>
+      <div class="card-sunk col g2"><span class="xs faint">Lieu</span><span class="strong">Saint-Pierre</span></div>
+    </div>
+    <div class="tabs">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+        <button class="{{ t.cls }}" onClick="{{ t.pick }}" style="height: 44px">{{ t.label }}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{ isProg }}" hint-placeholder-val="{{ true }}">
+      <div class="col g10 small">
+        <span class="strong">Ce que vous saurez faire</span>
+        <div class="row g8" style="align-items: flex-start"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg><span>Développer la relation client et assurer la vente conseil</span></div>
+        <div class="row g8" style="align-items: flex-start"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg><span>Animer et dynamiser l'offre commerciale</span></div>
+        <div class="row g8" style="align-items: flex-start"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg><span>Gérer l'unité commerciale et manager une équipe</span></div>
+        <span class="strong" style="margin-top: 6px">Prérequis</span>
+        <span class="muted">Bac ou équivalent, avoir moins de 30 ans (sauf dérogation), entretien de motivation et test de positionnement.</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isRes }}" hint-placeholder-val="{{ false }}">
+      <div class="col g8 small">
+        <span class="strong">Indicateurs de résultats publiés</span>
+        <div class="list">
+          <div class="list-item"><span class="grow">Taux de réussite à l'examen</span><span class="strong num">[xx] %</span></div>
+          <div class="list-item"><span class="grow">Satisfaction des apprenants</span><span class="strong num">[x,x] / 5</span></div>
+          <div class="list-item"><span class="grow">Insertion à 6 mois</span><span class="strong num">[xx] %</span></div>
+        </div>
+        <span class="xs faint">Valeurs calculées automatiquement par Trame à partir des sessions clôturées.</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isOther }}" hint-placeholder-val="{{ false }}">
+      <div class="col g8 small">
+        <span class="strong">{{ otherTitle }}</span>
+        <span class="muted">{{ otherText }}</span>
+      </div>
+    </sc-if>
+    <div class="alert" style="margin-top: auto">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01"></path></svg>
+      <span class="small"><span class="strong">Situation de handicap ?</span> Notre référente handicap adapte votre parcours. <a href="Messages.dc.html">La contacter</a></span>
+    </div>
+  </div>
+  <div class="m-foot">
+    <div class="row between small"><span class="muted">Prochaine rentrée</span><span class="strong">7 sept. 2027 · 14 places</span></div>
+    <div class="row g8">
+      <a class="m-iconbtn" href="Boost.dc.html" aria-label="Poser une question à Boost" style="width: 52px; height: 52px; border-radius: 14px; color: var(--mauve); border-color: var(--mauve-line); background: var(--mauve-tint)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></a>
+      <a class="btn btn-primary m-btn grow" href="PreInscription.dc.html">Je me pré-inscris</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'prog' }; }
+  renderVals() {
+    const T = [['prog','Programme'],['mod','Modalités'],['fin','Financement'],['res','Résultats']];
+    const tab = this.state.tab;
+    const other = {
+      mod: ['Modalités & évaluation', 'Cours en présentiel au site Sud, ressources en ligne sur Trame, évaluations en contrôle continu et épreuves finales nationales. Suivi en entreprise par un maître d\'apprentissage et des visites du centre.'],
+      fin: ['Financement', 'En apprentissage, la formation est financée par l\'OPCO de votre employeur : aucun frais pour vous, et vous êtes rémunéré·e pendant toute la durée du contrat. Notre équipe relations entreprises vous aide à trouver un employeur.']
+    };
+    return {
+      tabs: T.map(([id, label]) => ({ label, cls: id === tab ? 'tab on' : 'tab', pick: () => this.setState({ tab: id }) })),
+      isProg: tab === 'prog', isRes: tab === 'res', isOther: tab === 'mod' || tab === 'fin',
+      otherTitle: other[tab] ? other[tab][0] : '', otherText: other[tab] ? other[tab][1] : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

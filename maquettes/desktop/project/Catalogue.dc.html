@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Catalogue et offres</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/47a0eca9adbd61f0b4f84ff219bf29f5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--bg-2)">
+  <dc-import name="TitleBar" hint-size="100%,44px"></dc-import>
+  <div class="shell" style="min-height: 0; flex: 1">
+    <div class="side" style="padding: 0"><dc-import name="Sidebar" active="catalogue" hint-size="252px,1000px"></dc-import></div>
+    <main class="main">
+      <div class="content" style="max-width: none">
+        <div class="page-h">
+          <div class="col g6"><span class="eyebrow">Pédagogie · Étape 1 du Fil</span><h1 class="h1">Catalogue & offres</h1></div>
+          <div class="row g8 wrap">
+            <a href="#" class="btn"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"></path></svg>Voir le catalogue public</a>
+            <button class="btn btn-soft-mauve"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Créer depuis un référentiel</button>
+            <button class="btn btn-primary"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouvelle formation</button>
+          </div>
+        </div>
+
+        <section class="card card-flush">
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Formation</th><th>Type</th><th>Niveau</th><th>Sites</th><th class="r">Sessions</th><th class="r">Pré-inscriptions (30 j)</th><th>Catalogue</th></tr></thead>
+              <tbody>
+                <sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+                  <tr class="{{r.sel}}">
+                    <td><div class="col" style="line-height: 1.3"><span class="strong">{{r.t}}</span><span class="xs faint">{{r.cert}}</span></div></td>
+                    <td><span class="badge badge-outline">{{r.type}}</span></td>
+                    <td class="muted">{{r.lvl}}</td>
+                    <td class="muted">{{r.sites}}</td>
+                    <td class="r num">{{r.sess}}</td>
+                    <td class="r num strong">{{r.pre}}</td>
+                    <td><span class="{{r.pb}}">{{r.pub}}</span></td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Éditeur de la fiche -->
+        <section class="card" style="gap: 18px">
+          <div class="card-h">
+            <div class="col g2"><span class="h2">BTS Management commercial opérationnel</span><span class="small muted">Diplôme d'État · niveau 5 · RNCP [numéro de fiche] · 1 350 h sur 2 ans</span></div>
+            <div class="row g8"><span class="badge badge-ink"><span class="dot" style="background: #fff"></span>Publié</span><button class="btn btn-sm">Aperçu public</button><button class="btn btn-sm btn-primary">Enregistrer</button></div>
+          </div>
+          <div class="tabs"><button class="tab on">Fiche</button><button class="tab">Blocs de compétences</button><button class="tab">Sessions <span class="badge">4</span></button><button class="tab">Indicateurs de résultats</button><button class="tab">Pré-inscription</button></div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+            <div class="col g14" style="flex: 999 1 520px; gap: 14px; min-width: 0">
+              <div class="field"><label class="label" for="obj">Objectifs (visibles sur le catalogue)</label><textarea id="obj" class="textarea">Prendre la responsabilité d'une unité commerciale : relation client, animation de l'offre, gestion opérationnelle et management d'équipe, en magasin comme en ligne.</textarea></div>
+              <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px">
+                <div class="field"><label class="label">Prérequis</label><input class="input" value="Bac ou équivalent niveau 4"></div>
+                <div class="field"><label class="label">Rythme</label><input class="input" value="2 jours CFA · 3 jours entreprise"></div>
+                <div class="field"><label class="label">Modalités d'admission</label><input class="input" value="Dossier, test, entretien"></div>
+                <div class="field"><label class="label">Délai d'accès</label><input class="input" value="Rentrée sept. · entrées jusqu'en janv."></div>
+                <div class="field"><label class="label">Coût</label><input class="input" value="Gratuit pour l'apprenti · pris en charge par l'OPCO"></div>
+                <div class="field"><label class="label">Accessibilité handicap</label><input class="input" value="Référente : Émilie Hoareau"></div>
+              </div>
+              <div class="col g8">
+                <span class="label">Blocs de compétences</span>
+                <div class="row g8 wrap">
+                  <span class="chip">Bloc 1 · Relation client et animation de l'offre</span>
+                  <span class="chip">Bloc 2 · Relation client omnicanale</span>
+                  <span class="chip">Bloc 3 · Gestion opérationnelle</span>
+                  <span class="chip">Bloc 4 · Management de l'équipe</span>
+                </div>
+              </div>
+              <div class="boost" style="flex-direction: row; align-items: center">
+                <span class="boost-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>
+                <span class="small grow" style="color: var(--text-2)">Boost peut réécrire la fiche en langage clair et vérifier les mentions obligatoires de l'indicateur 1 (prérequis, délais, tarifs, accessibilité, contacts).</span>
+                <button class="btn btn-sm btn-mauve">Vérifier la fiche</button>
+              </div>
+            </div>
+
+            <aside class="col g14" style="flex: 1 1 320px; gap: 14px; min-width: 0">
+              <div class="card-sunk col g12">
+                <div class="row between"><span class="h3">Indicateurs de résultats</span><span class="badge badge-roi">Qualiopi · ind. 2</span></div>
+                <sc-for list="{{kpis}}" as="k" hint-placeholder-count="5">
+                  <div class="row between small"><span class="muted">{{k.l}}</span><span class="row g8"><span class="strong num">{{k.v}}</span><span class="switch on" aria-hidden="true"></span></span></div>
+                </sc-for>
+                <span class="xs faint">Calculés automatiquement à partir des sessions terminées et des enquêtes. Promotion 2024-2026, 42 apprenants.</span>
+              </div>
+              <div class="card-sunk col g10">
+                <span class="h3">Publication</span>
+                <div class="row between small"><span>Visible sur le catalogue public</span><span class="switch on" aria-hidden="true"></span></div>
+                <div class="row between small"><span>Pré-inscription en ligne ouverte</span><span class="switch on" aria-hidden="true"></span></div>
+                <div class="row between small"><span>Diffuser aux offres partenaires</span><span class="switch" aria-hidden="true"></span></div>
+                <div class="input-wrap"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg><input class="input mono" aria-label="Adresse publique" value="lekolpro.trame.re/formations/bts-mco"></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      ['BTS Management commercial opérationnel', 'Diplôme d’État · RNCP', 'Apprentissage', 'Niveau 5', 'St-Denis, St-Pierre', 4, 31, 'pub', true],
+      ['BTS Négociation et digitalisation de la relation client', 'Diplôme d’État · RNCP', 'Apprentissage', 'Niveau 5', 'St-Denis', 2, 18, 'pub'],
+      ['CAP Boulanger', 'Diplôme d’État · RNCP', 'Apprentissage', 'Niveau 3', 'St-Paul, St-Pierre', 3, 14, 'pub'],
+      ['BP Coiffure', 'Diplôme d’État · RNCP', 'Apprentissage', 'Niveau 4', 'St-Benoît', 1, 6, 'pub'],
+      ['Titre pro Développeur web et web mobile', 'Titre professionnel · RNCP', 'Mixte · CPF', 'Niveau 5', 'Distanciel', 2, 22, 'pub'],
+      ['Sauveteur secouriste du travail (SST)', 'Certification · RS', 'Formation continue', '—', 'Les 4 sites', 12, 9, 'pub'],
+      ['Excel — niveau perfectionnement', 'Certification · RS', 'CPF', '—', 'St-Denis', 0, 0, 'draft']
+    ].map(([t, cert, type, lvl, sites, sess, pre, p, sel]) => ({
+      t, cert, type, lvl, sites, sess, pre, sel: sel ? 'sel' : '',
+      pub: p === 'pub' ? 'Publié' : 'Brouillon', pb: p === 'pub' ? 'badge badge-ink' : 'badge'
+    }));
+    return {
+      rows,
+      kpis: [
+        { l: 'Taux de réussite à l’examen', v: '88 %' }, { l: 'Taux de satisfaction', v: '4,4 / 5' },
+        { l: 'Insertion à 6 mois', v: '79 %' }, { l: 'Poursuite d’études', v: '14 %' }, { l: 'Taux de rupture', v: '9 %' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

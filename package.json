@@ -1,0 +1,27 @@
+{
+  "name": "trame",
+  "private": true,
+  "version": "0.1.0",
+  "description": "trame — le fil conducteur de votre centre de formation",
+  "packageManager": "pnpm@10.34.5",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "turbo run dev --parallel --filter=web --filter=admin",
+    "dev:web": "pnpm --filter web dev",
+    "dev:admin": "pnpm --filter admin dev",
+    "dev:mobile": "pnpm --filter mobile start",
+    "dev:desktop": "pnpm --filter desktop dev",
+    "build": "turbo run build --filter=web --filter=admin",
+    "typecheck": "turbo run typecheck",
+    "db:local": "pnpm --filter @trame/db local",
+    "db:generate": "pnpm --filter @trame/db generate",
+    "db:migrate": "pnpm --filter @trame/db migrate",
+    "db:seed": "pnpm --filter @trame/db seed",
+    "db:reset": "pnpm --filter @trame/db reset"
+  },
+  "devDependencies": {
+    "turbo": "2.11.13",
+    "typescript": "5.9.3",
+    "@types/node": "^22.15.0"
+  }
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Examens, jury et PV de session</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/47a0eca9adbd61f0b4f84ff219bf29f5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--bg-2)">
+  <dc-import name="TitleBar" hint-size="100%,44px"></dc-import>
+  <div class="shell" style="min-height: 0; flex: 1">
+    <div class="side" style="padding: 0"><dc-import name="Sidebar" active="examens" hint-size="252px,1000px"></dc-import></div>
+    <main class="main">
+      <div class="content" style="max-width: none">
+        <div class="page-h">
+          <div class="col g6"><span class="eyebrow">Examens · Étapes 8 et 9 du Fil</span><h1 class="h1">Examens, jury & PV de session</h1></div>
+          <div class="row g8 wrap">
+            <select class="select" aria-label="Session d'examen" style="width: 300px"><option>CAP Boulanger — session de novembre 2026</option></select>
+            <button class="btn btn-primary"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouvelle session d'examen</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="fil">
+            <div class="fil-step done"><span class="fil-node"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="fil-label">Inscriptions</span><span class="fil-sub">14 candidats</span></div>
+            <div class="fil-step done"><span class="fil-node"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="fil-label">Convocations</span><span class="fil-sub">envoyées 02/11</span></div>
+            <div class="fil-step done"><span class="fil-node"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="fil-label">Épreuves</span><span class="fil-sub">24 – 26/11</span></div>
+            <div class="fil-step done"><span class="fil-node"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="fil-label">Délibération</span><span class="fil-sub">jury du 28/11</span></div>
+            <div class="fil-step now"><span class="fil-node"></span><span class="fil-label">PV signé</span><span class="fil-sub">2 signatures sur 3</span></div>
+            <div class="fil-step todo"><span class="fil-node"></span><span class="fil-label">Dépôt certificateur</span><span class="fil-sub">avant le 11/12</span></div>
+            <div class="fil-step todo"><span class="fil-node"></span><span class="fil-label">Relevés publiés</span><span class="fil-sub">—</span></div>
+          </div>
+        </section>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+          <section class="card card-flush" style="flex: 999 1 640px">
+            <div class="row between wrap" style="padding: 14px 16px; border-bottom: 1px solid var(--line); gap: 10px">
+              <span class="h3">Résultats et décisions du jury</span>
+              <div class="row g12 small"><span><span class="strong">12</span> <span class="muted">admis</span></span><span><span class="strong c-rouge">2</span> <span class="muted">ajournés</span></span><span><span class="strong">86 %</span> <span class="muted">de réussite</span></span></div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Candidat</th><th class="r">EP1 Approvis.</th><th class="r">EP2 Fabrication</th><th class="r">Enseign. généraux</th><th class="r">Moyenne</th><th>Décision</th></tr></thead>
+                <tbody>
+                  <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+                    <tr>
+                      <td><div class="row g10"><span class="avatar">{{r.ini}}</span><div class="col" style="line-height: 1.3"><span class="strong">{{r.n}}</span><span class="xs faint">{{r.site}}</span></div></div></td>
+                      <td class="r num">{{r.a}}</td><td class="r num">{{r.b}}</td><td class="r num">{{r.c}}</td>
+                      <td class="r num strong" style="color: {{r.mc}}">{{r.m}}</td>
+                      <td><span class="{{r.db}}">{{r.d}}</span></td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="col g16" style="flex: 1 1 360px; min-width: 0">
+            <section class="card" style="gap: 12px">
+              <div class="card-h"><h2 class="h3">Jury</h2><button class="btn btn-sm">Modifier</button></div>
+              <sc-for list="{{jury}}" as="j" hint-placeholder-count="3">
+                <div class="row g10">
+                  <span class="avatar">{{j.ini}}</span>
+                  <div class="col grow" style="line-height: 1.3"><span class="small strong">{{j.n}}</span><span class="xs faint">{{j.r}}</span></div>
+                  <span class="{{j.b}}">{{j.s}}</span>
+                </div>
+              </sc-for>
+            </section>
+
+            <section class="card" style="gap: 12px">
+              <div class="card-h"><h2 class="h3">PV de session</h2><span class="badge badge-roi">À signer</span></div>
+              <div class="card-sunk col g6" aria-hidden="true" style="padding: 18px">
+                <span class="eyebrow">Procès-verbal de délibération</span>
+                <span class="small strong">CAP Boulanger · session de novembre 2026</span>
+                <span style="height: 6px; width: 90%; background: var(--bg-4); border-radius: 3px"></span>
+                <span style="height: 6px; width: 76%; background: var(--bg-4); border-radius: 3px"></span>
+                <span style="height: 6px; width: 84%; background: var(--bg-4); border-radius: 3px"></span>
+                <div class="row g16" style="margin-top: 10px">
+                  <svg width="70" height="24" viewBox="0 0 88 26"><path d="M4 18c6-10 10-12 12-6s4 6 8-2 6-8 10 0 6 6 14-2 10-4 14 2" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linecap="round"></path></svg>
+                  <svg width="70" height="24" viewBox="0 0 88 26"><path d="M4 16c8-8 12 0 16-6s6 8 12 2 8-10 12-2 10 4 20-4" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linecap="round"></path></svg>
+                  <span style="width: 70px; border-bottom: 1px dashed var(--roi)"></span>
+                </div>
+              </div>
+              <div class="row g8 wrap">
+                <button class="btn btn-sm">Relancer M. Grondin</button>
+                <button class="btn btn-sm btn-primary" disabled style="opacity: .45">Déposer au certificateur</button>
+              </div>
+            </section>
+
+            <section class="card" style="gap: 12px">
+              <h2 class="h3">Relevés de notes & attestations</h2>
+              <div class="row between small"><span>Publier sur le portail apprenant</span><span class="switch on" aria-hidden="true"></span></div>
+              <div class="row between small"><span>Envoyer au maître d'apprentissage</span><span class="switch on" aria-hidden="true"></span></div>
+              <div class="row between small"><span>Générer les attestations de fin de formation</span><span class="switch on" aria-hidden="true"></span></div>
+              <div class="row between small"><span>Lancer l'enquête d'insertion à 6 mois</span><span class="switch on mauve" aria-hidden="true"></span></div>
+              <button class="btn btn-sm btn-primary" style="align-self: flex-start" disabled>Publier après dépôt du PV</button>
+              <span class="xs faint">La publication sera possible une fois le PV signé par tout le jury et déposé.</span>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const f = (x) => String(x).replace('.', ',');
+    const rows = [
+      ['Coralie Sautron', 'Saint-Paul', 15, 16.5, 13], ['Laura Técher', 'Saint-Paul', 12, 14, 11.5], ['Sarah Hoarau', 'Saint-Paul', 9, 8.5, 10],
+      ['Johan Lauret', 'Saint-Pierre', 13.5, 12, 12], ['Anthony Lebon', 'Saint-Pierre', 11, 13.5, 9.5], ['Noémie Rivière', 'Saint-Pierre', 14, 15, 14.5],
+      ['Bryan Grondin', 'Saint-Paul', 7.5, 9, 8], ['Léa Fontaine', 'Saint-Paul', 12.5, 11, 13]
+    ].map(([n, site, a, b, c]) => {
+      const m = Math.round(((a + b * 2 + c) / 4) * 10) / 10;
+      const ok = m >= 10;
+      return { n, site, a: f(a), b: f(b), c: f(c), m: f(m), ini: n.split(' ').map((w) => w[0]).join(''), mc: ok ? 'var(--text)' : 'var(--rouge-ink)', d: ok ? 'Admis' : 'Ajourné', db: ok ? 'badge badge-ink' : 'badge badge-rouge' };
+    });
+    return {
+      rows,
+      jury: [
+        { ini: 'MP', n: 'Marie-Paule Hoarau', r: 'Présidente · inspectrice', s: 'Signé', b: 'badge badge-ink' },
+        { ini: 'JT', n: 'Joël Turpin', r: 'Formateur · Lékol Pro', s: 'Signé', b: 'badge badge-ink' },
+        { ini: 'RG', n: 'René Grondin', r: 'Professionnel · artisan boulanger', s: 'En attente', b: 'badge badge-roi' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formateur — Saisie des notes — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen">
+  <div class="m-safe"></div>
+  <div class="m-head-c">
+    <a class="m-iconbtn ghost" href="FormateurSeance.dc.html" aria-label="Retour"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span class="m-head-t">Saisie des notes</span>
+    <button class="m-iconbtn ghost" aria-label="Dicter les notes" style="color: var(--mauve)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3"></path></svg></button>
+  </div>
+  <div style="padding: 0 20px 12px; flex: none" class="col g10">
+    <div class="col g2">
+      <span class="h3" style="font-size: 17px">Étude de cas — merchandising</span>
+      <span class="small muted">BTS MCO 2e année · sur 20 · coefficient 2 · bloc 2</span>
+    </div>
+    <div class="row g8">
+      <div class="card-sunk col g2 grow" style="padding: 10px 12px"><span class="xs faint">Moyenne du groupe</span><span class="h2 num">{{ avg }}</span></div>
+      <div class="card-sunk col g2 grow" style="padding: 10px 12px"><span class="xs faint">Saisies</span><span class="h2 num">{{ done }} / 14</span></div>
+    </div>
+  </div>
+  <div class="m-body flush" style="gap: 0; border-top: 1px solid var(--line)">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+      <div class="m-row" style="padding: 6px 20px; min-height: 58px">
+        <span class="grow"><span class="m-row-t" style="font-size: 14px">{{ r.name }}</span><span class="{{ r.subCls }}">{{ r.sub }}</span></span>
+        <div class="row g6">
+          <button class="m-rate" onClick="{{ r.dec }}" aria-label="Retirer un demi-point">−</button>
+          <span class="mono strong" style="width: 46px; text-align: center; font-size: 16px">{{ r.val }}</span>
+          <button class="m-rate" onClick="{{ r.inc }}" aria-label="Ajouter un demi-point">+</button>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div class="m-foot">
+    <div class="row between"><span class="small">Notifier les apprenants</span><span class="switch on" role="img" aria-label="Activé"></span></div>
+    <a class="btn btn-primary m-btn" href="FormateurSeance.dc.html">Publier les notes</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { v: [16, 12.5, 14, 9, 'ABS', 15.5, 13, 11, 17, 10.5, 14.5, 8, null, null] };
+  }
+  renderVals() {
+    const N = ['Maëva Payet','Kévin Rivière','Laura Técher','Dylan Fontaine','Chloé Maillot','Jordan Lebon','Anaïs Clain','Mathis Dijoux','Emma Turpin','Ryan Nativel','Léa Ethève','Thomas Sautron','Inès Baret','Noah Grondin'];
+    const v = this.state.v;
+    const upd = (i, d) => () => {
+      const cur = typeof v[i] === 'number' ? v[i] : 10;
+      const next = Math.max(0, Math.min(20, cur + d));
+      const nv = v.slice(); nv[i] = next; this.setState({ v: nv });
+    };
+    const nums = v.filter(x => typeof x === 'number');
+    const fmt = (x) => String(x).replace('.', ',');
+    return {
+      rows: N.map((name, i) => ({
+        name,
+        val: v[i] === null ? '—' : (v[i] === 'ABS' ? 'ABS' : fmt(v[i])),
+        sub: v[i] === 'ABS' ? 'Absente · rattrapage à planifier' : (typeof v[i] === 'number' && v[i] < 10 ? 'Sous la moyenne · Boost suggère un soutien' : (v[i] === null ? 'Non saisie' : 'Saisie')),
+        subCls: v[i] === 'ABS' || (typeof v[i] === 'number' && v[i] < 10) ? 'm-row-s c-rouge' : 'm-row-s',
+        dec: upd(i, -0.5), inc: upd(i, 0.5)
+      })),
+      avg: nums.length ? fmt((nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1)) : '—',
+      done: v.filter(x => x !== null).length
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Connexion Super Admin</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/cf1747ba4c807999e8b962e79b26b281">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root theme-dark" style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #0B0B0D">
+  <aside style="flex: 1 1 480px; min-height: 100vh; padding: 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; border-right: 1px solid #26262B; background: #111114">
+    <div class="row g10">
+      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFFFFF"></rect><path d="M9 10.5H23M16 10.5V18.6C16 21.4 17.6 23 20.4 23" fill="none" stroke="#0A0A0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23.7" cy="23" r="2.1" fill="#7C3AED"></circle></svg>
+      <span class="logo-word" style="font-size: 22px">trame</span>
+      <span class="logo-tag">Console</span>
+    </div>
+    <div class="col g16" style="max-width: 460px">
+      <span class="eyebrow">Accès restreint</span>
+      <h1 class="display" style="font-size: 44px; line-height: 1.05; font-weight: 600">Pilotez toute la plateforme depuis un seul endroit.</h1>
+      <p class="muted" style="font-size: 15px">Espaces clients, licences, recettes, trafic, infrastructure et support. Chaque action effectuée ici est signée et journalisée.</p>
+    </div>
+    <div class="col g12">
+      <div class="row g10 small muted"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>Double facteur obligatoire (code + clé de sécurité)</div>
+      <div class="row g10 small muted"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"></path></svg>Adresse IP vérifiée : 102.35.xx.xx · Saint-Denis</div>
+      <div class="row g10 small muted"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2"></path></svg>Session limitée à 8 h, verrouillage après 15 min d’inactivité</div>
+    </div>
+  </aside>
+
+  <main style="flex: 1 1 520px; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 24px">
+    <div class="col g24" style="width: 100%; max-width: 420px">
+      <sc-if value="{{ isEmail }}" hint-placeholder-val="{{ true }}">
+        <div class="col g24">
+          <div class="col g8">
+            <h2 class="h1">Connexion</h2>
+            <p class="muted">Recevez un code à usage unique sur votre adresse administrateur.</p>
+          </div>
+          <div class="field">
+            <label class="label" for="adm-mail">Adresse e-mail</label>
+            <div class="input-wrap">
+              <svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"></path></svg>
+              <input id="adm-mail" class="input input-lg" type="email" value="admin@trame.re">
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" onClick="{{ toOtp }}">Recevoir un code</button>
+          <div class="row g12 small faint"><span class="hr grow"></span>ou<span class="hr grow"></span></div>
+          <div class="col g10">
+            <button class="btn btn-lg btn-block">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"></path><path d="M12 22c2.7 0 5-.9 6.6-2.5l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"></path><path d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3.1a10 10 0 0 0 0 9z" fill="#FBBC05"></path><path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9z" fill="#EA4335"></path></svg>
+              Continuer avec Google Workspace
+            </button>
+            <button class="btn btn-lg btn-block">
+              <svg width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><rect width="10" height="10" fill="#F25022"></rect><rect x="12" width="10" height="10" fill="#7FBA00"></rect><rect y="12" width="10" height="10" fill="#00A4EF"></rect><rect x="12" y="12" width="10" height="10" fill="#FFB900"></rect></svg>
+              Continuer avec Microsoft Entra ID
+            </button>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
+        <div class="col g24">
+          <button class="btn btn-ghost btn-sm" style="align-self: flex-start" onClick="{{ toEmail }}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Changer d’adresse</button>
+          <div class="col g8">
+            <h2 class="h1">Saisissez votre code</h2>
+            <p class="muted">Envoyé à <span class="strong" style="color: var(--text)">admin@trame.re</span>. Valable 10 minutes.</p>
+          </div>
+          <div class="otp" role="group" aria-label="Code à 6 chiffres">
+            <input class="input" aria-label="Chiffre 1" value="4">
+            <input class="input" aria-label="Chiffre 2" value="8">
+            <input class="input" aria-label="Chiffre 3" value="2">
+            <input class="input" aria-label="Chiffre 4" value="0">
+            <input class="input" aria-label="Chiffre 5" value="">
+            <input class="input" aria-label="Chiffre 6" value="">
+          </div>
+          <div class="card card-tight" style="flex-direction: row; align-items: center; gap: 12px">
+            <span class="ic-box ic-soft-mauve"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a4.5 4.5 0 1 1-6.4 6.4 4.5 4.5 0 0 1 6.4-6.4zM10.6 13.4 21 3M17 7l3 3M15 9l2 2"></path></svg></span>
+            <div class="grow"><p class="strong small">Second facteur</p><p class="xs muted">Touchez votre clé de sécurité ou validez la passkey après le code.</p></div>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block">Se connecter à la console</button>
+          <p class="small muted">Pas reçu ? <a href="#">Renvoyer le code</a> dans 0:42</p>
+        </div>
+      </sc-if>
+      <p class="xs faint">Console réservée à l’équipe trame. Les tentatives échouées sont signalées par e-mail via Resend.</p>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 'email' };
+  }
+  renderVals() {
+    const step = this.state.step;
+    return {
+      isEmail: step === 'email',
+      isOtp: step === 'otp',
+      toOtp: () => this.setState({ step: 'otp' }),
+      toEmail: () => this.setState({ step: 'email' })
+    };
+  }
+}
+</script>
+</body>
+</html>

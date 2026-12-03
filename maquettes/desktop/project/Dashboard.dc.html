@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tableau de bord personnalisable</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/47a0eca9adbd61f0b4f84ff219bf29f5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--bg-2)">
+  <dc-import name="TitleBar" hint-size="100%,44px"></dc-import>
+  <div class="shell" style="min-height: 0; flex: 1">
+    <div class="side" style="padding: 0"><dc-import name="Sidebar" active="dashboard" hint-size="252px,1000px"></dc-import></div>
+    <main class="main">
+      <div class="content">
+        <div class="page-h">
+          <div class="col g6">
+            <span class="eyebrow">Jeudi 3 décembre 2026 · Saint-Denis</span>
+            <h1 class="h1">Bonjour Nathalie</h1>
+          </div>
+          <div class="row g8 wrap">
+            <div class="seg" aria-label="Vue du tableau de bord">
+              <button class="on">Direction</button>
+              <button>Pédagogie</button>
+              <button>Administratif</button>
+            </div>
+            <sc-if value="{{editing}}" hint-placeholder-val="{{ true }}">
+              <button class="btn">Réinitialiser</button>
+              <button class="btn btn-primary" onClick="{{toggle}}">
+                <svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Terminer
+              </button>
+            </sc-if>
+            <sc-if value="{{viewing}}" hint-placeholder-val="{{ false }}">
+              <button class="btn" onClick="{{toggle}}">
+                <svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"></path></svg>Personnaliser
+              </button>
+            </sc-if>
+          </div>
+        </div>
+
+        <div class="alert alert-rouge" style="align-items: center">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.3A5 5 0 0 1 7 6.5a6.5 6.5 0 0 1 12.4 2.3A4 4 0 0 1 19 16.5M13 11l-3 5h4l-3 5"></path></svg>
+          <div class="col g2 grow">
+            <span class="alert-t">Pré-alerte cyclonique en vigueur sur l'île</span>
+            <span class="small">18 sessions prévues demain sur les 4 sites. Trame peut basculer les cours en distanciel et prévenir apprenants, formateurs et employeurs.</span>
+          </div>
+          <a href="Planning.dc.html" class="btn btn-sm btn-danger">Préparer la bascule</a>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+          <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+            <!-- KPI -->
+            <div class="card" style="padding: 0; gap: 0; border-style: {{bs}}; border-color: {{bc}}">
+              <sc-if value="{{editing}}" hint-placeholder-val="{{ true }}">
+                <div class="row between" style="padding: 8px 12px; border-bottom: 1px dashed var(--mauve-line); background: var(--mauve-tint)">
+                  <span class="row g6 xs strong c-mauve"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01"></path></svg>Indicateurs clés · 4 colonnes</span>
+                  <button class="btn btn-ghost btn-icon btn-sm" aria-label="Retirer le widget"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+                </div>
+              </sc-if>
+              <div class="grid cols-auto-s" style="gap: 0">
+                <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+                  <div class="kpi" style="padding: 18px 20px; border-right: 1px solid var(--line-2)">
+                    <span class="kpi-label">{{k.label}}</span>
+                    <span class="kpi-value" style="color: {{k.color}}">{{k.value}}</span>
+                    <span class="kpi-foot">{{k.foot}}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
+              <!-- Le Fil -->
+              <section class="card" style="border-style: {{bs}}; border-color: {{bc}}">
+                <div class="card-h">
+                  <div class="row g8"><sc-if value="{{editing}}" hint-placeholder-val="{{ true }}"><svg class="i i-sm c-mauve" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01"></path></svg></sc-if><h2 class="h3">Le Fil — où en sont les parcours</h2></div>
+                  <a href="LeFil.dc.html" class="small">Ouvrir</a>
+                </div>
+                <div class="col g8">
+                  <sc-for list="{{fil}}" as="f" hint-placeholder-count="9">
+                    <div class="row g10">
+                      <span class="small" style="width: 104px; flex: none; color: var(--text-2)">{{f.label}}</span>
+                      <div class="progress {{f.tone}}" style="height: 8px"><span style="width: {{f.w}}"></span></div>
+                      <span class="small strong num" style="width: 32px; text-align: right">{{f.n}}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </section>
+
+              <!-- Alertes -->
+              <section class="card" style="border-style: {{bs}}; border-color: {{bc}}">
+                <div class="card-h">
+                  <div class="row g8"><sc-if value="{{editing}}" hint-placeholder-val="{{ true }}"><svg class="i i-sm c-mauve" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01"></path></svg></sc-if><h2 class="h3">À traiter aujourd'hui</h2></div>
+                  <span class="badge badge-rouge">11</span>
+                </div>
+                <div class="list">
+                  <sc-for list="{{alerts}}" as="a" hint-placeholder-count="5">
+                    <a href="{{a.href}}" class="list-item" style="color: var(--text)">
+                      <span class="ic-box {{a.ic}}" style="width: 32px; height: 32px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{a.d}}"></path></svg></span>
+                      <div class="col grow" style="line-height: 1.35"><span class="small strong">{{a.t}}</span><span class="xs faint">{{a.s}}</span></div>
+                      <svg class="i i-sm faint" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+                    </a>
+                  </sc-for>
+                </div>
+              </section>
+
+              <!-- Assiduité -->
+              <section class="card" style="border-style: {{bs}}; border-color: {{bc}}">
+                <div class="card-h">
+                  <div class="row g8"><sc-if value="{{editing}}" hint-placeholder-val="{{ true }}"><svg class="i i-sm c-mauve" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01"></path></svg></sc-if><h2 class="h3">Assiduité — 12 dernières semaines</h2></div>
+                  <span class="small muted">Tous sites</span>
+                </div>
+                <div class="bars" aria-label="Taux d'assiduité hebdomadaire">
+                  <sc-for list="{{bars}}" as="b" hint-placeholder-count="12"><i style="height: {{b.h}}; background: {{b.bg}}"></i></sc-for>
+                </div>
+                <div class="axis"><span>S38</span><span>S42</span><span>S46</span><span>S49</span></div>
+                <div class="legend"><span><i class="sw" style="background: var(--ink)"></i>Au-dessus de 90 %</span><span><i class="sw" style="background: var(--rouge)"></i>Sous le seuil (90 %)</span></div>
+              </section>
+
+              <!-- Agenda -->
+              <section class="card" style="border-style: {{bs}}; border-color: {{bc}}">
+                <div class="card-h">
+                  <div class="row g8"><sc-if value="{{editing}}" hint-placeholder-val="{{ true }}"><svg class="i i-sm c-mauve" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01"></path></svg></sc-if><h2 class="h3">Sessions du jour</h2></div>
+                  <a href="Planning.dc.html" class="small">Planning</a>
+                </div>
+                <div class="list">
+                  <sc-for list="{{agenda}}" as="s" hint-placeholder-count="4">
+                    <div class="list-item">
+                      <span class="mono faint" style="width: 92px; flex: none">{{s.h}}</span>
+                      <div class="col grow" style="line-height: 1.35"><span class="small strong">{{s.t}}</span><span class="xs faint">{{s.s}}</span></div>
+                      <span class="{{s.b}}">{{s.st}}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </section>
+
+              <!-- Finances -->
+              <section class="card" style="border-style: {{bs}}; border-color: {{bc}}">
+                <div class="card-h">
+                  <div class="row g8"><sc-if value="{{editing}}" hint-placeholder-val="{{ true }}"><svg class="i i-sm c-mauve" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01"></path></svg></sc-if><h2 class="h3">Facturation à encaisser</h2></div>
+                  <a href="Facturation.dc.html" class="small">Détail</a>
+                </div>
+                <div class="kpi"><span class="kpi-value">418 620 €</span><span class="kpi-foot">dont 96 400 € en retard de plus de 30 jours</span></div>
+                <div class="col g8">
+                  <div class="row g10"><span class="small" style="width: 110px">OPCO</span><div class="progress"><span style="width: 78%"></span></div><span class="small num strong">326 k€</span></div>
+                  <div class="row g10"><span class="small" style="width: 110px">Région Réunion</span><div class="progress roi"><span style="width: 14%"></span></div><span class="small num strong">58 k€</span></div>
+                  <div class="row g10"><span class="small" style="width: 110px">CPF / entreprises</span><div class="progress"><span style="width: 8%"></span></div><span class="small num strong">34 k€</span></div>
+                </div>
+              </section>
+
+              <!-- Qualiopi -->
+              <section class="card" style="border-style: {{bs}}; border-color: {{bc}}">
+                <div class="card-h">
+                  <div class="row g8"><sc-if value="{{editing}}" hint-placeholder-val="{{ true }}"><svg class="i i-sm c-mauve" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01"></path></svg></sc-if><h2 class="h3">Préparation Qualiopi</h2></div>
+                  <span class="badge badge-roi">Audit de surveillance · J-41</span>
+                </div>
+                <div class="row g16">
+                  <div class="kpi"><span class="kpi-value">94 %</span><span class="kpi-foot">indicateurs couverts</span></div>
+                  <div class="col g6 grow">
+                    <div class="progress"><span style="width: 94%"></span></div>
+                    <span class="xs faint">30 indicateurs sur 32 avec preuves à jour · 2 à compléter (ind. 22 et 30)</span>
+                  </div>
+                </div>
+                <a href="Qualiopi.dc.html" class="btn btn-sm" style="align-self: flex-start">Voir les manques</a>
+              </section>
+            </div>
+          </div>
+
+          <!-- Colonne droite : Boost + bibliothèque -->
+          <aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+            <section class="boost">
+              <div class="boost-h"><span class="boost-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>Boost a préparé pour vous</div>
+              <div class="col g10">
+                <sc-for list="{{boost}}" as="b" hint-placeholder-count="4">
+                  <div class="card card-tight" style="gap: 8px; border-color: var(--mauve-line)">
+                    <span class="small strong">{{b.t}}</span>
+                    <span class="xs muted">{{b.s}}</span>
+                    <div class="row g6"><button class="btn btn-sm btn-mauve">{{b.cta}}</button><button class="btn btn-sm btn-ghost">Ignorer</button></div>
+                  </div>
+                </sc-for>
+              </div>
+            </section>
+
+            <sc-if value="{{editing}}" hint-placeholder-val="{{ true }}">
+              <section class="card" style="gap: 12px">
+                <div class="card-h"><h2 class="h3">Ajouter un widget</h2><span class="xs faint">Glissez dans la grille</span></div>
+                <div class="input-wrap">
+                  <svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg>
+                  <input class="input" aria-label="Rechercher un widget" placeholder="Rechercher un widget">
+                </div>
+                <div class="list">
+                  <sc-for list="{{library}}" as="w" hint-placeholder-count="6">
+                    <div class="list-item" style="padding: 10px 0">
+                      <span class="ic-box ic-soft" style="width: 32px; height: 32px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{w.d}}"></path></svg></span>
+                      <div class="col grow" style="line-height: 1.35"><span class="small strong">{{w.t}}</span><span class="xs faint">{{w.s}}</span></div>
+                      <button class="btn btn-icon btn-sm" aria-label="Ajouter le widget"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+                    </div>
+                  </sc-for>
+                </div>
+                <div class="card-sunk col g8">
+                  <span class="label">Partager cette disposition</span>
+                  <div class="row between small"><span>Appliquer à tous les rôles « Direction »</span><span class="switch" aria-hidden="true"></span></div>
+                </div>
+              </section>
+            </sc-if>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"modeEdition":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { editing: null }; }
+  renderVals() {
+    const editing = this.state.editing === null ? (this.props.modeEdition ?? true) : this.state.editing;
+    const D = {
+      user: 'M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z',
+      brief: 'M3 7h18v13H3zM16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M3 13h18',
+      shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+      award: 'M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9 7 23l5-3 5 3-1.2-9.1',
+      clip: 'M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4',
+      chart: 'M3 3v18h18M7 15l4-4 3 3 6-6',
+      cal: 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18',
+      mail: 'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6',
+      pin: 'M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+      globe: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'
+    };
+    const filRaw = [['Découverte',412],['Pré-inscription',86],['Candidature',54],['Admission',31],['Entreprise',19],['Contrat',12],['Formation',312],['Examen',64],['Certification',148]];
+    const fil = filRaw.map(([label, n], i) => ({ label, n, w: Math.max(3, Math.round(n / 412 * 100)) + '%', tone: label === 'Entreprise' ? 'rouge' : (label === 'Formation' ? 'mauve' : '') }));
+    const pct = [94,95,93,96,92,91,88,94,95,89,93,94];
+    return {
+      editing, viewing: !editing,
+      toggle: () => this.setState({ editing: !editing }),
+      bs: editing ? 'dashed' : 'solid',
+      bc: editing ? 'var(--mauve-line)' : 'var(--line)',
+      kpis: [
+        { label: 'Apprenants en formation', value: '312', foot: '+14 depuis la rentrée', color: 'var(--text)' },
+        { label: 'Assiduité (30 jours)', value: '93,4 %', foot: 'Seuil d’alerte : 90 %', color: 'var(--text)' },
+        { label: 'Contrats à déposer', value: '5', foot: '2 hors délai de 5 jours', color: 'var(--rouge-ink)' },
+        { label: 'Pré-inscriptions (7 j)', value: '27', foot: 'via le catalogue public', color: 'var(--text)' }
+      ],
+      fil,
+      alerts: [
+        { t: '3 apprenants en absences répétées', s: 'Employeurs à prévenir · BTS MCO, CAP Boulanger', ic: 'ic-soft-rouge', d: D.clip, href: 'Emargement.dc.html' },
+        { t: '5 contrats non déposés à l’OPCO', s: 'Dont 2 au-delà du délai légal', ic: 'ic-soft-rouge', d: D.brief, href: 'Contrats.dc.html' },
+        { t: '19 admis sans entreprise', s: 'Rentrée décalée possible jusqu’au 31 janvier', ic: 'ic-soft-roi', d: D.user, href: 'LeFil.dc.html' },
+        { t: 'PV de session à déposer', s: 'CAP Boulanger · jury du 28 novembre', ic: 'ic-soft', d: D.award, href: 'Examens.dc.html' },
+        { t: '2 preuves Qualiopi manquantes', s: 'Indicateurs 22 et 30 · audit dans 41 jours', ic: 'ic-soft-mauve', d: D.shield, href: 'Qualiopi.dc.html' }
+      ],
+      bars: pct.map((p) => ({ h: Math.round((p - 80) / 20 * 100) + '%', bg: p < 90 ? 'var(--rouge)' : 'var(--ink)' })),
+      agenda: [
+        { h: '08:00 – 12:00', t: 'BTS MCO 1 — Gestion opérationnelle', s: 'Saint-Denis · Salle Vanille · M. Lebon', st: 'En cours', b: 'badge badge-roi' },
+        { h: '08:30 – 16:30', t: 'SST — Formation initiale', s: 'Saint-Pierre · Atelier 2 · Mme Técher', st: 'En cours', b: 'badge badge-roi' },
+        { h: '13:00 – 17:00', t: 'CAP Boulanger 2 — Pratique', s: 'Saint-Paul · Fournil · M. Turpin', st: 'À venir', b: 'badge' },
+        { h: '13:30 – 17:30', t: 'Titre pro DWWM — Back-end', s: 'Distanciel · M. Dijoux', st: 'Salle virtuelle', b: 'badge badge-outline' }
+      ],
+      boost: [
+        { t: 'Prévenir 3 employeurs des absences', s: 'Messages rédigés et personnalisés, prêts à envoyer.', cta: 'Relire et envoyer' },
+        { t: 'Vérifier 2 CERFA pré-remplis', s: 'Kévin Grondin et Laura Técher : 76 champs remplis depuis les pièces.', cta: 'Vérifier' },
+        { t: 'Compléter la preuve de l’indicateur 30', s: 'Synthèse des appréciations de novembre générée depuis les enquêtes.', cta: 'Voir la preuve' },
+        { t: '12 profils pour 4 offres d’alternance', s: 'Rapprochement candidats et entreprises partenaires.', cta: 'Voir' }
+      ],
+      library: [
+        { t: 'Pré-inscriptions par formation', s: 'Graphique · catalogue public', d: D.globe },
+        { t: 'Taux de rupture des contrats', s: 'Indicateur · 12 mois', d: D.chart },
+        { t: 'Occupation des salles', s: 'Par site · semaine', d: D.pin },
+        { t: 'Résultats aux examens', s: 'Par diplôme · dernière session', d: D.award },
+        { t: 'Satisfaction à chaud / à froid', s: 'Qualiopi indicateur 30', d: D.shield },
+        { t: 'Messages non lus', s: 'Apprenants et employeurs', d: D.mail }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

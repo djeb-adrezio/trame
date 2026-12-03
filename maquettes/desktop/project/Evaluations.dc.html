@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Évaluations et notes</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/47a0eca9adbd61f0b4f84ff219bf29f5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--bg-2)">
+  <dc-import name="TitleBar" hint-size="100%,44px"></dc-import>
+  <div class="shell" style="min-height: 0; flex: 1">
+    <div class="side" style="padding: 0"><dc-import name="Sidebar" active="evaluations" hint-size="252px,1000px"></dc-import></div>
+    <main class="main">
+      <div class="content" style="max-width: none">
+        <div class="page-h">
+          <div class="col g6"><span class="eyebrow">Pédagogie · Semestre 3</span><h1 class="h1">Évaluations & notes</h1></div>
+          <div class="row g8 wrap">
+            <select class="select" aria-label="Groupe" style="width: 220px"><option>BTS MCO 2 — Saint-Denis</option></select>
+            <select class="select" aria-label="Période" style="width: 160px"><option>Semestre 3</option></select>
+            <button class="btn"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouvelle évaluation</button>
+            <button class="btn btn-primary"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"></path></svg>Générer les bulletins</button>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab">Bloc 1 · Relation client</button><button class="tab">Bloc 2 · Omnicanal</button><button class="tab on">Bloc 3 · Gestion opérationnelle</button><button class="tab">Bloc 4 · Management</button><button class="tab">Culture générale</button><button class="tab">Anglais</button>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+          <section class="card card-flush" style="flex: 999 1 640px">
+            <div class="row between wrap" style="padding: 12px 16px; border-bottom: 1px solid var(--line); gap: 12px">
+              <span class="small muted">Saisie directe · enregistrement automatique · <span class="kbd">Tab</span> pour passer à la cellule suivante</span>
+              <span class="badge badge-roi">3 notes manquantes</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Apprenant</th><th class="r">Étude de cas<br><span style="text-transform: none; letter-spacing: 0">coef. 2 · 12/11</span></th><th class="r">Oral de gestion<br><span style="text-transform: none; letter-spacing: 0">coef. 1 · 20/11</span></th><th class="r">Projet tableau de bord<br><span style="text-transform: none; letter-spacing: 0">coef. 2 · 01/12</span></th><th class="r">Moyenne bloc</th><th>Compétences</th></tr></thead>
+                <tbody>
+                  <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+                    <tr>
+                      <td><div class="row g10"><span class="avatar">{{r.ini}}</span><span class="strong">{{r.n}}</span></div></td>
+                      <td class="r"><input class="input num" aria-label="Étude de cas" value="{{r.a}}" style="width: 64px; height: 32px; text-align: right; color: {{r.ac}}"></td>
+                      <td class="r"><input class="input num" aria-label="Oral de gestion" value="{{r.b}}" style="width: 64px; height: 32px; text-align: right; color: {{r.bc}}"></td>
+                      <td class="r"><input class="input num" aria-label="Projet tableau de bord" value="{{r.c}}" style="width: 64px; height: 32px; text-align: right; border-color: {{r.cbd}}; color: {{r.cc}}"></td>
+                      <td class="r"><span class="strong num" style="color: {{r.mc}}">{{r.m}}</span></td>
+                      <td><div class="row g4"><span class="{{r.k1}}" style="width: 18px; height: 6px; border-radius: 3px"></span><span class="{{r.k2}}" style="width: 18px; height: 6px; border-radius: 3px"></span><span class="{{r.k3}}" style="width: 18px; height: 6px; border-radius: 3px"></span><span class="{{r.k4}}" style="width: 18px; height: 6px; border-radius: 3px"></span></div></td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+            <div class="row g24 wrap small" style="padding: 14px 16px; border-top: 1px solid var(--line); background: var(--bg-2)">
+              <span><span class="muted">Moyenne du groupe</span> <span class="strong num">11,8</span></span>
+              <span><span class="muted">Plus haute</span> <span class="strong num">16,4</span></span>
+              <span><span class="muted">Plus basse</span> <span class="strong num c-rouge">7,2</span></span>
+              <span><span class="muted">Sous 10</span> <span class="strong num c-rouge">3 apprenants</span></span>
+            </div>
+          </section>
+
+          <aside class="col g16" style="flex: 1 1 340px; min-width: 0">
+            <section class="boost">
+              <div class="row between"><div class="boost-h"><span class="boost-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>Appréciations du semestre</div><span class="xs c-mauve strong">12 / 24 rédigées</span></div>
+              <div class="progress mauve"><span style="width: 50%"></span></div>
+              <sc-for list="{{apps}}" as="a" hint-placeholder-count="3">
+                <div class="card card-tight" style="gap: 6px; border-color: var(--mauve-line)">
+                  <div class="row between"><span class="small strong">{{a.n}}</span><span class="badge badge-outline">{{a.m}}</span></div>
+                  <span class="small" style="color: var(--text-2)">{{a.t}}</span>
+                  <div class="row g6"><button class="btn btn-sm btn-mauve">Valider</button><button class="btn btn-sm btn-ghost">Modifier</button></div>
+                </div>
+              </sc-for>
+              <span class="xs faint">Rédigées à partir des notes, de l'assiduité et des retours du maître d'apprentissage. Le formateur valide chaque appréciation.</span>
+            </section>
+
+            <section class="card" style="gap: 10px">
+              <h2 class="h3">Répartition des moyennes</h2>
+              <div class="bars" style="height: 90px" aria-label="Répartition des moyennes du bloc 3">
+                <i style="height: 20%; background: var(--rouge)"></i><i style="height: 30%; background: var(--rouge)"></i><i style="height: 55%"></i><i style="height: 100%"></i><i style="height: 70%"></i><i style="height: 35%"></i><i style="height: 10%"></i>
+              </div>
+              <div class="axis"><span>6</span><span>8</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span></div>
+            </section>
+
+            <section class="card" style="gap: 10px">
+              <h2 class="h3">Publication</h2>
+              <div class="row between small"><span>Visible par les apprenants</span><span class="switch on" aria-hidden="true"></span></div>
+              <div class="row between small"><span>Visible par les maîtres d'apprentissage</span><span class="switch on" aria-hidden="true"></span></div>
+              <div class="row between small"><span>Notifier à la publication</span><span class="switch on" aria-hidden="true"></span></div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const fmt = (x) => x === null ? '' : String(x).replace('.', ',');
+    const col = (x) => (x !== null && x < 10) ? 'var(--rouge-ink)' : 'var(--text)';
+    const raw = [
+      ['Mathieu Boyer', 9, 11, 9.5], ['Inès Mussard', 14, 15, 16], ['Kévin Grondin', 12, 10.5, null], ['Mélissa Maillot', 15.5, 17, 16.5],
+      ['Florian Valama', 8, 9, 6.5], ['Kelly Lauret', 11, 12, null], ['Aurélien Turpin', 13, 14, 12.5], ['Dylan Fontaine', 7, 8.5, null],
+      ['Coralie Sautron', 16, 15, 17], ['Jordan Payet', 10.5, 12, 11]
+    ];
+    const rows = raw.map(([n, a, b, c]) => {
+      const have = [[a, 2], [b, 1], [c, 2]].filter(([v]) => v !== null);
+      const m = have.reduce((s, [v, k]) => s + v * k, 0) / have.reduce((s, [, k]) => s + k, 0);
+      const mr = Math.round(m * 10) / 10;
+      const lvl = mr >= 14 ? 4 : mr >= 12 ? 3 : mr >= 10 ? 2 : 1;
+      const k = (i) => i <= lvl ? (lvl === 1 ? 'dot-rouge' : 'dot-ink') : 'dot-mute';
+      return {
+        n, ini: n.split(' ').map((w) => w[0]).join(''),
+        a: fmt(a), b: fmt(b), c: fmt(c), ac: col(a), bc: col(b), cc: col(c),
+        cbd: c === null ? 'var(--roi)' : 'var(--line)',
+        m: fmt(mr) + (c === null ? ' *' : ''), mc: col(mr),
+        k1: k(1), k2: k(2), k3: k(3), k4: k(4)
+      };
+    });
+    rows.forEach((r) => { ['k1','k2','k3','k4'].forEach((key) => { r[key] = r[key] === 'dot-mute' ? 'dot-mute' : r[key]; }); });
+    return {
+      rows,
+      apps: [
+        { n: 'Mathieu Boyer', m: '9,8', t: 'Bon engagement en entreprise mais des difficultés en gestion des stocks et calcul de marge. Un accompagnement ciblé est proposé avant l’épreuve E4.' },
+        { n: 'Mélissa Maillot', m: '16,3', t: 'Excellent semestre, analyses rigoureuses et tableau de bord exemplaire. Continuez à affirmer votre posture de manager.' },
+        { n: 'Florian Valama', m: '7,8', t: 'Résultats insuffisants malgré une bonne participation à l’oral. Les absences de novembre ont pesé : un point avec le maître d’apprentissage est recommandé.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

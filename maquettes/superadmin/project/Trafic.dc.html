@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Console — Trafic & activité</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/cf1747ba4c807999e8b962e79b26b281">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root theme-dark shell">
+  <aside class="side">
+    <div class="row g10" style="padding: 4px 8px 14px">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFFFFF"></rect><path d="M9 10.5H23M16 10.5V18.6C16 21.4 17.6 23 20.4 23" fill="none" stroke="#0A0A0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23.7" cy="23" r="2.1" fill="#7C3AED"></circle></svg>
+      <span class="logo-word">trame</span><span class="logo-tag">Console</span>
+    </div>
+    <nav class="col g2" aria-label="Navigation console">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="16">
+        <sc-if value="{{ n.sec }}" hint-placeholder-val="{{ false }}"><div class="nav-sec">{{ n.label }}</div></sc-if>
+        <sc-if value="{{ n.link }}" hint-placeholder-val="{{ true }}"><a class="{{ n.cls }}" href="{{ n.href }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ n.d }}"></path></svg><span>{{ n.label }}</span><span class="count">{{ n.count }}</span></a></sc-if>
+      </sc-for>
+    </nav>
+    <div class="grow"></div>
+    <div class="card card-tight" style="gap: 10px">
+      <div class="row between"><span class="small strong">Environnement</span><span class="badge badge-outline"><span class="dot dot-ink"></span>Production</span></div>
+      <div class="row g10"><span class="avatar avatar-ink">SA</span><div class="col grow" style="min-width: 0"><span class="small strong truncate">Super admin</span><span class="xs faint truncate">admin@trame.re</span></div><a class="btn btn-icon btn-sm btn-ghost" href="Connexion.dc.html" aria-label="Se déconnecter"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></a></div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="row g6 small"><span class="faint">Console</span><svg class="i i-sm faint" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg><span class="strong">Trafic & activité</span></div>
+      <div class="grow"></div>
+      <div class="input-wrap" style="width: 320px; max-width: 100%"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><input class="input" aria-label="Recherche globale" placeholder="Espace, licence, utilisateur, facture…"><span class="kbd" style="position: absolute; right: 8px">Ctrl K</span></div>
+      <button class="btn btn-icon btn-ghost" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg></button>
+      <a class="btn btn-primary btn-sm" href="NouvelEspace.dc.html"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouvel espace</a>
+    </header>
+    <div class="content">
+      <div class="page-h">
+        <div class="col g6"><span class="eyebrow">Catalogues publics · applications</span><h1 class="h1">Trafic & activité</h1></div>
+        <div class="row g10 wrap">
+          <span class="badge badge-roi"><span class="dot"></span>214 personnes connectées</span>
+          <div class="seg" role="group" aria-label="Période"><button>24 h</button><button class="on">30 jours</button><button>12 mois</button></div>
+          <select class="select" style="width: 200px; height: 32px" aria-label="Espace"><option>Tous les espaces</option><option>Lékol Pro</option><option>Formasud Océan</option></select>
+        </div>
+      </div>
+
+      <div class="grid cols-auto-s">
+        <div class="card kpi"><span class="kpi-label">Visites des catalogues</span><span class="kpi-value">48 120</span><span class="kpi-foot"><span class="delta-up">+14 %</span>vs octobre-novembre</span></div>
+        <div class="card kpi"><span class="kpi-label">Pré-inscriptions</span><span class="kpi-value">1 184</span><span class="kpi-foot"><span class="delta-up">+9 %</span>pic de rentrée de février</span></div>
+        <div class="card kpi"><span class="kpi-label">Visite → pré-inscription</span><span class="kpi-value">2,5 %</span><span class="kpi-foot">Moyenne tous catalogues</span></div>
+        <div class="card kpi"><span class="kpi-label">Connexions aux apps</span><span class="kpi-value">61 300</span><span class="kpi-foot">Durée moyenne : 11 min</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <div class="col g2"><h2 class="h3">Visites et pré-inscriptions par jour</h2><span class="small muted">4 novembre → 3 décembre 2026</span></div>
+          <div class="legend"><span><i class="sw" style="background: var(--ink)"></i>Visites</span><span><i class="sw" style="background: var(--mauve)"></i>Pré-inscriptions</span></div>
+        </div>
+        <svg viewBox="0 0 1000 220" preserveAspectRatio="none" style="width: 100%; height: 220px" role="img" aria-label="Courbe des visites et des pré-inscriptions sur 30 jours">
+          <line x1="0" y1="55" x2="1000" y2="55" stroke="var(--line)" stroke-width="1"></line>
+          <line x1="0" y1="110" x2="1000" y2="110" stroke="var(--line)" stroke-width="1"></line>
+          <line x1="0" y1="165" x2="1000" y2="165" stroke="var(--line)" stroke-width="1"></line>
+          <polyline fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" points="0,120 34,112 69,104 103,132 138,150 172,108 207,98 241,94 276,90 310,124 345,140 379,92 414,86 448,80 483,84 517,118 552,134 586,78 621,70 655,74 690,66 724,102 759,120 793,62 828,58 862,54 897,60 931,96 966,108 1000,48"></polyline>
+          <polyline fill="none" stroke="var(--mauve)" stroke-width="2.5" stroke-linejoin="round" points="0,190 34,186 69,184 103,196 138,200 172,182 207,180 241,178 276,176 310,192 345,198 379,174 414,172 448,168 483,170 517,188 552,194 586,166 621,162 655,164 690,160 724,180 759,188 793,156 828,154 862,150 897,152 931,176 966,182 1000,146"></polyline>
+        </svg>
+        <div class="axis"><span>4 nov.</span><span>11 nov.</span><span>18 nov.</span><span>25 nov.</span><span>3 déc.</span></div>
+      </div>
+
+      <div class="grid cols-auto-l">
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Sources de trafic</h2></div>
+          <div class="col g12">
+            <div class="col g6"><div class="row between small"><span>Recherche Google</span><span class="num strong">41 %</span></div><div class="progress"><span style="width: 41%"></span></div></div>
+            <div class="col g6"><div class="row between small"><span>Accès direct / QR codes salons</span><span class="num strong">22 %</span></div><div class="progress"><span style="width: 22%"></span></div></div>
+            <div class="col g6"><div class="row between small"><span>Réseaux sociaux</span><span class="num strong">18 %</span></div><div class="progress"><span style="width: 18%"></span></div></div>
+            <div class="col g6"><div class="row between small"><span>Annuaires de l’offre de formation</span><span class="num strong">11 %</span></div><div class="progress"><span style="width: 11%"></span></div></div>
+            <div class="col g6"><div class="row between small"><span>Campagnes e-mail</span><span class="num strong">8 %</span></div><div class="progress"><span style="width: 8%"></span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Origine des visiteurs</h2><span class="small muted">Micro-régions</span></div>
+          <div class="grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+            <div class="card-sunk col g4"><span class="eyebrow">Nord</span><span class="display num" style="font-size: 24px; font-weight: 600">34 %</span><span class="xs muted">Saint-Denis, Sainte-Marie</span></div>
+            <div class="card-sunk col g4"><span class="eyebrow">Sud</span><span class="display num" style="font-size: 24px; font-weight: 600">31 %</span><span class="xs muted">Saint-Pierre, Le Tampon</span></div>
+            <div class="card-sunk col g4"><span class="eyebrow">Ouest</span><span class="display num" style="font-size: 24px; font-weight: 600">22 %</span><span class="xs muted">Saint-Paul, Le Port</span></div>
+            <div class="card-sunk col g4"><span class="eyebrow">Est</span><span class="display num" style="font-size: 24px; font-weight: 600">13 %</span><span class="xs muted">Saint-Benoît, Saint-André</span></div>
+          </div>
+          <p class="xs faint">Hors île : 4 % des visites (Hexagone, Mayotte), exclus du calcul.</p>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Appareils</h2></div>
+          <div class="row" style="height: 12px; border-radius: 999px; overflow: hidden; gap: 2px"><div style="flex: 71; background: var(--ink)"></div><div style="flex: 26; background: var(--roi)"></div><div style="flex: 3; background: var(--bg-4)"></div></div>
+          <div class="legend"><span><i class="sw" style="background: var(--ink)"></i>Mobile 71 %</span><span><i class="sw" style="background: var(--roi)"></i>Ordinateur 26 %</span><span><i class="sw" style="background: var(--bg-4)"></i>Tablette 3 %</span></div>
+          <div class="alert alert-roi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01"></path></svg><p class="small">7 pré-inscriptions sur 10 sont faites depuis un téléphone : le formulaire mobile est prioritaire.</p></div>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="card card-flush">
+          <div class="card-h" style="padding: 16px 20px"><h2 class="h3">Catalogues les plus performants</h2><a class="small" href="Espaces.dc.html">Tous les espaces</a></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Espace</th><th class="r">Visites</th><th class="r">Pré-inscr.</th><th class="r">Conversion</th></tr></thead>
+              <tbody>
+                <tr><td class="strong">Lékol Pro</td><td class="r num">9 840</td><td class="r num">312</td><td class="r num strong">3,2 %</td></tr>
+                <tr><td class="strong">Formasud Océan</td><td class="r num">6 210</td><td class="r num">174</td><td class="r num">2,8 %</td></tr>
+                <tr><td class="strong">Maison des Métiers du Sud</td><td class="r num">5 930</td><td class="r num">141</td><td class="r num">2,4 %</td></tr>
+                <tr><td class="strong">Institut Vanille Santé</td><td class="r num">4 120</td><td class="r num">118</td><td class="r num">2,9 %</td></tr>
+                <tr><td class="strong">Numérik Lizé</td><td class="r num">3 460</td><td class="r num">39</td><td class="r num c-rouge">1,1 %</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Heures de pointe</h2><span class="small muted">Connexions, heure de La Réunion</span></div>
+          <div class="col g4">
+            <sc-for list="{{ heat }}" as="r" hint-placeholder-count="7">
+              <div class="row g4">
+                <span class="xs faint" style="width: 30px">{{ r.day }}</span>
+                <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="12">
+                  <span class="grow" style="height: 22px; border-radius: 4px; background: var(--mauve); opacity: {{ c.o }}"></span>
+                </sc-for>
+              </div>
+            </sc-for>
+            <div class="row g4"><span style="width: 30px"></span><div class="axis grow"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>22 h</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  renderVals() {
+    const ACTIVE = 'trafic';
+    const NAV = [
+      ['s','Pilotage'],
+      ['overview','Vue d’ensemble','VueEnsemble.dc.html','M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',''],
+      ['revenus','Revenus & facturation','Revenus.dc.html','M4 10h12M4 14h9M19 6a7.7 8 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2',''],
+      ['trafic','Trafic & activité','Trafic.dc.html','M22 12h-4l-3 9L9 3l-3 9H2',''],
+      ['s','Clients'],
+      ['espaces','Espaces','Espaces.dc.html','M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4','48'],
+      ['licences','Licences','Licences.dc.html','M10.6 13.4a4.5 4.5 0 1 1-6.4 6.4 4.5 4.5 0 0 1 6.4-6.4zM10.6 13.4 21 3M17 7l3 3M15 9l2 2','61'],
+      ['auto','Automatisations','Automatisations.dc.html','M13 2 4 14h7l-1 8 9-12h-7z',''],
+      ['s','Plateforme'],
+      ['ia','Boost IA','IA.dc.html','M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M6 5h12v14H6zM10 9h4v6h-4z',''],
+      ['sante','Santé & infrastructure','Sante.dc.html','M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01',''],
+      ['support','Support','Support.dc.html','M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z','7'],
+      ['securite','Sécurité & RGPD','Securite.dc.html','M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',''],
+      ['s','Produit'],
+      ['offres','Offres & modules','Offres.dc.html','M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5',''],
+      ['comms','Communication','Communication.dc.html','M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8','']
+    ];
+    const nav = NAV.map(n => n[0] === 's'
+      ? { sec: true, link: false, label: n[1] }
+      : { sec: false, link: true, label: n[1], href: n[2], d: n[3], count: n[4], cls: n[0] === ACTIVE ? 'nav-item on' : 'nav-item' });
+    const extra = (() => {
+      const days = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+      const profile = [0.05, 0.05, 0.1, 0.95, 0.7, 0.55, 0.75, 0.6, 0.45, 0.35, 0.2, 0.08];
+      const heat = days.map((d, i) => ({
+        day: d,
+        cells: profile.map((p, j) => ({ o: String(Math.max(0.06, i >= 5 ? p * 0.25 : p * (0.85 + ((i + j) % 3) * 0.07))) }))
+      }));
+      return { heat };
+    })();
+    return Object.assign({ nav }, extra);
+  }
+}
+</script>
+</body>
+</html>

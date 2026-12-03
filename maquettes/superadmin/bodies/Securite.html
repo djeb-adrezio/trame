@@ -1,0 +1,88 @@
+<!--META {"title": "Console — Sécurité, audit & RGPD", "active": "securite", "crumb": ["Plateforme", "Sécurité & RGPD"], "h": 1300} -->
+      <div class="page-h">
+        <div class="col g6"><span class="eyebrow">Plateforme</span><h1 class="h1">Sécurité, audit & RGPD</h1></div>
+        <div class="row g10 wrap"><button class="btn btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>Exporter le journal</button></div>
+      </div>
+
+      <div class="grid cols-auto-s">
+        <div class="card kpi"><span class="kpi-label">Administrateurs avec double facteur</span><span class="kpi-value">4 / 4</span><span class="kpi-foot">Clés de sécurité obligatoires</span></div>
+        <div class="card kpi"><span class="kpi-label">Connexions échouées (24 h)</span><span class="kpi-value">37</span><span class="kpi-foot">Tous espaces · 2 adresses bloquées</span></div>
+        <div class="card kpi"><span class="kpi-label">Accès support en cours</span><span class="kpi-value">0</span><span class="kpi-foot">11 sessions ce mois</span></div>
+        <div class="card kpi"><span class="kpi-label">Demandes RGPD ouvertes</span><span class="kpi-value">1</span><span class="kpi-foot">Échéance dans 24 jours</span></div>
+      </div>
+
+      <div class="card card-flush">
+        <div class="card-h" style="padding: 16px 20px">
+          <div class="tabs" style="border: 0"><button class="tab on">Journal d’audit</button><button class="tab">Connexions</button><button class="tab">Accès support</button></div>
+          <div class="row g8 wrap">
+            <select class="select" style="width: 170px; height: 32px" aria-label="Acteur"><option>Tous les acteurs</option><option>Équipe trame</option><option>Automatisations</option></select>
+            <select class="select" style="width: 170px; height: 32px" aria-label="Action"><option>Toutes les actions</option><option>Accès support</option><option>Licences</option><option>Facturation</option></select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Date</th><th>Acteur</th><th>Action</th><th>Cible</th><th>Adresse IP</th><th>Résultat</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ logs }}" as="l" hint-placeholder-count="8">
+                <tr><td class="num small">{{ l.date }}</td><td><span class="row g8"><span class="{{ l.avCls }}">{{ l.ini }}</span><span class="small">{{ l.who }}</span></span></td><td class="small strong">{{ l.action }}</td><td class="small muted">{{ l.target }}</td><td class="mono">{{ l.ip }}</td><td><span class="{{ l.resCls }}">{{ l.res }}</span></td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid cols-auto-l">
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Demandes RGPD</h2><button class="btn btn-sm">Registre des traitements</button></div>
+          <div class="list">
+            <div class="list-item"><span class="badge badge-roi">Export</span><div class="grow"><p class="small strong">Ancien stagiaire · Formasud Océan</p><p class="xs muted">Reçue le 27/11 · échéance 27/12</p></div><button class="btn btn-sm">Préparer</button></div>
+            <div class="list-item"><span class="badge badge-ink">Effacement</span><div class="grow"><p class="small strong">Prospect · Lékol Pro</p><p class="xs muted">Traitée le 18/11 · preuve archivée</p></div></div>
+            <div class="list-item"><span class="badge badge-ink">Rectification</span><div class="grow"><p class="small strong">Apprentie · CFA Batiman Kréol</p><p class="xs muted">Traitée le 09/11</p></div></div>
+          </div>
+          <p class="xs faint">Chaque centre reste responsable de traitement de ses données ; trame agit comme sous-traitant (contrat de sous-traitance signé par 48 espaces sur 48).</p>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Sous-traitants</h2></div>
+          <div class="list">
+            <div class="list-item"><span class="grow small strong">Neon</span><span class="small muted">Base de données</span><span class="badge badge-outline">UE</span></div>
+            <div class="list-item"><span class="grow small strong">Resend</span><span class="small muted">E-mails</span><span class="badge badge-outline">Clauses types</span></div>
+            <div class="list-item"><span class="grow small strong">Groq</span><span class="small muted">Boost IA</span><span class="badge badge-outline">Clauses types</span></div>
+            <div class="list-item"><span class="grow small strong">Stripe</span><span class="small muted">Paiements</span><span class="badge badge-outline">UE</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2 class="h3">Équipe console</h2><button class="btn btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Inviter</button></div>
+          <div class="list">
+            <div class="list-item"><span class="avatar avatar-ink">SA</span><div class="grow"><p class="small strong">Super admin</p><p class="xs muted">Tous les droits</p></div><span class="badge badge-ink">2FA</span></div>
+            <div class="list-item"><span class="avatar">NT</span><div class="grow"><p class="small strong">Noah Técher</p><p class="xs muted">Support · accès accompagné</p></div><span class="badge badge-ink">2FA</span></div>
+            <div class="list-item"><span class="avatar">IR</span><div class="grow"><p class="small strong">Inès Rivière</p><p class="xs muted">Finance · lecture et factures</p></div><span class="badge badge-ink">2FA</span></div>
+            <div class="list-item"><span class="avatar">DT</span><div class="grow"><p class="small strong">Dylan Turpin</p><p class="xs muted">Technique · infrastructure</p></div><span class="badge badge-ink">2FA</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2 class="h3">Politique de sécurité de la plateforme</h2></div>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 10px">
+          <div class="row between card-sunk"><span class="small">Liste d’adresses IP autorisées pour la console</span><button class="switch on" aria-label="Liste IP"></button></div>
+          <div class="row between card-sunk"><span class="small">Verrouillage après 15 min d’inactivité</span><button class="switch on" aria-label="Verrouillage"></button></div>
+          <div class="row between card-sunk"><span class="small">Alerte e-mail sur connexion inhabituelle</span><button class="switch on" aria-label="Alerte connexion"></button></div>
+          <div class="row between card-sunk"><span class="small">Rotation des clés d’API tous les 90 jours</span><button class="switch on" aria-label="Rotation des clés"></button></div>
+          <div class="row between card-sunk"><span class="small">Sauvegardes chiffrées hors région</span><button class="switch on" aria-label="Sauvegardes"></button></div>
+          <div class="row between card-sunk"><span class="small">Mode maintenance global</span><button class="switch" aria-label="Mode maintenance"></button></div>
+        </div>
+      </div>
+<!--JS
+const L = [
+  ['03/12 19:18','AU','Automatisation','Espace créé','Ylang Formation','—',0],
+  ['03/12 16:31','NT','Noah Técher','Accès support ouvert (lecture seule, 30 min)','Académie Lagon Hôtellerie','102.35.xx.xx',0],
+  ['03/12 11:02','SA','Super admin','Option ajoutée : marque blanche','Lékol Pro','102.35.xx.xx',0],
+  ['03/12 09:14','SA','Super admin','Licence révoquée (poste perdu)','CFA Batiman Kréol','102.35.xx.xx',0],
+  ['02/12 22:47','??','Inconnu','Connexion console refusée (adresse non autorisée)','Console','41.213.xx.xx',1],
+  ['02/12 18:05','IR','Inès Rivière','Avoir émis (prorata)','Kap Avenir Formation','197.149.xx.xx',0],
+  ['02/12 08:00','AU','Automatisation','Passage en lecture seule','Kap Avenir Formation','—',0],
+  ['01/12 14:22','DT','Dylan Turpin','Projet Neon dédié créé','Maison des Métiers du Sud','102.35.xx.xx',0]
+];
+const logs = L.map(l => ({ date: l[0], ini: l[1], who: l[2], action: l[3], target: l[4], ip: l[5], avCls: l[1] === 'AU' ? 'avatar ic-soft-mauve' : (l[6] ? 'avatar ic-soft-rouge' : 'avatar'), res: l[6] ? 'Bloqué' : 'Réussi', resCls: l[6] ? 'badge badge-rouge' : 'badge' }));
+return { logs };
+JS-->

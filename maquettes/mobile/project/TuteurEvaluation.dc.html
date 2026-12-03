@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tuteur — Évaluation et signature du livret — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen">
+  <div class="m-safe"></div>
+  <div class="m-head-c">
+    <a class="m-iconbtn ghost" href="TuteurSuivi.dc.html" aria-label="Retour"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span class="m-head-t">Livret · période 3</span>
+    <span></span>
+  </div>
+  <div class="m-body" style="gap: 12px">
+    <div class="row between small"><span class="muted">Maëva Payet · nov. – déc.</span><span class="strong">{{ rated }} / 4 évaluées</span></div>
+    <div class="legend"><span>1 Non acquis</span><span>2 En cours</span><span>3 Acquis</span><span>4 Maîtrisé</span></div>
+    <div class="m-list">
+      <sc-for list="{{ comps }}" as="c" hint-placeholder-count="4">
+        <div class="m-row" style="flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px">
+          <span class="small strong">{{ c.label }}</span>
+          <div class="row g6">
+            <sc-for list="{{ c.levels }}" as="l" hint-placeholder-count="4">
+              <button class="{{ l.cls }}" onClick="{{ l.pick }}" aria-label="{{ l.aria }}" style="flex: 1">{{ l.n }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div class="field">
+      <div class="row between"><label class="label" for="com">Appréciation du tuteur</label><button class="boost-chip" style="height: 32px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Reformuler</button></div>
+      <textarea id="com" class="textarea" style="min-height: 70px; border-radius: 12px">Très bonne autonomie en caisse et en mise en rayon. Continuer à prendre confiance au téléphone avec les fournisseurs.</textarea>
+    </div>
+    <div class="col g6">
+      <span class="label">Signature</span>
+      <div class="m-signpad" style="height: 96px">
+        <svg width="350" height="96" viewBox="0 0 350 96" aria-hidden="true"><path d="M70 66c10-26 22-44 30-38 8 6-12 40 0 40 12 0 18-30 30-28 10 2-2 24 10 24 14 0 30-26 48-26 14 0 8 18 22 18 12 0 22-10 40-12" fill="none" stroke="#0A0A0B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </div>
+    </div>
+  </div>
+  <div class="m-foot">
+    <a class="btn btn-primary m-btn" href="TuteurSuivi.dc.html">Signer et envoyer au CFA</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { r: [3, 4, 2, 0] }; }
+  renderVals() {
+    const C = ['Accueillir et conseiller le client', 'Assurer la mise en valeur des produits', 'Gérer les relations fournisseurs', 'Participer à l\'inventaire'];
+    const A = ['Non acquis', 'En cours', 'Acquis', 'Maîtrisé'];
+    const r = this.state.r;
+    return {
+      comps: C.map((label, i) => ({
+        label,
+        levels: [1, 2, 3, 4].map(n => ({ n, aria: label + ' : ' + A[n - 1], cls: r[i] === n ? 'm-rate on' : 'm-rate',
+          pick: () => { const nr = r.slice(); nr[i] = n; this.setState({ r: nr }); } }))
+      })),
+      rated: r.filter(x => x > 0).length
+    };
+  }
+}
+</script>
+</body>
+</html>

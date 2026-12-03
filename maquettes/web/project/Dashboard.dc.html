@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tableau de bord — trame</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3132ccb14f9018b711e1ba6a6b97ba08">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root shell">
+  <div class="side" style="padding: 0">
+    <dc-import name="PortalSide" role="equipe" active="accueil" hint-size="100%,900px"></dc-import>
+  </div>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="input-wrap" style="flex: 1 1 280px; max-width: 460px">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg>
+        <label for="s" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Rechercher</label>
+        <input id="s" class="input" placeholder="Rechercher un apprenant, une entreprise, un contrat…">
+      </div>
+      <div class="row g8 wrap" style="margin-left: auto">
+        <label style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)" for="site">Site</label>
+        <select id="site" class="select" style="width: 170px"><option>Tous les sites</option><option>Saint-Denis</option><option>Saint-Pierre</option><option>Saint-Paul</option><option>Saint-Benoît</option></select>
+        <button class="btn btn-icon" type="button" aria-label="Notifications, 5 non lues"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg></button>
+        <button class="{{ editBtnCls }}" type="button" onClick="{{ toggleEdit }}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></svg>{{ editLabel }}</button>
+      </div>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-start">
+      <div class="content" style="flex: 999 1 560px; min-width: 0">
+        <div class="page-h">
+          <div class="col g4"><span class="eyebrow">Jeudi 3 décembre 2026</span><h1 class="h1">Bonjour Céline</h1></div>
+          <div class="row g8"><span class="small muted">Vue :</span><div class="seg"><button class="on" type="button">Ma journée</button><button type="button">Mon équipe</button><button type="button">Direction</button></div></div>
+        </div>
+
+        <div class="alert alert-roi" role="status">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.3A5 5 0 0 1 7 6.5a6.5 6.5 0 0 1 12.4 2.3A4 4 0 0 1 19 16.5M13 11l-3 5h4l-3 5"></path></svg>
+          <div class="col g2 grow"><span class="alert-t">Vigilance cyclonique en cours</span><span class="small">4 sessions de vendredi sont prêtes à basculer en distanciel. Apprenants, formateurs et entreprises seront prévenus en un clic.</span></div>
+          <button class="btn btn-sm btn-roi" type="button">Préparer la bascule</button>
+        </div>
+
+        <sc-if value="{{ edit }}" hint-placeholder-val="{{ false }}">
+          <div class="alert alert-mauve"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01" style="stroke-width: 3"></path></svg><span class="small grow">Mode personnalisation : glissez les widgets pour les réorganiser, retirez ceux dont vous n'avez pas besoin, ajoutez-en depuis la bibliothèque.</span><button class="btn btn-sm btn-mauve" type="button" onClick="{{ toggleEdit }}">Enregistrer la disposition</button></div>
+        </sc-if>
+
+        <div class="grid cols-auto-s">
+          <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+            <div class="card kpi" style="outline: {{ editOutline }}; outline-offset: -1px">
+              <span class="kpi-label">{{ k.label }}</span>
+              <span class="kpi-value">{{ k.value }}</span>
+              <span class="kpi-foot"><span class="{{ k.deltaCls }}">{{ k.delta }}</span>{{ k.foot }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr))">
+          <section class="card" style="grid-column: 1 / -1; outline: {{ editOutline }}; outline-offset: -1px">
+            <div class="card-h">
+              <div class="col g2"><h2 class="h3">Le Fil — où en sont vos {{ filTotal }} parcours</h2><span class="xs muted">Cliquez sur une étape pour ouvrir la liste filtrée</span></div>
+              <sc-if value="{{ edit }}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Retirer le widget"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></sc-if>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(96px, 100%), 1fr)); gap: 8px">
+              <sc-for list="{{ fil }}" as="f" hint-placeholder-count="9">
+                <a href="Candidat.dc.html" class="card-sunk col g8" style="color: var(--text); padding: 12px">
+                  <span class="xs muted">{{ f.label }}</span>
+                  <span class="display num" style="font-size: 24px; font-weight: 600">{{ f.n }}</span>
+                  <span class="progress {{ f.tone }}" style="height: 4px"><span style="width: {{ f.w }}"></span></span>
+                  <span class="{{ f.flagCls }}">{{ f.flag }}</span>
+                </a>
+              </sc-for>
+            </div>
+          </section>
+
+          <section class="card" style="outline: {{ editOutline }}; outline-offset: -1px">
+            <div class="card-h"><h2 class="h3">À traiter aujourd'hui</h2><span class="badge">{{ todoCount }}</span></div>
+            <div class="list">
+              <sc-for list="{{ todos }}" as="t" hint-placeholder-count="5">
+                <div class="list-item">
+                  <input type="checkbox" aria-label="Marquer comme fait" style="width: 16px; height: 16px; accent-color: var(--ink)">
+                  <div class="col grow" style="min-width: 0"><span class="small strong truncate">{{ t.t }}</span><span class="xs muted">{{ t.d }}</span></div>
+                  <span class="{{ t.cls }}">{{ t.tag }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <section class="card" style="outline: {{ editOutline }}; outline-offset: -1px">
+            <div class="card-h"><h2 class="h3">Agenda</h2><a class="small" href="#">Tout l'agenda</a></div>
+            <div class="list">
+              <sc-for list="{{ agenda }}" as="a" hint-placeholder-count="4">
+                <div class="list-item" style="align-items: flex-start">
+                  <span class="mono" style="width: 46px; padding-top: 2px">{{ a.h }}</span>
+                  <div class="col grow"><span class="small strong">{{ a.t }}</span><span class="xs muted">{{ a.d }}</span></div>
+                  <span class="{{ a.cls }}">{{ a.tag }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <section class="card" style="outline: {{ editOutline }}; outline-offset: -1px">
+            <div class="card-h"><h2 class="h3">Alertes de parcours</h2><span class="badge badge-rouge">3 urgentes</span></div>
+            <div class="col g8">
+              <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="4">
+                <div class="row g10" style="align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--line-2)">
+                  <span class="{{ a.ic }}" style="width: 28px; height: 28px; border-radius: 8px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ a.d }}"></path></svg></span>
+                  <div class="col grow"><span class="small strong">{{ a.t }}</span><span class="xs muted">{{ a.s }}</span></div>
+                  <button class="btn btn-sm" type="button">{{ a.cta }}</button>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <section class="card" style="outline: {{ editOutline }}; outline-offset: -1px">
+            <div class="card-h"><h2 class="h3">Pré-inscriptions du catalogue</h2><span class="xs muted">12 dernières semaines</span></div>
+            <div class="bars" style="height: 130px" aria-label="Histogramme des pré-inscriptions hebdomadaires">
+              <sc-for list="{{ weeks }}" as="w" hint-placeholder-count="12"><i class="{{ w.cls }}" style="height: {{ w.h }}"></i></sc-for>
+            </div>
+            <div class="axis"><span>sept.</span><span>oct.</span><span>nov.</span><span>cette sem.</span></div>
+            <p class="small muted"><span class="strong" style="color: var(--text)">42 pré-inscriptions</span> cette semaine, dont 61 % venues du catalogue public et 22 % des offres d'alternance.</p>
+          </section>
+
+          <section class="card" style="outline: {{ editOutline }}; outline-offset: -1px">
+            <div class="card-h"><h2 class="h3">Préparation Qualiopi</h2><span class="badge badge-outline">Audit de surveillance · 12 mars 2027</span></div>
+            <div class="row g16" style="align-items: flex-end">
+              <span class="kpi-value">87 %</span>
+              <span class="small muted" style="padding-bottom: 4px">des preuves sont collectées automatiquement</span>
+            </div>
+            <div class="col g8">
+              <sc-for list="{{ quali }}" as="q" hint-placeholder-count="7">
+                <div class="row g10"><span class="xs muted" style="width: 150px">{{ q.c }}</span><span class="progress {{ q.tone }}"><span style="width: {{ q.v }}"></span></span><span class="xs num strong" style="width: 36px; text-align: right">{{ q.v }}</span></div>
+              </sc-for>
+            </div>
+          </section>
+        </div>
+
+        <section class="boost">
+          <div class="boost-h"><span class="boost-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>Boost vous propose</div>
+          <div class="grid cols-auto">
+            <sc-for list="{{ boosts }}" as="b" hint-placeholder-count="3">
+              <div class="card card-tight" style="gap: 8px; border-color: var(--mauve-line)">
+                <span class="small strong">{{ b.t }}</span>
+                <span class="xs muted">{{ b.d }}</span>
+                <a class="btn btn-sm btn-soft-mauve" href="Boost.dc.html" style="align-self: flex-start">{{ b.cta }}</a>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+
+      <sc-if value="{{ edit }}" hint-placeholder-val="{{ false }}">
+        <aside style="flex: 1 1 300px; max-width: 360px; align-self: stretch; background: var(--bg); border-left: 1px solid var(--line); padding: 24px 20px; display: flex; flex-direction: column; gap: 14px" aria-label="Bibliothèque de widgets">
+          <div class="row between"><h2 class="h3">Bibliothèque de widgets</h2><button class="btn btn-ghost btn-icon btn-sm" type="button" onClick="{{ toggleEdit }}" aria-label="Fermer la bibliothèque"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+          <div class="input-wrap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><label for="ws" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Chercher un widget</label><input id="ws" class="input" placeholder="Chercher un widget"></div>
+          <sc-for list="{{ library }}" as="g" hint-placeholder-count="3">
+            <div class="col g8">
+              <span class="eyebrow">{{ g.cat }}</span>
+              <sc-for list="{{ g.items }}" as="w" hint-placeholder-count="3">
+                <div class="card card-tight row g10" style="flex-direction: row; align-items: center">
+                  <span class="ic-box ic-soft" style="width: 30px; height: 30px; border-radius: 8px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ w.d }}"></path></svg></span>
+                  <div class="col grow"><span class="small strong">{{ w.t }}</span><span class="xs muted">{{ w.s }}</span></div>
+                  <button class="btn btn-sm btn-icon" type="button" aria-label="Ajouter le widget"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </aside>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"editMode":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { edit: null }; }
+  renderVals() {
+    const edit = this.state.edit === null ? (this.props.editMode ?? false) : this.state.edit;
+    const kpis = [
+      { label: "Candidatures à étudier", value: "14", delta: "+5", deltaCls: "delta-up", foot: "depuis lundi" },
+      { label: "Contrats à transmettre à l'OPCO", value: "6", delta: "2 en retard", deltaCls: "delta-down", foot: "délai de 5 jours" },
+      { label: "Assiduité de la semaine", value: "94 %", delta: "−1 pt", deltaCls: "delta-down", foot: "tous sites" },
+      { label: "Pièces manquantes", value: "21", delta: "−8", deltaCls: "delta-up", foot: "relances envoyées" }
+    ];
+    const f = [["Pré-inscription", 42], ["Candidature", 31], ["Admission", 18], ["Entreprise", 12, "4 sans employeur", "badge badge-rouge"], ["Contrat", 9, "2 en retard", "badge badge-rouge"], ["Formation", 312], ["Examen", 64, "Jury 15 juin", "badge badge-roi"], ["Certification", 188], ["Insertion", 141, "Enquête à 6 mois", "badge"]];
+    const max = 312;
+    const fil = f.map((s, i) => ({ label: s[0], n: s[1], w: Math.max(6, Math.round(s[1] / max * 100)) + "%", tone: i === 3 || i === 4 ? "mauve" : "", flag: s[2] || " ", flagCls: s[2] ? s[3] : "xs faint" }));
+    const todos = [
+      { t: "Étudier le dossier de Maëlys Payet", d: "BTS NDRC · pièce manquante", tag: "Candidature", cls: "badge" },
+      { t: "Relancer l'entreprise de Kévin Grondin", d: "CERFA non signé depuis 6 jours", tag: "Contrat", cls: "badge badge-rouge" },
+      { t: "Valider 3 justificatifs d'absence", d: "CAP Cuisine · Saint-Benoît", tag: "Assiduité", cls: "badge" },
+      { t: "Envoyer les convocations d'entretien", d: "8 candidats · semaine du 14 déc.", tag: "Admission", cls: "badge" },
+      { t: "Compléter la fiche du TP Assistant(e) de direction", d: "Indicateurs de résultats à mettre à jour", tag: "Qualiopi", cls: "badge badge-mauve" }
+    ];
+    const agenda = [
+      { h: "09:00", t: "Entretien — Lucas Técher", d: "Bachelor RDC · visio", tag: "Visio", cls: "badge badge-roi" },
+      { h: "10:30", t: "Entretien — Inès Boyer", d: "TP Assistant(e) de direction · Saint-Pierre", tag: "Sur site", cls: "badge" },
+      { h: "14:00", t: "Réunion d'information collective", d: "Alternance commerce · 18 inscrits", tag: "Sur site", cls: "badge" },
+      { h: "16:30", t: "Point hebdo admissions", d: "Équipe recrutement", tag: "Interne", cls: "badge badge-outline" }
+    ];
+    const alerts = [
+      { t: "Absences répétées — Dylan Maillot", s: "4 demi-journées non justifiées ce mois · CAP Cuisine", cta: "Prévenir l'employeur", ic: "ic-box ic-soft-rouge", d: "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01" },
+      { t: "Fin de période d'essai dans 5 jours", s: "Anaïs Hoareau · entretien de suivi non planifié", cta: "Planifier", ic: "ic-box ic-soft-rouge", d: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2" },
+      { t: "4 admis sans entreprise à J-30", s: "BTS NDRC · rentrée de janvier", cta: "Voir les offres", ic: "ic-box ic-soft-rouge", d: "M3 7h18v13H3zM16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M3 13h18" },
+      { t: "Notes en baisse — Enzo Lebon", s: "Moyenne passée de 13,2 à 9,8 sur le bloc 2", cta: "Ouvrir la fiche", ic: "ic-box ic-soft-roi", d: "M7 7l10 10M17 7v10H7" }
+    ];
+    const hs = [18, 22, 30, 26, 35, 41, 38, 29, 33, 44, 37, 42];
+    const weeks = hs.map((v, i) => ({ h: Math.round(v / 44 * 100) + "%", cls: i === hs.length - 1 ? "mauve" : (i > 7 ? "" : "soft") }));
+    const quali = [
+      { c: "1 · Information du public", v: "100%", tone: "" }, { c: "2 · Objectifs & adaptation", v: "92%", tone: "" },
+      { c: "3 · Accueil & suivi", v: "88%", tone: "" }, { c: "4 · Moyens pédagogiques", v: "95%", tone: "" },
+      { c: "5 · Compétences des équipes", v: "71%", tone: "rouge" }, { c: "6 · Environnement pro.", v: "84%", tone: "" },
+      { c: "7 · Appréciations & réclamations", v: "79%", tone: "" }
+    ];
+    const boosts = [
+      { t: "Rédiger les relances des 6 CERFA en attente", d: "Un message adapté à chaque entreprise, prêt à relire.", cta: "Préparer les relances" },
+      { t: "Critère 5 : 4 preuves manquantes", d: "Attestations de formation des formateurs vacataires à collecter.", cta: "Voir le plan d'action" },
+      { t: "Résumer les 14 candidatures en attente", d: "Profil, points forts et vigilance pour chaque dossier.", cta: "Générer la synthèse" }
+    ];
+    const P = { chart: "M3 3v18h18M7 15l4-4 3 3 6-6", users: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", euro: "M4 10h12M4 14h9M19 6a7.7 8 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2", cal: "M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18", pin: "M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12z", award: "M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9 7 23l5-3 5 3-1.2-9.1" };
+    const library = [
+      { cat: "Recrutement", items: [{ t: "Entonnoir de conversion", s: "Du catalogue à l'admission", d: P.chart }, { t: "Candidats par formation", s: "Remplissage des sessions", d: P.users }] },
+      { cat: "Formation", items: [{ t: "Planning des salles", s: "Occupation par site", d: P.cal }, { t: "Résultats aux examens", s: "Par promotion", d: P.award }, { t: "Carte des apprentis", s: "Répartition sur l'île", d: P.pin }] },
+      { cat: "Finances", items: [{ t: "Encaissements OPCO", s: "Facturé, perçu, en attente", d: P.euro }] }
+    ];
+    return {
+      edit, kpis, fil, filTotal: 817, todos, todoCount: todos.length, agenda, alerts, weeks, quali, boosts, library,
+      editOutline: edit ? "1px dashed var(--mauve)" : "none",
+      editLabel: edit ? "Terminer" : "Personnaliser",
+      editBtnCls: edit ? "btn btn-mauve" : "btn",
+      toggleEdit: () => this.setState({ edit: !edit })
+    };
+  }
+}
+</script>
+</body>
+</html>

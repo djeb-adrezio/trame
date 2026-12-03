@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Boost — assistant IA</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3132ccb14f9018b711e1ba6a6b97ba08">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root shell">
+  <div class="side" style="padding: 0">
+    <dc-import name="PortalSide" role="equipe" active="boost" hint-size="100%,900px"></dc-import>
+  </div>
+  <div class="main" style="flex-direction: row; flex-wrap: wrap; min-height: 100vh">
+    <aside style="flex: 1 1 240px; max-width: 280px; border-right: 1px solid var(--line); background: var(--bg); padding: 18px 14px; display: flex; flex-direction: column; gap: 10px" aria-label="Conversations">
+      <button class="btn btn-mauve btn-block" type="button"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouvelle demande</button>
+      <span class="nav-sec">Récentes</span>
+      <sc-for list="{{ threads }}" as="t" hint-placeholder-count="6">
+        <a class="{{ t.cls }}" href="#" style="flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 10px; min-height: 0"><span class="small strong truncate" style="max-width: 220px; color: var(--text)">{{ t.t }}</span><span class="xs faint">{{ t.d }}</span></a>
+      </sc-for>
+    </aside>
+
+    <main style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; background: var(--bg-2)">
+      <header class="topbar" style="justify-content: space-between">
+        <div class="row g10"><span class="boost-mark" style="width: 28px; height: 28px; border-radius: 9px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span><div class="col"><span class="strong">Préparer l'audit de surveillance Qualiopi</span><span class="xs faint">Boost travaille uniquement sur les données de Lékol Pro</span></div></div>
+        <button class="btn btn-sm" type="button"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>Exporter</button>
+      </header>
+
+      <div style="flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 18px; max-width: 880px; width: 100%; margin: 0 auto">
+        <div class="row g10" style="justify-content: flex-end">
+          <div class="card card-tight" style="max-width: 560px; background: var(--ink); color: var(--on-ink); border-color: var(--ink)"><span class="small">Prépare-moi l'audit de surveillance de mars : où on en est par critère, ce qui manque, et ce que je dois faire cette semaine.</span></div>
+          <span class="avatar">CF</span>
+        </div>
+
+        <div class="row g10" style="align-items: flex-start">
+          <span class="boost-mark" style="width: 30px; height: 30px; border-radius: 9px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>
+          <div class="card grow" style="gap: 14px">
+            <p class="small">J'ai analysé les 32 indicateurs à partir des preuves déjà enregistrées dans trame (fiches formation, émargements, enquêtes, dossiers des formateurs). Vous êtes prêts à <span class="strong">87 %</span>. Trois points demandent une action avant l'audit du 12 mars 2027 :</p>
+            <div class="table-wrap card card-flush">
+              <table class="table">
+                <thead><tr><th>Indicateur</th><th>Constat</th><th>Statut</th></tr></thead>
+                <tbody>
+                  <sc-for list="{{ gaps }}" as="g" hint-placeholder-count="3">
+                    <tr><td class="strong">{{ g.i }}</td><td class="small" style="white-space: normal; min-width: 240px">{{ g.c }}</td><td><span class="{{ g.cls }}">{{ g.s }}</span></td></tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+            <p class="small">Je vous propose de lancer ces actions :</p>
+            <div class="col g8">
+              <sc-for list="{{ actions }}" as="a" hint-placeholder-count="3">
+                <div class="card-sunk row g12 wrap" style="align-items: center">
+                  <span class="ic-box ic-soft-mauve" style="width: 30px; height: 30px; border-radius: 8px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ a.d }}"></path></svg></span>
+                  <div class="col grow" style="min-width: 200px"><span class="small strong">{{ a.t }}</span><span class="xs muted">{{ a.s }}</span></div>
+                  <button class="{{ a.cls }}" type="button" onClick="{{ a.run }}">{{ a.cta }}</button>
+                </div>
+              </sc-for>
+            </div>
+            <div class="row g6 wrap xs faint">
+              <span>Sources :</span>
+              <span class="badge badge-outline">Référentiel national qualité</span>
+              <span class="badge badge-outline">23 fiches formation</span>
+              <span class="badge badge-outline">Enquêtes 2025-2026</span>
+              <span class="badge badge-outline">Dossiers formateurs</span>
+            </div>
+            <div class="row g4">
+              <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Copier la réponse"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button>
+              <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Régénérer"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"></path></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+          <div class="toast toast-dark" role="status" style="align-self: center"><span class="toast-ic ic-mauve"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><div class="col g2"><span class="strong">4 tâches créées</span><span class="xs" style="opacity: .7">Assignées à Céline Fontaine · échéance 18 déc.</span></div></div>
+        </sc-if>
+      </div>
+
+      <div style="padding: 0 24px 24px; max-width: 880px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 10px">
+        <div class="row g8 wrap">
+          <button class="boost-chip" type="button">Générer la fiche programme du CAP Cuisine</button>
+          <button class="boost-chip" type="button">Rédiger une relance pour les CERFA en attente</button>
+          <button class="boost-chip" type="button">Qui risque de décrocher ce mois-ci ?</button>
+        </div>
+        <div class="card" style="padding: 10px; flex-direction: row; align-items: flex-end; gap: 10px; box-shadow: var(--sh-2)">
+          <label for="ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Demander à Boost</label>
+          <textarea id="ask" class="textarea" style="border: 0; min-height: 44px; resize: none" placeholder="Demandez à Boost : un document, une synthèse, une relance…"></textarea>
+          <button class="btn btn-icon" type="button" aria-label="Joindre un fichier"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg></button>
+          <button class="btn btn-mauve btn-icon" type="button" aria-label="Envoyer"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"></path></svg></button>
+        </div>
+        <span class="xs faint" style="text-align: center">Boost peut se tromper : relisez avant d'envoyer ou de publier. Rien n'est envoyé sans votre validation.</span>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { done: false }; }
+  renderVals() {
+    const threads = [
+      { t: "Préparer l'audit de surveillance Qualiopi", d: "Aujourd'hui", cls: "nav-item on" },
+      { t: "Synthèse des 14 candidatures en attente", d: "Aujourd'hui", cls: "nav-item" },
+      { t: "Fiche programme — TP Assistant(e) de direction", d: "Hier", cls: "nav-item" },
+      { t: "Relances CERFA non signés", d: "Lundi", cls: "nav-item" },
+      { t: "Planning des entretiens de décembre", d: "28 nov.", cls: "nav-item" },
+      { t: "Appréciations bulletins CAP Cuisine", d: "25 nov.", cls: "nav-item" }
+    ];
+    const gaps = [
+      { i: "Ind. 21 · Compétences des intervenants", c: "Pas d'attestation de formation continue 2026 pour 4 formateurs vacataires.", s: "À compléter", cls: "badge badge-rouge" },
+      { i: "Ind. 2 · Indicateurs de résultats", c: "Taux d'insertion non mis à jour sur 3 fiches du catalogue public.", s: "À mettre à jour", cls: "badge badge-roi" },
+      { i: "Ind. 31 · Réclamations", c: "2 réclamations sans réponse formalisée dans le registre.", s: "À traiter", cls: "badge badge-roi" }
+    ];
+    const actions = [
+      { t: "Demander les attestations aux 4 formateurs", s: "E-mail personnalisé + dépôt de la pièce dans leur espace", cta: "Préparer les e-mails", cls: "btn btn-sm", d: "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6", run: () => {} },
+      { t: "Mettre à jour les indicateurs des 3 fiches", s: "Données InserJeunes à importer, puis publication", cta: "Ouvrir les fiches", cls: "btn btn-sm", d: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6", run: () => {} },
+      { t: "Créer un plan d'action dans le module Qualiopi", s: "4 tâches avec échéances, liées aux indicateurs", cta: this.state.done ? "Tâches créées" : "Créer les tâches", cls: this.state.done ? "btn btn-sm btn-primary" : "btn btn-sm btn-mauve", d: "M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4", run: () => this.setState({ done: true }) }
+    ];
+    return { threads, gaps, actions, done: this.state.done };
+  }
+}
+</script>
+</body>
+</html>

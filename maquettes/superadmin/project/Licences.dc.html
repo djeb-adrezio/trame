@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Console — Licences</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/cf1747ba4c807999e8b962e79b26b281">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root theme-dark shell">
+  <aside class="side">
+    <div class="row g10" style="padding: 4px 8px 14px">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFFFFF"></rect><path d="M9 10.5H23M16 10.5V18.6C16 21.4 17.6 23 20.4 23" fill="none" stroke="#0A0A0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23.7" cy="23" r="2.1" fill="#7C3AED"></circle></svg>
+      <span class="logo-word">trame</span><span class="logo-tag">Console</span>
+    </div>
+    <nav class="col g2" aria-label="Navigation console">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="16">
+        <sc-if value="{{ n.sec }}" hint-placeholder-val="{{ false }}"><div class="nav-sec">{{ n.label }}</div></sc-if>
+        <sc-if value="{{ n.link }}" hint-placeholder-val="{{ true }}"><a class="{{ n.cls }}" href="{{ n.href }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ n.d }}"></path></svg><span>{{ n.label }}</span><span class="count">{{ n.count }}</span></a></sc-if>
+      </sc-for>
+    </nav>
+    <div class="grow"></div>
+    <div class="card card-tight" style="gap: 10px">
+      <div class="row between"><span class="small strong">Environnement</span><span class="badge badge-outline"><span class="dot dot-ink"></span>Production</span></div>
+      <div class="row g10"><span class="avatar avatar-ink">SA</span><div class="col grow" style="min-width: 0"><span class="small strong truncate">Super admin</span><span class="xs faint truncate">admin@trame.re</span></div><a class="btn btn-icon btn-sm btn-ghost" href="Connexion.dc.html" aria-label="Se déconnecter"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></a></div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="row g6 small"><span class="faint">Console</span><svg class="i i-sm faint" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg><span class="strong">Licences</span></div>
+      <div class="grow"></div>
+      <div class="input-wrap" style="width: 320px; max-width: 100%"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><input class="input" aria-label="Recherche globale" placeholder="Espace, licence, utilisateur, facture…"><span class="kbd" style="position: absolute; right: 8px">Ctrl K</span></div>
+      <button class="btn btn-icon btn-ghost" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg></button>
+      <a class="btn btn-primary btn-sm" href="NouvelEspace.dc.html"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouvel espace</a>
+    </header>
+    <div class="content">
+      <div class="page-h">
+        <div class="col g6"><span class="eyebrow">Clients</span><h1 class="h1">Licences</h1><p class="small muted">Une licence porte les droits : plan, sièges, modules, durée et activations des postes desktop. Elle peut être liée à un espace existant ou créer l’espace à sa première activation.</p></div>
+        <div class="row g10 wrap"><button class="btn btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>Exporter</button></div>
+      </div>
+
+      <div class="grid cols-auto-s">
+        <div class="card kpi"><span class="kpi-label">Licences actives</span><span class="kpi-value">61</span><span class="kpi-foot">48 liées à un espace · 13 en attente d’activation</span></div>
+        <div class="card kpi"><span class="kpi-label">Postes desktop activés</span><span class="kpi-value">214 <span class="muted" style="font-size: 16px">/ 380</span></span><div class="progress"><span style="width: 56%"></span></div></div>
+        <div class="card kpi"><span class="kpi-label">Expirent sous 30 jours</span><span class="kpi-value">4</span><span class="kpi-foot">3 en renouvellement automatique</span></div>
+        <div class="card kpi"><span class="kpi-label">Révoquées (30 j)</span><span class="kpi-value c-rouge">2</span><span class="kpi-foot">Postes perdus ou départ salarié</span></div>
+      </div>
+
+      <div class="split-2-1">
+        <div class="card card-flush">
+          <div class="card-h" style="padding: 16px 20px">
+            <div class="tabs" style="border: 0"><button class="tab on">Toutes</button><button class="tab">Liées</button><button class="tab">Non activées</button><button class="tab">Expirées / révoquées</button></div>
+            <div class="input-wrap" style="width: 220px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><input class="input mono" aria-label="Rechercher une clé" placeholder="TRM-…"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Clé</th><th>Espace</th><th>Type</th><th>Postes</th><th>Expire le</th><th>Statut</th><th></th></tr></thead>
+              <tbody>
+                <sc-for list="{{ keys }}" as="k" hint-placeholder-count="9">
+                  <tr>
+                    <td class="mono">{{ k.key }}</td>
+                    <td class="{{ k.spCls }}">{{ k.space }}</td>
+                    <td>{{ k.type }}</td>
+                    <td style="min-width: 110px"><div class="col g4"><span class="xs num">{{ k.act }}</span><div class="progress"><span style="width: {{ k.pct }}"></span></div></div></td>
+                    <td class="num">{{ k.exp }}</td>
+                    <td><span class="{{ k.stCls }}">{{ k.st }}</span></td>
+                    <td class="r"><div class="row g4" style="justify-content: flex-end"><button class="btn btn-icon btn-sm btn-ghost" aria-label="Copier la clé"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button><button class="btn btn-icon btn-sm btn-ghost" aria-label="Plus d’actions"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M12 12h.01M19 12h.01M5 12h.01"></path></svg></button></div></td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="col g16">
+          <div class="card" style="gap: 16px">
+            <div class="card-h"><h2 class="h3">Générer des clés</h2><div class="seg" role="group" aria-label="Mode"><button>Unitaire</button><button class="on">Lot</button></div></div>
+            <div class="grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+              <div class="field"><label class="label" for="lc-q">Quantité</label><input id="lc-q" class="input" value="10"></div>
+              <div class="field"><label class="label" for="lc-p">Plan</label><select id="lc-p" class="select"><option>Essentiel</option><option selected>Pro</option><option>Réseau</option></select></div>
+              <div class="field"><label class="label" for="lc-d">Durée</label><select id="lc-d" class="select"><option>12 mois</option><option>24 mois</option><option>Essai 30 jours</option></select></div>
+              <div class="field"><label class="label" for="lc-a">Postes par clé</label><input id="lc-a" class="input" value="5"></div>
+            </div>
+            <div class="field"><label class="label" for="lc-c">Canal</label><select id="lc-c" class="select"><option>Partenaire revendeur</option><option>Salon / événement</option><option>Vente directe</option></select></div>
+            <div class="field"><span class="label">À l’activation</span>
+              <label class="check"><input type="radio" name="lc-mode" checked>Créer automatiquement un espace mutualisé</label>
+              <label class="check"><input type="radio" name="lc-mode">Rattacher à un espace existant</label>
+            </div>
+            <button class="btn btn-primary btn-block"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a4.5 4.5 0 1 1-6.4 6.4 4.5 4.5 0 0 1 6.4-6.4zM10.6 13.4 21 3M17 7l3 3M15 9l2 2"></path></svg>Générer 10 clés</button>
+          </div>
+
+          <div class="card" style="gap: 10px">
+            <div class="card-h"><h2 class="h3">Dernier lot · Salon Formation Réunion</h2><button class="btn btn-sm">CSV</button></div>
+            <div class="col g6">
+              <span class="mono card-sunk" style="padding: 8px 12px">TRM-SF26-7KQ2-M4XD</span>
+              <span class="mono card-sunk" style="padding: 8px 12px">TRM-SF26-9PL3-T2VB</span>
+              <span class="mono card-sunk" style="padding: 8px 12px">TRM-SF26-3RW8-H6NC</span>
+              <span class="xs faint">+ 7 autres clés · générées le 28/11/2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><div class="col g2"><h2 class="h3">Postes activés · TRM-LK7P-2Q9X-RT4M</h2><span class="small muted">Lékol Pro · 9 postes sur 15</span></div><button class="btn btn-danger-ghost btn-sm">Révoquer tous les postes</button></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Poste</th><th>Système</th><th>Version</th><th>Utilisateur</th><th>Dernière connexion</th><th></th></tr></thead>
+            <tbody>
+              <tr><td class="strong">PC-ACCUEIL-SDN</td><td>Windows 11</td><td class="mono">2.4.1</td><td>Laëtitia Fontaine</td><td>il y a 3 min</td><td class="r"><button class="btn btn-sm">Révoquer</button></td></tr>
+              <tr><td class="strong">MBP-DIRECTION</td><td>macOS 15</td><td class="mono">2.4.1</td><td>Mélissa Hoarau</td><td>il y a 1 h</td><td class="r"><button class="btn btn-sm">Révoquer</button></td></tr>
+              <tr><td class="strong">PC-SCOLARITE-SPI</td><td>Windows 10</td><td class="mono">2.3.7</td><td>Teddy Robert</td><td>hier, 17:42</td><td class="r"><span class="badge badge-roi">Mise à jour dispo</span></td></tr>
+              <tr><td class="strong">PC-FORMATEUR-04</td><td>Windows 11</td><td class="mono">2.4.1</td><td>Yanis Nativel</td><td>il y a 26 jours</td><td class="r"><span class="badge badge-rouge">Inactif</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  renderVals() {
+    const ACTIVE = 'licences';
+    const NAV = [
+      ['s','Pilotage'],
+      ['overview','Vue d’ensemble','VueEnsemble.dc.html','M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',''],
+      ['revenus','Revenus & facturation','Revenus.dc.html','M4 10h12M4 14h9M19 6a7.7 8 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2',''],
+      ['trafic','Trafic & activité','Trafic.dc.html','M22 12h-4l-3 9L9 3l-3 9H2',''],
+      ['s','Clients'],
+      ['espaces','Espaces','Espaces.dc.html','M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4','48'],
+      ['licences','Licences','Licences.dc.html','M10.6 13.4a4.5 4.5 0 1 1-6.4 6.4 4.5 4.5 0 0 1 6.4-6.4zM10.6 13.4 21 3M17 7l3 3M15 9l2 2','61'],
+      ['auto','Automatisations','Automatisations.dc.html','M13 2 4 14h7l-1 8 9-12h-7z',''],
+      ['s','Plateforme'],
+      ['ia','Boost IA','IA.dc.html','M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M6 5h12v14H6zM10 9h4v6h-4z',''],
+      ['sante','Santé & infrastructure','Sante.dc.html','M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01',''],
+      ['support','Support','Support.dc.html','M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z','7'],
+      ['securite','Sécurité & RGPD','Securite.dc.html','M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',''],
+      ['s','Produit'],
+      ['offres','Offres & modules','Offres.dc.html','M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5',''],
+      ['comms','Communication','Communication.dc.html','M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8','']
+    ];
+    const nav = NAV.map(n => n[0] === 's'
+      ? { sec: true, link: false, label: n[1] }
+      : { sec: false, link: true, label: n[1], href: n[2], d: n[3], count: n[4], cls: n[0] === ACTIVE ? 'nav-item on' : 'nav-item' });
+    const extra = (() => {
+      const K = [
+        ['TRM-LK7P-2Q9X-RT4M','Lékol Pro','Pro',9,15,'01/03/2027',0],
+        ['TRM-BK21-8MZQ-4WCE','CFA Batiman Kréol','Réseau',41,60,'15/09/2027',0],
+        ['TRM-MS19-6TRA-P2JK','Maison des Métiers du Sud','Réseau',33,50,'31/08/2027',0],
+        ['TRM-AL44-K2DM-9QHV','Académie Lagon Hôtellerie','Pro',6,15,'12/01/2027',2],
+        ['TRM-FO08-3VNE-X7LS','Formasud Océan','Essentiel',2,3,'20/12/2026',1],
+        ['TRM-YF01-Q8RT-5MZB','Ylang Formation','Essentiel',0,3,'03/12/2027',0],
+        ['TRM-SF26-7KQ2-M4XD','','Pro',0,5,'—',3],
+        ['TRM-SF26-9PL3-T2VB','','Pro',0,5,'—',3],
+        ['TRM-KA02-H5WD-L8PF','Kap Avenir Formation','Essentiel',0,3,'02/12/2026',4]
+      ];
+      const st = [['badge badge-ink','Active'],['badge badge-roi','Expire bientôt'],['badge badge-rouge','Suspendue · impayé'],['badge badge-mauve','Non activée'],['badge badge-outline','Révoquée']];
+      const keys = K.map(k => ({
+        key: k[0], space: k[1] || 'Non attribuée', spCls: k[1] ? 'strong' : 'faint', type: k[2],
+        act: k[3] + ' / ' + k[4], pct: Math.round(k[3] / k[4] * 100) + '%', exp: k[5],
+        stCls: st[k[6]][0], st: st[k[6]][1]
+      }));
+      return { keys };
+    })();
+    return Object.assign({ nav }, extra);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Catalogue des formations — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen soft">
+  <div class="m-safe"></div>
+  <div class="m-head">
+    <div class="row g10">
+      <span class="avatar avatar-sq avatar-ink" style="width: 36px; height: 36px">LP</span>
+      <div class="col">
+        <span class="strong">Lékol Pro</span>
+        <span class="xs faint">Formations · La Réunion</span>
+      </div>
+    </div>
+    <a class="btn btn-sm" style="height: 44px; border-radius: 12px" href="Main.dc.html">Se connecter</a>
+  </div>
+  <div class="m-body" style="gap: 14px">
+    <h1 class="m-title" style="font-size: 25px">Trouvez la formation qui vous lance.</h1>
+    <div class="input-wrap">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg>
+      <label for="q" style="position: absolute; left: -9999px">Rechercher une formation</label>
+      <input id="q" class="input input-lg" placeholder="Métier, diplôme, ville…">
+    </div>
+    <div class="m-scroll">
+      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+        <button class="{{ f.cls }}" onClick="{{ f.pick }}">{{ f.label }}</button>
+      </sc-for>
+    </div>
+    <a class="boost" href="Boost.dc.html" style="flex-direction: row; align-items: center; padding: 12px 14px; color: var(--text)">
+      <span class="boost-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></span>
+      <span class="grow small"><span class="strong c-mauve">Pas sûr·e de votre choix ?</span> Décrivez votre projet, Boost vous oriente.</span>
+      <svg class="i c-mauve" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+    </a>
+    <div class="row between"><span class="m-sec-t">{{ count }}</span><span class="xs faint">Tri : prochaine rentrée</span></div>
+    <sc-for list="{{ items }}" as="it" hint-placeholder-count="3">
+      <a class="m-card" href="FicheFormation.dc.html" style="color: var(--text); gap: 10px">
+        <div class="row between g8">
+          <span class="badge badge-outline">{{ it.mode }}</span>
+          <span class="{{ it.fundCls }}">{{ it.fund }}</span>
+        </div>
+        <span class="h3" style="font-size: 16px">{{ it.title }}</span>
+        <div class="row g12 small muted wrap">
+          <span class="row g4"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 3 9 3 12 0v-5"></path></svg>{{ it.level }}</span>
+          <span class="row g4"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2"></path></svg>{{ it.dur }}</span>
+          <span class="row g4"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"></path></svg>{{ it.city }}</span>
+        </div>
+        <div class="row between small"><span class="faint">Rentrée {{ it.start }}</span><span class="strong">Voir la formation</span></div>
+      </a>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { f: 'all' }; }
+  renderVals() {
+    const F = [['all','Toutes'],['alt','Alternance'],['fc','Formation continue'],['cpf','Éligible CPF'],['sud','Sud'],['nord','Nord']];
+    const ALL = [
+      { title: 'BTS Management Commercial Opérationnel', mode: 'Alternance', fund: '0 € pour l\'apprenti', fundCls: 'badge badge-ink', level: 'Bac+2', dur: '24 mois', city: 'Saint-Pierre', start: 'sept. 2027', tags: ['alt','sud'] },
+      { title: 'Titre pro Développeur web et web mobile', mode: 'Alternance ou continue', fund: 'Éligible CPF', fundCls: 'badge badge-roi', level: 'Bac+2', dur: '12 mois', city: 'Saint-Denis', start: 'févr. 2027', tags: ['alt','fc','cpf','nord'] },
+      { title: 'CAP Cuisine', mode: 'Alternance', fund: '0 € pour l\'apprenti', fundCls: 'badge badge-ink', level: 'CAP', dur: '24 mois', city: 'Saint-Paul', start: 'sept. 2027', tags: ['alt'] },
+      { title: 'Titre pro Secrétaire assistant médico-social', mode: 'Formation continue', fund: 'Éligible CPF', fundCls: 'badge badge-roi', level: 'Bac', dur: '9 mois', city: 'Saint-Benoît', start: 'janv. 2027', tags: ['fc','cpf'] }
+    ];
+    const f = this.state.f;
+    const items = f === 'all' ? ALL : ALL.filter(x => x.tags.includes(f));
+    return {
+      filters: F.map(([id, label]) => ({ label, cls: id === f ? 'm-pill on' : 'm-pill', pick: () => this.setState({ f: id }) })),
+      items,
+      count: items.length + (items.length > 1 ? ' formations' : ' formation')
+    };
+  }
+}
+</script>
+</body>
+</html>

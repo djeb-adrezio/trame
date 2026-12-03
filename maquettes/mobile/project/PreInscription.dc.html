@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pré-inscription — Trame mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/5f63c8e0b553d9c5f1e9b9980cd27bae">
+<link rel="stylesheet" href="/_blob/368c3634704bd05af040a5a293e148c7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root m-screen">
+  <div class="m-safe"></div>
+  <div class="m-head-c">
+    <a class="m-iconbtn ghost" href="FicheFormation.dc.html" aria-label="Fermer"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></a>
+    <span class="m-head-t small muted">Étape {{ stepNum }} sur 3</span>
+    <span></span>
+  </div>
+  <div style="padding: 0 20px 14px"><div class="m-fil"><i class="{{ s1 }}"></i><i class="{{ s2 }}"></i><i class="{{ s3 }}"></i></div></div>
+
+  <sc-if value="{{ isS1 }}" hint-placeholder-val="{{ true }}">
+    <div class="m-body" style="gap: 16px">
+      <div class="col g6">
+        <h1 class="m-title" style="font-size: 25px">Faisons connaissance</h1>
+        <p class="small muted">BTS MCO · rentrée 7 sept. 2027 · Saint-Pierre</p>
+      </div>
+      <div class="grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div class="field"><label class="label" for="pn">Prénom</label><input id="pn" class="input input-lg" value="Kévin"></div>
+        <div class="field"><label class="label" for="nm">Nom</label><input id="nm" class="input input-lg" value="Rivière"></div>
+      </div>
+      <div class="field"><label class="label" for="em">E-mail</label><input id="em" class="input input-lg" type="email" value="kevin.riviere@gmail.com"></div>
+      <div class="field"><label class="label" for="tel">Téléphone</label><input id="tel" class="input input-lg" type="tel" value="+262 692 41 18 07"></div>
+      <div class="field"><label class="label" for="dn">Date de naissance</label><input id="dn" class="input input-lg" value="14/03/2007"></div>
+      <p class="xs faint">Vos données servent uniquement à traiter votre candidature chez Lékol Pro. <a href="FicheFormation.dc.html">Politique de confidentialité</a></p>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isS2 }}" hint-placeholder-val="{{ false }}">
+    <div class="m-body" style="gap: 18px">
+      <h1 class="m-title" style="font-size: 25px">Votre situation</h1>
+      <div class="col g8">
+        <span class="label">Aujourd'hui, vous êtes…</span>
+        <div class="col g8">
+          <sc-for list="{{ statuts }}" as="s" hint-placeholder-count="4">
+            <button class="{{ s.cls }}" onClick="{{ s.pick }}" style="height: 50px; justify-content: flex-start; border-radius: 14px">{{ s.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div class="col g8">
+        <span class="label">Avez-vous déjà une entreprise d'accueil ?</span>
+        <div class="seg" style="width: 100%">
+          <sc-for list="{{ emp }}" as="e" hint-placeholder-count="3">
+            <button class="{{ e.cls }}" onClick="{{ e.pick }}" style="flex: 1; height: 40px">{{ e.label }}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ searching }}" hint-placeholder-val="{{ true }}">
+          <p class="xs muted">Pas d'inquiétude : notre équipe relations entreprises vous proposera des offres d'alternance dans le Sud.</p>
+        </sc-if>
+      </div>
+      <div class="field"><label class="label" for="cm">Commune</label><input id="cm" class="input input-lg" value="Le Tampon"></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isS3 }}" hint-placeholder-val="{{ false }}">
+    <div class="m-body" style="gap: 18px; padding-top: 10px">
+      <span class="ic-box ic-ink" style="width: 56px; height: 56px; border-radius: 18px"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.4"><path d="M20 6 9 17l-5-5"></path></svg></span>
+      <div class="col g6">
+        <h1 class="m-title" style="font-size: 25px">Pré-inscription envoyée</h1>
+        <p class="small muted">Un e-mail de confirmation vient de partir. Suivez votre candidature pas à pas, ici même.</p>
+      </div>
+      <div class="m-card col g12">
+        <span class="m-sec-t">Votre fil</span>
+        <div class="col g10 small">
+          <div class="row g10"><span class="ic-box ic-ink" style="width: 22px; height: 22px; border-radius: 50%"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px; stroke-width: 3"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="strong">Pré-inscription</span><span class="faint" style="margin-left: auto">Aujourd'hui</span></div>
+          <div class="row g10"><span class="fil-step now" style="flex: none; min-width: 0"><span class="fil-node"></span></span><span class="strong c-mauve">Test de positionnement</span><span class="faint" style="margin-left: auto">À faire · 20 min</span></div>
+          <div class="row g10 faint"><span class="fil-node" style="width: 22px; height: 22px"></span><span>Entretien de motivation</span></div>
+          <div class="row g10 faint"><span class="fil-node" style="width: 22px; height: 22px"></span><span>Admission</span></div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <div class="m-foot">
+    <sc-if value="{{ isS3 }}" hint-placeholder-val="{{ false }}">
+      <a class="btn btn-primary m-btn" href="Main.dc.html">Créer mon accès et passer le test</a>
+    </sc-if>
+    <sc-if value="{{ notS3 }}" hint-placeholder-val="{{ true }}">
+      <div class="row g8">
+        <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
+          <button class="btn m-btn" style="width: 110px" onClick="{{ back }}">Retour</button>
+        </sc-if>
+        <button class="btn btn-primary m-btn grow" onClick="{{ next }}">{{ nextLabel }}</button>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 1, statut: 'lyc', emp: 'search' }; }
+  renderVals() {
+    const st = this.state, s = st.step;
+    const seg = (n) => n < s ? 'done' : (n === s ? 'now' : '');
+    const S = [['lyc','Lycéen·ne ou étudiant·e'],['de','Demandeur·se d\'emploi'],['sal','Salarié·e'],['autre','Autre situation']];
+    const E = [['yes','Oui'],['search','Je cherche'],['no','Non']];
+    return {
+      stepNum: s, s1: seg(1), s2: seg(2), s3: s === 3 ? 'done' : seg(3),
+      isS1: s === 1, isS2: s === 2, isS3: s === 3, notS3: s !== 3, canBack: s === 2,
+      statuts: S.map(([id, label]) => ({ label, cls: id === st.statut ? 'btn btn-primary' : 'btn', pick: () => this.setState({ statut: id }) })),
+      emp: E.map(([id, label]) => ({ label, cls: id === st.emp ? 'on' : '', pick: () => this.setState({ emp: id }) })),
+      searching: st.emp !== 'yes',
+      nextLabel: s === 2 ? 'Envoyer ma pré-inscription' : 'Continuer',
+      next: () => this.setState({ step: Math.min(3, s + 1) }),
+      back: () => this.setState({ step: Math.max(1, s - 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

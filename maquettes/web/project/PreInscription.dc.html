@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pré-inscription — Lékol Pro</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3132ccb14f9018b711e1ba6a6b97ba08">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="t-root" style="min-height: 100vh; background: var(--bg-2); display: flex; flex-direction: column">
+  <dc-import name="PublicHeader" active="catalogue" hint-size="100%,72px"></dc-import>
+
+  <div style="max-width: 1180px; width: 100%; margin: 0 auto; padding: 28px 24px 56px; display: flex; flex-direction: column; gap: 22px">
+    <div class="card" style="gap: 16px">
+      <div class="row between wrap g8">
+        <span class="eyebrow">Votre parcours</span>
+        <span class="xs faint">Étape 2 sur 9</span>
+      </div>
+      <div class="fil" aria-label="Le Fil — votre parcours">
+        <sc-for list="{{ fil }}" as="s" hint-placeholder-count="9">
+          <div class="{{ s.cls }}">
+            <span class="fil-node"><sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
+            <span class="fil-label">{{ s.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <main class="card" style="flex: 999 1 560px; padding: 0; gap: 0">
+        <div style="padding: 24px 28px 0; display: flex; flex-direction: column; gap: 16px">
+          <div class="col g4">
+            <h1 class="h1">Pré-inscription</h1>
+            <p class="muted">Gratuite et sans engagement. Vos réponses sont enregistrées automatiquement.</p>
+          </div>
+          <ol class="tabs" style="margin: 0; padding: 0; list-style: none">
+            <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+              <li><button class="{{ t.cls }}" type="button" onClick="{{ t.go }}"><span class="{{ t.numCls }}" style="width: 20px; height: 20px; font-size: 10.5px">{{ t.n }}</span>{{ t.label }}</button></li>
+            </sc-for>
+          </ol>
+        </div>
+
+        <div style="padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; min-height: 520px">
+          <sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+            <div class="col g16">
+              <h2 class="h3">Qui êtes-vous ?</h2>
+              <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr))">
+                <div class="field"><label class="label" for="nom">Nom</label><input id="nom" class="input" value="Payet"></div>
+                <div class="field"><label class="label" for="prenom">Prénom</label><input id="prenom" class="input" value="Maëlys"></div>
+                <div class="field"><label class="label" for="naiss">Date de naissance</label><input id="naiss" class="input" value="12/04/2007"></div>
+                <div class="field"><label class="label" for="commune">Commune de résidence</label><select id="commune" class="select"><option>Saint-André</option><option>Saint-Denis</option><option>Saint-Pierre</option><option>Le Tampon</option><option>Saint-Paul</option></select></div>
+                <div class="field"><label class="label" for="mail">E-mail</label><input id="mail" class="input" value="maelys.payet@exemple.re"></div>
+                <div class="field"><label class="label" for="tel">Téléphone mobile</label><input id="tel" class="input" value="0692 00 00 00"><span class="hint">Pour recevoir votre code de connexion par SMS.</span></div>
+              </div>
+              <label class="check"><input type="checkbox">Je bénéficie d'une reconnaissance de handicap (RQTH) ou d'aménagements</label>
+              <p class="xs faint">Cette information reste confidentielle et n'est partagée qu'avec notre référent handicap.</p>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+            <div class="col g16">
+              <h2 class="h3">Votre situation actuelle</h2>
+              <div class="grid cols-auto-s" role="radiogroup" aria-label="Situation">
+                <sc-for list="{{ situations }}" as="o" hint-placeholder-count="4">
+                  <label class="card card-tight" style="flex-direction: row; gap: 10px; align-items: center; cursor: pointer"><input type="radio" name="sit" checked="{{ o.on }}" style="accent-color: var(--ink)"><span class="small strong">{{ o.label }}</span></label>
+                </sc-for>
+              </div>
+              <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr))">
+                <div class="field"><label class="label" for="dip">Dernier diplôme obtenu</label><select id="dip" class="select"><option>Bac général</option><option>Bac professionnel</option><option>Bac technologique</option><option>CAP / BEP</option><option>Aucun diplôme</option></select></div>
+                <div class="field"><label class="label" for="ent">Avez-vous déjà une entreprise d'accueil ?</label><select id="ent" class="select"><option>Non, je cherche une entreprise</option><option>Oui, une entreprise est d'accord</option><option>J'ai des pistes</option></select></div>
+              </div>
+              <div class="alert alert-roi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01"></path></svg><span class="small">Pas encore d'entreprise ? Pas d'inquiétude : 3 mois après la rentrée, vous pouvez encore signer votre contrat, et notre équipe vous accompagne dans la recherche.</span></div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+            <div class="col g16">
+              <h2 class="h3">Votre projet et son financement</h2>
+              <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr))">
+                <div class="field"><label class="label" for="form">Formation</label><select id="form" class="select"><option>BTS Négociation et digitalisation de la relation client</option></select></div>
+                <div class="field"><label class="label" for="sess">Session</label><select id="sess" class="select"><option>Rentrée 14 sept. 2027 — Saint-Denis</option><option>Entrée décalée 4 janv. 2027 — Saint-Denis</option></select></div>
+              </div>
+              <span class="label">Comment pensez-vous financer votre formation ?</span>
+              <div class="row g8 wrap">
+                <sc-for list="{{ funds }}" as="f" hint-placeholder-count="6"><button class="{{ f.cls }}" type="button" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for>
+              </div>
+              <div class="field">
+                <div class="row between"><label class="label" for="motiv">Votre motivation en quelques lignes</label><button class="boost-chip" type="button"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Aidez-moi à formuler</button></div>
+                <textarea id="motiv" class="textarea">J'aime le contact avec les clients depuis mon job d'été dans une boutique de Saint-André. Je veux apprendre à vendre aussi en ligne et travailler dans une entreprise de l'île.</textarea>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+            <div class="col g16">
+              <h2 class="h3">Vos pièces justificatives</h2>
+              <p class="small muted">Formats acceptés : PDF, JPG ou photo prise avec votre téléphone. Vous pourrez compléter plus tard depuis votre espace candidat.</p>
+              <div class="col g8">
+                <sc-for list="{{ docs }}" as="d" hint-placeholder-count="5">
+                  <div class="card card-tight" style="flex-direction: row; align-items: center; gap: 12px; flex-wrap: wrap">
+                    <span class="{{ d.icCls }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ d.icon }}"></path></svg></span>
+                    <div class="col grow" style="min-width: 180px"><span class="strong small">{{ d.label }}</span><span class="xs muted">{{ d.sub }}</span></div>
+                    <span class="{{ d.badgeCls }}">{{ d.status }}</span>
+                    <button class="btn btn-sm" type="button">{{ d.action }}</button>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+            <div class="col g16">
+              <h2 class="h3">Récapitulatif</h2>
+              <div class="grid cols-auto">
+                <sc-for list="{{ recap }}" as="r" hint-placeholder-count="4">
+                  <div class="card-sunk col g6"><div class="row between"><span class="eyebrow">{{ r.title }}</span><button class="btn btn-ghost btn-sm" type="button" onClick="{{ r.edit }}">Modifier</button></div><span class="small" style="white-space: pre-line">{{ r.body }}</span></div>
+                </sc-for>
+              </div>
+              <label class="check"><input type="checkbox" checked>J'accepte que Lékol Pro traite mes données pour étudier ma candidature (<a href="#">politique de confidentialité</a>).</label>
+              <label class="check"><input type="checkbox">J'accepte que mon profil soit proposé aux entreprises partenaires qui recrutent.</label>
+            </div>
+          </sc-if>
+        </div>
+
+        <div class="row between wrap g12" style="padding: 16px 28px; border-top: 1px solid var(--line); background: var(--bg-2)">
+          <span class="row g6 xs faint"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Brouillon enregistré à 14:32</span>
+          <div class="row g8">
+            <button class="btn" type="button" onClick="{{ prev }}">Retour</button>
+            <sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" type="button" onClick="{{ next }}">Continuer<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button></sc-if>
+            <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}"><a class="btn btn-primary" href="Candidat.dc.html">Envoyer ma pré-inscription</a></sc-if>
+          </div>
+        </div>
+      </main>
+
+      <aside style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 16px">
+        <div class="card">
+          <span class="eyebrow">Formation choisie</span>
+          <div class="col g4"><span class="strong">BTS Négociation et digitalisation de la relation client</span><span class="small muted">Rentrée 14 sept. 2027 · Saint-Denis · Alternance</span></div>
+          <div class="row g6 wrap"><span class="badge badge-ink">Niveau 5</span><span class="badge badge-roi">OPCO</span></div>
+          <a class="small" href="Fiche.dc.html">Revoir la fiche formation</a>
+        </div>
+        <div class="card">
+          <span class="eyebrow">Et ensuite ?</span>
+          <ol class="col g10" style="margin: 0; padding-left: 18px" >
+            <li class="small">Vous recevez un e-mail de confirmation et l'accès à votre espace candidat.</li>
+            <li class="small">Vous passez le test de positionnement en ligne.</li>
+            <li class="small">Vous choisissez un créneau d'entretien.</li>
+          </ol>
+        </div>
+        <div class="card card-tight row g12">
+          <span class="ic-box ic-soft"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01"></path></svg></span>
+          <span class="small muted">Besoin d'aide ? Appelez l'accueil au [TÉLÉPHONE], du lundi au vendredi.</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 0, fund: "Apprentissage (OPCO)" }; }
+  renderVals() {
+    const step = this.state.step;
+    const go = (i) => () => this.setState({ step: i });
+    const names = ["Identité", "Situation", "Projet & financement", "Pièces", "Récapitulatif"];
+    const tabs = names.map((label, i) => ({
+      label, n: i < step ? "✓" : String(i + 1),
+      cls: i === step ? "tab on" : "tab",
+      numCls: i < step ? "avatar avatar-ink" : (i === step ? "avatar avatar-ink" : "avatar"),
+      go: go(i)
+    }));
+    const filNames = ["Découverte", "Pré-inscription", "Candidature", "Admission", "Entreprise", "Contrat", "Formation", "Examen", "Certification"];
+    const fil = filNames.map((label, i) => ({ label, done: i === 0, cls: i === 0 ? "fil-step done" : (i === 1 ? "fil-step now" : "fil-step todo") }));
+    const situations = [
+      { label: "Lycéen(ne) ou étudiant(e)", on: true }, { label: "Demandeur(se) d'emploi", on: false },
+      { label: "Salarié(e)", on: false }, { label: "Autre situation", on: false }
+    ];
+    const fundNames = ["Apprentissage (OPCO)", "CPF", "France Travail", "Région Réunion", "Financement personnel", "Je ne sais pas encore"];
+    const funds = fundNames.map((label) => ({ label, cls: this.state.fund === label ? "chip on" : "chip", pick: () => this.setState({ fund: label }) }));
+    const up = "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12";
+    const ok = "M20 6 9 17l-5-5";
+    const docs = [
+      { label: "Pièce d'identité", sub: "CNI ou passeport, recto-verso", status: "Déposé", badgeCls: "badge badge-ink", action: "Remplacer", icon: ok, icCls: "ic-box ic-ink" },
+      { label: "CV", sub: "cv-maelys-payet.pdf · 182 Ko", status: "Déposé", badgeCls: "badge badge-ink", action: "Remplacer", icon: ok, icCls: "ic-box ic-ink" },
+      { label: "Dernier diplôme ou relevé de notes", sub: "Bulletins de terminale acceptés", status: "À déposer", badgeCls: "badge badge-rouge", action: "Déposer", icon: up, icCls: "ic-box ic-soft-rouge" },
+      { label: "Carte Vitale ou attestation", sub: "Requis pour le contrat d'apprentissage", status: "Facultatif", badgeCls: "badge", action: "Déposer", icon: up, icCls: "ic-box ic-soft" },
+      { label: "Justificatif RQTH", sub: "Uniquement si concerné(e)", status: "Facultatif", badgeCls: "badge", action: "Déposer", icon: up, icCls: "ic-box ic-soft" }
+    ];
+    const recap = [
+      { title: "Identité", body: "Maëlys Payet · née le 12/04/2007\nSaint-André · 0692 00 00 00", edit: go(0) },
+      { title: "Situation", body: "Lycéenne — bac général\nEn recherche d'entreprise", edit: go(1) },
+      { title: "Projet", body: "BTS NDRC · rentrée 14 sept. 2027\nFinancement : " + this.state.fund, edit: go(2) },
+      { title: "Pièces", body: "2 pièces déposées sur 3 requises\nDiplôme à compléter plus tard", edit: go(3) }
+    ];
+    return {
+      fil, tabs, situations, funds, docs, recap,
+      s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, notLast: step < 4,
+      next: () => this.setState({ step: Math.min(4, step + 1) }),
+      prev: () => this.setState({ step: Math.max(0, step - 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>
