@@ -1,0 +1,90 @@
+# Publie une mise à jour « over the air » de l'application mobile (JavaScript et assets seulement).
+# Exporte le bundle iOS et Android avec `expo export`, puis crée une GitHub Release
+# `mobile-<version d'exécution>-<numéro d'exécution>` lue par le serveur de mises à jour
+# (https://trame-web.vercel.app/api/mobile/maj/manifeste). Les téléphones qui ont une installation
+# autonome de la même version d'exécution la téléchargent en arrière-plan.
+# Un changement de code natif exige un nouveau binaire : voir apps/mobile/README.md.
+name: Mises à jour mobiles
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "apps/mobile/**"
+      - "!apps/mobile/**/*.md"
+      - "apps/web/lib/api/types.ts"
+      - "packages/core/**"
+      - "!packages/core/**/*.md"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/mobile-maj.yml"
+
+permissions:
+  contents: read
+
+# Une publication à la fois ; on n'interrompt pas une publication en cours (release à moitié créée).
+concurrency:
+  group: mobile-maj-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publication:
+    name: Export et publication
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      # Le bundle publié doit viser le même serveur que les installations autonomes.
+      EXPO_PUBLIC_API_URL: https://trame-web.vercel.app
+      CI: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Dépendances
+        run: pnpm install --frozen-lockfile
+
+      - name: Export du bundle (iOS et Android)
+        working-directory: apps/mobile
+        run: npx expo export --platform ios --platform android --output-dir dist
+
+      - name: Configuration publique de l'app
+        working-directory: apps/mobile
+        run: npx expo config --type public --json > dist/expo-config.json
+
+      - name: Préparation des fichiers de la release
+        id: maj
+        working-directory: apps/mobile
+        run: node scripts/preparer-maj.mjs dist dist/expo-config.json "$RUNNER_TEMP/maj"
+
+      - name: Création de la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNTIME: ${{ steps.maj.outputs.runtime }}
+          UPDATE_ID: ${{ steps.maj.outputs.id }}
+        run: |
+          tag="mobile-${RUNTIME}-${GITHUB_RUN_NUMBER}"
+          # Relance d'une exécution : on remplace la release (et l'étiquette) laissée par la tentative précédente.
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release delete "$tag" --yes --cleanup-tag
+          fi
+          notes="Mise à jour over the air de l'application mobile (version d'exécution ${RUNTIME}).
+
+          - Identifiant : \`${UPDATE_ID}\`
+          - Commit : ${GITHUB_SHA}
+          - Servie par /api/mobile/maj/manifeste ; ne pas modifier les fichiers à la main."
+          # --latest=false : ces releases ne doivent pas devenir la « dernière release » du dépôt
+          # (réservée aux installateurs, par exemple ceux de l'application de bureau).
+          gh release create "$tag" "$RUNNER_TEMP"/maj/* \
+            --target "$GITHUB_SHA" \
+            --title "Mobile ${RUNTIME} · mise à jour ${GITHUB_RUN_NUMBER}" \
+            --notes "$notes" \
+            --latest=false
+          echo "Release $tag publiée ($(ls "$RUNNER_TEMP/maj" | wc -l) fichiers)." >> "$GITHUB_STEP_SUMMARY"
