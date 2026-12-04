@@ -374,6 +374,10 @@
 }
 .app-shell .tabs .tab:active, .app-shell .seg > a:active { transform: scale(.96); transition-duration: 80ms; }
 .app-shell .seg > .on { box-shadow: var(--app-sh-pill); }
+/* motion.css stylise aussi `.seg a` hors couche : on garde ici les mesures du contrôle segmenté de l'app */
+.t-root .app-shell .seg > a { height: 30px; padding: 0 12px; border-radius: 9px; font-size: 13px; }
+.t-root .app-shell .seg > a.on, .t-root .app-shell .seg > a[aria-current] { background: var(--bg); color: var(--text); font-weight: 600; box-shadow: var(--app-sh-pill); }
+.t-root.theme-dark .app-shell .seg > a.on, .t-root.theme-dark .app-shell .seg > a[aria-current] { background: var(--bg-4); }
 .app-shell a.card:hover, .app-shell button.card:hover, .app-shell .card.is-link:hover { box-shadow: var(--app-sh-raise); border-color: var(--line); }
 .app-sheet.modal { border-radius: 22px; }
 /* Toasts et feuilles animés par motion/react (ressort) : on retire l'animation CSS générique en doublon. */
