@@ -57,9 +57,18 @@
       "freezePrototype": true
     }
   },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDkxMzA2NDM4M0RDOTM4MkMKUldRc09NazlPR1F3a2MzM0ZxdjJ4YUcwaExUY0sxajZtcTZEckxJckVHTDgvWURZVlFHd0hxeEkK",
+      "endpoints": ["https://github.com/djeb-adrezio/trame/releases/latest/download/latest.json"],
+      "requireSignedVersion": true,
+      "windows": { "installMode": "passive" }
+    }
+  },
   "bundle": {
     "active": true,
     "targets": ["msi", "nsis"],
+    "createUpdaterArtifacts": true,
     "publisher": "trame",
     "copyright": "© 2026 trame — La Réunion",
     "category": "Education",
@@ -78,7 +87,7 @@
       "nsis": {
         "languages": ["French"],
         "displayLanguageSelector": false,
-        "installMode": "both"
+        "installMode": "currentUser"
       }
     }
   }

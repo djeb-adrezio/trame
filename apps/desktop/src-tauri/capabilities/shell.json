@@ -31,6 +31,10 @@
     "allow-reset-device",
     "allow-open-external",
     "allow-hide-to-tray",
-    "allow-quit-app"
+    "allow-quit-app",
+    "allow-check-update",
+    "allow-install-update",
+    "allow-set-auto-update",
+    "allow-set-banner"
   ]
 }

@@ -31,6 +31,7 @@ pub fn create<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
         .item(&item("sync", &hint("Synchroniser maintenant", "Ctrl+Maj+S"))?)
         .item(&item("licence", "Vérifier la licence")?)
         .item(&item("settings", &hint("Paramètres du poste", "Ctrl+,"))?)
+        .item(&item("updates", "Rechercher des mises à jour…")?)
         .item(&PredefinedMenuItem::separator(app)?)
         .item(&item("quit", "Quitter trame")?)
         .build()?;
@@ -43,6 +44,7 @@ pub fn create<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
         .on_menu_event(|app, event| match event.id().as_ref() {
             "open" => shell::show_main(app),
             "quit" => app.exit(0),
+            "updates" => crate::updates::check_from_tray(app),
             other => shell::dispatch_action(app, other),
         })
         .on_tray_icon_event(|tray, event| {

@@ -12,6 +12,7 @@ mod shell;
 mod state;
 mod tasks;
 mod tray;
+mod updates;
 
 use tauri::{AppHandle, Manager, Runtime, WindowEvent};
 
@@ -48,13 +49,21 @@ pub fn run() {
         .plugin(tauri_plugin_store::Builder::default().build())
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_opener::init())
+        // Mises à jour signées (voir updates.rs) ; `process` sert à relancer l'application.
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init())
         .setup(|app| {
             let handle = app.handle().clone();
             let st = state::load_state(&handle).map_err(|e| -> Box<dyn std::error::Error> { e.into() })?;
             app.manage(st);
+            app.manage(updates::UpdateState::default());
+            // Mise à jour automatique restée en attente (arrêt brutal) : installée avant
+            // l'ouverture de la fenêtre, puis l'application redémarre.
+            updates::install_cached_at_launch(&handle);
             shell::create_main_window(&handle)?;
             tray::create(&handle)?;
             tasks::start(&handle);
+            updates::start(&handle);
             Ok(())
         })
         .on_window_event(|window, event| {
@@ -91,14 +100,21 @@ pub fn run() {
             commands::open_external,
             commands::hide_to_tray,
             commands::quit_app,
+            commands::check_update,
+            commands::install_update,
+            commands::set_auto_update,
+            commands::set_banner,
         ])
         .build(tauri::generate_context!())
         .expect("erreur au lancement de trame")
-        .run(|_app, _event| {
-            // macOS : un clic sur l'icône du Dock rouvre la fenêtre masquée.
-            #[cfg(target_os = "macos")]
-            if let tauri::RunEvent::Reopen { .. } = _event {
-                shell::show_main(_app);
+        .run(|app, event| {
+            match event {
+                // Fermeture (« Quitter », ⌘Q) : en mode automatique, installe la mise à jour prête.
+                tauri::RunEvent::Exit => updates::install_on_exit(app),
+                // macOS : un clic sur l'icône du Dock rouvre la fenêtre masquée.
+                #[cfg(target_os = "macos")]
+                tauri::RunEvent::Reopen { .. } => shell::show_main(app),
+                _ => {}
             }
         });
 }

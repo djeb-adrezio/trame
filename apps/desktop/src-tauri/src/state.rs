@@ -7,7 +7,7 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{HashMap, HashSet};
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
 use std::sync::Mutex;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use tauri::{AppHandle, Emitter, Manager, Runtime};
@@ -81,6 +81,12 @@ pub struct Config {
     pub tray_hint_shown: bool,
     /// Identifiant de secours si l'identifiant matériel est illisible.
     pub fallback_device_id: Option<String>,
+    /// Installer automatiquement les mises à jour (à la fermeture ou au prochain démarrage).
+    pub auto_update: bool,
+    /// Dernière recherche de mise à jour (réussie ou non).
+    pub update_last_check_ms: Option<u64>,
+    /// Mise à jour téléchargée en mode automatique, en attente d'installation (voir updates.rs).
+    pub update_cache: Option<crate::updates::CachedUpdate>,
 }
 
 impl Default for Config {
@@ -99,6 +105,9 @@ impl Default for Config {
             last_check_ok_ms: None,
             tray_hint_shown: false,
             fallback_device_id: None,
+            auto_update: false,
+            update_last_check_ms: None,
+            update_cache: None,
         }
     }
 }
@@ -172,6 +181,9 @@ pub struct AppState {
     pub web_session: Mutex<Option<Value>>,
     pub seen_notifications: Mutex<Option<HashSet<String>>>,
     pub last_pack_attempt_ms: AtomicU64,
+    /// Hauteur (px logiques) du bandeau affiché sous la barre de titre en mode « barre »
+    /// (mise à jour disponible) : la coquille s'agrandit d'autant, le back-office descend.
+    pub banner_px: AtomicU32,
     pub sync_lock: tokio::sync::Mutex<()>,
     pub http: reqwest::Client,
     pub device: DeviceInfo,
@@ -194,12 +206,14 @@ pub fn load_state<R: Runtime>(app: &AppHandle<R>) -> Result<AppState, String> {
         .and_then(|v| serde_json::from_value(v).ok())
         .unwrap_or_default();
 
-    let device = crate::device::collect(&mut config);
+    // Version de tauri.conf.json (et non de Cargo.toml) : la CI y injecte le numéro de la release.
+    let app_version = app.package_info().version.to_string();
+    let device = crate::device::collect(&mut config, &app_version);
     store.set("config", serde_json::to_value(&config).unwrap_or(Value::Null));
     let _ = store.save();
 
     let http = reqwest::Client::builder()
-        .user_agent(format!("trame-desktop/{}", env!("CARGO_PKG_VERSION")))
+        .user_agent(format!("trame-desktop/{app_version}"))
         .connect_timeout(Duration::from_secs(6))
         .timeout(Duration::from_secs(25))
         .build()
@@ -215,6 +229,7 @@ pub fn load_state<R: Runtime>(app: &AppHandle<R>) -> Result<AppState, String> {
         web_session: Mutex::new(None),
         seen_notifications: Mutex::new(None),
         last_pack_attempt_ms: AtomicU64::new(0),
+        banner_px: AtomicU32::new(0),
         sync_lock: tokio::sync::Mutex::new(()),
         http,
         device,
@@ -284,6 +299,7 @@ pub struct Snapshot {
     pub pack: Option<PackSummary>,
     pub web_session: Option<Value>,
     pub layout: Layout,
+    pub update: crate::updates::UpdateInfo,
 }
 
 pub fn pack_summary(o: &OfflineData) -> Option<PackSummary> {
@@ -311,7 +327,7 @@ pub fn snapshot<R: Runtime>(app: &AppHandle<R>) -> Snapshot {
     let web_session = state.web_session.lock().unwrap().clone();
     let layout = *state.layout.lock().unwrap();
     Snapshot {
-        app_version: env!("CARGO_PKG_VERSION").into(),
+        app_version: app.package_info().version.to_string(),
         default_server_url: default_server_url().into(),
         server_url: c.server_url.clone(),
         activated: c.activated(),
@@ -334,6 +350,7 @@ pub fn snapshot<R: Runtime>(app: &AppHandle<R>) -> Snapshot {
         pack: pack_summary(&o),
         web_session,
         layout,
+        update: crate::updates::info(app),
     }
 }
 

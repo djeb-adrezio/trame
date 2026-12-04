@@ -68,6 +68,9 @@ pub async fn check_connectivity<R: Runtime>(app: &AppHandle<R>) -> bool {
     let known = state.online_known.swap(true, Ordering::SeqCst);
     if was != online || !known {
         state::emit_state(app);
+        if online && known {
+            crate::updates::on_network_back(app);
+        }
         if known && state.config.lock().unwrap().activated() {
             if online {
                 let pending = state.offline.lock().unwrap().pending();

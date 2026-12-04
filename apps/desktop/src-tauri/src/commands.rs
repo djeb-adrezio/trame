@@ -9,6 +9,7 @@ use crate::api::{self, ApiError, Req};
 use crate::shell::{self, WEB};
 use crate::state::{self, now_ms, AppState, Layout, LicenceInfo, Mark, OrgInfo, Snapshot};
 use crate::tasks::{self, SyncReport};
+use crate::updates;
 
 type CmdResult<T> = Result<T, ApiError>;
 
@@ -368,8 +369,13 @@ pub fn reset_device<R: Runtime>(app: AppHandle<R>, discard_pending: bool) -> Cmd
     {
         let mut c = state.config.lock().unwrap();
         let fallback = c.fallback_device_id.take();
+        // Les réglages de mise à jour appartiennent à l'ordinateur, pas à la licence : on les garde.
+        let (auto_update, last_check, cache) = (c.auto_update, c.update_last_check_ms, c.update_cache.take());
         *c = state::Config::default();
         c.fallback_device_id = fallback;
+        c.auto_update = auto_update;
+        c.update_last_check_ms = last_check;
+        c.update_cache = cache;
     }
     *state.offline.lock().unwrap() = state::OfflineData::default();
     *state.web_session.lock().unwrap() = None;
@@ -391,6 +397,40 @@ pub fn open_external<R: Runtime>(app: AppHandle<R>, url: String) -> CmdResult<()
     app.opener()
         .open_url(url, None::<&str>)
         .map_err(|e| ApiError::new(500, "ouverture_impossible", format!("Impossible d'ouvrir le lien : {e}")))
+}
+
+/* ------------------------------------------------------------------ */
+/* Mises à jour (voir updates.rs)                                       */
+/* ------------------------------------------------------------------ */
+
+/// « Rechercher des mises à jour » (paramètres).
+#[tauri::command]
+pub async fn check_update<R: Runtime>(app: AppHandle<R>) -> CmdResult<updates::UpdateInfo> {
+    updates::check(&app, updates::Origin::Manual).await
+}
+
+/// « Installer et redémarrer ». `force` : installer malgré des émargements non synchronisés
+/// (ils restent enregistrés sur le poste et partiront après le redémarrage).
+#[tauri::command]
+pub async fn install_update<R: Runtime>(app: AppHandle<R>, force: bool) -> CmdResult<()> {
+    updates::install_now(&app, force).await
+}
+
+/// Option « Installer automatiquement les mises à jour ».
+#[tauri::command]
+pub fn set_auto_update<R: Runtime>(app: AppHandle<R>, enabled: bool) -> Snapshot {
+    updates::set_auto(&app, enabled);
+    state::snapshot(&app)
+}
+
+/// Hauteur du bandeau affiché sous la barre de titre (mode « barre ») : le back-office descend d'autant.
+#[tauri::command]
+pub fn set_banner<R: Runtime>(app: AppHandle<R>, height: u32) {
+    let h = height.min(320);
+    let prev = app.state::<AppState>().banner_px.swap(h, std::sync::atomic::Ordering::SeqCst);
+    if prev != h {
+        shell::apply_layout(&app);
+    }
 }
 
 /// Réduit dans la zone de notification (bouton fermer de la barre de titre).

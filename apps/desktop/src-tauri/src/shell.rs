@@ -61,9 +61,12 @@ pub fn create_main_window<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
     Ok(())
 }
 
+/// Hauteur de la coquille en mode « barre » : barre de titre, plus le bandeau éventuel
+/// (mise à jour disponible) qui pousse le back-office vers le bas.
 fn bar_height<R: Runtime>(window: &tauri::Window<R>) -> u32 {
     let scale = window.scale_factor().unwrap_or(1.0);
-    (TITLEBAR_HEIGHT * scale).round() as u32
+    let banner = window.app_handle().state::<AppState>().banner_px.load(Ordering::SeqCst) as f64;
+    ((TITLEBAR_HEIGHT + banner) * scale).round() as u32
 }
 
 /// Place les deux webviews selon le mode courant (appelé aussi à chaque redimensionnement).

@@ -21,6 +21,10 @@ fn main() {
             "open_external",
             "hide_to_tray",
             "quit_app",
+            "check_update",
+            "install_update",
+            "set_auto_update",
+            "set_banner",
         ])),
     )
     .expect("échec de tauri-build");

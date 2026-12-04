@@ -49,7 +49,8 @@ fn os_label() -> String {
     }
 }
 
-pub fn collect(config: &mut Config) -> DeviceInfo {
+/// `app_version` : version de tauri.conf.json (la CI l'injecte à la compilation, voir bureau.yml).
+pub fn collect(config: &mut Config, app_version: &str) -> DeviceInfo {
     let hostname = gethostname::gethostname().to_string_lossy().trim().to_string();
     let id = match machine_uid::get() {
         Ok(uid) if !uid.trim().is_empty() => format!("trm-{}", &hash(&["trame-desktop", uid.trim()])[..48]),
@@ -74,6 +75,6 @@ pub fn collect(config: &mut Config) -> DeviceInfo {
         id,
         hostname: if hostname.is_empty() { "Poste trame".into() } else { hostname },
         os: os_label(),
-        app_version: env!("CARGO_PKG_VERSION").into(),
+        app_version: app_version.to_string(),
     }
 }
