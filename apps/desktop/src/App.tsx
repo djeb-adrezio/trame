@@ -3,12 +3,15 @@
  *
  * Écrans : premier lancement (serveur + licence) → back-office distant (la coquille se réduit
  * à la barre de titre de 44 px) ⇄ émargement hors ligne / paramètres (plein cadre) ;
- * écran bloquant si la licence du poste n'est plus valide.
+ * écran bloquant si la licence du poste n'est plus valide. Une mise à jour disponible s'annonce par un
+ * bandeau sous la barre de titre (back-office) ou une carte flottante (écrans plein cadre).
  */
 import { LogoMark, Spinner } from "@trame/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TitleBar, type View } from "./components/TitleBar";
 import { useToast } from "./components/Toasts";
+import { UpdateBanner } from "./components/UpdateBanner";
+import { useUpdater } from "./lib/useUpdater";
 import { api, onAction, onState, onWebLoad, win } from "./lib/tauri";
 import { cmdKey, isMac } from "./lib/platform";
 import type { ApiError, Snapshot } from "./lib/types";
@@ -31,6 +34,8 @@ export function App() {
   const [fatal, setFatal] = useState<string | null>(null);
   /** Première ouverture après connexion : lien à usage unique qui ouvre le back-office déjà connecté. */
   const firstPath = useRef<string | null>(null);
+  const upd = useUpdater(snap);
+  const [bannerH, setBannerH] = useState(0);
 
   /* État initial + abonnements aux événements Rust */
   useEffect(() => {
@@ -118,6 +123,8 @@ export function App() {
 
   /* Actions venues du menu de la zone de notification ou des raccourcis du back-office */
   const handleAction = useCallback((name: string) => {
+    // Menu de l'icône « Rechercher des mises à jour… » : Rust a fait la recherche, on réaffiche le bandeau.
+    if (name === "updates") { upd.reveal(); return; }
     if (mode === "setup" || mode === "blocked" || mode === "loading") {
       if (name === "licence") void checkLicence();
       return;
@@ -133,7 +140,7 @@ export function App() {
       case "emargement": void go(basePath === "/app" ? "/app/emargement" : basePath); break;
       default: break;
     }
-  }, [mode, sync, checkLicence, go, basePath, snap?.org?.slug]);
+  }, [mode, sync, checkLicence, go, basePath, snap?.org?.slug, upd]);
 
   const actionRef = useRef(handleAction);
   actionRef.current = handleAction;
@@ -158,6 +165,12 @@ export function App() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [mode, search]);
+
+  /* Bandeau de mise à jour sous la barre de titre : la coquille s'agrandit, le back-office descend */
+  const barBanner = mode === "web" && upd.visible;
+  useEffect(() => {
+    api.setBanner(barBanner ? bannerH : 0).catch(() => {});
+  }, [barBanner, bannerH]);
 
   if (fatal) {
     return (
@@ -188,6 +201,12 @@ export function App() {
         onCatalogue={snap?.org?.slug ? () => void go(`/c/${snap.org!.slug}`) : undefined}
         onClose={() => void api.hideToTray()}
       />
+      {barBanner && snap && (
+        <UpdateBanner u={upd} variant="bar" online={!(snap.onlineKnown && !snap.online)} pending={snap.pending} onHeight={setBannerH} />
+      )}
+      {upd.visible && snap && mode !== "web" && mode !== "settings" && mode !== "loading" && (
+        <UpdateBanner u={upd} variant="float" online={!(snap.onlineKnown && !snap.online)} pending={snap.pending} />
+      )}
       {mode === "loading" && (
         <div className="screen row center" style={{ flexDirection: "column", gap: 16 }} aria-busy="true">
           <LogoMark size={44} />
@@ -211,6 +230,7 @@ export function App() {
       {mode === "settings" && snap && (
         <Settings
           snap={snap}
+          upd={upd}
           onBackToWeb={() => void go()}
           onOffline={() => setView("offline")}
           onReset={() => { setStarted(false); setView("web"); }}

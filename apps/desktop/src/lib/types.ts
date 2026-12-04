@@ -56,6 +56,25 @@ export type Snapshot = {
   pack: PackSummary | null;
   webSession: WebSession | null;
   layout: Layout;
+  update: UpdateInfo;
+};
+
+/** Mises à jour de l'application (voir src-tauri/src/updates.rs). */
+export type UpdatePhase = "idle" | "checking" | "available" | "downloading" | "ready" | "installing";
+export type UpdateInfo = {
+  /** faux dans une compilation de développement : la recherche marche, l'installation non */
+  canInstall: boolean;
+  phase: UpdatePhase;
+  currentVersion: string;
+  version: string | null;
+  notes: string | null;
+  date: string | null;
+  downloaded: number;
+  total: number | null;
+  error: string | null;
+  errorCode: string | null;
+  lastCheckMs: number | null;
+  autoInstall: boolean;
 };
 
 /** Erreur renvoyée par une commande Rust (`ApiError`). */

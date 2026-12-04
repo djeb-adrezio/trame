@@ -5,7 +5,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import type { ApiError, OfflineData, PackSummary, Snapshot, SyncReport } from "./types";
+import type { ApiError, OfflineData, PackSummary, Snapshot, SyncReport, UpdateInfo } from "./types";
 
 export const inTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 /** Aperçu dans un navigateur en développement : processus Rust simulé (voir mock.ts). */
@@ -56,6 +56,12 @@ export const api = {
   openExternal: (url: string) => call<void>("open_external", { url }),
   hideToTray: () => call<void>("hide_to_tray"),
   quit: () => call<void>("quit_app"),
+  checkUpdate: () => call<UpdateInfo>("check_update"),
+  /** `force` : installer malgré des émargements hors ligne non synchronisés */
+  installUpdate: (force = false) => call<void>("install_update", { force }),
+  setAutoUpdate: (enabled: boolean) => call<Snapshot>("set_auto_update", { enabled }),
+  /** Hauteur du bandeau sous la barre de titre (mode « barre ») : le back-office descend d'autant. */
+  setBanner: (height: number) => call<void>("set_banner", { height: Math.max(0, Math.round(height)) }),
 };
 
 export type NewTenant = { name: string; type: "cfa" | "of" | "cfa_of"; city?: string; adminName: string; adminEmail: string };
@@ -70,6 +76,12 @@ export function onAction(cb: (name: string) => void): Promise<UnlistenFn> {
   if (preview) return import("./mock").then((m) => m.mockListen("trame://action", (p) => cb((p as { name: string }).name)));
   if (!inTauri) return Promise.resolve(() => {});
   return listen<{ name: string }>("trame://action", (e) => cb(e.payload.name));
+}
+
+export function onUpdate(cb: (u: UpdateInfo) => void): Promise<UnlistenFn> {
+  if (preview) return import("./mock").then((m) => m.mockListen("trame://update", (p) => cb(p as UpdateInfo)));
+  if (!inTauri) return Promise.resolve(() => {});
+  return listen<UpdateInfo>("trame://update", (e) => cb(e.payload));
 }
 
 export function onWebLoad(cb: (p: { url: string; loading: boolean }) => void): Promise<UnlistenFn> {

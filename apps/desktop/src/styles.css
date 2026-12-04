@@ -176,3 +176,67 @@ textarea,
 
 /* Cartes des écrans : style « groupé » iOS */
 .screen .card { border-radius: 18px; border-color: color-mix(in srgb, var(--line) 75%, transparent); box-shadow: 0 1px 2px rgba(10, 10, 11, .03), 0 4px 14px -6px rgba(10, 10, 11, .06); }
+
+/* ---------- Bandeau de mise à jour (verre, arrivée à ressort) ---------- */
+.upd { display: flex; flex-direction: column; gap: 8px; }
+.upd-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.upd-ic { width: 28px; height: 28px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; flex: none; box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--roi) 70%, transparent); }
+.upd-title { overflow: hidden; text-overflow: ellipsis; }
+.upd-actions { flex: none; }
+.upd-actions .btn { border-radius: 10px; }
+.upd-notes-btn { flex: none; gap: 4px; color: var(--text-3); }
+.upd-notes {
+  margin: 0;
+  max-height: 160px;
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-3) 60%, transparent);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+  white-space: pre-wrap;
+  animation: trame-rise var(--t) var(--ease-ios) both;
+}
+.upd .progress { height: 4px; }
+.upd .progress > span { transition: width var(--t) var(--ease-out); }
+
+/* Sous la barre de titre (back-office affiché) : la coquille s'agrandit de la hauteur du bandeau. */
+.upd-bar {
+  padding: 8px 14px;
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  animation: trame-fade var(--t) var(--ease-out) both;
+}
+.upd-bar .upd-row { animation: trame-rise var(--t-slow) var(--ease-ios) both; }
+.upd-bar.upd-warn { background: color-mix(in srgb, var(--rouge-tint) 70%, var(--glass)); }
+
+/* Écrans plein cadre : carte flottante façon notification iOS, centrée sous la barre de titre. */
+.upd-float-wrap {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+  pointer-events: none;
+  z-index: 90;
+}
+.upd-float {
+  pointer-events: auto;
+  width: min(620px, 100%);
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  box-shadow: var(--sh-float);
+  animation: upd-drop var(--t-slow) var(--ease-spring) both;
+}
+.upd-float.upd-warn { border-color: var(--rouge-line); }
+@keyframes upd-drop { from { opacity: 0; transform: translateY(-14px) scale(.97); } to { opacity: 1; transform: none; } }

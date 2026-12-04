@@ -1,12 +1,13 @@
-/** Paramètres du poste : serveur, licence, appareil, synchronisation, raccourcis. */
+/** Paramètres du poste : serveur, licence, appareil, synchronisation, mises à jour, raccourcis. */
 import { dateCourte, dateHeure, depuis } from "@trame/core";
-import { Alert, Button, Card, CardHeader } from "@trame/ui";
-import { ArrowRight, Info, KeyRound, Keyboard, LogOut, Monitor, RefreshCw, ShieldCheck, UploadCloud } from "lucide-react";
+import { Alert, Button, Card, CardHeader, Progress, cn } from "@trame/ui";
+import { ArrowRight, Download, Info, KeyRound, Keyboard, LogOut, Monitor, RefreshCw, ShieldCheck, Sparkles, UploadCloud } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useToast } from "../components/Toasts";
 import { isMac } from "../lib/platform";
 import { api } from "../lib/tauri";
 import type { ApiError, Snapshot } from "../lib/types";
+import { megaOctets, percent, type Updater } from "../lib/useUpdater";
 
 const SHORTCUTS: [string, string][] = isMac
   ? [
@@ -51,8 +52,9 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-export function Settings({ snap, onBackToWeb, onOffline, onReset }: {
+export function Settings({ snap, upd, onBackToWeb, onOffline, onReset }: {
   snap: Snapshot;
+  upd: Updater;
   onBackToWeb: () => void;
   onOffline: () => void;
   onReset: () => void;
@@ -168,6 +170,8 @@ export function Settings({ snap, onBackToWeb, onOffline, onReset }: {
           </Card>
         </div>
 
+        <UpdatesCard snap={snap} upd={upd} offline={offline} />
+
         <Card>
           <CardHeader title="Désactiver ce poste" icon={LogOut} subtitle="Oublie la licence, la session du back-office et le cache hors ligne de cet ordinateur." />
           {snap.pending > 0 && (
@@ -189,5 +193,118 @@ export function Settings({ snap, onBackToWeb, onOffline, onReset }: {
         </Card>
       </div>
     </div>
+  );
+}
+
+/** Section « Mises à jour » : version, recherche manuelle, installation automatique. */
+function UpdatesCard({ snap, upd, offline }: { snap: Snapshot; upd: Updater; offline: boolean }) {
+  const toast = useToast();
+  const u = upd.update ?? snap.update;
+  const [savingAuto, setSavingAuto] = useState(false);
+  const available = u.phase === "available" || u.phase === "ready";
+  const busy = u.phase === "downloading" || u.phase === "installing";
+
+  async function check() {
+    try {
+      const r = await upd.check();
+      if (r.phase === "available" || r.phase === "ready") toast({ tone: "info", title: `La version ${r.version} est disponible.` });
+      else toast({ tone: "success", title: `trame est à jour (version ${r.currentVersion}).` });
+    } catch (e) {
+      toast({ tone: "error", title: "Recherche impossible", body: (e as ApiError).message });
+    }
+  }
+
+  async function toggleAuto() {
+    setSavingAuto(true);
+    try {
+      await upd.setAuto(!u.autoInstall);
+    } catch (e) {
+      toast({ tone: "error", title: "Réglage non enregistré", body: (e as ApiError).message });
+    } finally {
+      setSavingAuto(false);
+    }
+  }
+
+  let state: ReactNode = "À jour";
+  if (u.phase === "checking") state = "Recherche en cours…";
+  else if (u.phase === "available") state = <span className="c-roi">Version {u.version} disponible</span>;
+  else if (u.phase === "downloading") state = `Téléchargement… ${percent(u)} %`;
+  else if (u.phase === "ready") state = <span className="c-roi">Version {u.version} prête à installer</span>;
+  else if (u.phase === "installing") state = "Installation…";
+  else if (!u.lastCheckMs) state = "Pas encore vérifié";
+  else if (u.error) state = <span className="c-rouge">Dernière recherche en échec</span>;
+
+  return (
+    <Card>
+      <CardHeader
+        title="Mises à jour"
+        icon={Sparkles}
+        subtitle="trame se met à jour tout seul : plus besoin de télécharger ni de réinstaller l'application."
+        actions={available ? <span className="badge badge-roi"><span className="dot dot-roi" />Nouvelle version</span> : undefined}
+      />
+      <div className="col">
+        <Row label="Version installée">{u.currentVersion || snap.appVersion}</Row>
+        <Row label="Dernière vérification">{u.lastCheckMs ? `${dateHeure(new Date(u.lastCheckMs))} (${depuis(new Date(u.lastCheckMs))})` : "Jamais"}</Row>
+        <Row label="État">{state}</Row>
+        <div className="set-row">
+          <div className="col g2" style={{ minWidth: 0 }}>
+            <span className="small strong">Installer automatiquement les mises à jour</span>
+            <span className="small muted">Téléchargées en arrière-plan, installées à la fermeture de trame ou au prochain démarrage. Jamais tant que des émargements hors ligne attendent d'être synchronisés.</span>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={u.autoInstall}
+            aria-label="Installer automatiquement les mises à jour"
+            className={cn("switch", u.autoInstall && "on")}
+            disabled={savingAuto}
+            onClick={() => void toggleAuto()}
+          />
+        </div>
+      </div>
+
+      {u.error && !busy && u.phase !== "checking" && (
+        <Alert tone="rouge" icon={Info}>{upd.error ?? u.error}</Alert>
+      )}
+      {upd.confirm && (
+        <Alert tone="rouge" icon={Info} title={upd.confirm}>
+          {offline
+            ? "Hors ligne : les saisies restent enregistrées sur ce poste et partiront après le redémarrage."
+            : "Synchronisez d'abord : les saisies sont conservées sur ce poste, mais mieux vaut les envoyer avant le redémarrage."}
+        </Alert>
+      )}
+      {u.phase === "downloading" && (
+        <div className="col g6">
+          <Progress value={percent(u)} tone="roi" />
+          <span className="small muted">{u.total ? `${megaOctets(u.downloaded)} sur ${megaOctets(u.total)}` : megaOctets(u.downloaded)}</span>
+        </div>
+      )}
+      {available && u.notes && (
+        <div className="col g6">
+          <span className="small strong">Nouveautés de la version {u.version}</span>
+          <pre className="upd-notes selectable">{u.notes}</pre>
+        </div>
+      )}
+
+      <div className="row g8 wrap">
+        <Button icon={RefreshCw} loading={upd.checking} disabled={busy || upd.checking} onClick={() => void check()}>
+          Rechercher des mises à jour
+        </Button>
+        {upd.confirm ? (
+          <>
+            <Button onClick={upd.cancelConfirm} disabled={upd.syncing}>Annuler</Button>
+            <Button onClick={() => void upd.install(true)} disabled={upd.syncing}>Installer quand même</Button>
+            <Button variant="primary" icon={UploadCloud} loading={upd.syncing} disabled={offline} onClick={() => void upd.syncThenInstall()}>
+              Synchroniser puis installer
+            </Button>
+          </>
+        ) : available && (
+          <Button variant="primary" icon={Download} disabled={!u.canInstall} onClick={() => void upd.install(false)}>
+            Installer et redémarrer
+          </Button>
+        )}
+        {!u.canInstall && <span className="small muted">Compilation de développement : l'installation est désactivée.</span>}
+      </div>
+    </Card>
   );
 }
