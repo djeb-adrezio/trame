@@ -82,7 +82,7 @@ export const PUBLIC_WEB_FALLBACK = "https://trame-web.vercel.app";
 const isPublicUrl = (u: string) => /^https:\/\//i.test(u) && !/\/\/(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)(:|\/|$)/i.test(u);
 
 /**
- * Adresse publique du site web, base des images et du lien « trame » des e-mails.
+ * Adresse publique du site web : lien « trame » du pied des e-mails (images : `emailAssetsUrl`).
  * En production : `NEXT_PUBLIC_WEB_URL` (https://trame-web.vercel.app sur Vercel), avec
  * repli explicite sur cette adresse si la variable manque ou n'est pas publique (console
  * admin sans `NEXT_PUBLIC_WEB_URL`, par exemple). En développement : le serveur local,
@@ -94,8 +94,20 @@ export function publicWebUrl(): string {
   return env.isProduction ? PUBLIC_WEB_FALLBACK : u;
 }
 
+/**
+ * Base des images des e-mails (illustrations, marque). Les fichiers sont identiques partout :
+ * ils sont donc servis par le site en ligne, que l'e-mail parte du développement, de la console
+ * ou du web. `EMAIL_ASSETS_URL` permet de changer d'hôte (domaine définitif, CDN) ; sans elle,
+ * https://trame-web.vercel.app. Évite les images cassées quand `NEXT_PUBLIC_WEB_URL` désigne
+ * un domaine pas encore en service (app.trame.re dans `.env.local`).
+ */
+export function emailAssetsUrl(): string {
+  const u = process.env.EMAIL_ASSETS_URL?.trim().replace(/\/+$/, "");
+  return u && isPublicUrl(u) ? u : PUBLIC_WEB_FALLBACK;
+}
+
 export function illustrationUrl(key: Illustration): string {
-  return `${publicWebUrl()}/email/${key}.png`;
+  return `${emailAssetsUrl()}/email/${key}.png`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -389,7 +401,7 @@ function header(brand: MailBrand | null, ctx: Ctx): string {
 </tr></table>`;
   }
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-<td valign="middle" style="width:32px"><img src="${publicWebUrl()}/email/trame-mark.png" width="32" height="32" alt="" class="t-mark" style="display:block;width:32px;height:32px;border:0;border-radius:9px"></td>
+<td valign="middle" style="width:32px"><img src="${emailAssetsUrl()}/email/trame-mark.png" width="32" height="32" alt="" class="t-mark" style="display:block;width:32px;height:32px;border:0;border-radius:9px"></td>
 <td valign="middle" class="t-text" style="padding-left:10px;font-family:${FONT};font-size:20px;line-height:24px;font-weight:700;letter-spacing:-0.04em;color:${C.ink}">trame</td>
 </tr></table>`;
 }
