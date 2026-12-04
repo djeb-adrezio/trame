@@ -1,6 +1,7 @@
 "use client";
 import { CONTRACT_TYPES, OPCOS } from "@trame/core";
 import { useMemo, useState } from "react";
+import { CreatableSelect } from "../../../_components/creatable-select";
 
 export type CompanyOption = { id: string; name: string; opco: string | null };
 export type TutorOption = { id: string; name: string; companyId: string };
@@ -15,7 +16,11 @@ export function ContractFields({ companies, tutors, initial }: {
   const [companyId, setCompanyId] = useState(initial?.companyId ?? "");
   const [tutorId, setTutorId] = useState(initial?.tutorId ?? "");
   const [funder, setFunder] = useState(initial?.funder ?? "");
-  const companyTutors = useMemo(() => tutors.filter((t) => t.companyId === companyId), [tutors, companyId]);
+  // Entreprises et tuteurs créés à la volée depuis les champs (sans recharger le formulaire).
+  const [extraCompanies, setExtraCompanies] = useState<CompanyOption[]>([]);
+  const [extraTutors, setExtraTutors] = useState<TutorOption[]>([]);
+  const allCompanies = useMemo(() => [...companies, ...extraCompanies], [companies, extraCompanies]);
+  const companyTutors = useMemo(() => [...tutors, ...extraTutors].filter((t) => t.companyId === companyId), [tutors, extraTutors, companyId]);
   const alternance = type === "apprentissage" || type === "professionnalisation";
   const funderOptions = useMemo(() => {
     const base: string[] = alternance ? [...OPCOS] : type === "cpf" ? ["Caisse des Dépôts (CPF)"] : ["Région Réunion", "France Travail", "Agefiph", "Entreprise", "Financement personnel"];
@@ -32,31 +37,45 @@ export function ContractFields({ companies, tutors, initial }: {
       </div>
       <div className="field">
         <label className="label" htmlFor="c-company">Entreprise {alternance ? <span className="c-rouge">*</span> : null}</label>
-        <select id="c-company" name="companyId" className="select" value={companyId} required={alternance}
-          onChange={(e) => {
-            const id = e.target.value;
+        <CreatableSelect
+          id="c-company" name="companyId" value={companyId} required={alternance}
+          options={allCompanies.map((c) => ({ value: c.id, label: c.name }))}
+          placeholder="Choisir une entreprise…" emptyLabel={alternance ? undefined : "Aucune"}
+          onChange={(id) => {
             setCompanyId(id);
             setTutorId("");
-            const co = companies.find((c) => c.id === id);
+            const co = allCompanies.find((c) => c.id === id);
             if (alternance && co?.opco && !funder) setFunder(co.opco);
-          }}>
-          <option value="">{alternance ? "Choisir une entreprise…" : "Aucune"}</option>
-          {companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-        </select>
+          }}
+          create={{ kind: "entreprise" }}
+          onCreated={(c) => {
+            const co = { id: c.id, name: c.label, opco: c.meta?.opco ?? null };
+            setExtraCompanies((xs) => [...xs, co]);
+            if (alternance && co.opco && !funder) setFunder(co.opco);
+          }}
+        />
       </div>
       <div className="field">
         <label className="label" htmlFor="c-tutor">Maître d'apprentissage / tuteur</label>
-        <select id="c-tutor" name="tutorId" className="select" value={tutorId} onChange={(e) => setTutorId(e.target.value)} disabled={!companyId}>
-          <option value="">{companyId ? (companyTutors.length ? "Choisir…" : "Aucun tuteur enregistré") : "Choisissez d'abord l'entreprise"}</option>
-          {companyTutors.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
-        </select>
+        <CreatableSelect
+          id="c-tutor" name="tutorId" value={tutorId} disabled={!companyId}
+          options={companyTutors.map((t) => ({ value: t.id, label: t.name }))}
+          placeholder={companyId ? "Choisir…" : "Choisissez d'abord l'entreprise"}
+          emptyLabel={companyId ? (companyTutors.length ? "Aucun" : "Aucun tuteur enregistré") : "Choisissez d'abord l'entreprise"}
+          onChange={(id) => setTutorId(id)}
+          create={companyId ? { kind: "tuteur", context: { companyId } } : undefined}
+          onCreated={(t) => setExtraTutors((xs) => [...xs, { id: t.id, name: t.label, companyId: t.meta?.companyId ?? companyId }])}
+        />
       </div>
       <div className="field">
         <label className="label" htmlFor="c-funder">Financeur</label>
-        <select id="c-funder" name="funder" className="select" value={funder} onChange={(e) => setFunder(e.target.value)}>
-          <option value="">Non renseigné</option>
-          {funderOptions.map((o) => <option key={o} value={o}>{o}</option>)}
-        </select>
+        <CreatableSelect
+          id="c-funder" name="funder" value={funder} allowFree
+          options={funderOptions.map((o) => ({ value: o, label: o }))}
+          placeholder="Choisir un financeur…" emptyLabel="Non renseigné"
+          onChange={(v) => setFunder(v)}
+        />
+        <span className="hint">Un autre financeur ? Saisissez son nom.</span>
       </div>
       <div className="field">
         <label className="label" htmlFor="c-start">Début d'exécution</label>

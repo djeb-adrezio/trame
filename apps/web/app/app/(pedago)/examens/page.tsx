@@ -57,7 +57,8 @@ export default async function ExamensPage({ searchParams }: { searchParams: SP }
         title="Examens & certifications"
         breadcrumb={[{ label: "Pédagogie" }, { label: "Examens" }]}
         subtitle="Sessions d'examen, délibérations, PV de jury et publication des résultats."
-        actions={<ExamSessionButton sessions={sessions.filter((s) => s.status !== "terminee").map((s) => ({ id: s.id, name: s.name }))} label="Nouvelle session d'examen" defaultDate={addDaysYmd(today, 30)} />}
+        actions={<ExamSessionButton sessions={sessions.filter((s) => s.status !== "terminee").map((s) => ({ id: s.id, name: s.name, group: s.formationTitle }))} label="Nouvelle session d'examen" defaultDate={addDaysYmd(today, 30)}
+          formations={[...new Map(sessions.map((s) => [s.formationId, { id: s.formationId, label: s.formationTitle }])).values()]} />}
       />
 
       <div className="grid cols-auto">

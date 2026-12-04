@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { ActionForm, SubmitButton } from "../../../_components/action-form";
+import { CreatableSelect } from "../../../_components/creatable-select";
 import { Dialog } from "../../../_components/dialog";
 import { createContract } from "../actions";
 import { ContractFields, type CompanyOption, type TutorOption } from "./contract-fields";
@@ -20,7 +21,9 @@ export function NewContractButton({ learners, companies, tutors, initialLearnerI
   const initial = learners.find((l) => l.id === initialLearnerId) ?? null;
   const [open, setOpen] = useState(!!initial);
   const [learnerId, setLearnerId] = useState(initial?.id ?? "");
-  const current = learners.find((l) => l.id === learnerId) ?? null;
+  const [extraLearners, setExtraLearners] = useState<LearnerOption[]>([]);
+  const allLearners = [...learners, ...extraLearners];
+  const current = allLearners.find((l) => l.id === learnerId) ?? null;
   return (
     <Dialog
       open={open}
@@ -34,10 +37,13 @@ export function NewContractButton({ learners, companies, tutors, initialLearnerI
       <ActionForm action={createContract} className="col g16">
         <div className="field">
           <label className="label" htmlFor="c-learner">Apprenant <span className="c-rouge">*</span></label>
-          <select id="c-learner" name="learnerId" className="select" required value={learnerId} onChange={(e) => setLearnerId(e.target.value)}>
-            <option value="">Choisir un apprenant…</option>
-            {learners.map((l) => <option key={l.id} value={l.id}>{l.name}{l.formation ? ` — ${l.formation}` : ""}</option>)}
-          </select>
+          <CreatableSelect
+            id="c-learner" name="learnerId" required value={learnerId} onChange={(v) => setLearnerId(v)}
+            options={allLearners.map((l) => ({ value: l.id, label: l.name, hint: l.formation ?? undefined }))}
+            placeholder="Choisir un apprenant…"
+            create={{ kind: "apprenant", context: { filStep: "admission" } }}
+            onCreated={(c) => setExtraLearners((xs) => [...xs, { id: c.id, name: c.label, companyId: null, tutorId: null, formation: null, step: "admission", startDate: null, endDate: null }])}
+          />
           <span className="hint">Apprenants admis ou en recherche d'entreprise en premier.</span>
         </div>
         <ContractFields

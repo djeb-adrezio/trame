@@ -11,6 +11,7 @@ import { ageAt, isDepositLate, loadContract, minPayPct, trialEndingSoon } from "
 import { todayYmd } from "@/lib/app/facturation";
 import { ActionButton } from "../../../_components/action-button";
 import { ActionForm, SubmitButton } from "../../../_components/action-form";
+import { CreatableSelect } from "../../../_components/creatable-select";
 import { Dialog } from "../../../_components/dialog";
 import { PageHeader } from "../../../_components/page-header";
 import { Popover } from "../../../_components/popover";
@@ -163,10 +164,9 @@ export default async function ContratPage({ params }: { params: Promise<{ id: st
                   <div className="field"><label className="label" htmlFor="d-ref">Référence de dépôt</label><input id="d-ref" name="depositRef" className="input mono" required minLength={3} defaultValue={c.depositRef ?? ""} placeholder="ex. 9742026123456" /></div>
                   <div className="field"><label className="label" htmlFor="d-date">Date de dépôt</label><input id="d-date" name="depositedAt" type="date" className="input" max={today} defaultValue={today} /></div>
                   <div className="field"><label className="label" htmlFor="d-funder">Financeur</label>
-                    <select id="d-funder" name="funder" className="select" defaultValue={c.funder ?? ""}>
-                      <option value="">Conserver : {c.funder ?? "non renseigné"}</option>
-                      {OPCOS.map((o) => <option key={o} value={o}>{o}</option>)}
-                    </select>
+                    <CreatableSelect id="d-funder" name="funder" defaultValue="" allowFree emptyLabel={`Conserver : ${c.funder ?? "non renseigné"}`}
+                      options={OPCOS.map((o) => ({ value: o, label: o }))} />
+                    <span className="hint">Un autre financeur ? Saisissez son nom.</span>
                   </div>
                   {meta.missingRequired.length ? <Alert tone="rouge" icon={AlertTriangle} title="CERFA incomplet">{meta.missingRequired.length} champ(s) obligatoire(s) vide(s) : {meta.missingRequired.slice(0, 4).map(cerfaFieldLabel).join(", ")}{meta.missingRequired.length > 4 ? "…" : ""}</Alert> : null}
                   <div className="row" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Enregistrement…">Enregistrer le dépôt</SubmitButton></div>

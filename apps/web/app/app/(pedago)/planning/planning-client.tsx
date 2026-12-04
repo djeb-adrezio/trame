@@ -4,6 +4,7 @@ import { buttonClass, cn, Field } from "@trame/ui";
 import { Ban, CalendarPlus, Pencil, RotateCcw, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { createContext, useContext, useState, type CSSProperties, type ReactNode } from "react";
+import { CreatableSelect } from "../../_components/creatable-select";
 import { ActionButton, ActionForm, ModalFooter } from "../_ui/forms";
 import { Modal } from "../_ui/modal";
 import { cancelCourse, deleteCourse, restoreCourse, saveCourse } from "./actions";
@@ -27,11 +28,16 @@ export type EventData = {
 };
 
 export type PlanningOptions = {
-  sessions: { id: string; name: string }[];
+  sessions: { id: string; name: string; group?: string }[];
   trainers: { userId: string | null; name: string }[];
   rooms: { id: string; name: string; siteName: string | null; capacity: number }[];
   defaultDate: string;
   defaultSessionId?: string;
+  /** Pour la création à la volée d'une session ou d'une salle depuis la modale. */
+  formations?: { id: string; label: string }[];
+  sites?: { id: string; label: string }[];
+  /** Intervenants extérieurs déjà saisis sur la période affichée. */
+  externalTrainers?: string[];
 };
 
 type Ctx = { open: (ev: EventData | null, preset?: Partial<EventData>) => void };
@@ -65,20 +71,24 @@ function CourseModal({ options, state, onClose }: { options: PlanningOptions; st
   );
 }
 
-function CourseForm({ options, ev, preset, onClose }: { options: PlanningOptions; ev: EventData | null; preset?: Partial<EventData>; onClose: () => void }) {
+export function CourseForm({ options, ev, preset, onClose }: { options: PlanningOptions; ev: EventData | null; preset?: Partial<EventData>; onClose: () => void }) {
   const router = useRouter();
   const v: Partial<EventData> = ev ?? { date: options.defaultDate, start: "08:00", end: "12:00", mode: "presentiel", sessionId: options.defaultSessionId, ...preset };
-  const [trainer, setTrainer] = useState(v.trainerUserId ? `user:${v.trainerUserId}` : v.trainerName ? "externe" : "");
-  const sites = [...new Set(options.rooms.map((r) => r.siteName ?? "Autres salles"))];
+  // Formateur : « user:<id> » (membre de l'équipe) ou « ext:<nom> » (intervenant extérieur, nom libre).
+  const [trainer, setTrainer] = useState(v.trainerUserId ? `user:${v.trainerUserId}` : v.trainerName ? `ext:${v.trainerName}` : "");
+  const externals = [...new Set([...(options.externalTrainers ?? []), ...(!v.trainerUserId && v.trainerName ? [v.trainerName] : [])])];
+  const trainerOpts = [
+    ...options.trainers.filter((t) => t.userId).map((t) => ({ value: `user:${t.userId}`, label: t.name, group: "Équipe" })),
+    ...externals.map((n) => ({ value: `ext:${n}`, label: n, group: "Intervenants extérieurs" })),
+  ];
   return (
       <ActionForm action={saveCourse} onSuccess={() => { onClose(); router.refresh(); }}>
         {ev ? <input type="hidden" name="id" value={ev.id} /> : null}
         <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 14 }}>
           <Field label="Session" htmlFor="c-session">
-            <select id="c-session" name="sessionId" className="select" defaultValue={v.sessionId ?? ""} required>
-              <option value="" disabled>Choisir une session…</option>
-              {options.sessions.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-            </select>
+            <CreatableSelect id="c-session" name="sessionId" defaultValue={v.sessionId ?? ""} required placeholder="Choisir une session…"
+              options={options.sessions.map((s) => ({ value: s.id, label: s.name, group: s.group }))}
+              create={{ kind: "session", formations: options.formations, sites: options.sites }} />
           </Field>
           <Field label="Intitulé du cours" htmlFor="c-title">
             <input id="c-title" name="title" className="input" defaultValue={v.title ?? ""} placeholder="Ex. Gestion des stocks" required maxLength={140} />
@@ -99,26 +109,15 @@ function CourseForm({ options, ev, preset, onClose }: { options: PlanningOptions
             <Field label="Fin" htmlFor="c-end"><input id="c-end" name="end" type="time" step={900} className="input" defaultValue={v.end} required /></Field>
           </div>
           <Field label="Formateur" htmlFor="c-trainer">
-            <select id="c-trainer" name="trainer" className="select" value={trainer} onChange={(e) => setTrainer(e.target.value)}>
-              <option value="">À définir</option>
-              {options.trainers.filter((t) => t.userId).map((t) => <option key={t.userId} value={`user:${t.userId}`}>{t.name}</option>)}
-              <option value="externe">Intervenant extérieur…</option>
-            </select>
+            <CreatableSelect id="c-trainer" value={trainer} onChange={(val) => setTrainer(val)} emptyLabel="À définir"
+              options={trainerOpts} create={{ kind: "intervenant", label: "Intervenant extérieur…" }} />
           </Field>
-          {trainer === "externe" ? (
-            <Field label="Nom de l'intervenant" htmlFor="c-trainer-name">
-              <input id="c-trainer-name" name="trainerName" className="input" defaultValue={v.trainerUserId ? "" : v.trainerName ?? ""} placeholder="Prénom Nom" maxLength={80} />
-            </Field>
-          ) : null}
+          <input type="hidden" name="trainer" value={trainer.startsWith("ext:") ? "externe" : trainer} />
+          {trainer.startsWith("ext:") ? <input type="hidden" name="trainerName" value={trainer.slice(4)} /> : null}
           <Field label="Salle" htmlFor="c-room" hint="Ignorée pour un cours à distance ou en entreprise">
-            <select id="c-room" name="roomId" className="select" defaultValue={v.roomId ?? ""}>
-              <option value="">Sans salle</option>
-              {sites.map((s) => (
-                <optgroup key={s} label={s}>
-                  {options.rooms.filter((r) => (r.siteName ?? "Autres salles") === s).map((r) => <option key={r.id} value={r.id}>{r.name} · {r.capacity} places</option>)}
-                </optgroup>
-              ))}
-            </select>
+            <CreatableSelect id="c-room" name="roomId" defaultValue={v.roomId ?? ""} emptyLabel="Sans salle"
+              options={options.rooms.map((r) => ({ value: r.id, label: `${r.name} · ${r.capacity} places`, group: r.siteName ?? "Autres salles" }))}
+              create={{ kind: "salle", sites: options.sites }} />
           </Field>
           {ev ? (
             <Field label="Statut" htmlFor="c-status">
