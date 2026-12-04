@@ -22,11 +22,11 @@ export async function BoostBriefing({ ctx }: { ctx: OrgContext }) {
         <div className="boost-h"><BoostMark />Briefing du jour</div>
         {!aiLines.length ? <span className="badge badge-outline" title="Boost est momentanément indisponible : ces priorités sont calculées directement à partir de vos données.">Calculé sans IA</span> : null}
       </div>
-      <ul className="col g8" style={{ margin: 0, padding: 0, listStyle: "none" }}>
+      <ul className="col g8 m-0 p-0 list-none">
         {lines.map((l, i) => (
-          <li key={i} className="row g8 small" style={{ alignItems: "flex-start", color: "var(--text-2)" }}>
+          <li key={i} className="row g8 small items-start text-text-2">
             <Zap className="i i-sm c-mauve mt-0.5" aria-hidden="true" />
-            {l.href ? <Link href={l.href} style={{ color: "var(--text-2)" }}>{l.text}</Link> : <span>{l.text}</span>}
+            {l.href ? <Link href={l.href} className="text-text-2 hover:text-text">{l.text}</Link> : <span>{l.text}</span>}
           </li>
         ))}
       </ul>

@@ -80,7 +80,7 @@ export default async function ApprenantsPage({ searchParams }: { searchParams: P
 
       <section className="card card-flush">
         {rows.length === 0 ? (
-          <div className="empty border-0">
+          <div className="empty">
             <span className="ic-box ic-soft"><GraduationCap className="i" /></span>
             <span className="h3 text-text">{filtered ? "Aucun apprenant ne correspond" : "Aucun apprenant pour l'instant"}</span>
             <span className="small">{filtered ? "Modifiez ou réinitialisez les filtres." : "Les pré-inscriptions du catalogue apparaîtront ici automatiquement."}</span>

@@ -31,7 +31,7 @@ function Head({ title, sub, href, linkLabel = "Tout voir", badge }: { title: str
 
 function EmptyLine({ icon: Icon, children }: { icon: typeof Inbox; children: ReactNode }) {
   return (
-    <div className="row g10 small muted" style={{ padding: "18px 4px" }}>
+    <div className="empty-line">
       <span className="ic-box ic-soft-emeraude ic-box-md"><Icon className="i i-sm" /></span>
       {children}
     </div>
@@ -48,7 +48,7 @@ function KpiCard({ label, icon: Icon, value, foot, href, tone, children }: { lab
     </>
   );
   return href ? (
-    <Link href={href} className="card card-tight kpi" style={{ color: "var(--text)", height: "100%" }}>{body}</Link>
+    <Link href={href} className="card card-tight kpi link-quiet h-full">{body}</Link>
   ) : (
     <div className="card card-tight kpi h-full">{body}</div>
   );
@@ -104,16 +104,16 @@ export function renderWidget(type: Exclude<WidgetType, "boost_briefing">, size: 
           <Head title="Préparation Qualiopi" href="/app/qualiopi" badge={q.nextAuditAt ? <Badge tone="outline">Audit · {dateCourte(q.nextAuditAt)}</Badge> : null} />
           <div className="row g16 items-end">
             <span className="kpi-value"><KpiValue value={pourcent(q.rate)} /></span>
-            <span className="small muted" style={{ paddingBottom: 4 }}>des {q.total} indicateurs applicables ont une preuve validée</span>
+            <span className="small muted pb-1">des {q.total} indicateurs applicables ont une preuve validée</span>
           </div>
           <div className="col g8">
             {q.byCriterion.map((c) => {
               const v = c.total ? c.ok / c.total : 1;
               return (
                 <div key={c.criterion} className="row g10">
-                  <span className="xs muted truncate" style={{ width: 210 }}>{c.criterion} · {QUALIOPI_CRITERIA[c.criterion - 1]?.title}</span>
+                  <span className="xs muted truncate w-[210px] shrink-0">{c.criterion} · {QUALIOPI_CRITERIA[c.criterion - 1]?.title}</span>
                   <span className={cn("progress", v < 0.75 ? "rouge" : undefined)}><span style={{ width: `${Math.round(v * 100)}%` }} /></span>
-                  <span className="xs num strong" style={{ width: 40, textAlign: "right" }}>{Math.round(v * 100)} %</span>
+                  <span className="xs num strong w-10 text-right shrink-0">{Math.round(v * 100)} %</span>
                 </div>
               );
             })}
@@ -135,9 +135,9 @@ export function renderWidget(type: Exclude<WidgetType, "boost_briefing">, size: 
           <Head title={`Le Fil — où en sont vos ${nombre(d.filTotal)} parcours`} sub="Cliquez sur une étape pour ouvrir le Fil filtré" href="/app/fil" linkLabel="Ouvrir le Fil" />
           <div style={{ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(min(${size === "l" ? 96 : 120}px, 100%), 1fr))`, gap: 8 }}>
             {d.fil.map((s, i) => (
-              <Link key={s.key} href={`/app/fil?etape=${s.key}`} className="card-sunk col g8" style={{ color: "var(--text)", padding: 12 }}>
+              <Link key={s.key} href={`/app/fil?etape=${s.key}`} className="card-sunk col g8 link-quiet p-3">
                 <span className="xs muted truncate">{s.label}</span>
-                <span className="display num" style={{ fontSize: 24, fontWeight: 600 }}>{nombre(s.n)}</span>
+                <span className="display num text-2xl font-semibold"><KpiValue value={nombre(s.n)} /></span>
                 <span className={cn("progress", i === 4 || i === 5 ? "mauve" : undefined)} style={{ height: 4 }}><span style={{ width: `${Math.max(4, Math.round((s.n / max) * 100))}%` }} /></span>
                 {s.alerts ? <span className="badge badge-rouge self-start">{s.alerts} en alerte</span> : <span className="xs faint">&nbsp;</span>}
               </Link>
@@ -160,7 +160,7 @@ export function renderWidget(type: Exclude<WidgetType, "boost_briefing">, size: 
           {shown.length === 0 ? <EmptyLine icon={ShieldCheck}>Aucune alerte : tous les parcours avancent normalement.</EmptyLine> : (
             <div className="col">
               {shown.map((a) => (
-                <div key={a.key} className="row g10" style={{ alignItems: "flex-start", padding: "9px 0", borderBottom: "1px solid var(--line-2)" }}>
+                <div key={a.key} className="list-item items-start py-2.5">
                   <span className={cn("ic-box", a.tone === "rouge" ? "ic-soft-rouge" : "ic-soft-roi")} style={{ width: 28, height: 28, borderRadius: 8 }}><a.icon className="i i-sm" /></span>
                   <div className="col grow min-w-0"><span className="small strong truncate">{a.title}</span><span className="xs muted">{a.sub}</span></div>
                   <Link className="btn btn-sm" href={a.href}>{a.cta}</Link>
@@ -179,7 +179,7 @@ export function renderWidget(type: Exclude<WidgetType, "boost_briefing">, size: 
             <div className="list">
               {d.agenda.slice(0, size === "l" ? 12 : 6).map((a) => (
                 <div key={`${a.kind}-${a.id}`} className="list-item items-start">
-                  <span className="mono" style={{ width: 46, paddingTop: 2 }}>{heure(a.at)}</span>
+                  <span className="mono w-[46px] pt-0.5 shrink-0">{heure(a.at)}</span>
                   <div className="col grow min-w-0">
                     <span className="small strong truncate">{a.title}</span>
                     <span className="xs muted truncate">{a.sub}{a.end ? ` · jusqu'à ${heure(a.end)}` : ""}</span>

@@ -31,9 +31,9 @@ export function Blocked({ snap, onNewKey }: { snap: Snapshot; onNewKey: () => vo
   }
 
   return (
-    <div className="screen t-root" role="alertdialog" aria-labelledby="blocked-title" aria-describedby="blocked-desc">
-      <div className="center-card col g20" style={{ alignItems: "center", textAlign: "center", paddingTop: 80 }}>
-        <span className="ic-box ic-soft-rouge" style={{ width: 56, height: 56, borderRadius: 16 }}><ShieldOff className="i i-xl" aria-hidden /></span>
+    <div className="screen t-root app-shell" role="alertdialog" aria-labelledby="blocked-title" aria-describedby="blocked-desc">
+      <div className="center-card col g20 items-center text-center pt-20">
+        <span className="ic-box ic-soft-rouge blocked-mark"><ShieldOff className="i i-xl" aria-hidden /></span>
         <div className="col g8">
           <h1 id="blocked-title" className="h1">{TITLES[snap.licenceStatus] ?? "Poste bloqué"}</h1>
           <p id="blocked-desc" className="muted">
@@ -42,12 +42,12 @@ export function Blocked({ snap, onNewKey }: { snap: Snapshot; onNewKey: () => vo
           {snap.org && <p className="small faint">Espace « {snap.org.name} » · poste {snap.deviceName ?? snap.device.hostname}</p>}
         </div>
         {snap.pending > 0 && (
-          <div className="alert alert-roi small" style={{ textAlign: "left" }}>
+          <div className="alert alert-roi small text-left">
             {snap.pending} émargement{snap.pending > 1 ? "s" : ""} saisi{snap.pending > 1 ? "s" : ""} hors ligne {snap.pending > 1 ? "sont conservés" : "est conservé"} sur ce poste
             et {snap.pending > 1 ? "seront envoyés" : "sera envoyé"} dès que le poste sera de nouveau autorisé.
           </div>
         )}
-        {error && <div className="alert alert-rouge small" role="alert" style={{ textAlign: "left" }}>{error}</div>}
+        {error && <div className="alert alert-rouge small text-left" role="alert">{error}</div>}
         <div className="row g8 wrap center">
           <Button icon={RefreshCw} loading={busy} onClick={retry}>Vérifier à nouveau</Button>
           <Button variant="primary" icon={KeyRound} onClick={onNewKey}>Saisir une nouvelle clé</Button>

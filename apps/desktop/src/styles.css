@@ -165,5 +165,14 @@ textarea,
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
+/* Les écrans portent aussi .app-shell (motion-app.css) : leur halo propre remplace celui de la coquille web. */
+.screen.app-shell::before { display: none; }
+.screen-narrow { max-width: 980px; margin: 0 auto; }
+/* Rangées de réglages façon iOS */
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line-2); }
+.set-row:last-child { border-bottom: 0; }
+.blocked-mark { width: 64px; height: 64px; border-radius: 20px; box-shadow: 0 10px 28px -12px color-mix(in srgb, var(--rouge) 55%, transparent); animation: trame-pop 520ms var(--ease-spring) both; }
+.sheet-item.sel { box-shadow: inset 3px 0 0 var(--mauve); }
+
 /* Cartes des écrans : style « groupé » iOS */
 .screen .card { border-radius: 18px; border-color: color-mix(in srgb, var(--line) 75%, transparent); box-shadow: 0 1px 2px rgba(10, 10, 11, .03), 0 4px 14px -6px rgba(10, 10, 11, .06); }

@@ -12,6 +12,7 @@ import { dirname, join, resolve } from "node:path";
 import { version as reactVersion } from "react";
 import nextPkg from "next/package.json";
 import adminPkg from "@/package.json";
+import { PageHeader } from "@/components/page";
 import { HBars } from "@/components/charts";
 import { CYCLONE_LEVEL } from "@/lib/labels";
 import { requireConsole } from "@/lib/session";
@@ -192,14 +193,17 @@ export default async function SantePage() {
 
   return (
     <div className="col g24">
-      <div className="page-h">
-        <div className="col g6"><span className="eyebrow">Plateforme</span><h1 className="h1">Santé & infrastructure</h1></div>
-        <div className="row g10 wrap items-center">
-          <span className="small muted">Mesuré à {heure(now)}</span>
-          <Link className="btn btn-sm" href="/sante" prefetch={false}><Activity className="i i-sm" />Mesurer à nouveau</Link>
-          <Link className="btn btn-sm" href="/communication">Programmer une maintenance</Link>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Plateforme"
+        title="Santé & infrastructure"
+        actions={
+          <>
+            <span className="small muted">Mesuré à {heure(now)}</span>
+            <Link className="btn btn-sm" href="/sante" prefetch={false}><Activity className="i i-sm" />Mesurer à nouveau</Link>
+            <Link className="btn btn-sm" href="/communication">Programmer une maintenance</Link>
+          </>
+        }
+      />
 
       {activeCyclone ? (
         <Alert tone="rouge" icon={CloudLightning} title={`${CYCLONE_LEVEL[activeCyclone.level] ?? activeCyclone.level}${activeCyclone.name ? ` · ${activeCyclone.name}` : ""} en cours`}

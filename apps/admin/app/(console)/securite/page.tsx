@@ -5,7 +5,7 @@ import { Alert, Badge, Empty } from "@trame/ui";
 import { CloudLightning, Download, FileSearch, Flag, KeyRound, MonitorSmartphone, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { KpiCard, Pagination, hrefWith, pageParam, str } from "@/components/page";
+import { KpiCard, PageHeader, Pagination, hrefWith, pageParam, str } from "@/components/page";
 import { ActionSwitch } from "@/components/ui";
 import { CYCLONE_LEVEL } from "@/lib/labels";
 import { can, canPostpone2fa, consoleRoleOf, requireConsole } from "@/lib/session";
@@ -97,14 +97,17 @@ export default async function SecuritePage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="col g24">
-      <div className="page-h">
-        <div className="col g6"><span className="eyebrow">Plateforme</span><h1 className="h1">Sécurité, audit & RGPD</h1></div>
-        <div className="row g10 wrap">
-          <Link className="btn btn-sm" href="#drapeaux"><Flag className="i i-sm" />Drapeaux</Link>
-          <Link className="btn btn-sm" href="#cyclone"><CloudLightning className="i i-sm" />Alerte cyclonique</Link>
-          <a className="btn btn-sm" href={exportHref} download><Download className="i i-sm" />Exporter le journal</a>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Plateforme"
+        title="Sécurité, audit & RGPD"
+        actions={
+          <>
+            <Link className="btn btn-sm" href="#drapeaux"><Flag className="i i-sm" />Drapeaux</Link>
+            <Link className="btn btn-sm" href="#cyclone"><CloudLightning className="i i-sm" />Alerte cyclonique</Link>
+            <a className="btn btn-sm" href={exportHref} download><Download className="i i-sm" />Exporter le journal</a>
+          </>
+        }
+      />
 
       {activeCyclone ? (
         <Alert tone="rouge" icon={CloudLightning} title={`${CYCLONE_LEVEL[activeCyclone.level] ?? activeCyclone.level}${activeCyclone.name ? ` · ${activeCyclone.name}` : ""} en cours depuis ${depuis(activeCyclone.startsAt)}`}

@@ -15,13 +15,13 @@ const CSS = `
 @media (max-width:1180px){.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-l{grid-column:span 2}}
 @media (max-width:640px){.dash-grid{grid-template-columns:minmax(0,1fr)}.dash-s,.dash-m,.dash-l{grid-column:span 1}}
 .dash-cell{position:relative;min-width:0}
-.dash-cell.editing{outline:1.5px dashed var(--mauve);outline-offset:3px;border-radius:var(--r-lg)}
+.dash-cell.editing{outline:1.5px dashed var(--mauve);outline-offset:3px;border-radius:var(--app-r-card,var(--r-lg))}
 .dash-tools{position:absolute;top:-12px;right:10px;z-index:2;display:flex;gap:4px;align-items:center;background:var(--bg);border:1px solid var(--mauve-line);border-radius:999px;padding:2px 4px;box-shadow:var(--sh-1)}
 .dash-tools button{height:24px;min-width:24px;border:0;background:none;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--text-3);cursor:pointer;padding:0 6px}
 .dash-tools button.on{background:var(--mauve);color:#fff}
 .dash-tools button:focus-visible,.dash-order button:focus-visible{outline:2px solid var(--roi);outline-offset:1px}
 .dash-order{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.dash-order li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);user-select:none}
+.dash-order li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:var(--sh-1);user-select:none}
 .dash-handle{cursor:grab;color:var(--text-4);display:inline-flex;border:0;background:none;padding:2px;touch-action:none}
 .dash-handle:active{cursor:grabbing}
 `;
@@ -113,7 +113,7 @@ export function DashboardGrid({ initial, nodes, library, isDefault }: {
       <div className="row g20 items-start flex-wrap">
         <div className="grow" style={{ flex: "999 1 560px", minWidth: 0 }}>
           {widgets.length === 0 ? (
-            <div className="empty">
+            <div className="empty is-card">
               <span className="ic-box ic-soft-mauve"><LayoutGrid className="i" /></span>
               <span className="h3 text-text">Votre tableau de bord est vide</span>
               <span className="small">Ajoutez des widgets depuis la bibliothèque pour suivre ce qui compte pour vous.</span>
@@ -169,7 +169,7 @@ export function DashboardGrid({ initial, nodes, library, isDefault }: {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
               className="card"
-              style={{ flex: "1 1 300px", maxWidth: 360, position: "sticky", top: 84 }}
+              style={{ flex: "1 1 300px", maxWidth: 360, position: "sticky", top: 136 }}
             >
               <div className="row between"><h2 className="h3">Disposition</h2>{pending ? <span className="xs faint">Enregistrement…</span> : <span className="xs faint">{widgets.length} widget{widgets.length > 1 ? "s" : ""}</span>}</div>
               <Reorder.Group axis="y" values={widgets} onReorder={setWidgets} className="dash-order">

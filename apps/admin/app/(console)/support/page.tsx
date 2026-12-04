@@ -4,7 +4,7 @@ import { Alert, Badge, Empty } from "@trame/ui";
 import { Inbox, Lock, MessageCircle, Search } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChipLink, hrefWith, str } from "@/components/page";
+import { ChipLink, PageHeader, hrefWith, str } from "@/components/page";
 import { ActionForm, SubmitButton } from "@/components/ui";
 import { APP_LABEL, PRIORITY_LABEL, TICKET_STATUS, TICKET_TONE, TYPE_SHORT, planLabel, statusLabel, STATUS_TONE } from "@/lib/labels";
 import { requireConsole } from "@/lib/session";
@@ -92,13 +92,16 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="col g24">
-      <div className="page-h">
-        <div className="col g6"><span className="eyebrow">Plateforme</span><h1 className="h1">Support & prise en main</h1></div>
-        <div className="row g10 wrap">
-          <Badge>{medianDelay !== null ? <>Délai médian de 1re réponse : {duree(medianDelay)}</> : <>Délai de 1re réponse : pas encore mesurable</>}</Badge>
-          <Badge tone={activeCount ? "roi" : "emeraude"} dot>{nombre(activeCount)} ticket{activeCount > 1 ? "s" : ""} actif{activeCount > 1 ? "s" : ""}</Badge>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Plateforme"
+        title="Support & prise en main"
+        actions={
+          <>
+            <Badge>{medianDelay !== null ? <>Délai médian de 1re réponse : {duree(medianDelay)}</> : <>Délai de 1re réponse : pas encore mesurable</>}</Badge>
+            <Badge tone={activeCount ? "roi" : "emeraude"} dot>{nombre(activeCount)} ticket{activeCount > 1 ? "s" : ""} actif{activeCount > 1 ? "s" : ""}</Badge>
+          </>
+        }
+      />
 
       <div className="row g16 wrap" style={{ alignItems: "stretch" }}>
         {/* ---------- Liste ---------- */}

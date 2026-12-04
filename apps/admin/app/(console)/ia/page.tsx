@@ -7,7 +7,7 @@ import { AlertTriangle, BarChart3, Check, ShieldCheck, Zap } from "lucide-react"
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Donut, LineChart } from "@/components/charts";
-import { Delta, KpiCard, SegLinks, str } from "@/components/page";
+import { Delta, KpiCard, PageHeader, SegLinks, str } from "@/components/page";
 import { FormModal } from "@/components/ui";
 import { FEATURE_LABEL, planLabel, statusLabel } from "@/lib/labels";
 import { can, requireConsole } from "@/lib/session";
@@ -118,16 +118,16 @@ export default async function IaPage({ searchParams }: { searchParams: Promise<R
 
   return (
     <div className="col g24">
-      <div className="page-h">
-        <div className="row g12" style={{ alignItems: "center", minWidth: 0 }}>
-          <span className="boost-mark" style={{ width: 40, height: 40, borderRadius: 12 }} aria-hidden="true"><Zap className="i" style={{ width: 20, height: 20 }} /></span>
-          <div className="col g4"><span className="eyebrow">Plateforme · fournisseur Groq</span><h1 className="h1">Boost IA</h1></div>
-        </div>
-        <div className="row g10 wrap items-center">
-          {groq ? <Badge tone="emeraude" dot>Groq configuré</Badge> : <Badge tone="rouge" dot>Groq non configuré · mode repli</Badge>}
-          <SegLinks base="/ia" params={params} name="periode" label="Période" value={periode} options={[{ value: "7j", label: "7 jours" }, { value: "30j", label: "30 jours" }, { value: "90j", label: "90 jours" }]} />
-        </div>
-      </div>
+      <PageHeader
+        eyebrow={<span className="row g6"><Zap className="i i-sm c-mauve" aria-hidden="true" />Plateforme · fournisseur Groq</span>}
+        title="Boost IA"
+        actions={
+          <>
+            {groq ? <Badge tone="emeraude" dot>Groq configuré</Badge> : <Badge tone="rouge" dot>Groq non configuré · mode repli</Badge>}
+            <SegLinks base="/ia" params={params} name="periode" label="Période" value={periode} options={[{ value: "7j", label: "7 jours" }, { value: "30j", label: "30 jours" }, { value: "90j", label: "90 jours" }]} />
+          </>
+        }
+      />
 
       {!groq ? (
         <Alert tone="rouge" icon={AlertTriangle} title="Boost fonctionne en mode repli">
