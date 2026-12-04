@@ -1,6 +1,10 @@
 # Scénarios de test — trame
 
 Mot de passe de tous les comptes de démo : la valeur de `DEMO_PASSWORD` dans `.env.local` (absente du dépôt ; « trame-demo » si elle est vide).
+> Sur la base Neon partagée, les comptes ci-dessous ont été renommés vers les adresses du
+> propriétaire du projet (correspondance dans `CONSIGNES.local.md`, hors du dépôt) ; les adresses
+> fictives restent celles d'une base fraîchement chargée (`pnpm db:seed`).
+
 Site de démonstration en ligne : https://trame-web.vercel.app (public). La console
 https://trame-admin.vercel.app reste réservée à votre compte Vercel.
 Démarrage : `pnpm dev` (web sur http://localhost:3000, console sur http://localhost:3001).
