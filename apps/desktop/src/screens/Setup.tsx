@@ -137,7 +137,7 @@ export function Setup({ snap, reactivate, onDone, onCancel }: {
     <div className="screen">
       <div className="center-card col g24">
         <div className="col g12" style={{ alignItems: "center", textAlign: "center" }}>
-          <LogoMark size={48} />
+          <span className="logo-pop"><LogoMark size={56} /></span>
           <div className="col g6">
             <h1 className="h1">{reactivate ? "Reconnecter ce poste" : "Bienvenue sur trame"}</h1>
             <p className="muted">
@@ -153,7 +153,7 @@ export function Setup({ snap, reactivate, onDone, onCancel }: {
         {error && <Alert tone="rouge" title="Impossible de continuer">{error}</Alert>}
 
         {step === "login" && (
-          <form className="card" onSubmit={submitLogin}>
+          <form key="login" className="card step-enter" onSubmit={submitLogin}>
             <Field label="Adresse e-mail" htmlFor="email">
               <div className="input-wrap">
                 <Mail className="i i-sm" aria-hidden />
@@ -179,10 +179,10 @@ export function Setup({ snap, reactivate, onDone, onCancel }: {
         )}
 
         {step === "space" && (
-          <form className="card" onSubmit={(e) => { e.preventDefault(); void login(spaceId); }}>
+          <form key="space" className="card step-enter" onSubmit={(e) => { e.preventDefault(); void login(spaceId); }}>
             <div className="col g8" role="radiogroup" aria-label="Espace de ce poste">
               {spaces.map((sp) => (
-                <label key={sp.id} className="card card-tight" style={{ cursor: "pointer", flexDirection: "row", alignItems: "center", gap: 12, textAlign: "left", padding: 12, borderColor: sp.id === spaceId ? "var(--mauve)" : undefined }}>
+                <label key={sp.id} className={`card card-tight space-option${sp.id === spaceId ? " sel" : ""}`} style={{ cursor: "pointer", flexDirection: "row", alignItems: "center", gap: 12, textAlign: "left", padding: 12 }}>
                   <input type="radio" name="space" value={sp.id} checked={sp.id === spaceId} onChange={() => setSpaceId(sp.id)} />
                   <span className="col grow" style={{ lineHeight: 1.25, alignItems: "flex-start" }}>
                     <span className="strong">{sp.name}</span>
@@ -199,7 +199,7 @@ export function Setup({ snap, reactivate, onDone, onCancel }: {
         )}
 
         {step === "licence" && (
-          <form className="card" onSubmit={(e) => { e.preventDefault(); void activate(); }}>
+          <form key="licence" className="card step-enter" onSubmit={(e) => { e.preventDefault(); void activate(); }}>
             <Field label="Clé de licence" hint="Format TRM-XXXX-XXXX-XXXX, sans distinction de majuscules." htmlFor="key">
               <div className="input-wrap">
                 <KeyRound className="i i-sm" aria-hidden />
@@ -226,7 +226,7 @@ export function Setup({ snap, reactivate, onDone, onCancel }: {
         )}
 
         {step === "tenant" && (
-          <form className="card" onSubmit={(e) => { e.preventDefault(); void activate({ ...tenant, city: tenant.city?.trim() || undefined }); }}>
+          <form key="tenant" className="card step-enter" onSubmit={(e) => { e.preventDefault(); void activate({ ...tenant, city: tenant.city?.trim() || undefined }); }}>
             <div className="row g10">
               <span className="ic-box ic-soft-mauve"><Building2 className="i" aria-hidden /></span>
               <div className="col g2">
@@ -263,7 +263,7 @@ export function Setup({ snap, reactivate, onDone, onCancel }: {
         )}
 
         {step === "done" && result && (
-          <div className="card" style={{ alignItems: "center", textAlign: "center" }}>
+          <div key="done" className="card step-enter" style={{ alignItems: "center", textAlign: "center" }}>
             <span className="ic-box ic-emeraude" style={{ width: 48, height: 48, borderRadius: 14 }}><Check className="i i-lg" aria-hidden /></span>
             <div className="col g4">
               <span className="h2">Poste activé</span>

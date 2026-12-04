@@ -38,3 +38,6 @@ CONSIGNES.local.md
 
 .vercel
 .env*
+
+# Copies de travail des agents
+.claude/worktrees/
