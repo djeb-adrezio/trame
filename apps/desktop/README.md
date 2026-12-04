@@ -2,7 +2,8 @@
 
 Application de bureau de trame construite avec **Tauri 2** : le back-office complet (`/app`) dans
 une fenêtre native, avec activation de licence par poste, émargement hors ligne (saison cyclonique),
-menu de la zone de notification, notifications natives et raccourcis clavier.
+menu de la zone de notification, notifications natives, raccourcis clavier et **mises à jour
+automatiques signées** (plus rien à télécharger ni à réinstaller à la main).
 
 ## Architecture
 
@@ -10,9 +11,9 @@ menu de la zone de notification, notifications natives et raccourcis clavier.
 apps/desktop
 ├── index.html, vite.config.ts, tsconfig.json   coquille locale (Vite + React 19 + Tailwind v4 + @trame/ui)
 ├── src/                                         barre de titre, activation, hors ligne, paramètres, blocage
-├── scripts/                                     outils (icône, clés de licence de démo)
+├── scripts/                                     outils (icône, clés de licence de démo, latest.json des releases)
 └── src-tauri/                                   processus natif (Rust)
-    ├── tauri.conf.json                          fenêtre, CSP, empaquetage MSI / NSIS (Windows)
+    ├── tauri.conf.json                          fenêtre, CSP, mises à jour, empaquetage MSI / NSIS (Windows)
     ├── tauri.macos.conf.json                    fenêtre et empaquetage .app / .dmg (macOS)
     ├── capabilities/shell.json                  droits IPC (coquille uniquement)
     └── src/
@@ -23,6 +24,7 @@ apps/desktop
         ├── tasks.rs      connectivité, licence, pack hors ligne, synchronisation, notifications
         ├── tray.rs       zone de notification
         ├── device.rs     identifiant d'appareil, nom du poste, système
+        ├── updates.rs    mises à jour (recherche, téléchargement, signature, installation)
         └── commands.rs   commandes appelées par la coquille
 ```
 
@@ -124,6 +126,73 @@ Fermer la fenêtre la **réduit dans la zone de notification** (Windows) ou **la
   script injecté dans le back-office.
 - Le menu de l'application (Édition : copier, coller…) est le menu par défaut de Tauri.
 
+### Mises à jour automatiques
+
+Plugin officiel `tauri-plugin-updater` (v2), piloté côté Rust (`src-tauri/src/updates.rs`) ; la
+coquille affiche l'état et relaie les choix (`src/lib/useUpdater.ts`, `src/components/UpdateBanner.tsx`).
+`tauri-plugin-process` est enregistré pour la relance ; la relance après installation passe par
+`AppHandle::restart` côté Rust.
+
+**Où l'application cherche** : `https://github.com/djeb-adrezio/trame/releases/latest/download/latest.json`
+(`plugins.updater.endpoints` de `tauri.conf.json`). Le dépôt est public : aucun jeton, aucun compte.
+
+**Quand** :
+- 8 secondes après le démarrage, puis toutes les 6 heures (contrôle toutes les 10 minutes, donc dès le
+  réveil après une mise en veille) ;
+- au retour du réseau, si la dernière recherche a échoué ou date de plus d'une heure ;
+- à la demande : Paramètres › « Mises à jour » › « Rechercher des mises à jour », ou menu de l'icône
+  › « Rechercher des mises à jour… » (résultat en notification si la fenêtre est masquée).
+
+**Ce que voit l'utilisateur** :
+- un bandeau en verre « La version X est disponible » avec « Installer et redémarrer », « Plus tard »
+  et les notes de version. Back-office affiché : le bandeau s'insère sous la barre de titre (la
+  coquille s'agrandit, le back-office descend : commande `set_banner`). Écrans plein cadre : carte
+  flottante en haut de l'écran ;
+- une notification native, une fois par version ;
+- « Installer et redémarrer » : téléchargement avec barre de progression, vérification de la
+  signature, installation puis relance (Windows : l'installateur s'affiche en mode passif, une simple
+  barre de progression, puis relance trame ; macOS : le paquet `.app` est remplacé, puis trame redémarre) ;
+- **émargements hors ligne non synchronisés** : l'installation est suspendue et le bandeau propose
+  « Synchroniser puis installer » (ou « Installer quand même » : les saisies restent enregistrées dans
+  `trame.json` et partiront après le redémarrage) ;
+- « Plus tard » masque le bandeau jusqu'au prochain démarrage ou à la prochaine recherche manuelle.
+
+**Installation automatique** (Paramètres › « Installer automatiquement les mises à jour », désactivée
+par défaut, enregistrée dans `trame.json`) : la mise à jour est téléchargée en arrière-plan, puis
+installée **à la fermeture de trame** (« Quitter », ⌘ Q), sans relance. Si l'ordinateur s'éteint avant,
+l'archive vérifiée est gardée dans le cache de l'application (`mises-a-jour/`) et installée **au
+prochain démarrage**, avant l'ouverture de la fenêtre (deux essais au plus). Jamais d'installation
+automatique tant que des émargements attendent d'être synchronisés.
+
+**Erreurs** (message clair, jamais de plantage) : hors ligne, aucune release publiée, pas
+d'installateur pour ce système, signature invalide (l'archive est refusée, rien n'est installé),
+téléchargement interrompu, manifeste illisible. La dernière erreur s'affiche dans les paramètres.
+
+**Signature** : chaque archive est signée avec une clé minisign. La clé publique est dans
+`plugins.updater.pubkey` ; `requireSignedVersion: true` exige en plus que la signature porte la
+version annoncée (empêche de faire réinstaller une ancienne version authentique).
+- Clé privée : `C:\Users\djeba\.tauri\trame-updater.key` (hors du dépôt, protégée par mot de passe).
+  `.env.local` (racine du monorepo) contient `TAURI_SIGNING_PRIVATE_KEY_PATH` et
+  `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. **Perdre cette clé empêche de publier des mises à jour pour
+  les postes installés** : la sauvegarder (gestionnaire de mots de passe) avec son mot de passe.
+- Secrets GitHub (Settings › Secrets and variables › Actions) : `TAURI_SIGNING_PRIVATE_KEY` (contenu
+  complet du fichier `trame-updater.key`) et `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. Sans eux, la CI
+  compile toujours les installateurs mais ne publie pas de release (avertissement dans l'exécution).
+- Changer de clé : `pnpm tauri signer generate -w <fichier>`, remplacer `pubkey` et les secrets. Les
+  postes déjà installés n'acceptent que l'ancienne clé : publier d'abord une version signée avec
+  l'ancienne clé qui embarque la nouvelle clé publique.
+
+**Windows** : `plugins.updater.windows.installMode = "passive"`. L'installateur `setup.exe` installe
+trame **pour l'utilisateur** (`nsis.installMode = "currentUser"`) : ni l'installation ni les mises à
+jour ne demandent de droits administrateur. Le `.msi` (déploiement par un administrateur, pour tous
+les utilisateurs) se met à jour avec le `.msi` : la fenêtre d'élévation de Windows s'affiche alors.
+
+**Développement** : `pnpm --filter desktop dev` cherche les mises à jour (pour tester le bandeau) mais
+n'installe rien (l'exécutable de développement n'est pas installé) ; `TRAME_UPDATER_DEV=1` lève ce
+verrou. Aperçu navigateur : `?maj=1` (version disponible), `?maj=auto` (installation automatique,
+prête), `?maj=hors-ligne`, `?maj=aucune`, `?maj=signature`, à combiner avec `ecran=` (ex.
+`http://localhost:1420/?ecran=web&maj=1`).
+
 ## Prérequis (Windows 10/11)
 
 - Node 22+ et pnpm 10 (installation du monorepo : `pnpm install` à la racine).
@@ -144,7 +213,7 @@ pnpm --filter desktop dev
 
 Aperçu de la coquille dans un navigateur, sans Tauri (processus Rust simulé, développement uniquement) :
 `pnpm --filter desktop vite` puis `http://localhost:1420/?ecran=hors-ligne` (ou `activation`,
-`parametres`, `blocage`, `web`).
+`parametres`, `blocage`, `web`). Ajouter `&maj=1` pour simuler une mise à jour disponible.
 
 Clés de licence de démo (base locale ou Neon du monorepo) :
 
@@ -182,7 +251,17 @@ npx tauri build --bundles msi
 
 Résultat dans `src-tauri/target/release/bundle/` :
 - `msi/trame_0.1.0_x64_fr-FR.msi` (déploiement par GPO / Intune) ;
-- `nsis/trame_0.1.0_x64-setup.exe` (installation par utilisateur ou pour tous, en français).
+- `nsis/trame_0.1.0_x64-setup.exe` (installation par utilisateur, sans droits administrateur, en français) ;
+- les `.sig` de ces deux fichiers (signatures de mise à jour). La clé privée est obligatoire : sans
+  elle, ajouter `--config '{"bundle":{"createUpdaterArtifacts":false}}'`.
+
+Compilation signée locale (PowerShell, depuis `apps/desktop`) :
+
+```powershell
+$env:TAURI_SIGNING_PRIVATE_KEY = Get-Content -Raw "$HOME\.tauri\trame-updater.key"
+$env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = "<mot de passe de .env.local>"
+pnpm tauri build
+```
 
 Construction de contrôle, sans installateur : `npx tauri build --debug --no-bundle`
 (exécutable : `src-tauri/target/debug/trame-desktop.exe`).
@@ -194,7 +273,8 @@ Un `.dmg` ne se fabrique que sur un Mac. Deux possibilités :
 - **Compilation automatique GitHub** (`.github/workflows/bureau.yml`) : à chaque envoi sur `main` qui
   touche l'app de bureau, ou à la demande (onglet « Actions » › « Application de bureau » › « Run
   workflow »). Elle produit un `.dmg` universel (Apple Silicon et Intel) et les installateurs Windows,
-  à télécharger dans la rubrique « Artifacts » de l'exécution (conservés 30 jours).
+  publiés dans une **release GitHub** (page « Releases » du dépôt, téléchargement sans compte GitHub)
+  et aussi dans la rubrique « Artifacts » de l'exécution (conservés 30 jours). Voir « Publier une version ».
 - **Sur un Mac** (Xcode Command Line Tools + Rust + Node 22 + pnpm) :
   ```bash
   rustup target add aarch64-apple-darwin x86_64-apple-darwin
@@ -210,11 +290,37 @@ Pour une diffusion sans avertissement : compte Apple Developer (99 $/an), certif
 Application » et notarisation (`APPLE_CERTIFICATE`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`
 en secrets de la CI).
 
-Avant une version : augmenter `version` dans `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`
-et `package.json`. L'adresse proposée par défaut en production est `https://app.trame.re`
+L'adresse proposée par défaut en production est `https://app.trame.re`
 (`src-tauri/src/state.rs`, `default_server_url`) ; une version de test peut en imposer une autre à la
 compilation avec la variable `TRAME_DEFAULT_SERVER_URL` (la compilation GitHub utilise
 `http://localhost:3000`).
+
+## Publier une version
+
+Rien à faire à la main : chaque envoi sur `main` qui touche l'app de bureau (ou « Run workflow »
+lancé sur `main`) publie une release.
+
+1. Job « Numéro de version » : `<majeur>.<mineur>` de `src-tauri/tauri.conf.json` suivi du numéro
+   d'exécution du workflow (ex. `0.1.42`), injecté au build par `tauri build --config
+   src-tauri/tauri.ci.conf.json` (fichier généré, ignoré par git). La version enregistrée dans le
+   dépôt ne change pas ; pour passer en `0.2.x`, modifier `version` dans `tauri.conf.json`
+   (et, par cohérence, dans `Cargo.toml` et `package.json`). L'application affiche la version de
+   `tauri.conf.json`, pas celle de `Cargo.toml`.
+2. Jobs macOS et Windows : installateurs, archives de mise à jour et `.sig` (secrets ci-dessus).
+3. Job « Publication de la release » (seul job avec `contents: write`), une fois les deux
+   plateformes réussies : notes de version (sujets des commits depuis la release précédente),
+   `latest.json` (`scripts/release-latest-json.mjs`, qui vérifie aussi que chaque signature porte
+   la bonne version), puis release `bureau-v<version>` créée **en brouillon** avec tous ses fichiers
+   et rendue publique (« Latest ») d'un seul coup. Une exécution annulée par un envoi plus récent ne
+   laisse qu'un brouillon invisible, supprimé à la publication suivante.
+
+Contenu d'une release : `trame_<v>_x64-setup.exe`, `trame_<v>_x64_fr-FR.msi`, `trame_<v>_universal.dmg`,
+`trame_<v>_universal.app.tar.gz` (archive de mise à jour macOS), les `.sig` et `latest.json`
+(entrées `darwin-aarch64`, `darwin-x86_64`, `windows-x86_64`, plus `-app`, `-nsis` et `-msi`).
+
+Attention : l'application lit la release marquée « Latest » du dépôt. Toute autre release publiée sur
+ce dépôt (application mobile, par exemple) doit l'être avec `--latest=false` (ou en préversion), sinon
+les postes ne trouveraient plus `latest.json`.
 
 ## Signer le code
 
@@ -253,5 +359,7 @@ d'environnement de la CI, jamais dans le dépôt. Vérification : `signtool veri
 - Navigation du back-office limitée au serveur (+ Google / Microsoft / Stripe pour la connexion et le
   paiement) ; les autres liens s'ouvrent dans le navigateur par défaut.
 - HTTPS obligatoire pour le serveur (sauf `localhost`).
+- Mises à jour signées (minisign, version liée à la signature) : une archive modifiée, ou une ancienne
+  version annoncée comme nouvelle, est refusée. Manifeste et archives servis en HTTPS par GitHub.
 - À prévoir : chiffrer `trame.json` (jeton de poste, pack) avec le Gestionnaire d'identification
-  Windows et le trousseau macOS ; mise à jour automatique (`tauri-plugin-updater`, signature des mises à jour).
+  Windows et le trousseau macOS.

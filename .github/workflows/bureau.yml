@@ -1,7 +1,18 @@
-# Compile l'application de bureau (Tauri) pour macOS et Windows.
-# Les installateurs se téléchargent depuis l'onglet « Actions » du dépôt, rubrique « Artifacts ».
-# Version de test : non signée (sans compte Apple Developer ni certificat Windows), pointée par
-# défaut sur le service en ligne (https://trame-web.vercel.app).
+# Compile l'application de bureau (Tauri) pour macOS et Windows, puis publie une release GitHub.
+#
+# - Chaque compilation reçoit un numéro de version croissant : <majeur>.<mineur> de tauri.conf.json,
+#   suivi du numéro d'exécution du workflow (ex. 0.1.42). Il est injecté au moment du build
+#   (`tauri build --config`), la version enregistrée dans le dépôt ne change pas.
+# - Les archives de mise à jour sont signées (minisign) avec les secrets TAURI_SIGNING_PRIVATE_KEY
+#   et TAURI_SIGNING_PRIVATE_KEY_PASSWORD ; l'application vérifie la signature avec la clé publique
+#   de tauri.conf.json avant d'installer quoi que ce soit.
+# - Sur main, le job final publie la release (installateurs, archives, .sig et latest.json) une fois
+#   les deux plateformes compilées : d'abord en brouillon, puis rendue publique d'un seul coup. Une
+#   exécution annulée ne laisse donc jamais de release à moitié publiée.
+# - Les installateurs se téléchargent depuis la page « Releases » du dépôt (sans compte GitHub) et
+#   restent aussi disponibles dans l'onglet « Actions », rubrique « Artifacts ».
+# Version de test : sans compte Apple Developer ni certificat Windows (signature ad hoc sur macOS),
+# pointée par défaut sur le service en ligne (https://trame-web.vercel.app).
 name: Application de bureau
 
 on:
@@ -23,9 +34,40 @@ concurrency:
   group: bureau-${{ github.ref }}
   cancel-in-progress: true
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
+  version:
+    name: Numéro de version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      signe: ${{ steps.v.outputs.signe }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version de la compilation
+        id: v
+        env:
+          CLE: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          base=$(node -p "require('./apps/desktop/src-tauri/tauri.conf.json').version.split('.').slice(0, 2).join('.')")
+          version="${base}.${GITHUB_RUN_NUMBER}"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          if [ -n "$CLE" ]; then
+            echo "signe=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "signe=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Mises à jour non signées::Secret TAURI_SIGNING_PRIVATE_KEY absent : installateurs compilés sans archives de mise à jour, aucune release publiée."
+          fi
+          echo "Version : ${version}"
+
   installateur:
     name: ${{ matrix.nom }}
+    needs: version
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     strategy:
@@ -34,13 +76,19 @@ jobs:
         include:
           - nom: macOS (Apple Silicon et Intel)
             os: macos-latest
+            plateforme: macos
             cibles: aarch64-apple-darwin,x86_64-apple-darwin
             args: --target universal-apple-darwin
             dossier: apps/desktop/src-tauri/target/universal-apple-darwin/release/bundle
             artefact: trame-bureau-macos
             fichiers: apps/desktop/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+            publication: |
+              apps/desktop/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+              apps/desktop/src-tauri/target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz
+              apps/desktop/src-tauri/target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz.sig
           - nom: Windows
             os: windows-latest
+            plateforme: windows
             cibles: x86_64-pc-windows-msvc
             args: ""
             dossier: apps/desktop/src-tauri/target/release/bundle
@@ -48,6 +96,11 @@ jobs:
             fichiers: |
               apps/desktop/src-tauri/target/release/bundle/msi/*.msi
               apps/desktop/src-tauri/target/release/bundle/nsis/*.exe
+            publication: |
+              apps/desktop/src-tauri/target/release/bundle/msi/*.msi
+              apps/desktop/src-tauri/target/release/bundle/msi/*.msi.sig
+              apps/desktop/src-tauri/target/release/bundle/nsis/*-setup.exe
+              apps/desktop/src-tauri/target/release/bundle/nsis/*-setup.exe.sig
     steps:
       - uses: actions/checkout@v4
 
@@ -71,12 +124,29 @@ jobs:
       - name: Dépendances
         run: pnpm install --frozen-lockfile
 
+      - name: Configuration de la compilation
+        working-directory: apps/desktop/src-tauri
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          SIGNE: ${{ needs.version.outputs.signe }}
+        run: |
+          # Version injectée sans modifier tauri.conf.json ; sans clé de signature, pas d'archives
+          # de mise à jour (sinon tauri build échoue faute de clé privée).
+          node -e '
+            const c = { version: process.env.VERSION };
+            if (process.env.SIGNE !== "true") c.bundle = { createUpdaterArtifacts: false };
+            require("fs").writeFileSync("tauri.ci.conf.json", JSON.stringify(c, null, 2));
+          '
+          cat tauri.ci.conf.json
+
       - name: Compilation de l'installateur
         working-directory: apps/desktop
-        run: pnpm tauri build ${{ matrix.args }}
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: pnpm tauri build ${{ matrix.args }} --config src-tauri/tauri.ci.conf.json
 
       - name: Liste des fichiers produits
-        shell: bash
         run: ls -la ${{ matrix.dossier }}/*/ || true
 
       - name: Envoi des installateurs
@@ -86,3 +156,75 @@ jobs:
           if-no-files-found: error
           retention-days: 30
           path: ${{ matrix.fichiers }}
+
+      - name: Envoi des fichiers de la release
+        if: needs.version.outputs.signe == 'true' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: publication-${{ matrix.plateforme }}
+          if-no-files-found: error
+          retention-days: 3
+          path: ${{ matrix.publication }}
+
+  publication:
+    name: Publication de la release
+    needs: [version, installateur]
+    if: needs.version.outputs.signe == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.version.outputs.version }}
+      TAG: bureau-v${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Récupération des fichiers compilés
+        uses: actions/download-artifact@v4
+        with:
+          pattern: publication-*
+          path: publication
+          merge-multiple: true
+
+      - name: Notes de version
+        run: |
+          precedent=$(git describe --tags --abbrev=0 --match 'bureau-v*' 2>/dev/null || true)
+          if [ -n "$precedent" ]; then
+            git log --no-merges --format='- %s' "${precedent}..HEAD" -- apps/desktop packages/ui packages/core | head -n 20 > notes.md
+          else
+            echo "- Première version publiée avec les mises à jour automatiques." > notes.md
+          fi
+          [ -s notes.md ] || echo "- Améliorations et corrections." > notes.md
+          cat notes.md
+
+      - name: Fichiers de la release et latest.json
+        run: node apps/desktop/scripts/release-latest-json.mjs publication "$VERSION" "$TAG" "$GITHUB_REPOSITORY" release notes.md
+
+      - name: Publication (brouillon, puis publique)
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft' 2>/dev/null | grep -qx false; then
+            echo "La release $TAG est déjà publiée (relance du workflow) : rien à faire."
+            exit 0
+          fi
+          # Brouillons laissés par une exécution annulée : jamais visibles, on les retire.
+          gh release list --repo "$GITHUB_REPOSITORY" --limit 50 --json tagName,isDraft \
+            --jq '.[] | select(.isDraft and (.tagName | startswith("bureau-v"))) | .tagName' \
+            | while read -r brouillon; do gh release delete "$brouillon" --repo "$GITHUB_REPOSITORY" --yes; done
+          {
+            cat notes.md
+            echo
+            echo "## Installer trame sur un nouveau poste"
+            echo
+            echo "- **Windows** : \`trame_${VERSION}_x64-setup.exe\` (installation pour l'utilisateur, sans droits administrateur). Le fichier \`.msi\` sert aux déploiements par un administrateur."
+            echo "- **macOS** (Apple Silicon et Intel) : \`trame_${VERSION}_universal.dmg\`. Première ouverture : clic droit sur trame, puis « Ouvrir »."
+            echo
+            echo "Les postes déjà équipés se mettent à jour tout seuls."
+          } > corps.md
+          gh release create "$TAG" release/* --repo "$GITHUB_REPOSITORY" --draft \
+            --title "trame bureau ${VERSION}" --notes-file corps.md --target "$GITHUB_SHA"
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          echo "Release publiée : https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"

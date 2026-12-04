@@ -68,9 +68,12 @@ application d'authentification (ou cliquez sur « Plus tard », disponible seule
 
 - **Mobile** : `pnpm dev:mobile`, puis scannez le QR avec Expo Go. Le téléphone doit être sur le même réseau que le PC. Les comptes sont les mêmes que sur le web.
 - **Bureau** : `pnpm dev:desktop`. Le back-office web s'ouvre dans une fenêtre native.
-- **Installateurs de bureau (Mac et Windows)** : onglet « Actions » du dépôt GitHub › « Application de
-  bureau » › dernière exécution réussie › rubrique « Artifacts » (`trame-bureau-macos`,
-  `trame-bureau-windows`).
+- **Installateurs de bureau (Mac et Windows)** : page « Releases » du dépôt GitHub
+  (`https://github.com/djeb-adrezio/trame/releases/latest`), téléchargement **sans compte GitHub**.
+  Ils restent aussi dans l'onglet « Actions » › « Application de bureau » › dernière exécution réussie
+  › rubrique « Artifacts » (`trame-bureau-macos`, `trame-bureau-windows`).
+  - Sur Windows : `trame_<version>_x64-setup.exe` (installation pour l'utilisateur, sans droits
+    administrateur). Le `.msi` sert aux déploiements par un administrateur.
   - Sur Mac : ouvrez le `.dmg`, glissez trame dans Applications, puis clic droit › Ouvrir (version non
     signée par Apple). Sur macOS 15 : Réglages Système › Confidentialité et sécurité › « Ouvrir quand même ».
   - Premier lancement : l'adresse du serveur est déjà remplie (`https://trame-web.vercel.app`) et le
@@ -82,6 +85,27 @@ application d'authentification (ou cliquez sur « Plus tard », disponible seule
   - Clés de licence de démo (lien « J'ai une clé de licence ») : `npx tsx scripts/demo-licences.ts`
     dans `apps/desktop` (une clé `active` rattache le poste à Lékol Pro).
   - Bouton globe de la barre de titre : ouvre le catalogue public du centre.
+- **Mises à jour du bureau** (une release est publiée à chaque compilation réussie sur `main` ; les
+  secrets `TAURI_SIGNING_PRIVATE_KEY` et `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` doivent être configurés) :
+  1. Installez une version, puis poussez une modification de l'app de bureau sur `main` et attendez la
+     fin du workflow (nouvelle release « Latest », par exemple `bureau-v0.1.43`).
+  2. Relancez trame : au bout d'environ 8 secondes, le bandeau « La version 0.1.43 est disponible »
+     apparaît sous la barre de titre, avec une notification native. « Notes de version » déplie la
+     liste des changements.
+  3. « Plus tard » : le bandeau disparaît. Menu de l'icône › « Rechercher des mises à jour… » : il
+     revient.
+  4. Saisissez un émargement hors ligne sans le synchroniser, puis « Installer et redémarrer » :
+     l'installation est suspendue et le bandeau propose « Synchroniser puis installer ».
+  5. Synchronisez, puis « Installer et redémarrer » : barre de progression, installation (Windows : petite
+     fenêtre de progression, sans demande de droits administrateur avec le `setup.exe`), puis trame
+     redémarre. Paramètres › « Mises à jour » affiche la nouvelle version.
+  6. Paramètres › cochez « Installer automatiquement les mises à jour », publiez une nouvelle version,
+     attendez la notification « trame … est prête », puis Quitter (menu de l'icône) : la mise à jour
+     s'installe à la fermeture ; au lancement suivant, la nouvelle version est là.
+  7. Coupez le Wi-Fi, puis « Rechercher des mises à jour » : message « Impossible de joindre le serveur
+     des mises à jour… », sans plantage.
+  - Aperçu sans Tauri : `pnpm --filter desktop vite`, puis `http://localhost:1420/?ecran=web&maj=1`
+    (aussi `maj=auto`, `maj=hors-ligne`, `maj=aucune`, `maj=signature`, et `ecran=parametres`).
 
 ## 4. Vérifié automatiquement avant livraison
 
