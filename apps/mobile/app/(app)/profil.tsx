@@ -13,6 +13,7 @@ import { List, Row, Section } from "@/components/List";
 import { PressableScale } from "@/components/Pressable";
 import { Body, Header, HeaderBar, Screen } from "@/components/Screen";
 import { TabBar, tabsFor } from "@/components/TabBar";
+import { UpdatesRow } from "@/components/Updates";
 import { T } from "@/components/Text";
 import { API_URL } from "@/lib/config";
 import { depuis } from "@/lib/format";
@@ -147,6 +148,7 @@ export default function Profil() {
             <Row minHeight={54} left={<Icon as={Globe} size={18} c="text3" />} title={<T style={{ fontSize: 14, fontFamily: fonts.medium }}>Langue</T>} right={<T v="small" c="text3">Français</T>} />
             <Row minHeight={54} left={<Icon as={Info} size={18} c="text3" />} title={<T style={{ fontSize: 14, fontFamily: fonts.medium }}>Fuseau horaire</T>} right={<T v="small" c="text3">La Réunion</T>} />
             <Row minHeight={54} left={<Icon as={Server} size={18} c="text3" />} title={<T style={{ fontSize: 14, fontFamily: fonts.medium }}>Version</T>} subtitle={API_URL.replace(/^https?:\/\//, "")} right={<T v="small" c="text3">{Constants.expoConfig?.version ?? "—"}</T>} />
+            <UpdatesRow />
           </List>
         </View>
 
