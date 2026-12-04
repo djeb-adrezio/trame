@@ -1,21 +1,31 @@
 import { useRouter } from "expo-router";
-import { ArrowUp, ChevronLeft, ListChecks, RotateCcw } from "lucide-react-native";
+import { ArrowUp, Check, ChevronLeft, ExternalLink, ListChecks, Pencil, RotateCcw, X, Zap } from "lucide-react-native";
 import { useRef, useState } from "react";
-import { FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from "react-native";
+import { FlatList, KeyboardAvoidingView, Linking, Platform, Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import type { BoostQuiz, BoostResponse } from "@api/types";
+import type { BoostActionResult, BoostLink, BoostProposal, BoostQuiz, BoostResponse } from "@api/types";
+import { Badge } from "@/components/Badge";
 import { BoostChip, BoostMark } from "@/components/Brand";
+import { Button } from "@/components/Button";
+import { Card } from "@/components/Card";
+import { HScroll, Pill } from "@/components/Controls";
 import { OfflineBanner } from "@/components/Feedback";
-import { Input } from "@/components/Field";
+import { Field, Input } from "@/components/Field";
 import { IconButton } from "@/components/IconButton";
+import { Sheet } from "@/components/Sheet";
 import { T } from "@/components/Text";
 import { api, ApiError } from "@/lib/api";
+import { API_URL } from "@/lib/config";
 import { useMe } from "@/lib/session";
+import { useToast } from "@/lib/toast";
 import { colors, fonts } from "@/theme";
+
+/** Carte d'action proposée par Boost : rien n'est exécuté avant « Confirmer ». */
+type ActionCard = BoostProposal & { status: "pending" | "done" | "cancelled"; result?: BoostActionResult };
 
 type Msg =
   | { id: string; role: "user"; text: string }
-  | { id: string; role: "assistant"; text: string; fallback?: boolean; quiz?: BoostQuiz; topic?: string; picked?: number | null }
+  | { id: string; role: "assistant"; text: string; fallback?: boolean; quiz?: BoostQuiz; topic?: string; picked?: number | null; cards?: ActionCard[]; links?: BoostLink[] }
   | { id: string; role: "error"; text: string; retry: () => void };
 
 const STARTERS: Record<string, string[]> = {
@@ -23,7 +33,7 @@ const STARTERS: Record<string, string[]> = {
   candidat: ["Comment se passe l'entretien d'admission ?", "Comment trouver une entreprise d'accueil ?", "Quelles aides pour financer ma formation ?"],
   formateur: ["Propose une activité de 15 minutes pour démarrer la séance", "Rédige une appréciation encourageante", "Prépare un quiz de révision"],
   tuteur: ["Comment évaluer les compétences de mon apprenti ?", "Que faire si mon apprenti est souvent absent ?", "Rédige un commentaire pour le livret"],
-  direction: ["Quels points vérifier avant un audit Qualiopi ?", "Rédige un message pour prévenir d'une alerte cyclonique", "Comment réduire les abandons en formation ?"],
+  direction: ["Quels contrats ne sont pas encore déposés ?", "Quels apprentis sont en alerte cette semaine ?", "Planifie un cours de révision pour une promotion", "Quels indicateurs Qualiopi sont propres aux CFA ?"],
 };
 
 let seq = 0;
@@ -45,7 +55,7 @@ export default function Boost() {
     messages
       .filter((m): m is Extract<Msg, { role: "user" | "assistant" }> => m.role === "user" || m.role === "assistant")
       .slice(-10)
-      .map((m) => ({ role: m.role, content: m.role === "assistant" && m.quiz ? `${m.text} ${m.quiz.question}` : m.text }));
+      .map((m) => ({ role: m.role, content: m.role === "assistant" ? withCards(m.quiz ? `${m.text} ${m.quiz.question}` : m.text, m.cards) : m.text }));
 
   async function ask(question: string, mode: "chat" | "quiz" = /quiz/i.test(question) ? "quiz" : "chat") {
     const q = question.trim();
@@ -55,7 +65,8 @@ export default function Boost() {
     setMessages((m) => [...m.filter((x) => x.role !== "error"), { id: uid(), role: "user", text: q }]);
     try {
       const res = await api<BoostResponse>("/boost", { body: { mode, question: q, history: mode === "chat" ? history() : [] }, timeoutMs: 45_000 });
-      setMessages((m) => [...m, { id: uid(), role: "assistant", text: res.answer, fallback: res.fallback, quiz: res.quiz, topic: mode === "quiz" ? q : undefined, picked: null }]);
+      const cards = (res.proposals ?? []).map((p): ActionCard => ({ ...p, status: "pending" }));
+      setMessages((m) => [...m, { id: uid(), role: "assistant", text: res.answer, fallback: res.fallback, quiz: res.quiz, topic: mode === "quiz" ? q : undefined, picked: null, cards, links: res.links }]);
     } catch (e) {
       const err = e instanceof ApiError ? e : new ApiError(500, "Erreur inattendue.");
       setMessages((m) => [...m, { id: uid(), role: "error", text: err.offline ? "Boost a besoin du réseau. Réessayez une fois connecté·e." : err.message, retry: () => void ask(q, mode) }]);
@@ -71,6 +82,10 @@ export default function Boost() {
     setMessages((all) => all.map((m) => (m.id === id && m.role === "assistant" ? { ...m, picked: i } : m)));
   }
 
+  function patchCard(msgId: string, cardId: string, patch: Partial<ActionCard>) {
+    setMessages((all) => all.map((m) => (m.id === msgId && m.role === "assistant" ? { ...m, cards: m.cards?.map((c) => (c.id === cardId ? { ...c, ...patch } : c)) } : m)));
+  }
+
   const lastQuiz = [...messages].reverse().find((m): m is Extract<Msg, { role: "assistant" }> => m.role === "assistant" && !!m.quiz);
 
   return (
@@ -82,7 +97,7 @@ export default function Boost() {
           <View style={{ flex: 1 }}>
             <T v="h3">Boost</T>
             <T v="xs" c="text4">
-              Assistant IA · connaît votre parcours
+              {me?.area === "direction" ? "Expert formation · agit sur confirmation" : "Assistant IA · connaît votre parcours"}
             </T>
           </View>
           <IconButton
@@ -110,7 +125,7 @@ export default function Boost() {
             <View style={{ gap: 14 }}>
               <View style={[styles.bub, styles.ai]}>
                 <T style={styles.txt}>
-                  Bonjour {(me?.user.name ?? "").split(" ")[0]}, je suis Boost. Posez-moi une question sur votre formation, ou demandez un quiz pour réviser.
+                  Bonjour {(me?.user.name ?? "").split(" ")[0]}, je suis Boost. {me?.area === "direction" ? "Posez-moi une question de réglementation, de Qualiopi ou de financement, ou demandez une action : je prépare une carte que vous confirmez." : "Posez-moi une question sur votre formation, ou demandez un quiz pour réviser."}
                 </T>
               </View>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
@@ -172,6 +187,16 @@ export default function Boost() {
                     ) : null}
                   </View>
                 ) : null}
+                {m.cards?.map((c) => (
+                  <ActionCardView key={c.id} card={c} onChange={(patch) => patchCard(m.id, c.id, patch)} />
+                ))}
+                {m.links?.length ? (
+                  <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+                    {m.links.map((l) => (
+                      <BoostChip key={l.href} label={l.label} icon={ExternalLink} height={36} onPress={() => openWeb(l.href)} />
+                    ))}
+                  </View>
+                ) : null}
                 {m.fallback ? (
                   <T v="xs" c="text4">
                     Réponse de secours : Boost n'a pas pu générer de contenu personnalisé.
@@ -212,7 +237,176 @@ export default function Boost() {
   );
 }
 
+/** Ouvre un écran du back-office web (les liens de Boost sont relatifs). */
+function openWeb(href: string) {
+  void Linking.openURL(href.startsWith("http") ? href : `${API_URL}${href}`).catch(() => undefined);
+}
+
+/** Historique transmis à Boost : la réponse + l'état des cartes d'action. */
+function withCards(text: string, cards?: ActionCard[]): string {
+  const notes = (cards ?? []).map((c) => {
+    const state = c.status === "done" ? `confirmée et exécutée (${c.result?.message ?? "ok"})` : c.status === "cancelled" ? "annulée par l'utilisateur" : "en attente de confirmation";
+    return `[Carte « ${c.title} » : ${c.summary} — ${state}]`;
+  });
+  return [text, ...notes].filter(Boolean).join("\n\n").slice(0, 6000);
+}
+
+/**
+ * Carte d'action : résumé, « Confirmer », « Modifier » (feuille préremplie) et « Annuler ».
+ * L'exécution passe par /boost/action, qui revérifie le rôle, l'espace et les valeurs.
+ */
+function ActionCardView({ card, onChange }: { card: ActionCard; onChange: (patch: Partial<ActionCard>) => void }) {
+  const toast = useToast();
+  // Valeur affichée par champ (libellé pour les références) ; la valeur d'origine est renvoyée si elle n'a pas changé.
+  const initial = () => Object.fromEntries(card.fields.map((f) => [f.key, f.display ?? card.args[f.key] ?? f.value ?? ""])) as Record<string, string>;
+  const [values, setValues] = useState<Record<string, string>>(initial);
+  const [editing, setEditing] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<{ message: string; fields?: Record<string, string>; conflict?: boolean } | null>(null);
+  const done = card.status === "done";
+  const cancelled = card.status === "cancelled";
+
+  const args = (): Record<string, string> => {
+    const start = initial();
+    return Object.fromEntries(
+      card.fields.map((f) => {
+        const v = (values[f.key] ?? "").trim();
+        // Champ inchangé : on renvoie la valeur exacte (identifiant d'une référence, code d'une liste).
+        if (v === start[f.key]) return [f.key, card.args[f.key] ?? f.value ?? ""];
+        const opt = f.options?.find((o) => o.label === v || o.value === v);
+        return [f.key, opt ? opt.value : v];
+      }),
+    );
+  };
+
+  async function confirm(force = false) {
+    const a = args();
+    const missing = card.fields.filter((f) => f.required && !a[f.key]).map((f) => f.label);
+    if (missing.length) {
+      setError({ message: `À compléter : ${missing.join(", ")}.` });
+      setEditing(true);
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await api<BoostActionResult>("/boost/action", { body: { tool: card.tool, args: { ...a, ...(force ? { forcer: "true" } : {}) } }, timeoutMs: 30_000 });
+      if (r.ok) {
+        toast({ title: r.message, tone: "emeraude" });
+        setEditing(false);
+        onChange({ status: "done", result: r, args: a });
+      } else {
+        setError({ message: r.message, fields: r.fieldErrors, conflict: r.conflict });
+        if (r.fieldErrors && Object.keys(r.fieldErrors).length) setEditing(true);
+      }
+    } catch (e) {
+      setError({ message: e instanceof ApiError ? (e.offline ? "Connexion impossible. Réessayez une fois connecté·e." : e.message) : "Erreur inattendue." });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const feedback = (
+    <>
+      {error ? (
+        <T v="xs" style={{ color: colors.rougeInk }}>
+          {error.message}
+        </T>
+      ) : null}
+      {error?.conflict ? <Button label="Planifier malgré le conflit" size="sm" variant="secondary" block loading={busy} onPress={() => void confirm(true)} /> : null}
+    </>
+  );
+
+  return (
+    <Card tone={done ? "emeraude" : "default"} padding={12} gap={10} style={{ opacity: cancelled ? 0.6 : 1, alignSelf: "stretch" }} accessibilityLabel={`Action proposée : ${card.title}`}>
+      <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 10 }}>
+        <View style={[styles.cardIc, { backgroundColor: done ? colors.emeraudeTint : colors.mauveTint }]}>
+          {done ? <Check size={16} color={colors.emeraudeInk} /> : <Zap size={16} color={colors.mauve} />}
+        </View>
+        <View style={{ flex: 1, gap: 2 }}>
+          <T v="small" w="semibold">
+            {card.title}
+          </T>
+          <T v="xs" c="text3">
+            {card.summary}
+          </T>
+        </View>
+        <Badge label={done ? "Fait" : cancelled ? "Annulée" : "À confirmer"} tone={done ? "emeraude" : cancelled ? "outline" : "mauve"} />
+      </View>
+      {card.warning && card.status === "pending" ? (
+        <T v="xs" style={{ color: colors.rougeInk }}>
+          {card.warning}
+        </T>
+      ) : null}
+      {card.status === "pending" && card.missing.length ? (
+        <T v="xs" c="text3">
+          À compléter : {card.missing.join(", ")}
+        </T>
+      ) : null}
+      {done ? (
+        <View style={{ gap: 8 }}>
+          <T v="xs" style={{ color: colors.emeraudeInk }}>
+            {card.result?.message}
+          </T>
+          {card.result?.href ? <Button label="Ouvrir dans trame" size="xs" variant="secondary" icon={ExternalLink} onPress={() => openWeb(card.result!.href!)} /> : null}
+        </View>
+      ) : card.status === "pending" ? (
+        <>
+          {!editing ? feedback : null}
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+            <Button label={card.confirmLabel} size="xs" variant="mauve" icon={Check} grow loading={busy && !editing} disabled={busy} onPress={() => void confirm()} />
+            <Button label="Modifier" size="xs" variant="secondary" icon={Pencil} disabled={busy} onPress={() => setEditing(true)} />
+            <IconButton icon={X} tone="ghost" label="Annuler l'action" disabled={busy} onPress={() => onChange({ status: "cancelled" })} />
+          </View>
+        </>
+      ) : null}
+
+      <Sheet
+        visible={editing && card.status === "pending"}
+        onClose={() => setEditing(false)}
+        title={card.title}
+        subtitle="Vérifiez les informations : rien n'est enregistré avant « Confirmer »."
+        footer={
+          <>
+            {feedback}
+            <Button label={card.confirmLabel} variant="mauve" icon={Check} block loading={busy} onPress={() => void confirm()} />
+          </>
+        }
+      >
+        {card.fields.map((f) => {
+          const short = f.type === "select" && !!f.options && f.options.length <= 8;
+          return (
+            <Field key={f.key} label={f.label} optional={!f.required} hint={f.hint} error={error?.fields?.[f.key]}>
+              {short ? (
+                <HScroll>
+                  {f.options!.map((o) => (
+                    <Pill key={o.value} label={o.label} on={values[f.key] === o.label || values[f.key] === o.value} onPress={() => setValues((v) => ({ ...v, [f.key]: o.label }))} />
+                  ))}
+                </HScroll>
+              ) : (
+                <Input
+                  value={values[f.key] ?? ""}
+                  onChangeText={(t) => setValues((v) => ({ ...v, [f.key]: t }))}
+                  editable={!f.readOnly && !busy}
+                  multiline={f.type === "textarea"}
+                  height={f.type === "textarea" ? 110 : undefined}
+                  keyboardType={f.type === "email" ? "email-address" : f.type === "tel" ? "phone-pad" : f.type === "number" ? "numeric" : "default"}
+                  autoCapitalize={f.type === "email" ? "none" : "sentences"}
+                  placeholder={f.type === "date" ? "AAAA-MM-JJ" : f.type === "time" ? "HH:MM" : f.type === "select" ? "Nom exact" : undefined}
+                  accessibilityLabel={f.label}
+                  invalid={!!error?.fields?.[f.key]}
+                />
+              )}
+            </Field>
+          );
+        })}
+      </Sheet>
+    </Card>
+  );
+}
+
 const styles = StyleSheet.create({
+  cardIc: { width: 30, height: 30, borderRadius: 9, alignItems: "center", justifyContent: "center" },
   head: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 12, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: colors.line },
   bub: { maxWidth: "82%", paddingVertical: 10, paddingHorizontal: 14, borderRadius: 18, gap: 6 },
   me: { backgroundColor: colors.ink, borderBottomRightRadius: 6, alignSelf: "flex-end" },

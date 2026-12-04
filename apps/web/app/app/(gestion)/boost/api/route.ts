@@ -1,39 +1,17 @@
-import { boostEnabled, boostStream } from "@trame/ai";
-import { dateCourte, dateLongue, roleLabel } from "@trame/core";
-import { and, count, db, eq, formation, trainingSession } from "@trame/db";
+import { boostEnabled } from "@trame/ai";
+import { dateCourte } from "@trame/core";
 import { z } from "zod";
-import { boostFacts, loadDashboardData, localBriefing, type DashboardData } from "@/lib/app/dashboard-data";
-import { orgForApi, type OrgContext } from "@/lib/session";
+import { loadDashboardData, localBriefing, type DashboardData } from "@/lib/app/dashboard-data";
+import type { BoostStreamEvent } from "@/lib/api/types";
+import { runBoost } from "@/lib/boost/engine";
+import { QUOTA_MESSAGE, quotaReached } from "@/lib/boost/policy";
+import { orgForApi } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
 const bodySchema = z.object({
-  messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(4000) })).min(1).max(24),
+  messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(6000) })).min(1).max(24),
 });
-
-/** Contexte chiffré de l'espace transmis à Boost (jamais celui d'un autre espace). */
-async function spaceContext(ctx: OrgContext, d: DashboardData) {
-  const modules = ctx.tenant.modules ?? [];
-  const formations = await db
-    .select({ title: formation.title, published: formation.published, level: formation.level, sessions: count(trainingSession.id) })
-    .from(formation)
-    .leftJoin(trainingSession, and(eq(trainingSession.formationId, formation.id), eq(trainingSession.organizationId, ctx.org.id)))
-    .where(eq(formation.organizationId, ctx.org.id))
-    .groupBy(formation.id)
-    .limit(30);
-  return {
-    espace: { nom: ctx.org.name, type: ctx.tenant.type, ville: ctx.tenant.city, modules },
-    date: dateLongue(new Date()),
-    chiffres: boostFacts(d, modules),
-    formations: formations.map((f) => ({ titre: f.title, publiee: f.published, niveau: f.level, sessions: Number(f.sessions) })),
-    parcours_en_alerte: d.alerts.map((a) => ({ prenom_nom: a.name, etape: a.step, motif: a.reason, formation: a.formation })),
-    fins_periode_essai: d.contrats.trialEnding.map((c) => ({ apprenant: `${c.firstName} ${c.lastName}`, date: c.trialEndDate })),
-    contrats_hors_delai: d.contrats.lateDeposits.map((c) => ({ apprenant: `${c.firstName} ${c.lastName}`, debut: c.startDate, financeur: c.funder })),
-    factures_en_retard: d.factures.late.map((f) => ({ numero: f.number, payeur: f.payerName, montant_euros: Math.round(f.amountCents / 100), echeance: f.dueAt })),
-    qualiopi: { couverts: d.qualiopi.covered, total: d.qualiopi.total, indicateurs_sans_preuve: d.qualiopi.missing, prochain_audit: d.qualiopi.nextAuditAt },
-    agenda_du_jour: d.agenda.map((a) => ({ heure: new Date(a.at).toISOString(), titre: a.title, detail: a.sub })),
-  };
-}
 
 /** Réponse calculée sans IA, à partir des mêmes données (Boost indisponible). */
 function localAnswer(question: string, d: DashboardData, modules: string[]): string {
@@ -65,19 +43,28 @@ function localAnswer(question: string, d: DashboardData, modules: string[]): str
   return `Boost (IA) est momentanément indisponible. Voici ce que montrent directement les données de votre espace :\n\n${lines.join("\n")}\n\nVous pouvez ouvrir les écrans concernés depuis les suggestions ci-dessous.`;
 }
 
-function textStream(text: string): ReadableStream<Uint8Array> {
-  const enc = new TextEncoder();
+const enc = new TextEncoder();
+const line = (ev: BoostStreamEvent) => enc.encode(`${JSON.stringify(ev)}
+`);
+
+/** Réponse de repli diffusée comme un flux (mêmes événements que Boost). */
+function localStream(text: string): ReadableStream<Uint8Array> {
   const parts = text.match(/[\s\S]{1,24}/g) ?? [];
   let i = 0;
   return new ReadableStream({
     async pull(c) {
-      if (i >= parts.length) { c.close(); return; }
-      c.enqueue(enc.encode(parts[i++]!));
+      if (i >= parts.length) { c.enqueue(line({ t: "done", fallback: true })); c.close(); return; }
+      c.enqueue(line({ t: "text", d: parts[i++]! }));
       await new Promise((r) => setTimeout(r, 12));
     },
   });
 }
 
+/**
+ * POST /app/boost/api — assistant du back-office, en flux NDJSON (`BoostStreamEvent`).
+ * Lecture : outils exécutés directement. Écriture : cartes d'action seulement,
+ * exécutées par /app/boost/api/action après confirmation de l'utilisateur.
+ */
 export async function POST(req: Request) {
   const ctx = await orgForApi("staff");
   if (!ctx) return Response.json({ error: "Session expirée ou accès refusé." }, { status: 401 });
@@ -85,25 +72,37 @@ export async function POST(req: Request) {
   if (!parsed.success) return Response.json({ error: "Demande invalide." }, { status: 400 });
   const { messages } = parsed.data;
   const question = messages[messages.length - 1]!.content;
-  const d = await loadDashboardData(ctx);
   const modules = ctx.tenant.modules ?? [];
-  const headers = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" };
+  const headers = { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" };
 
-  if (!boostEnabled()) return new Response(textStream(localAnswer(question, d, modules)), { headers: { ...headers, "X-Boost-Fallback": "1" } });
-
-  const context = await spaceContext(ctx, d);
-  const history = messages.slice(0, -1).slice(-10).map((m) => `${m.role === "user" ? "Utilisateur" : "Boost"} : ${m.content}`).join("\n\n");
-  const system = `Tu assistes ${ctx.user.name} (${roleLabel(ctx.role)}) de l'espace « ${ctx.org.name} ».
-Tu ne travailles QUE sur les données de cet espace, fournies ci-dessous en JSON. N'invente aucun chiffre ni aucun nom.
-Réponds en français, avec des puces courtes, du **gras** pour les chiffres clés, et termine par une à trois actions concrètes dans trame.
-Ne propose jamais d'envoyer un message sans relecture humaine.
-Données de l'espace : ${JSON.stringify(context)}`;
-  const prompt = `${history ? `Conversation précédente :\n${history}\n\n` : ""}Question : ${question}`;
-  try {
-    const stream = await boostStream({ organizationId: ctx.org.id, userId: ctx.user.id, feature: "boost.assistant" }, prompt, { system });
-    return new Response(stream, { headers });
-  } catch (e) {
-    console.warn("[boost] repli local :", (e as Error).message);
-    return new Response(textStream(localAnswer(question, d, modules)), { headers: { ...headers, "X-Boost-Fallback": "1" } });
+  if (!boostEnabled()) {
+    const d = await loadDashboardData(ctx);
+    return new Response(localStream(localAnswer(question, d, modules)), { headers: { ...headers, "X-Boost-Fallback": "1" } });
   }
+  if (await quotaReached(ctx)) return Response.json({ error: QUOTA_MESSAGE }, { status: 429 });
+
+  const history = messages.slice(-12).map((m) => ({ role: m.role, content: m.content }));
+  const stream = new ReadableStream<Uint8Array>({
+    async start(c) {
+      let wrote = false;
+      try {
+        for await (const ev of runBoost(ctx, history, { channel: "web", signal: req.signal })) {
+          if (ev.t === "text" || ev.t === "proposal") wrote = true;
+          c.enqueue(line(ev));
+        }
+      } catch (e) {
+        if (req.signal.aborted) { c.close(); return; }
+        console.warn("[boost] repli local :", (e as Error).message);
+        if (!wrote) {
+          const d = await loadDashboardData(ctx);
+          c.enqueue(line({ t: "text", d: localAnswer(question, d, modules) }));
+          c.enqueue(line({ t: "done", fallback: true }));
+        } else {
+          c.enqueue(line({ t: "error", message: "La réponse a été interrompue. Réessayez dans un instant." }));
+        }
+      }
+      c.close();
+    },
+  });
+  return new Response(stream, { headers });
 }

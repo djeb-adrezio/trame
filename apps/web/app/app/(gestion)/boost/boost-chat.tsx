@@ -1,13 +1,16 @@
 "use client";
-import { Avatar, BoostMark, cn } from "@trame/ui";
-import { ArrowRight, Check, Copy, MessageSquarePlus, RotateCcw, Send, Square, Trash2, Zap } from "lucide-react";
+import { Avatar, BoostMark, cn, Spinner } from "@trame/ui";
+import { ArrowRight, Check, CircleCheck, Copy, ExternalLink, MessageSquarePlus, PencilLine, RotateCcw, Send, Square, Trash2, X, Zap } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import type { BoostActionResult, BoostField, BoostLink, BoostProposal, BoostStreamEvent } from "@/lib/api/types";
 import { useToast } from "../../_components/toaster";
 
 export type Suggestion = { title: string; detail: string; href: string; prompt: string };
-type Msg = { role: "user" | "assistant"; content: string; fallback?: boolean };
+type CardStatus = "pending" | "done" | "cancelled";
+type Card = BoostProposal & { status: CardStatus; result?: BoostActionResult };
+type Msg = { role: "user" | "assistant"; content: string; fallback?: boolean; steps?: string[]; cards?: Card[]; links?: BoostLink[] };
 type Conversation = { id: string; title: string; updatedAt: number; messages: Msg[] };
 
 const MAX_CONV = 20;
@@ -21,6 +24,15 @@ function dayLabel(ts: number) {
   if (diff <= 0) return "Aujourd'hui";
   if (diff === 1) return "Hier";
   return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short" }).format(d);
+}
+
+/** Texte transmis au modèle pour un message de Boost : réponse + état des cartes d'action. */
+function forModel(m: Msg): string {
+  const notes = (m.cards ?? []).map((c) => {
+    const state = c.status === "done" ? (c.result?.ok ? `confirmée et exécutée (${c.result.message})` : "confirmée mais en échec") : c.status === "cancelled" ? "annulée par l'utilisateur" : "en attente de confirmation";
+    return `[Carte « ${c.title} » : ${c.summary} — ${state}]`;
+  });
+  return [m.content, ...notes].filter(Boolean).join("\n\n").slice(0, 6000) || "(carte d'action)";
 }
 
 /** Rendu léger du texte de Boost : paragraphes, puces, **gras**. */
@@ -39,8 +51,139 @@ function RichText({ text }: { text: string }) {
   return <div className="col g8 small" style={{ lineHeight: 1.6 }}>{blocks}</div>;
 }
 
-export function BoostChat({ storageKey, userName, orgName, chips, actions, initialQuestion }: {
-  storageKey: string; userName: string; orgName: string; chips: string[]; actions: Suggestion[]; initialQuestion: string | null;
+/** Valeur lisible d'un champ dans le résumé de la carte. */
+function shown(f: BoostField, value: string) {
+  if (!value) return "";
+  if (f.options) return f.options.find((o) => o.value === value)?.label ?? f.display ?? value;
+  return f.display && f.value === value ? f.display : value;
+}
+
+/**
+ * Carte d'action proposée par Boost. Rien n'est exécuté avant « Confirmer ».
+ * « Modifier » ouvre le formulaire prérempli dans la carte ; « Annuler » l'écarte.
+ */
+function ActionCard({ card, disabled, onChange }: { card: Card; disabled: boolean; onChange: (patch: Partial<Card>) => void }) {
+  const [editing, setEditing] = useState(card.status === "pending" && card.missing.length > 0);
+  const [values, setValues] = useState<Record<string, string>>(() => Object.fromEntries(card.fields.map((f) => [f.key, card.args[f.key] ?? f.value ?? ""])));
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<{ message: string; fields?: Record<string, string>; conflict?: boolean } | null>(null);
+  const toast = useToast();
+  const uid = useId();
+
+  const missing = card.fields.filter((f) => f.required && !values[f.key]?.trim()).map((f) => f.label);
+
+  const confirm = async (force = false) => {
+    if (missing.length) { setEditing(true); setError({ message: `À compléter : ${missing.join(", ")}.` }); return; }
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/app/boost/api/action", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tool: card.tool, args: { ...values, ...(force ? { forcer: "true" } : {}) } }),
+      });
+      const r = (await res.json().catch(() => ({ ok: false, message: "Réponse illisible du serveur." }))) as BoostActionResult;
+      if (r.ok) {
+        toast({ tone: "succes", title: r.message });
+        onChange({ status: "done", result: r, args: values });
+        setEditing(false);
+      } else {
+        setError({ message: r.message, fields: r.fieldErrors, conflict: r.conflict });
+        if (r.fieldErrors && Object.keys(r.fieldErrors).length) setEditing(true);
+      }
+    } catch {
+      setError({ message: "Connexion impossible. Réessayez dans un instant." });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const filled = card.fields.filter((f) => values[f.key]);
+  const done = card.status === "done";
+  const cancelled = card.status === "cancelled";
+
+  return (
+    <div className={cn("card-sunk col g10 anim-pop")} style={{ background: "var(--bg)", border: `1px solid ${done ? "var(--emeraude-line)" : "var(--line)"}`, opacity: cancelled ? 0.6 : 1 }} aria-label={`Action proposée : ${card.title}`}>
+      <div className="row between g10" style={{ alignItems: "flex-start" }}>
+        <div className="row g10" style={{ minWidth: 0, alignItems: "flex-start" }}>
+          <span className={cn("ic-box", done ? "ic-soft-emeraude" : "ic-soft-mauve")} style={{ width: 30, height: 30, borderRadius: 8, flex: "none" }}>
+            {done ? <CircleCheck className="i i-sm" /> : <Zap className="i i-sm" />}
+          </span>
+          <div className="col" style={{ minWidth: 0 }}>
+            <span className="small strong">{card.title}</span>
+            <span className="xs muted">{card.summary}</span>
+          </div>
+        </div>
+        {done ? <span className="badge badge-emeraude">Fait</span> : cancelled ? <span className="badge badge-outline">Annulée</span> : <span className="badge badge-mauve">À confirmer</span>}
+      </div>
+      {card.warning && card.status === "pending" ? <p className="xs" role="note" style={{ margin: 0, color: "var(--rouge-ink)" }}>{card.warning}</p> : null}
+
+      {editing && card.status === "pending" ? (
+        <form className="col g10 anim-rise" onSubmit={(e) => { e.preventDefault(); void confirm(); }}>
+          <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10 }}>
+            {card.fields.map((f) => {
+              const id = `${uid}-${f.key}`;
+              const err = error?.fields?.[f.key];
+              const common = { id, name: f.key, value: values[f.key] ?? "", disabled: busy || f.readOnly, required: f.required, onChange: (e: { target: { value: string } }) => setValues((v) => ({ ...v, [f.key]: e.target.value })) };
+              return (
+                <div key={f.key} className="field" style={f.type === "textarea" ? { gridColumn: "1 / -1" } : undefined}>
+                  <label className="label" htmlFor={id}>{f.label}{f.required ? " *" : ""}</label>
+                  {f.readOnly ? (
+                    <input className="input" id={id} value={f.display ?? values[f.key] ?? ""} disabled readOnly />
+                  ) : f.type === "select" && f.options ? (
+                    <select className="select" {...common}>
+                      <option value="">{f.required ? "Choisir…" : "Non renseigné"}</option>
+                      {f.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                    </select>
+                  ) : f.type === "textarea" ? (
+                    <textarea className="textarea" rows={6} {...common} />
+                  ) : (
+                    <input className="input" type={f.type === "number" ? "number" : f.type} {...common} />
+                  )}
+                  {err ? <span className="hint c-rouge">{err}</span> : null}
+                </div>
+              );
+            })}
+          </div>
+        </form>
+      ) : filled.length ? (
+        <dl className="grid xs" style={{ gridTemplateColumns: "minmax(110px, auto) 1fr", gap: "4px 12px", margin: 0 }}>
+          {filled.map((f) => (
+            <div key={f.key} style={{ display: "contents" }}>
+              <dt className="muted">{f.label}</dt>
+              <dd style={{ margin: 0, whiteSpace: f.type === "textarea" ? "pre-wrap" : undefined, maxHeight: f.type === "textarea" ? 160 : undefined, overflow: "auto" }}>{shown(f, values[f.key]!)}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+
+      {error ? <p className="small c-rouge" role="alert">{error.message}</p> : null}
+      {done && card.result ? (
+        <div className="row g8 wrap anim-rise" style={{ alignItems: "center" }}>
+          <span className="small c-emeraude row g6" style={{ alignItems: "center" }}><Check className="i i-sm" />{card.result.message}</span>
+          {card.result.href ? <Link className="btn btn-sm" href={card.result.href}>Ouvrir<ArrowRight className="i i-sm" /></Link> : null}
+        </div>
+      ) : null}
+
+      {card.status === "pending" ? (
+        <div className="row g8 wrap">
+          <button type="button" className="btn btn-sm btn-primary" disabled={busy || disabled} aria-busy={busy} onClick={() => void confirm()}>
+            {busy ? <Spinner /> : <Check className="i i-sm" />}{busy ? "Exécution…" : `Confirmer${card.confirmLabel ? ` : ${card.confirmLabel.toLowerCase()}` : ""}`}
+          </button>
+          {error?.conflict ? <button type="button" className="btn btn-sm" disabled={busy} onClick={() => void confirm(true)}>Planifier malgré le conflit</button> : null}
+          <button type="button" className="btn btn-sm" disabled={busy} onClick={() => setEditing((v) => !v)} aria-expanded={editing}>
+            <PencilLine className="i i-sm" />{editing ? "Fermer le formulaire" : "Modifier"}
+          </button>
+          <button type="button" className="btn btn-sm btn-ghost" disabled={busy} onClick={() => onChange({ status: "cancelled" })}><X className="i i-sm" />Annuler</button>
+          {card.formHref ? <Link className="btn btn-sm btn-ghost" href={card.formHref} style={{ marginLeft: "auto" }}>Formulaire complet<ExternalLink className="i i-sm" /></Link> : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function BoostChat({ storageKey, userName, orgName, chips, actions, initialQuestion, canAct }: {
+  storageKey: string; userName: string; orgName: string; chips: string[]; actions: Suggestion[]; initialQuestion: string | null; canAct: boolean;
 }) {
   const [convs, setConvs] = useState<Conversation[]>([]);
   const [currentId, setCurrentId] = useState<string | null>(null);
@@ -63,7 +206,17 @@ export function BoostChat({ storageKey, userName, orgName, chips, actions, initi
 
   const current = convs.find((c) => c.id === currentId) ?? null;
   const messages = current?.messages ?? [];
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "end" }); }, [messages.length, messages[messages.length - 1]?.content, reduce]);
+  const last = messages[messages.length - 1];
+  useEffect(() => { endRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "end" }); }, [messages.length, last?.content, last?.cards?.length, last?.steps?.length, reduce]);
+
+  /** Met à jour une carte d'action (statut, résultat) dans la conversation enregistrée. */
+  const patchCard = useCallback((convId: string, msgIndex: number, cardId: string, patch: Partial<Card>) => {
+    const list = load(storageKey);
+    const c = list.find((x) => x.id === convId);
+    if (!c) return;
+    const msgs = c.messages.map((m, i) => (i === msgIndex ? { ...m, cards: (m.cards ?? []).map((k) => (k.id === cardId ? { ...k, ...patch } : k)) } : m));
+    save([{ ...c, messages: msgs, updatedAt: Date.now() }, ...list.filter((x) => x.id !== convId)]);
+  }, [save, storageKey]);
 
   const ask = useCallback(async (question: string, base?: Msg[]) => {
     const q = question.trim();
@@ -82,17 +235,29 @@ export function BoostChat({ storageKey, userName, orgName, chips, actions, initi
     abortRef.current = ctrl;
     let answer = "";
     let fallback = false;
+    const steps: string[] = [];
+    const cards: Card[] = [];
+    const links: BoostLink[] = [];
     const write = (done = false) => {
       const list = load(storageKey);
       const c = list.find((x) => x.id === id) ?? conv;
-      const msgs: Msg[] = [...history, { role: "assistant", content: answer || (done ? "Boost n'a pas pu répondre." : ""), fallback }];
+      const empty = done && !answer && !cards.length && !links.length;
+      const msgs: Msg[] = [...history, { role: "assistant", content: empty ? "Boost n'a pas pu répondre." : answer, fallback, steps: [...steps], cards: [...cards], links: [...links] }];
       save([{ ...c, messages: msgs, updatedAt: Date.now() }, ...list.filter((x) => x.id !== id)]);
+    };
+    const onEvent = (ev: BoostStreamEvent) => {
+      if (ev.t === "text") answer += ev.d;
+      else if (ev.t === "step") steps.push(ev.label);
+      else if (ev.t === "proposal") cards.push({ ...ev.p, status: "pending" });
+      else if (ev.t === "link") { if (!links.some((l) => l.href === ev.l.href)) links.push(ev.l); }
+      else if (ev.t === "done") fallback = fallback || !!ev.fallback;
+      else if (ev.t === "error") answer += `${answer ? "\n\n" : ""}_${ev.message}_`;
     };
     try {
       const res = await fetch("/app/boost/api", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history.slice(-12).map(({ role, content }) => ({ role, content: content.slice(0, 4000) })) }),
+        body: JSON.stringify({ messages: history.slice(-12).map((m) => ({ role: m.role, content: m.role === "assistant" ? forModel(m) : m.content.slice(0, 4000) })) }),
         signal: ctrl.signal,
       });
       if (!res.ok || !res.body) {
@@ -102,12 +267,20 @@ export function BoostChat({ storageKey, userName, orgName, chips, actions, initi
       fallback = res.headers.get("X-Boost-Fallback") === "1";
       const reader = res.body.getReader();
       const dec = new TextDecoder();
+      let buf = "";
       for (;;) {
         const { value, done } = await reader.read();
         if (done) break;
-        answer += dec.decode(value, { stream: true });
+        buf += dec.decode(value, { stream: true });
+        const lines = buf.split("\n");
+        buf = lines.pop() ?? "";
+        for (const l of lines) {
+          if (!l.trim()) continue;
+          try { onEvent(JSON.parse(l) as BoostStreamEvent); } catch { /* ligne incomplète ignorée */ }
+        }
         write();
       }
+      if (buf.trim()) { try { onEvent(JSON.parse(buf) as BoostStreamEvent); } catch { /* ignorée */ } }
       write(true);
     } catch (e) {
       if ((e as Error).name === "AbortError") { answer += answer ? "\n\n_(réponse interrompue)_" : "Réponse interrompue."; write(true); }
@@ -159,7 +332,7 @@ export function BoostChat({ storageKey, userName, orgName, chips, actions, initi
       </aside>
 
       <section className="card" style={{ flex: "999 1 520px", minWidth: 0, padding: 0, gap: 0, background: "var(--bg-2)", minHeight: "calc(100vh - 230px)" }} aria-label="Conversation avec Boost">
-        <header className="row between g10" style={{ padding: "14px 20px", borderBottom: "1px solid var(--line)", background: "var(--bg)", borderRadius: "14px 14px 0 0" }}>
+        <header className="row between g10" style={{ padding: "14px 20px", borderBottom: "1px solid var(--line)", background: "var(--glass, var(--bg))", backdropFilter: "saturate(180%) blur(16px)", borderRadius: "14px 14px 0 0" }}>
           <div className="row g10" style={{ minWidth: 0 }}>
             <span className="boost-mark" style={{ width: 28, height: 28, borderRadius: 9 }}><Zap className="i" /></span>
             <div className="col" style={{ minWidth: 0 }}>
@@ -172,15 +345,18 @@ export function BoostChat({ storageKey, userName, orgName, chips, actions, initi
         <div className="col g16" style={{ flex: 1, padding: 24, overflowY: "auto", maxWidth: 880, width: "100%", margin: "0 auto" }} aria-live="polite">
           {messages.length === 0 ? (
             <div className="col g16">
-              <div className="boost">
-                <div className="boost-h"><BoostMark />Bonjour {userName.split(/\s+/)[0]}, que puis-je préparer pour vous ?</div>
-                <p className="small" style={{ color: "var(--text-2)" }}>Je peux faire le point sur vos parcours, contrats, factures ou la préparation Qualiopi, et rédiger des messages que vous relirez avant envoi.</p>
+              <div className="boost anim-rise">
+                <div className="boost-h"><BoostMark />Bonjour {userName.split(/\s+/)[0]}, que puis-je faire pour vous ?</div>
+                <p className="small" style={{ color: "var(--text-2)" }}>
+                  Je connais la réglementation de la formation professionnelle (apprentissage, Qualiopi, CPF, OPCO) et les données de votre espace.
+                  {canAct ? " Je peux aussi agir pour vous : créer une entreprise, une formation, une candidature, planifier un cours, préparer un message… Je vous montre toujours l'action avant de l'exécuter : rien n'est fait sans votre confirmation." : " Je peux rechercher un dossier, lister les alertes et vous orienter vers le bon écran."}
+                </p>
               </div>
               {actions.length ? (
                 <div className="col g8">
                   <span className="eyebrow">Suggestions à partir de vos données</span>
                   {actions.map((a) => (
-                    <div key={a.title} className="card-sunk row g12 wrap" style={{ alignItems: "center", background: "var(--bg)" }}>
+                    <div key={a.title} className="card-sunk row g12 wrap anim-rise" style={{ alignItems: "center", background: "var(--bg)" }}>
                       <span className="ic-box ic-soft-mauve" style={{ width: 30, height: 30, borderRadius: 8 }}><Zap className="i i-sm" /></span>
                       <div className="col grow" style={{ minWidth: 200 }}><span className="small strong">{a.title}</span><span className="xs muted">{a.detail}</span></div>
                       <button type="button" className="btn btn-sm btn-soft-mauve" onClick={() => void ask(a.prompt, [])}>Demander à Boost</button>
@@ -203,7 +379,25 @@ export function BoostChat({ storageKey, userName, orgName, chips, actions, initi
                     <div className="row g10" style={{ alignItems: "flex-start" }}>
                       <span className="boost-mark" style={{ width: 30, height: 30, borderRadius: 9 }}><Zap className="i" /></span>
                       <div className="card grow" style={{ gap: 10, minWidth: 0 }}>
-                        {m.content ? <RichText text={m.content} /> : <div className="col g8" aria-label="Boost rédige sa réponse">{[80, 64, 72].map((w, k) => <span key={k} className="skeleton" style={{ height: 12, width: `${w}%` }} />)}</div>}
+                        {m.steps?.length ? (
+                          <div className="row g6 wrap" aria-label="Étapes de Boost">
+                            {m.steps.map((s, k) => {
+                              const running = streaming && i === messages.length - 1 && k === m.steps!.length - 1 && !m.content;
+                              return <span key={k} className="badge badge-outline anim-rise row g4" style={{ alignItems: "center" }}>{running ? <Spinner /> : <Check className="i i-sm c-emeraude" />}{s}</span>;
+                            })}
+                          </div>
+                        ) : null}
+                        {m.content ? <RichText text={m.content} /> : !m.cards?.length ? <div className="col g8" aria-label="Boost rédige sa réponse">{[80, 64, 72].map((w, k) => <span key={k} className="skeleton" style={{ height: 12, width: `${w}%` }} />)}</div> : null}
+                        {m.cards?.length ? (
+                          <div className="col g10">
+                            {m.cards.map((c) => <ActionCard key={c.id} card={c} disabled={streaming && i === messages.length - 1} onChange={(patch) => currentId && patchCard(currentId, i, c.id, patch)} />)}
+                          </div>
+                        ) : null}
+                        {m.links?.length ? (
+                          <div className="row g8 wrap">
+                            {m.links.map((l) => <Link key={l.href} className="btn btn-sm btn-soft-mauve anim-pop" href={l.href}>{l.label}<ArrowRight className="i i-sm" /></Link>)}
+                          </div>
+                        ) : null}
                         {m.fallback ? <span className="badge badge-outline" style={{ alignSelf: "flex-start" }}>Réponse calculée sans IA</span> : null}
                         {m.content && !(streaming && i === messages.length - 1) ? (
                           <div className="row g4">
@@ -225,13 +419,18 @@ export function BoostChat({ storageKey, userName, orgName, chips, actions, initi
 
         <div className="col g10" style={{ padding: "0 24px 20px", maxWidth: 880, width: "100%", margin: "0 auto" }}>
           <div className="row g8 wrap">
-            {chips.map((c) => <button key={c} type="button" className="boost-chip" disabled={streaming} onClick={() => void ask(c)}>{c}</button>)}
+            {chips.map((c) => (
+              <button key={c} type="button" className="boost-chip" disabled={streaming}
+                onClick={() => { if (c.endsWith("…")) { setInput(c.slice(0, -1)); inputRef.current?.focus(); } else void ask(c); }}>
+                {c}
+              </button>
+            ))}
           </div>
           <form className="card" style={{ padding: 10, flexDirection: "row", alignItems: "flex-end", gap: 10, boxShadow: "var(--sh-2)" }} onSubmit={(e) => { e.preventDefault(); void ask(input); }}>
             <label htmlFor="boost-ask" className="sr-only" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Demander à Boost</label>
             <textarea id="boost-ask" ref={inputRef} className="textarea" rows={1} value={input} maxLength={4000}
               style={{ border: 0, minHeight: 44, maxHeight: 180, resize: "none", outline: "none" }}
-              placeholder="Demandez à Boost : une synthèse, une relance, un point sur un dossier…"
+              placeholder={canAct ? "Demandez à Boost : « Crée l'entreprise… », « Quels contrats ne sont pas déposés ? »…" : "Demandez à Boost : une synthèse, un point sur un dossier, une règle…"}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void ask(input); } }} />
             {streaming ? (
@@ -240,7 +439,7 @@ export function BoostChat({ storageKey, userName, orgName, chips, actions, initi
               <button type="submit" className="btn btn-mauve btn-icon" aria-label="Envoyer" disabled={!input.trim()}><Send className="i i-sm" /></button>
             )}
           </form>
-          <span className="xs faint" style={{ textAlign: "center" }}>Boost peut se tromper : relisez avant d'envoyer ou de publier. Rien n'est envoyé sans votre validation.</span>
+          <span className="xs faint" style={{ textAlign: "center" }}>Boost peut se tromper : relisez avant de confirmer. Aucune action n'est exécutée ni aucun message envoyé sans votre validation.</span>
         </div>
       </section>
     </div>

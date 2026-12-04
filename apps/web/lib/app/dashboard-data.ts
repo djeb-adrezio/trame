@@ -169,7 +169,7 @@ export function boostFacts(d: DashboardData, modules: string[]) {
 export function localBriefing(d: DashboardData, modules: string[]): { text: string; href: string }[] {
   const out: { text: string; href: string; weight: number }[] = [];
   const alerts = d.fil.reduce((a, s) => a + s.alerts, 0);
-  const plural = (n: number, s: string, p = `${s}s`) => (n > 1 ? p : s);
+  const plural = (n: number, s: string, p = /[sxz]$/.test(s) ? s : `${s}s`) => (n > 1 ? p : s);
   if (alerts) out.push({ weight: 90, href: "/app/fil", text: `${alerts} ${plural(alerts, "parcours")} en alerte sur le Fil : contactez en priorité les personnes concernées.` });
   if (modules.includes("contrats") && d.contrats.lateDeposits.length) out.push({ weight: 85, href: "/app/contrats", text: `${d.contrats.lateDeposits.length} ${plural(d.contrats.lateDeposits.length, "contrat")} hors délai de dépôt : transmettez-les à l'OPCO aujourd'hui.` });
   if (modules.includes("contrats") && d.contrats.trialEnding.length) out.push({ weight: 80, href: "/app/contrats", text: `${d.contrats.trialEnding.length} ${plural(d.contrats.trialEnding.length, "période")} d'essai ${plural(d.contrats.trialEnding.length, "se termine", "se terminent")} sous 15 jours : planifiez les entretiens de suivi.` });
