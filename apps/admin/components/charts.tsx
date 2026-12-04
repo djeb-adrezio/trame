@@ -119,7 +119,7 @@ export function BarChart({
           <Tip x={(hover + 0.5) * slot}>
             <div className="strong">{data[hover].label}</div>
             {series.map((s, k) => (
-              <div key={s.name} className="row g6"><i className="sw" style={{ background: color(s.color) }} /><span className="muted">{s.name}</span><span className="num strong" style={{ marginLeft: "auto" }}>{fmt(data[hover].values[k] ?? 0, format)}</span></div>
+              <div key={s.name} className="row g6"><i className="sw" style={{ background: color(s.color) }} /><span className="muted">{s.name}</span><span className="num strong ml-auto">{fmt(data[hover].values[k] ?? 0, format)}</span></div>
             ))}
             {data[hover].hint ? <div className="xs faint">{data[hover].hint}</div> : null}
           </Tip>
@@ -250,7 +250,7 @@ export function Donut({
   let offset = 0;
   const h = hover !== null ? segments[hover] : null;
   return (
-    <div className="row g16 wrap" style={{ alignItems: "center" }}>
+    <div className="row g16 wrap items-center">
       <div className="relative" style={{ width: size, height: size, flex: "none" }}>
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={ariaLabel} style={{ transform: "rotate(-90deg)" }}>
           <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--bg-3)" strokeWidth={thickness} />
@@ -347,13 +347,13 @@ export function Heatmap({ rows, cols, values, tone = "mauve", ariaLabel }: { row
     <div className="col g4" role="img" aria-label={ariaLabel}>
       {rows.map((r, i) => (
         <div key={r} className="row g4">
-          <span className="xs faint" style={{ width: 30 }}>{r}</span>
+          <span className="xs faint w-[30px]">{r}</span>
           {values[i]?.map((v, j) => (
             <span key={j} className="grow" title={`${r} ${cols[j]} : ${nombre(v)}`} style={{ height: 22, borderRadius: 4, background: color(tone), opacity: Math.max(0.06, v / max) }} />
           ))}
         </div>
       ))}
-      <div className="row g4"><span style={{ width: 30 }} /><div className="axis grow">{cols.filter((_, k) => k % Math.ceil(cols.length / 5) === 0).map((c) => <span key={c}>{c}</span>)}</div></div>
+      <div className="row g4"><span className="w-[30px]" /><div className="axis grow">{cols.filter((_, k) => k % Math.ceil(cols.length / 5) === 0).map((c) => <span key={c}>{c}</span>)}</div></div>
     </div>
   );
 }

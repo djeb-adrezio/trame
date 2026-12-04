@@ -17,16 +17,16 @@ export async function BoostBriefing({ ctx }: { ctx: OrgContext }) {
     : r.data.split("\n").map((l) => l.replace(/^\s*(?:[•*-]|\d+[.)])\s*/, "").replace(/\*\*/g, "").trim()).filter(Boolean).slice(0, 5);
   const lines: { text: string; href?: string }[] = aiLines.length ? aiLines.map((text) => ({ text })) : localBriefing(d, modules);
   return (
-    <section className="boost" style={{ height: "100%" }} aria-label="Briefing Boost du jour">
+    <section className="boost h-full" aria-label="Briefing Boost du jour">
       <div className="row between g8">
         <div className="boost-h"><BoostMark />Briefing du jour</div>
         {!aiLines.length ? <span className="badge badge-outline" title="Boost est momentanément indisponible : ces priorités sont calculées directement à partir de vos données.">Calculé sans IA</span> : null}
       </div>
-      <ul className="col g8" style={{ margin: 0, padding: 0, listStyle: "none" }}>
+      <ul className="col g8 m-0 p-0 list-none">
         {lines.map((l, i) => (
-          <li key={i} className="row g8 small" style={{ alignItems: "flex-start", color: "var(--text-2)" }}>
-            <Zap className="i i-sm c-mauve" style={{ marginTop: 2 }} aria-hidden="true" />
-            {l.href ? <Link href={l.href} style={{ color: "var(--text-2)" }}>{l.text}</Link> : <span>{l.text}</span>}
+          <li key={i} className="row g8 small items-start text-text-2">
+            <Zap className="i i-sm c-mauve mt-0.5" aria-hidden="true" />
+            {l.href ? <Link href={l.href} className="text-text-2 hover:text-text">{l.text}</Link> : <span>{l.text}</span>}
           </li>
         ))}
       </ul>
@@ -40,7 +40,7 @@ export async function BoostBriefing({ ctx }: { ctx: OrgContext }) {
 
 export function BoostBriefingSkeleton() {
   return (
-    <section className="boost" style={{ height: "100%" }} aria-busy="true" aria-label="Briefing Boost en cours de rédaction">
+    <section className="boost h-full" aria-busy="true" aria-label="Briefing Boost en cours de rédaction">
       <div className="boost-h"><BoostMark />Boost prépare votre briefing…</div>
       <div className="col g8">
         {[88, 72, 80, 60].map((w, i) => <span key={i} className="skeleton" style={{ height: 14, width: `${w}%` }} />)}

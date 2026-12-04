@@ -90,7 +90,7 @@ export default async function PromotionsPage({ searchParams }: { searchParams: S
       </div>
 
       <section className="card card-flush">
-        <div className="row g8 wrap" style={{ padding: "12px 16px", borderBottom: "1px solid var(--line)" }}>
+        <div className="row g8 wrap card-bar">
           <SegParam param="vue" label="Promotions affichées" options={[{ value: "actives", label: "Actives" }, { value: "archivees", label: "Archivées" }, { value: "toutes", label: "Toutes" }]} />
           <SearchParamInput placeholder="Nom de la promotion ou formation" label="Rechercher une promotion" />
           <SelectParam param="formation" label="Formation" allLabel="Toutes les formations" options={options.formations.map((f) => ({ value: f.id, label: f.label }))} style={{ maxWidth: 260 }} />
@@ -98,7 +98,7 @@ export default async function PromotionsPage({ searchParams }: { searchParams: S
           {filtered ? <Link href={vue === "actives" ? "/app/promotions" : `/app/promotions?vue=${vue}`} className="btn btn-ghost btn-sm"><Filter className="i i-sm" />Réinitialiser</Link> : null}
         </div>
         {rows.length === 0 ? (
-          <div style={{ padding: 24 }}>
+          <div className="p-6">
             <Empty icon={vue === "archivees" ? Archive : School} title={vue === "archivees" ? `Aucune ${noun} archivée` : `Aucune ${noun}`}>
               {filtered ? "Aucune promotion ne correspond à ces filtres." : options.formations.length ? `Créez une ${noun} pour y inscrire des apprenants et planifier les cours.` : "Ajoutez d'abord une formation au catalogue."}
             </Empty>
@@ -113,7 +113,7 @@ export default async function PromotionsPage({ searchParams }: { searchParams: S
                   const ratio = s.capacity ? n / s.capacity : 0;
                   return (
                     <tr key={s.id}>
-                      <td style={{ whiteSpace: "normal", minWidth: 240 }}>
+                      <td className="whitespace-normal min-w-60">
                         <Link href={`/app/promotions/${s.id}`} className="col" style={{ lineHeight: 1.3, color: "var(--text)" }}>
                           <span className="strong">{s.name}</span>
                           <span className="xs faint">{formationTitle}</span>

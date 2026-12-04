@@ -36,18 +36,16 @@ export default async function AbonnementPage({ searchParams }: Props) {
 
   return (
     <SitePage>
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "40px 24px 64px", width: "100%", display: "flex", flexDirection: "column", gap: 24 }}>
-        <div className="col g8">
+      <div className="page-w col anim-rise-lg" style={{ maxWidth: 1100, paddingBlock: "40px 72px", gap: 24 }}>
+        <div className="col g10">
           <Link className="small" href="/tarifs">← Toutes les offres</Link>
-          <h1 className="h1">Souscrire à trame {p.label}</h1>
-          <p className="muted">Abonnement mensuel sans engagement, payé par carte bancaire via Stripe. Résiliable à tout moment.</p>
+          <h1 className="title-lg">Souscrire à trame {p.label}</h1>
+          <p className="lead">Abonnement mensuel sans engagement, payé par carte bancaire via Stripe. Résiliable à tout moment.</p>
         </div>
 
-        <div className="seg" role="group" aria-label="Offre" style={{ alignSelf: "flex-start" }}>
+        <div className="seg seg-lg" role="group" aria-label="Offre" style={{ alignSelf: "flex-start", maxWidth: "100%" }}>
           {(["essentiel", "pro"] as const).map((k) => (
-            <Link key={k} href={`/abonnement?plan=${k}`} aria-current={k === plan ? "true" : undefined}
-              style={{ display: "inline-flex", alignItems: "center", height: 32, padding: "0 14px", borderRadius: 7, fontSize: 13, fontWeight: 500,
-                color: k === plan ? "var(--text)" : "var(--text-3)", background: k === plan ? "var(--bg)" : "transparent", boxShadow: k === plan ? "var(--sh-1)" : "none" }}>
+            <Link key={k} href={`/abonnement?plan=${k}`} aria-current={k === plan ? "true" : undefined}>
               {PLANS[k].label} · {euros(PLANS[k].priceCents)} HT
             </Link>
           ))}
@@ -60,7 +58,7 @@ export default async function AbonnementPage({ searchParams }: Props) {
         <div style={{ display: "flex", flexWrap: "wrap", gap: 20, alignItems: "flex-start" }}>
           <div className="col g16" style={{ flex: "999 1 480px", minWidth: 0 }}>
             {canUpgrade ? (
-              <form method="post" action="/api/stripe/checkout" className="card" style={{ gap: 14 }}>
+              <form method="post" action="/api/stripe/checkout" className="card card-lg" style={{ gap: 14 }}>
                 <input type="hidden" name="plan" value={plan} />
                 <input type="hidden" name="mode" value="upgrade" />
                 <div className="row between wrap g8">
@@ -72,7 +70,7 @@ export default async function AbonnementPage({ searchParams }: Props) {
               </form>
             ) : null}
 
-            <form method="post" action="/api/stripe/checkout" className="card" style={{ gap: 16 }}>
+            <form method="post" action="/api/stripe/checkout" className="card card-lg" style={{ gap: 16 }}>
               <input type="hidden" name="plan" value={plan} />
               <input type="hidden" name="mode" value="nouveau" />
               <div className="col g4">
@@ -117,7 +115,7 @@ export default async function AbonnementPage({ searchParams }: Props) {
             </form>
           </div>
 
-          <aside className="card" style={{ flex: "1 1 300px", gap: 14, position: "sticky", top: 16 }} aria-label="Récapitulatif">
+          <aside className="card card-lg card-lift sticky-under-s" style={{ flex: "1 1 300px", gap: 14 }} aria-label="Récapitulatif">
             <span className="eyebrow">Récapitulatif</span>
             <div className="row between"><span className="strong">trame {p.label}</span><span>{euros(p.priceCents, { decimals: true })} HT</span></div>
             <div className="row between small muted"><span>TVA DOM ({String(TVA_DOM_PERCENT).replace(".", ",")} %)</span><span>{euros(tva, { decimals: true })}</span></div>

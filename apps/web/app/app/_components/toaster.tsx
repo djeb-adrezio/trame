@@ -1,4 +1,5 @@
 "use client";
+import { toastMotion } from "@trame/ui/app-motion";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { AlertTriangle, Check, Info, X, Zap } from "lucide-react";
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
@@ -31,7 +32,7 @@ export function Toaster({ children }: { children: ReactNode }) {
   return (
     <ToastCtx.Provider value={api}>
       {children}
-      <div className="toasts" aria-live="polite" aria-atomic="false">
+      <div className="toasts app-toasts" aria-live="polite" aria-atomic="false">
         <AnimatePresence initial={false}>
           {items.map((t) => {
             const Icon = ICON[t.tone];
@@ -39,15 +40,12 @@ export function Toaster({ children }: { children: ReactNode }) {
               <motion.div
                 key={t.id}
                 layout={!reduce}
-                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }}
-                transition={{ duration: 0.18 }}
+                {...toastMotion(reduce)}
                 className="toast"
                 role={t.tone === "erreur" ? "alert" : "status"}
               >
                 <span className={`toast-ic ${IC_CLASS[t.tone]}`}><Icon className="i i-sm" /></span>
-                <div className="col g2 grow" style={{ minWidth: 0 }}>
+                <div className="col g2 grow">
                   <span className="strong">{t.title}</span>
                   {t.body ? <span className="small muted">{t.body}</span> : null}
                 </div>

@@ -103,31 +103,31 @@ export default async function CandidaturePage({ params }: { params: Promise<{ id
           <section className="boost" aria-label="Analyse Boost">
             <div className="row between g12 wrap">
               <div className="boost-h"><span className="boost-mark"><Zap className="i" /></span>Adéquation à la formation {f.title}</div>
-              {a.score != null ? <span className="display c-mauve" style={{ fontSize: 26, fontWeight: 600 }}>{a.score}<span className="small">/100</span></span> : null}
+              {a.score != null ? <span className="display c-mauve text-[26px] font-semibold">{a.score}<span className="small">/100</span></span> : null}
             </div>
             {a.score != null ? <div className="progress mauve"><span style={{ width: `${a.score}%` }} /></div> : null}
-            {boost.summary ? <p className="small" style={{ color: "var(--text-2)" }}>{boost.summary}</p> : (
-              <p className="small" style={{ color: "var(--text-2)" }}>Boost n'a pas encore analysé ce dossier. L'analyse résume le profil, propose un score d'adéquation et signale les pièces manquantes.</p>
+            {boost.summary ? <p className="small text-text-2">{boost.summary}</p> : (
+              <p className="small text-text-2">Boost n'a pas encore analysé ce dossier. L'analyse résume le profil, propose un score d'adéquation et signale les pièces manquantes.</p>
             )}
             {boost.strengths.length || boost.risks.length ? (
-              <div className="grid cols-auto" style={{ gap: 12 }}>
+              <div className="grid cols-auto gap-3">
                 {boost.strengths.length ? (
                   <div className="col g6 small">
-                    <span className="strong" style={{ color: "var(--text)" }}>Points forts</span>
-                    {boost.strengths.map((x) => <span key={x} className="row g8" style={{ alignItems: "flex-start", color: "var(--text-2)" }}><Check className="i i-sm c-emeraude" style={{ marginTop: 2 }} />{x}</span>)}
+                    <span className="strong text-text">Points forts</span>
+                    {boost.strengths.map((x) => <span key={x} className="row g8 items-start text-text-2"><Check className="i i-sm c-emeraude mt-0.5" />{x}</span>)}
                   </div>
                 ) : null}
                 {boost.risks.length ? (
                   <div className="col g6 small">
-                    <span className="strong" style={{ color: "var(--text)" }}>Points de vigilance</span>
-                    {boost.risks.map((x) => <span key={x} className="row g8" style={{ alignItems: "flex-start", color: "var(--text-2)" }}><MailWarning className="i i-sm c-rouge" style={{ marginTop: 2 }} />{x}</span>)}
+                    <span className="strong text-text">Points de vigilance</span>
+                    {boost.risks.map((x) => <span key={x} className="row g8 items-start text-text-2"><MailWarning className="i i-sm c-rouge mt-0.5" />{x}</span>)}
                   </div>
                 ) : null}
               </div>
             ) : null}
             {boost.missing.length ? (
               <div className="col g6 small">
-                <span className="strong" style={{ color: "var(--text)" }}>Pièces signalées par Boost</span>
+                <span className="strong text-text">Pièces signalées par Boost</span>
                 <div className="row g6 wrap">{boost.missing.map((m) => <span key={m} className="boost-chip">{m}</span>)}</div>
               </div>
             ) : null}
@@ -165,7 +165,7 @@ export default async function CandidaturePage({ params }: { params: Promise<{ id
               {a.interviewAt ? (
                 <div className="card-sunk row g12">
                   <span className="ic-box ic-soft-roi"><CalendarClock className="i" /></span>
-                  <div className="col g2 grow"><span className="small strong" style={{ textTransform: "capitalize" }}>{dateLongue(a.interviewAt)}, {heure(a.interviewAt)}</span><span className="xs muted">{depuis(a.interviewAt).startsWith("il y a") && !upcoming ? `Entretien passé (${depuis(a.interviewAt)})` : "Heure de La Réunion"}</span></div>
+                  <div className="col g2 grow"><span className="small strong capitalize">{dateLongue(a.interviewAt)}, {heure(a.interviewAt)}</span><span className="xs muted">{depuis(a.interviewAt).startsWith("il y a") && !upcoming ? `Entretien passé (${depuis(a.interviewAt)})` : "Heure de La Réunion"}</span></div>
                 </div>
               ) : null}
               <ActionForm action={saveInterview} className="col g10" closeOnSuccess={false}>
@@ -195,7 +195,7 @@ export default async function CandidaturePage({ params }: { params: Promise<{ id
                     <input type="hidden" name="id" value={a.id} />
                     <div className="field"><label className="label" htmlFor="r-subject">Objet</label><input id="r-subject" name="subject" className="input" defaultValue={`Votre candidature ${f.title} : pièces à fournir`} /></div>
                     <div className="field"><label className="label" htmlFor="r-body">Message</label><textarea id="r-body" name="body" className="textarea" rows={12} defaultValue={remindBody} /></div>
-                    <div className="row g8" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Envoi…"><Send className="i i-sm" />Envoyer la relance</SubmitButton></div>
+                    <div className="row g8 justify-end"><SubmitButton pendingLabel="Envoi…"><Send className="i i-sm" />Envoyer la relance</SubmitButton></div>
                   </ActionForm>
                 </Dialog>
               }
@@ -212,9 +212,9 @@ export default async function CandidaturePage({ params }: { params: Promise<{ id
             ) : null}
             <ActionForm action={saveMissingDocuments} className="col g10" closeOnSuccess={false}>
               <input type="hidden" name="id" value={a.id} />
-              <fieldset className="col g6" style={{ border: 0, padding: 0, margin: 0 }}>
-                <legend className="label" style={{ marginBottom: 6 }}>Pièces manquantes</legend>
-                <div className="grid cols-auto" style={{ gap: 6 }}>
+              <fieldset className="col g6 border-0 p-0 m-0">
+                <legend className="label mb-1.5">Pièces manquantes</legend>
+                <div className="grid cols-auto gap-1.5">
                   {USUAL_DOCUMENTS.map((d) => (
                     <label key={d} className="check small" style={missing.includes(d) ? { color: "var(--rouge-ink)" } : undefined}>
                       <input type="checkbox" name="doc" value={d} defaultChecked={missing.includes(d)} />{d}
@@ -224,7 +224,7 @@ export default async function CandidaturePage({ params }: { params: Promise<{ id
               </fieldset>
               <div className="field">
                 <label className="label" htmlFor="docs">Autres pièces manquantes (une par ligne)</label>
-                <textarea id="docs" name="docs" className="textarea" style={{ minHeight: 64 }} defaultValue={otherMissing.join("\n")} />
+                <textarea id="docs" name="docs" className="textarea min-h-16" defaultValue={otherMissing.join("\n")} />
               </div>
               <div><SubmitButton className="btn" pendingLabel="Enregistrement…"><Save className="i i-sm" />Mettre à jour les pièces</SubmitButton></div>
             </ActionForm>
@@ -269,7 +269,7 @@ export default async function CandidaturePage({ params }: { params: Promise<{ id
           {/* Identité */}
           <Card>
             <CardHeader title="Identité" icon={UserRound} />
-            <dl className="col g8 small" style={{ margin: 0 }}>
+            <dl className="col g8 small m-0">
               <Info label="E-mail"><a href={`mailto:${l.email}`}>{l.email}</a></Info>
               <Info label="Téléphone">{l.phone ? <a href={`tel:${l.phone.replace(/\s/g, "")}`}>{l.phone}</a> : "—"}</Info>
               <Info label="Naissance">{l.birthDate ? `${dateCourte(l.birthDate)}${years != null ? ` (${years} ans)` : ""}` : "—"}</Info>
@@ -298,11 +298,11 @@ export default async function CandidaturePage({ params }: { params: Promise<{ id
             {msgs.length === 0 ? <span className="small muted">Aucun message échangé.</span> : (
               <div className="list">
                 {msgs.map((m) => (
-                  <div key={m.id} className="list-item" style={{ alignItems: "flex-start" }}>
+                  <div key={m.id} className="list-item items-start">
                     <Avatar name={m.fromName} />
-                    <div className="col g2 grow" style={{ minWidth: 0 }}>
+                    <div className="col g2 grow min-w-0">
                       <span className="row g6 small"><span className="strong truncate">{m.subject ?? m.fromName}</span>{m.channel === "email" ? <Mail className="i i-sm faint" aria-label="E-mail" /> : null}</span>
-                      <span className="xs muted" style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{m.body}</span>
+                      <span className="xs muted line-clamp-2">{m.body}</span>
                       <span className="xs faint">{m.fromName} · {depuis(m.createdAt)}</span>
                     </div>
                   </div>
@@ -317,7 +317,7 @@ export default async function CandidaturePage({ params }: { params: Promise<{ id
             {events.length === 0 ? <span className="small muted">Aucun passage d'étape enregistré.</span> : (
               <ol className="col g10" style={{ listStyle: "none", margin: 0, padding: 0 }}>
                 {events.slice(0, 8).map((e) => (
-                  <li key={e.id} className="row g10" style={{ alignItems: "flex-start" }}>
+                  <li key={e.id} className="row g10 items-start">
                     <span className="dot dot-ink" style={{ marginTop: 7 }} />
                     <span className="col g2">
                       <span className="small strong">{FIL_STEPS.find((x) => x.key === e.toStep)?.label ?? e.toStep}</span>
@@ -337,7 +337,7 @@ export default async function CandidaturePage({ params }: { params: Promise<{ id
 
 function Info({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="row g12" style={{ alignItems: "flex-start" }}>
+    <div className="row g12 items-start">
       <dt className="muted" style={{ width: 96, flex: "none" }}>{label}</dt>
       <dd style={{ margin: 0, minWidth: 0, overflowWrap: "anywhere" }}>{children}</dd>
     </div>

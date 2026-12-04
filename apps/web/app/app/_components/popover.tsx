@@ -27,7 +27,7 @@ export function Popover({ button, buttonClassName = "btn", buttonLabel, buttonSt
   }, [open]);
   const close = () => setOpen(false);
   return (
-    <div ref={ref} style={{ position: "relative" }}>
+    <div ref={ref} className="relative">
       <button type="button" className={buttonClassName} aria-label={buttonLabel} aria-expanded={open} aria-controls={id} style={buttonStyle} onClick={() => setOpen((v) => !v)}>
         {button}
       </button>
@@ -35,15 +35,16 @@ export function Popover({ button, buttonClassName = "btn", buttonLabel, buttonSt
         {open ? (
           <motion.div
             id={id}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: placement === "top" ? 6 : -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.14 }}
+            className="app-pop"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: placement === "top" ? 6 : -6 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: reduce ? 1 : 0.98, transition: { duration: 0.1 } }}
+            transition={reduce ? { duration: 0.1 } : { type: "spring", stiffness: 520, damping: 34 }}
             style={{
-              position: "absolute", zIndex: 60, width, maxWidth: "calc(100vw - 24px)",
+              width,
+              transformOrigin: `${placement === "top" ? "bottom" : "top"} ${align}`,
               [align === "right" ? "right" : "left"]: 0,
               ...(placement === "top" ? { bottom: "calc(100% + 8px)" } : { top: "calc(100% + 8px)" }),
-              background: "var(--bg)", border: "1px solid var(--line)", borderRadius: 12, boxShadow: "var(--sh-2)", overflow: "hidden",
             }}
           >
             {typeof children === "function" ? children(close) : children}

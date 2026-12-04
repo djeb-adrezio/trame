@@ -1,0 +1,236 @@
+/*
+ * Direction artistique « vibe iOS » du site public, de la connexion, des catalogues, des portails
+ * et de l'émargement. Les classes génériques (verre, grandes cartes, listes groupées, contrôles
+ * segmentés, apparitions au défilement) vivent dans @trame/ui/motion.css ; ici, la mise en page
+ * propre à ces écrans.
+ */
+
+/* Les ancres ne passent pas sous la barre collante (hauteur publiée par StickyBarHeight). */
+html { scroll-padding-top: calc(var(--bar-h) + 12px); }
+
+.site-page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.site-main { flex: 1; }
+
+/* ---------- En-tête du site trame et des catalogues ---------- */
+.site-bar-in { display: flex; align-items: center; gap: 10px 28px; min-height: 64px; }
+.centre-bar-in { min-height: 72px; padding-block: 8px; }
+.site-bar-logo { flex: none; min-width: 0; max-width: 100%; border-radius: 10px; }
+.t-root a.site-bar-logo { color: var(--text); }
+.site-nav { display: flex; align-items: center; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.site-nav .nav-item { white-space: nowrap; border-radius: 10px; }
+.site-nav-sm { display: none; }
+.site-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+@media (max-width: 899px) {
+  .site-bar-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "logo actions" "nav nav"; min-height: 0; gap: 4px 12px; padding-block: 10px 0; }
+  .site-bar-logo { grid-area: logo; }
+  .site-actions { grid-area: actions; }
+  .site-nav {
+    grid-area: nav;
+    overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin-inline: -10px; padding: 0 10px 8px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 18px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 18px), transparent);
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 520px) {
+  .site-actions-lg { display: none; }
+  .site-nav-sm { display: flex; }
+}
+
+/* ---------- Pieds de page ---------- */
+.site-foot { background: color-mix(in srgb, var(--bg) 84%, transparent); border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent); }
+.foot-grid { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); padding-block: 44px 32px; }
+.foot-links a { width: fit-content; }
+.foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 14px; padding-bottom: max(28px, env(safe-area-inset-bottom, 0px)); }
+@media (pointer: coarse) {
+  .foot-links { gap: 0; }
+  .foot-links a { padding-block: 11px; }
+}
+
+/* ---------- Sections du site ---------- */
+/* En-tête de page aéré, posé directement sur le fond */
+.page-hero { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-block: clamp(40px, 7vw, 76px) clamp(24px, 4vw, 36px); }
+/* Bandeau clair translucide posé sur le fond .ios-bg */
+.band { background: color-mix(in srgb, var(--bg) 72%, transparent); border-block: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.band-2 { background: color-mix(in srgb, var(--bg-2) 88%, transparent); border-block: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+
+/* Accueil : quadrillage léger qui s'estompe vers le bas, sous le contenu */
+.hero-grid { position: relative; isolation: isolate; }
+.hero-grid::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--line-2) 1px, transparent 1px), linear-gradient(90deg, var(--line-2) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 80%);
+}
+.home-hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-block: clamp(48px, 8vw, 96px) clamp(48px, 7vw, 80px); }
+.home-stats { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); padding-block: 28px; }
+
+/* Grande carte sombre (appels à l'action) : halos mauve et bleu roi discrets */
+.panel-ink {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(640px 360px at 0% 0%, rgba(109, 40, 217, .34), transparent 62%),
+    radial-gradient(560px 340px at 100% 100%, rgba(29, 78, 216, .26), transparent 62%),
+    #0A0A0B;
+  color: #FFFFFF;
+  border-radius: 28px;
+  padding: clamp(28px, 5vw, 56px);
+  box-shadow: var(--sh-lift);
+}
+.panel-ink .muted-ink { color: rgba(255, 255, 255, .74); }
+/* Section sombre « Pensé pour l'île » : carte arrondie plutôt que bande pleine largeur */
+.panel-dark { border-radius: 28px; overflow: hidden; }
+@media (max-width: 640px) { .panel-ink, .panel-dark { border-radius: 22px; } }
+
+/* Catalogue : bannière arrondie, barre de recherche en verre, filtres */
+.centre-banner {
+  width: min(1232px, calc(100% - 40px)); margin: 16px auto 0;
+  height: clamp(150px, 22vw, 300px);
+  background-size: cover; background-position: center;
+  border-radius: var(--r-card-lg);
+  box-shadow: var(--sh-soft);
+}
+.search-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px; max-width: 980px; border-radius: 20px; }
+.search-bar .input, .search-bar .select { background: transparent; }
+.filters-card fieldset legend { padding: 0; }
+
+/* Barre d'actions d'un long formulaire : collée en bas de l'écran, translucide */
+.glass-foot {
+  position: sticky; bottom: 0; z-index: 5;
+  padding: 14px clamp(18px, 4vw, 28px) max(14px, env(safe-area-inset-bottom, 0px));
+  background: color-mix(in srgb, var(--bg-2) 82%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  border-radius: 0 0 var(--r-card-lg) var(--r-card-lg);
+}
+
+/* Pastille d'étape numérotée (Le Fil, admission) */
+.step-dot { width: 26px; height: 26px; border-radius: 9px; font-size: 12px; }
+
+/* Barre d'onglets collante sous l'en-tête (fiche formation) */
+.sticky-tabs { position: sticky; top: var(--bar-h); z-index: 20; }
+.sticky-tabs .tabs { border-bottom: 0; scrollbar-width: none; }
+.sticky-tabs .tabs::-webkit-scrollbar { display: none; }
+.sticky-under { position: sticky; top: calc(var(--bar-h) + 64px); }
+.sticky-under-s { position: sticky; top: calc(var(--bar-h) + 16px); }
+@media (max-width: 899px) { .sticky-under, .sticky-under-s { position: static; } }
+
+/* Volet dépliable façon iOS (FAQ, programme) */
+.disclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; min-height: 44px; }
+.disclosure > summary::-webkit-details-marker { display: none; }
+.disclosure > summary { list-style: none; }
+
+/* ---------- Écrans d'authentification ---------- */
+.auth-screen {
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+  padding: max(40px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(40px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+}
+.auth-screen.align-start { justify-content: flex-start; }
+.auth-card { width: 100%; display: flex; flex-direction: column; gap: 20px; padding: 32px; }
+@media (max-width: 480px) { .auth-card { padding: 24px 20px; } }
+
+/* Connexion : panneau sombre à halos, formulaire sur fond clair */
+.login-page { min-height: 100vh; min-height: 100dvh; display: flex; flex-wrap: wrap; }
+.login-aside {
+  flex: 1 1 420px; min-height: 280px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+  padding: max(40px, env(safe-area-inset-top, 0px)) 40px 40px max(40px, env(safe-area-inset-left, 0px));
+  background:
+    radial-gradient(720px 420px at 0% 0%, rgba(109, 40, 217, .32), transparent 60%),
+    radial-gradient(620px 400px at 100% 100%, rgba(29, 78, 216, .24), transparent 60%),
+    #0A0A0B;
+}
+.login-main {
+  flex: 1 1 480px; display: flex; align-items: center; justify-content: center;
+  padding: 40px max(24px, env(safe-area-inset-right, 0px)) max(40px, env(safe-area-inset-bottom, 0px)) 24px;
+}
+@media (max-width: 900px) {
+  .login-aside { min-height: 0; gap: 18px; padding: max(24px, env(safe-area-inset-top, 0px)) 20px 24px; }
+  .login-aside-extra { display: none; }
+  .login-main { padding-top: 28px; }
+}
+
+/* ---------- Portails ---------- */
+.portal .side {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-right-color: color-mix(in srgb, var(--line) 75%, transparent);
+  padding-left: max(14px, env(safe-area-inset-left, 0px));
+}
+.portal .side .nav-item { min-height: 38px; border-radius: 10px; }
+.portal .content { gap: 22px; padding-right: max(28px, env(safe-area-inset-right, 0px)); padding-bottom: max(40px, env(safe-area-inset-bottom, 0px)); }
+.portal-org { border-radius: 14px; }
+.portal-mbar { display: none; }
+@media (max-width: 759px) {
+  .portal .side { display: none; }
+  .portal-mbar { display: block; flex: 1 1 100%; min-width: 0; }
+  .portal .content { padding: 18px max(16px, env(safe-area-inset-right, 0px)) max(40px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+}
+.portal-mbar-in {
+  display: flex; align-items: center; gap: 8px; min-height: 52px;
+  padding: 6px max(12px, env(safe-area-inset-right, 0px)) 2px max(16px, env(safe-area-inset-left, 0px));
+}
+.portal-tabs {
+  display: flex; gap: 6px;
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  padding: 6px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+  scroll-snap-type: x proximity;
+}
+.portal-tabs::-webkit-scrollbar { display: none; }
+.portal-pill {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  height: 36px; padding: 0 14px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 500; white-space: nowrap;
+  background: color-mix(in srgb, var(--bg-3) 85%, transparent);
+  scroll-snap-align: start;
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), transform var(--t) var(--ease-spring);
+}
+.t-root a.portal-pill { color: var(--text-2); }
+.t-root a.portal-pill:hover { color: var(--text); background: var(--bg-4); }
+.t-root a.portal-pill.on { background: var(--ink); color: var(--on-ink); }
+.t-root.centre-brand a.portal-pill.on { background: var(--brand); color: var(--brand-on); }
+.portal-pill:active { transform: scale(.96); transition-duration: 80ms; }
+.portal-pill .i { width: 16px; height: 16px; }
+.portal-pill .count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+  background: var(--rouge); color: #FFFFFF; font-size: 11px; font-weight: 600;
+}
+@media (pointer: coarse) { .portal-pill { height: 44px; } }
+
+/* Feuille d'appel du formateur */
+.roll-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
+.roll-row {
+  display: grid; grid-template-columns: minmax(180px, 1.2fr) minmax(120px, 1fr) auto;
+  align-items: center; gap: 8px 16px; padding: 12px 20px;
+  border-bottom: 1px solid var(--line-2);
+}
+.roll-row:last-child { border-bottom: 0; }
+@media (max-width: 720px) {
+  .roll-row { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
+  .roll-row .seg { display: flex; width: 100%; }
+  .roll-row .seg button { flex: 1 1 0; min-width: 0; padding: 0 6px; }
+}
+
+/* ---------- Messages : bulles arrondies ---------- */
+.bubble {
+  padding: 10px 14px; border-radius: 20px; font-size: 13.5px; white-space: pre-wrap; overflow-wrap: anywhere;
+  background: var(--bg); color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  box-shadow: var(--sh-1);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.bubble-theirs { border-bottom-left-radius: 6px; }
+.bubble-mine { background: var(--ink); color: var(--on-ink); border-color: var(--ink); border-bottom-right-radius: 6px; }
+.centre-brand .bubble-mine { background: var(--brand); color: var(--brand-on); border-color: var(--brand); }
+/* Barre de saisie flottante (Boost), comme dans Messages */
+.composer {
+  position: sticky; bottom: max(12px, env(safe-area-inset-bottom, 0px)); z-index: 5;
+  display: flex; flex-direction: row; align-items: flex-end; gap: 10px; padding: 8px 8px 8px 10px;
+  border-radius: 24px;
+}

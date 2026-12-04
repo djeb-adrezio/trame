@@ -77,7 +77,7 @@ export default async function FormateursPage({ searchParams }: { searchParams: S
               <Dialog title="Inviter un formateur" description="La personne reçoit un e-mail d'invitation valable 7 jours et accède au portail formateur." triggerClassName="btn btn-primary" trigger={<><Plus className="i i-sm" />Inviter un formateur</>}>
                 <ActionForm action={inviteFormateur} className="col g12">
                   <Field label="Adresse e-mail" htmlFor="fo-email"><input id="fo-email" name="email" type="email" className="input" required placeholder="prenom.nom@exemple.re" /></Field>
-                  <div className="row" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Envoi…"><Mail className="i i-sm" />Envoyer l'invitation</SubmitButton></div>
+                  <div className="row justify-end"><SubmitButton pendingLabel="Envoi…"><Mail className="i i-sm" />Envoyer l'invitation</SubmitButton></div>
                 </ActionForm>
               </Dialog>
             ) : null}
@@ -92,12 +92,12 @@ export default async function FormateursPage({ searchParams }: { searchParams: S
       </div>
 
       <section className="card card-flush">
-        <div className="row g8 wrap" style={{ padding: "12px 16px", borderBottom: "1px solid var(--line)" }}>
+        <div className="row g8 wrap card-bar">
           <SearchParamInput placeholder="Nom ou e-mail" label="Rechercher un formateur" />
-          {canAdmin ? <Link href="/app/equipe" className="btn btn-ghost btn-sm" style={{ marginLeft: "auto" }}>Rôles et accès de l'équipe</Link> : null}
+          {canAdmin ? <Link href="/app/equipe" className="btn btn-ghost btn-sm ml-auto">Rôles et accès de l'équipe</Link> : null}
         </div>
         {rows.length === 0 ? (
-          <div style={{ padding: 24 }}><Empty icon={Presentation} title="Aucun formateur">{q ? "Aucun formateur ne correspond à cette recherche." : "Invitez vos formateurs : ils retrouveront leur planning et leurs feuilles d'émargement sur leur portail."}</Empty></div>
+          <div className="p-6"><Empty icon={Presentation} title="Aucun formateur">{q ? "Aucun formateur ne correspond à cette recherche." : "Invitez vos formateurs : ils retrouveront leur planning et leurs feuilles d'émargement sur leur portail."}</Empty></div>
         ) : (
           <div className="table-wrap">
             <table className="table">
@@ -108,9 +108,9 @@ export default async function FormateursPage({ searchParams }: { searchParams: S
                   return (
                     <tr key={r.userId}>
                       <td>
-                        <Link href={`/app/formateurs/${r.userId}`} className="row g10" style={{ color: "var(--text)" }}>
+                        <Link href={`/app/formateurs/${r.userId}`} className="row g10 text-text">
                           <Avatar name={r.name} />
-                          <span className="col" style={{ lineHeight: 1.3 }}><span className="strong">{r.name}</span><span className="xs faint">{r.email}</span></span>
+                          <span className="col leading-[1.3]"><span className="strong">{r.name}</span><span className="xs faint">{r.email}</span></span>
                         </Link>
                       </td>
                       <td className="r num">{l?.n ? (planning ? <Link href={`/app/planning?formateur=${r.userId}`}>{l.n}</Link> : l.n) : <span className="faint">0</span>}</td>
@@ -128,10 +128,10 @@ export default async function FormateursPage({ searchParams }: { searchParams: S
 
       {invites.length ? (
         <section className="card card-flush">
-          <div style={{ padding: "14px 16px", borderBottom: "1px solid var(--line)" }}><span className="h3">Invitations en attente</span></div>
+          <div className="card-bar py-3.5"><span className="h3">Invitations en attente</span></div>
           <div className="list list-pad">
             {invites.map((i) => (
-              <div key={i.id} className="list-item" style={{ padding: "10px 16px" }}>
+              <div key={i.id} className="list-item px-4 py-2.5">
                 <Mail className="i i-sm faint" />
                 <span className="small grow">{i.email}</span>
                 {i.expiresAt.getTime() < now.getTime() ? <span className="badge badge-rouge">Expirée</span> : <span className="xs muted">expire le {dateHeure(i.expiresAt)}</span>}
@@ -143,13 +143,13 @@ export default async function FormateursPage({ searchParams }: { searchParams: S
 
       {externals.length ? (
         <section className="card card-flush">
-          <div className="col g2" style={{ padding: "14px 16px", borderBottom: "1px solid var(--line)" }}>
+          <div className="col g2 card-bar py-3.5">
             <span className="h3">Intervenants sans compte</span>
             <span className="xs muted">Noms saisis directement dans le planning. Invitez-les pour qu'ils accèdent au portail formateur.</span>
           </div>
           <div className="list list-pad">
             {externals.map((x) => (
-              <div key={x.name} className="list-item" style={{ padding: "10px 16px" }}>
+              <div key={x.name} className="list-item px-4 py-2.5">
                 <Avatar name={x.name ?? "?"} />
                 <span className="small strong grow">{x.name}</span>
                 {planning ? <Link className="xs" href={`/app/planning?formateur=${encodeURIComponent(`nom:${x.name}`)}`}>{x.n} cours à venir</Link> : <span className="xs muted">{x.n} cours à venir</span>}

@@ -1,7 +1,8 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { ArrowUp, ChevronLeft, Zap } from "lucide-react-native";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, StyleSheet, View } from "react-native";
+import Animated, { FadeInDown, ReduceMotion } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { BoostResponse, ChatMessage, ThreadResponse } from "@api/types";
 import { Avatar } from "@/components/Avatar";
@@ -10,11 +11,13 @@ import { ErrorState, OfflineBanner, Skeleton } from "@/components/Feedback";
 import { Input } from "@/components/Field";
 import { Icon } from "@/components/Icon";
 import { IconButton } from "@/components/IconButton";
+import { Material } from "@/components/Material";
 import { T } from "@/components/Text";
 import { api, ApiError, invalidate, useApi } from "@/lib/api";
 import { heure, jourLong, ymd } from "@/lib/format";
+import { useReducedMotion } from "@/lib/motion";
 import { useToast } from "@/lib/toast";
-import { colors, fonts } from "@/theme";
+import { colors, fonts, motion } from "@/theme";
 
 type Item = { type: "day"; key: string; label: string } | { type: "msg"; key: string; m: ChatMessage; pending?: boolean };
 
@@ -31,6 +34,16 @@ export default function Thread() {
   const [sending, setSending] = useState<ChatMessage[]>([]);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const list = useRef<FlatList<Item>>(null);
+  /** Après le premier affichage du fil, les nouvelles bulles apparaissent à ressort. */
+  const settled = useRef(false);
+  const loaded = state.data !== undefined;
+  useEffect(() => {
+    if (!loaded || settled.current) return;
+    const t = setTimeout(() => {
+      settled.current = true;
+    }, 400);
+    return () => clearTimeout(t);
+  }, [loaded]);
 
   const title = state.data?.thread.title ?? params.title ?? "Conversation";
   const subtitle = state.data?.thread.subtitle ?? params.subtitle ?? "";
@@ -95,12 +108,13 @@ export default function Thread() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.bg }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <View style={{ paddingTop: insets.top + 6, flex: 1 }}>
+      <View style={{ paddingTop: insets.top, flex: 1 }}>
         <View style={styles.head}>
-          <IconButton icon={ChevronLeft} iconSize={22} tone="ghost" label="Retour aux conversations" onPress={() => (router.canGoBack() ? router.back() : router.replace("/messages"))} />
+          <Material edge="bottom" style={{ top: -insets.top }} />
+          <IconButton icon={ChevronLeft} iconSize={24} tone="ghost" label="Retour aux conversations" onPress={() => (router.canGoBack() ? router.back() : router.replace("/messages"))} />
           <Avatar initials={initials} size={40} ink={state.data?.thread.group} />
           <View style={{ flex: 1 }}>
-            <T v="h3" numberOfLines={1}>
+            <T v="navTitle" numberOfLines={1} accessibilityRole="header">
               {title}
             </T>
             {subtitle ? (
@@ -121,14 +135,20 @@ export default function Thread() {
             data={items}
             keyExtractor={(i) => i.key}
             contentContainerStyle={{ padding: 20, paddingTop: 14, gap: 10, flexGrow: 1, justifyContent: "flex-end" }}
-            onContentSizeChange={() => list.current?.scrollToEnd({ animated: false })}
+            keyboardDismissMode={Platform.OS === "ios" ? "interactive" : "on-drag"}
+            keyboardShouldPersistTaps="handled"
+            onContentSizeChange={() => list.current?.scrollToEnd({ animated: settled.current })}
             renderItem={({ item }) =>
               item.type === "day" ? (
                 <T v="xs" c="text4" center>
                   {item.label}
                 </T>
               ) : (
-                <View style={[styles.bub, item.m.fromMe ? styles.me : styles.them, item.pending && { opacity: 0.6 }]} accessible accessibilityLabel={`${item.m.fromMe ? "Vous" : item.m.fromName}, ${heure(item.m.createdAt)} : ${item.m.body}`}>
+                <Bubble
+                  animate={settled.current}
+                  style={[styles.bub, item.m.fromMe ? styles.me : styles.them, item.pending && { opacity: 0.6 }]}
+                  label={`${item.m.fromMe ? "Vous" : item.m.fromName}, ${heure(item.m.createdAt)} : ${item.m.body}`}
+                >
                   {!item.m.fromMe && state.data?.thread.group ? (
                     <T v="xs" style={{ fontFamily: fonts.semibold, color: colors.text3 }}>
                       {item.m.fromName}
@@ -136,7 +156,7 @@ export default function Thread() {
                   ) : null}
                   <T style={{ fontSize: 14, lineHeight: 20, color: item.m.fromMe ? colors.onInk : colors.text }}>{item.m.body}</T>
                   <T style={{ fontSize: 10.5, color: item.m.fromMe ? colors.inkMuted : colors.text4, alignSelf: "flex-end" }}>{item.pending ? "Envoi…" : heure(item.m.createdAt)}</T>
-                </View>
+                </Bubble>
               )
             }
             ListFooterComponent={
@@ -159,20 +179,40 @@ export default function Thread() {
           />
         )}
         <View style={[styles.compose, { paddingBottom: Math.max(insets.bottom, 10) + 8 }]}>
+          <Material edge="top" />
           <View style={{ flex: 1 }}>
             <Input value={text} onChangeText={setText} placeholder="Écrire un message…" pill height={44} multiline={false} returnKeyType="send" onSubmitEditing={() => void send(text)} accessibilityLabel="Votre message" maxLength={4000} />
           </View>
-          <IconButton icon={ArrowUp} label="Envoyer" tone="ink" onPress={() => void send(text)} disabled={!text.trim()} />
+          <IconButton icon={ArrowUp} label="Envoyer" tone="ink" haptic="light" onPress={() => void send(text)} disabled={!text.trim()} />
         </View>
       </View>
     </KeyboardAvoidingView>
   );
 }
 
+/** Bulle de message : les nouvelles bulles (envoyées ou reçues) montent à ressort. */
+function Bubble({ animate, style, label, children }: { animate: boolean; style: ComponentProps<typeof View>["style"]; label: string; children: ReactNode }) {
+  const reduce = useReducedMotion();
+  const [entering] = useState(() =>
+    animate && !reduce
+      ? FadeInDown.springify()
+          .damping(motion.spring.damping)
+          .stiffness(motion.spring.stiffness)
+          .withInitialValues({ opacity: 0, transform: [{ translateY: 12 }] })
+          .reduceMotion(ReduceMotion.System)
+      : undefined,
+  );
+  return (
+    <Animated.View entering={entering} style={style} accessible accessibilityLabel={label}>
+      {children}
+    </Animated.View>
+  );
+}
+
 const styles = StyleSheet.create({
-  head: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 12, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: colors.line },
-  bub: { maxWidth: "78%", paddingVertical: 10, paddingHorizontal: 14, borderRadius: 18, gap: 2 },
+  head: { zIndex: 10, flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 8, paddingTop: 2, paddingBottom: 8 },
+  bub: { maxWidth: "78%", paddingVertical: 10, paddingHorizontal: 14, borderRadius: 18, borderCurve: "continuous", gap: 2 },
   them: { backgroundColor: colors.bg3, borderBottomLeftRadius: 6, alignSelf: "flex-start" },
   me: { backgroundColor: colors.ink, borderBottomRightRadius: 6, alignSelf: "flex-end" },
-  compose: { flexDirection: "row", alignItems: "center", gap: 8, paddingTop: 10, paddingHorizontal: 12, borderTopWidth: 1, borderTopColor: colors.line, backgroundColor: colors.bg },
+  compose: { zIndex: 10, flexDirection: "row", alignItems: "center", gap: 8, paddingTop: 10, paddingHorizontal: 12 },
 });

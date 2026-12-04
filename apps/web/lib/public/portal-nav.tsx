@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 
 export type PortalKey = "apprenant" | "entreprise" | "formateur" | "candidat";
@@ -44,9 +44,34 @@ export const PORTAL_MENUS: Record<PortalKey, Item[]> = {
   ],
 };
 
-export function PortalNav({ portal, counts = {} }: { portal: PortalKey; counts?: Record<string, number> }) {
+export function PortalNav({ portal, counts = {}, variant = "side" }: { portal: PortalKey; counts?: Record<string, number>; variant?: "side" | "bar" }) {
   const pathname = usePathname();
   const items = PORTAL_MENUS[portal];
+  const barRef = useRef<HTMLElement>(null);
+  // Sur téléphone, la pastille de la page ouverte reste visible dans la barre défilante.
+  useEffect(() => {
+    if (variant !== "bar") return;
+    barRef.current?.querySelector<HTMLElement>("[aria-current='page']")?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [variant, pathname]);
+  if (variant === "bar") {
+    return (
+      <nav ref={barRef} className="portal-tabs" aria-label="Menu du portail">
+        {items.map((it) => {
+          const root = it.href === `/portail/${portal}`;
+          const on = root ? pathname === it.href : pathname === it.href || pathname.startsWith(`${it.href}/`);
+          const Icon = it.icon;
+          const n = counts[it.key];
+          return (
+            <Link key={it.key} href={it.href} className={cn("portal-pill", on && "on")} aria-current={on ? "page" : undefined}>
+              <Icon className="i" aria-hidden="true" />
+              {it.label}
+              {n ? <span className="count num" aria-label={`${n} élément${n > 1 ? "s" : ""}`}>{n}</span> : null}
+            </Link>
+          );
+        })}
+      </nav>
+    );
+  }
   return (
     <nav className="col g2" aria-label="Menu du portail">
       {items.map((it) => {

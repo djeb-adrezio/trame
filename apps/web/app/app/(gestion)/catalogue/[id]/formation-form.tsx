@@ -64,7 +64,7 @@ export function FormationForm({ action, f, sites }: {
       </div>
 
       <div {...panel("fiche")} className="col g12">
-        <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 12 }}>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-3">
           <Field label="Intitulé" htmlFor="f-title"><input id="f-title" name="title" className="input" defaultValue={f.title} /></Field>
           <Field label="Sous-titre" htmlFor="f-subtitle"><input id="f-subtitle" name="subtitle" className="input" defaultValue={f.subtitle ?? ""} placeholder="En alternance" /></Field>
           <Field label="Adresse (slug)" htmlFor="f-slug" hint="Unique dans votre catalogue. Laissé vide : généré depuis l'intitulé."><input id="f-slug" name="slug" className="input mono" defaultValue={f.slug} /></Field>
@@ -90,13 +90,13 @@ export function FormationForm({ action, f, sites }: {
           <Field label="Durée affichée" htmlFor="f-dlabel"><input id="f-dlabel" name="durationLabel" className="input" defaultValue={f.durationLabel ?? ""} placeholder="2 ans" /></Field>
           <Field label="Rythme" htmlFor="f-rhythm"><input id="f-rhythm" name="rhythm" className="input" defaultValue={f.rhythm ?? ""} placeholder="2 jours au centre · 3 jours en entreprise" /></Field>
         </div>
-        <Field label="Public visé" htmlFor="f-audience"><textarea id="f-audience" name="audience" className="textarea" style={{ minHeight: 64 }} defaultValue={f.audience ?? ""} /></Field>
-        <Field label="Prérequis" htmlFor="f-prereq"><textarea id="f-prereq" name="prerequisites" className="textarea" style={{ minHeight: 64 }} defaultValue={f.prerequisites ?? ""} /></Field>
-        <fieldset className="col g8" style={{ border: 0, padding: 0, margin: 0 }}>
-          <legend className="label" style={{ marginBottom: 6 }}>Sites où la formation est dispensée</legend>
+        <Field label="Public visé" htmlFor="f-audience"><textarea id="f-audience" name="audience" className="textarea min-h-16" defaultValue={f.audience ?? ""} /></Field>
+        <Field label="Prérequis" htmlFor="f-prereq"><textarea id="f-prereq" name="prerequisites" className="textarea min-h-16" defaultValue={f.prerequisites ?? ""} /></Field>
+        <fieldset className="col g8 border-0 p-0 m-0">
+          <legend className="label mb-1.5">Sites où la formation est dispensée</legend>
           <div className="row g8 wrap">
             {sites.map((s) => (
-              <label key={s.id} className="chip" style={{ cursor: "pointer" }}>
+              <label key={s.id} className="chip cursor-pointer">
                 <input type="checkbox" name="siteIds" value={s.id} defaultChecked={f.siteIds.includes(s.id)} style={{ accentColor: "var(--ink)" }} />{s.label}
               </label>
             ))}
@@ -114,7 +114,7 @@ export function FormationForm({ action, f, sites }: {
               <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label={`Retirer l'objectif ${i + 1}`} onClick={() => setObjectives((xs) => xs.filter((_, j) => j !== i))}><X className="i i-sm" /></button>
             </div>
           ))}
-          <button type="button" className="btn btn-sm" style={{ alignSelf: "flex-start" }} onClick={() => setObjectives((xs) => [...xs, ""])}><Plus className="i i-sm" />Ajouter un objectif</button>
+          <button type="button" className="btn btn-sm self-start" onClick={() => setObjectives((xs) => [...xs, ""])}><Plus className="i i-sm" />Ajouter un objectif</button>
         </div>
         <div className="col g10">
           <div className="row between"><span className="label">Programme — blocs de compétences</span><span className="xs muted num">{totalHours} h au total</span></div>
@@ -129,29 +129,29 @@ export function FormationForm({ action, f, sites }: {
                 <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label={`Supprimer le bloc ${i + 1}`} onClick={() => setBlocks((bs) => bs.filter((_, j) => j !== i))}><Trash2 className="i i-sm" /></button>
               </div>
               <Field label="Compétences (une par ligne)" htmlFor={`b-skills-${i}`}>
-                <textarea id={`b-skills-${i}`} className="textarea" style={{ minHeight: 64 }} value={b.skills.join("\n")} onChange={(e) => setBlock(i, { skills: e.target.value.split("\n") })} />
+                <textarea id={`b-skills-${i}`} className="textarea min-h-16" value={b.skills.join("\n")} onChange={(e) => setBlock(i, { skills: e.target.value.split("\n") })} />
               </Field>
             </div>
           ))}
-          <button type="button" className="btn btn-sm" style={{ alignSelf: "flex-start" }} onClick={() => setBlocks((bs) => [...bs, { title: "", skills: [] }])}><Plus className="i i-sm" />Ajouter un bloc</button>
+          <button type="button" className="btn btn-sm self-start" onClick={() => setBlocks((bs) => [...bs, { title: "", skills: [] }])}><Plus className="i i-sm" />Ajouter un bloc</button>
         </div>
-        <Field label="Méthodes mobilisées" htmlFor="f-methods"><textarea id="f-methods" name="methods" className="textarea" style={{ minHeight: 64 }} defaultValue={f.methods ?? ""} /></Field>
-        <Field label="Modalités d'évaluation" htmlFor="f-eval"><textarea id="f-eval" name="evaluationMethods" className="textarea" style={{ minHeight: 64 }} defaultValue={f.evaluationMethods ?? ""} /></Field>
-        <Field label="Débouchés et suites de parcours" htmlFor="f-outcomes"><textarea id="f-outcomes" name="outcomes" className="textarea" style={{ minHeight: 64 }} defaultValue={f.outcomes ?? ""} /></Field>
+        <Field label="Méthodes mobilisées" htmlFor="f-methods"><textarea id="f-methods" name="methods" className="textarea min-h-16" defaultValue={f.methods ?? ""} /></Field>
+        <Field label="Modalités d'évaluation" htmlFor="f-eval"><textarea id="f-eval" name="evaluationMethods" className="textarea min-h-16" defaultValue={f.evaluationMethods ?? ""} /></Field>
+        <Field label="Débouchés et suites de parcours" htmlFor="f-outcomes"><textarea id="f-outcomes" name="outcomes" className="textarea min-h-16" defaultValue={f.outcomes ?? ""} /></Field>
       </div>
 
       <div {...panel("acces")} className="col g12">
-        <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 12 }}>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-3">
           <Field label="Délai d'accès" htmlFor="f-delay"><input id="f-delay" name="accessDelay" className="input" defaultValue={f.accessDelay ?? ""} placeholder="Entrée sous 15 jours" /></Field>
           <Field label="Prix (€ TTC)" htmlFor="f-price" hint="Laissez vide si la formation est prise en charge."><input id="f-price" name="price" inputMode="decimal" className="input num" defaultValue={price} placeholder="890" /></Field>
           <Field label="Mention de prix" htmlFor="f-plabel"><input id="f-plabel" name="priceLabel" className="input" defaultValue={f.priceLabel ?? ""} placeholder="Prise en charge à 100 % par l'OPCO" /></Field>
         </div>
-        <Field label="Accessibilité handicap" htmlFor="f-access"><textarea id="f-access" name="accessibility" className="textarea" style={{ minHeight: 64 }} defaultValue={f.accessibility ?? ""} /></Field>
-        <fieldset className="col g8" style={{ border: 0, padding: 0, margin: 0 }}>
-          <legend className="label" style={{ marginBottom: 6 }}>Financements possibles</legend>
+        <Field label="Accessibilité handicap" htmlFor="f-access"><textarea id="f-access" name="accessibility" className="textarea min-h-16" defaultValue={f.accessibility ?? ""} /></Field>
+        <fieldset className="col g8 border-0 p-0 m-0">
+          <legend className="label mb-1.5">Financements possibles</legend>
           <div className="row g8 wrap">
             {fundingKeys.map((k) => (
-              <label key={k} className="chip" style={{ cursor: "pointer" }}>
+              <label key={k} className="chip cursor-pointer">
                 <input type="checkbox" name="fundings" value={k} defaultChecked={f.fundings.includes(k)} style={{ accentColor: "var(--ink)" }} />{fundingLabel(k)}
               </label>
             ))}

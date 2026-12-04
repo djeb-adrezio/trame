@@ -49,7 +49,7 @@ export function Composer({ send, draft, canEmail, email, defaultSubject }: {
       <textarea name="body" className="textarea" aria-label="Votre message" style={{ minHeight: 96 }} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Écrivez votre message…" />
       {boostNote ? <span className="xs c-mauve row g4"><Zap className="i i-sm" />{boostNote}</span> : null}
       <div className="row between g8 wrap">
-        <div className="row g6 grow" style={{ minWidth: 220 }}>
+        <div className="row g6 grow min-w-[220px]">
           <input className="input" style={{ height: 30, fontSize: 12.5, maxWidth: 280 }} aria-label="Consigne pour Boost (facultatif)" placeholder="Consigne pour Boost (facultatif)" value={hint} onChange={(e) => setHint(e.target.value)} />
           <button type="button" className="btn btn-sm btn-soft-mauve" disabled={pending} onClick={() => start(async () => {
             const r = await draft(hint);
@@ -103,13 +103,13 @@ export function CampaignForm({ save, draft, audiences, max }: {
             } else if (!r.ok) toast({ tone: "erreur", title: "Boost n'a pas pu rédiger", body: r.error });
           })}>{pending ? <Spinner /> : <Zap className="i i-sm" />}Proposer un texte</button>
         </div>
-        {note ? <span className="xs" style={{ color: "var(--mauve-2)" }}>{note}</span> : null}
+        {note ? <span className="xs text-[var(--mauve-2)]">{note}</span> : null}
       </div>
       <Field label="Message" htmlFor="c-body"><textarea id="c-body" name="body" className="textarea" style={{ minHeight: 140 }} value={body} onChange={(e) => setBody(e.target.value)} /></Field>
       <Field label="Programmer l'envoi (facultatif)" htmlFor="c-when" hint="Heure de La Réunion. Utilisé par le bouton « Programmer ».">
         <input id="c-when" name="scheduledAt" type="datetime-local" className="input" />
       </Field>
-      <div className="row g8 wrap" style={{ justifyContent: "flex-end" }}>
+      <div className="row g8 wrap justify-end">
         <SubmitButton className="btn" name="intent" value="brouillon">Enregistrer le brouillon</SubmitButton>
         <SubmitButton className="btn btn-roi" name="intent" value="programmer">Programmer</SubmitButton>
         <SubmitButton className="btn btn-primary" name="intent" value="envoyer" pendingLabel="Envoi en cours…" disabled={n === 0}>Envoyer maintenant</SubmitButton>

@@ -60,7 +60,7 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
           <Dialog title="Nouvelle entreprise" description="Ajoutez une entreprise d'accueil ou un partenaire du centre." triggerClassName="btn btn-primary" trigger={<><Plus className="i i-sm" />Nouvelle entreprise</>} width={640}>
             <ActionForm action={saveCompany} className="col g12">
               <CompanyFields prefix="new" />
-              <div className="row g8" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Enregistrement…"><Save className="i i-sm" />Créer l'entreprise</SubmitButton></div>
+              <div className="row g8 justify-end"><SubmitButton pendingLabel="Enregistrement…"><Save className="i i-sm" />Créer l'entreprise</SubmitButton></div>
             </ActionForm>
           </Dialog>
         }
@@ -85,7 +85,7 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
         <CompaniesTable org={org} q={q} sector={sector} opco={opco} page={page} params={params} placed={placed} open={open} sectors={sectors.map((s) => s.sector!).filter(Boolean)} />
       ) : (
         <section className="card card-flush">
-          <div className="row between g12 wrap" style={{ padding: "14px 16px", borderBottom: "1px solid var(--line)" }}>
+          <div className="row between g12 wrap card-bar py-3.5">
             <div className="col g2">
               <h2 className="h3">Candidats admis sans entreprise ↔ offres ouvertes</h2>
               <span className="xs muted">Compatibilité : même formation, même commune ou même micro-région (Nord, Est, Ouest, Sud).</span>
@@ -116,13 +116,13 @@ async function CompaniesTable({ org, q, sector, opco, page, params, placed, open
   ]);
   return (
     <section className="card card-flush">
-      <div className="row g8 wrap" style={{ padding: "12px 16px", borderBottom: "1px solid var(--line)" }}>
+      <div className="row g8 wrap card-bar">
         <SearchParamInput placeholder="Nom, commune, contact, SIRET" label="Rechercher une entreprise" />
         <SelectParam param="secteur" label="Secteur" allLabel="Tous les secteurs" options={sectors.map((s) => ({ value: s, label: s }))} />
         <SelectParam param="opco" label="OPCO" allLabel="Tous les OPCO" options={OPCOS.map((o) => ({ value: o, label: o }))} />
       </div>
       {rows.length === 0 ? (
-        <div style={{ padding: 24 }}><Empty icon={Building2} title="Aucune entreprise">{q || sector || opco ? "Aucune entreprise ne correspond à ces filtres." : "Ajoutez vos entreprises partenaires pour suivre les apprentis et les offres."}</Empty></div>
+        <div className="p-6"><Empty icon={Building2} title="Aucune entreprise">{q || sector || opco ? "Aucune entreprise ne correspond à ces filtres." : "Ajoutez vos entreprises partenaires pour suivre les apprentis et les offres."}</Empty></div>
       ) : (
         <div className="table-wrap">
           <table className="table">
@@ -131,14 +131,14 @@ async function CompaniesTable({ org, q, sector, opco, page, params, placed, open
               {rows.map((c) => (
                 <tr key={c.id}>
                   <td>
-                    <Link href={`/app/entreprises/${c.id}`} className="row g10" style={{ color: "var(--text)" }}>
+                    <Link href={`/app/entreprises/${c.id}`} className="row g10 text-text">
                       <span className="avatar avatar-sq">{c.name.slice(0, 2).toUpperCase()}</span>
-                      <span className="col" style={{ lineHeight: 1.3 }}><span className="strong">{c.name}</span><span className="xs faint">{c.city ?? "—"}</span></span>
+                      <span className="col leading-[1.3]"><span className="strong">{c.name}</span><span className="xs faint">{c.city ?? "—"}</span></span>
                     </Link>
                   </td>
                   <td className="muted">{c.sector ?? "—"}</td>
                   <td>{c.opco ? <Badge tone="outline">{c.opco}</Badge> : <span className="faint">—</span>}</td>
-                  <td><span className="col" style={{ lineHeight: 1.3 }}><span>{c.contactName ?? "—"}</span>{c.email ? <span className="xs faint">{c.email}</span> : null}</span></td>
+                  <td><span className="col leading-[1.3]"><span>{c.contactName ?? "—"}</span>{c.email ? <span className="xs faint">{c.email}</span> : null}</span></td>
                   <td className="r num">{placed.get(c.id) ?? 0}</td>
                   <td className="r num">{open.get(c.id) ? <Badge tone="roi">{open.get(c.id)}</Badge> : <span className="faint">0</span>}</td>
                   <td>{c.partner ? <Badge tone="emeraude" dot>Partenaire</Badge> : <Badge tone="outline">Contact</Badge>}</td>

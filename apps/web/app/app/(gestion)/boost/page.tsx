@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { staffPage } from "@/lib/app/ctx";
 import { loadDashboardData } from "@/lib/app/dashboard-data";
+import { availableTools } from "@/lib/boost/engine";
 import { PageHeader } from "../../_components/page-header";
 import { BoostChat, type Suggestion } from "./boost-chat";
 
@@ -22,17 +23,23 @@ export default async function BoostPage({ searchParams }: { searchParams: Promis
   if (modules.includes("qualiopi") && d.qualiopi.missing.length) actions.push({ title: `${d.qualiopi.missing.length} indicateurs Qualiopi sans preuve`, detail: "Préparer l'audit", href: "/app/qualiopi", prompt: "Prépare-moi l'audit Qualiopi : où en est-on et que faut-il faire cette semaine ?" });
   if (d.sansEntreprise) actions.push({ title: `${d.sansEntreprise} admis sans entreprise`, detail: "Rapprocher des offres d'alternance", href: "/app/entreprises?onglet=rapprochement", prompt: "Comment aider les admis sans entreprise à trouver un employeur rapidement ?" });
 
+  // Suggestions rapides : elles mettent en avant ce que Boost sait faire pour CET utilisateur.
+  // Une suggestion terminée par « … » est placée dans le champ, à compléter avant envoi.
+  const tools = availableTools(ctx);
+  const can = (name: string) => tools.write.some((t) => t.name === name) || tools.read.some((t) => t.name === name);
+  const cfa = ctx.tenant.type !== "of";
   const chips = [
-    "Quelles sont mes trois priorités aujourd'hui ?",
-    "Qui risque de décrocher ce mois-ci ?",
-    modules.includes("contrats") ? "Rédige une relance pour les CERFA en attente de signature" : "Rédige un message de bienvenue pour les nouveaux apprenants",
-    modules.includes("qualiopi") ? "Où en est la préparation Qualiopi ?" : "Fais le bilan du recrutement de ce mois",
+    can("lister_alertes") && modules.includes("contrats") && tools.read.length ? "Quels contrats ne sont pas déposés ?" : "Quelles sont mes trois priorités aujourd'hui ?",
+    can("creer_entreprise") ? "Crée l'entreprise …" : "Qui risque de décrocher ce mois-ci ?",
+    can("planifier_cours") ? "Planifie un cours …" : can("creer_candidature") ? "Enregistre la candidature de …" : "Rédige un message de bienvenue pour les nouveaux apprenants",
+    cfa ? "Conditions de rupture d'un contrat d'apprentissage après 45 jours ?" : "Comment référencer une formation sur Mon Compte Formation ?",
+    modules.includes("qualiopi") ? (cfa ? "Quels indicateurs Qualiopi sont propres aux CFA ?" : "Où en est la préparation Qualiopi ?") : "Fais le bilan du recrutement de ce mois",
   ];
 
   return (
     <>
-      <PageHeader title="Boost" subtitle={`Votre assistant IA, qui travaille uniquement sur les données de ${ctx.org.name}.`} breadcrumb={[{ label: "Pilotage", href: "/app" }, { label: "Boost" }]} />
-      <BoostChat storageKey={`trame:boost:${ctx.org.id}:${ctx.user.id}`} userName={ctx.user.name} orgName={ctx.org.name} chips={chips} actions={actions.slice(0, 4)} initialQuestion={sp.q?.slice(0, 500) ?? null} />
+      <PageHeader title="Boost" subtitle={`Votre assistant expert de la formation professionnelle : il répond, cherche et agit, uniquement sur les données de ${ctx.org.name}.`} breadcrumb={[{ label: "Pilotage", href: "/app" }, { label: "Boost" }]} />
+      <BoostChat storageKey={`trame:boost:${ctx.org.id}:${ctx.user.id}`} userName={ctx.user.name} orgName={ctx.org.name} chips={chips} actions={actions.slice(0, 4)} initialQuestion={sp.q?.slice(0, 500) ?? null} canAct={tools.write.length > 0} />
     </>
   );
 }

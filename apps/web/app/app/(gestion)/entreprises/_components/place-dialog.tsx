@@ -49,7 +49,7 @@ export function PlaceDialog({ candidate, offer, company, tutors, candidates, tri
           {list.length === 0 ? <span className="hint">Aucun tuteur enregistré pour cette entreprise : créez-le depuis ce champ.</span> : null}
         </div>
         {offer ? <label className="check"><input type="checkbox" name="markFilled" defaultChecked />Marquer l'offre « {offer.title} » comme pourvue</label> : null}
-        <div className="row g8" style={{ justifyContent: "flex-end" }}>
+        <div className="row g8 justify-end">
           <SubmitButton pendingLabel="Placement…"><Handshake className="i i-sm" />Confirmer le placement</SubmitButton>
         </div>
       </ActionForm>

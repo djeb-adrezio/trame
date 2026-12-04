@@ -111,9 +111,9 @@ export default async function ContratsPage({ searchParams }: { searchParams: Pro
                 {trials.slice(0, 6).map((c) => {
                   const days = Math.round((new Date(`${c.trialEndDate}T00:00:00Z`).getTime() - new Date(`${today}T00:00:00Z`).getTime()) / 86_400_000);
                   return (
-                    <Link key={c.id} href={`/app/contrats/${c.id}`} className="list-item" style={{ color: "var(--text)" }}>
+                    <Link key={c.id} href={`/app/contrats/${c.id}`} className="list-item text-text">
                       <Avatar name={`${c.learnerFirst} ${c.learnerLast}`} />
-                      <div className="col grow" style={{ minWidth: 0 }}><span className="small strong truncate">{c.learnerFirst} {c.learnerLast}</span><span className="xs faint truncate">{c.companyName ?? "Sans entreprise"}</span></div>
+                      <div className="col grow min-w-0"><span className="small strong truncate">{c.learnerFirst} {c.learnerLast}</span><span className="xs faint truncate">{c.companyName ?? "Sans entreprise"}</span></div>
                       <span className="badge badge-rouge">{days === 0 ? "aujourd'hui" : `J-${days}`} · {dateCourte(c.trialEndDate)}</span>
                     </Link>
                   );
@@ -129,9 +129,9 @@ export default async function ContratsPage({ searchParams }: { searchParams: Pro
               </div>
               <div className="list">
                 {kpi.late.slice(0, 6).map((c) => (
-                  <Link key={c.id} href={`/app/contrats/${c.id}`} className="list-item" style={{ color: "var(--text)" }}>
+                  <Link key={c.id} href={`/app/contrats/${c.id}`} className="list-item text-text">
                     <Avatar name={`${c.learnerFirst} ${c.learnerLast}`} />
-                    <div className="col grow" style={{ minWidth: 0 }}><span className="small strong truncate">{c.learnerFirst} {c.learnerLast}</span><span className="xs faint truncate">{c.companyName ?? "Sans entreprise"} · début le {dateCourte(c.startDate)}</span></div>
+                    <div className="col grow min-w-0"><span className="small strong truncate">{c.learnerFirst} {c.learnerLast}</span><span className="xs faint truncate">{c.companyName ?? "Sans entreprise"} · début le {dateCourte(c.startDate)}</span></div>
                     <StatusBadge status={c.status} label={CONTRACT_STATUSES[c.status as keyof typeof CONTRACT_STATUSES] ?? c.status} />
                   </Link>
                 ))}
@@ -142,9 +142,9 @@ export default async function ContratsPage({ searchParams }: { searchParams: Pro
       ) : null}
 
       <section className="card card-flush">
-        <div className="row g8 wrap" style={{ padding: "12px 16px", borderBottom: "1px solid var(--line)" }}>
+        <div className="row g8 wrap card-bar">
           <SegParam param="type" label="Type de contrat" options={[{ value: "", label: "Tous" }, ...Object.entries(CONTRACT_TYPES).map(([k, v]) => ({ value: k, label: v.replace(/^Contrat d'|^Contrat de |^Convention de |^Dossier /, "").replace(/^./, (s) => s.toUpperCase()) }))]} />
-          <div className="row g8 wrap" style={{ marginLeft: "auto" }}>
+          <div className="row g8 wrap ml-auto">
             <SelectParam param="statut" label="Statut" allLabel="Tous les statuts" options={Object.entries(CONTRACT_STATUSES).map(([k, v]) => ({ value: k, label: v }))} />
             <SelectParam param="financeur" label="Financeur" allLabel="Tous les financeurs" options={funders.filter((f) => f.funder).map((f) => ({ value: f.funder!, label: f.funder! }))} />
             <SearchParamInput placeholder="Apprenant, entreprise, réf. de dépôt" label="Rechercher un contrat" />
@@ -167,19 +167,19 @@ export default async function ContratsPage({ searchParams }: { searchParams: Pro
                   return (
                     <tr key={c.id}>
                       <td>
-                        <Link href={`/app/contrats/${c.id}`} className="row g10" style={{ color: "var(--text)" }}>
+                        <Link href={`/app/contrats/${c.id}`} className="row g10 text-text">
                           <Avatar name={fullName(l)} />
-                          <span className="col" style={{ lineHeight: 1.3 }}><span className="strong">{fullName(l)}</span><span className="xs faint truncate" style={{ maxWidth: 240 }}>{f?.title ?? "Formation non renseignée"}</span></span>
+                          <span className="col leading-[1.3]"><span className="strong">{fullName(l)}</span><span className="xs faint truncate max-w-60">{f?.title ?? "Formation non renseignée"}</span></span>
                         </Link>
                       </td>
                       <td className="muted">{CONTRACT_TYPES[c.type as keyof typeof CONTRACT_TYPES]?.replace(/^Contrat d'|^Contrat de /, "") ?? c.type}</td>
-                      <td><span className="col" style={{ lineHeight: 1.3 }}><span>{co?.name ?? "—"}</span><span className="xs faint">{c.funder ?? "Financeur à préciser"}</span></span></td>
+                      <td><span className="col leading-[1.3]"><span>{co?.name ?? "—"}</span><span className="xs faint">{c.funder ?? "Financeur à préciser"}</span></span></td>
                       <td className="muted num small">{dateCourte(c.startDate)} → {dateCourte(c.endDate)}</td>
                       <td className="r num">{c.npecCents ? euros(c.npecCents) : "—"}</td>
                       <td><StatusBadge status={c.status} label={CONTRACT_STATUSES[c.status as keyof typeof CONTRACT_STATUSES] ?? c.status} /></td>
                       <td>
                         <div className="row g4">
-                          {c.boostFilled && ["brouillon", "a_signer"].includes(c.status) ? <span className="badge badge-mauve"><Zap className="i" style={{ width: 11, height: 11 }} />À vérifier</span> : null}
+                          {c.boostFilled && ["brouillon", "a_signer"].includes(c.status) ? <span className="badge badge-mauve"><Zap className="i size-[11px]" />À vérifier</span> : null}
                           {late ? <span className="badge badge-rouge">Hors délai</span> : null}
                           {trial ? <span className="badge badge-rouge">Fin d'essai {dateCourte(c.trialEndDate)}</span> : null}
                           {c.depositRef ? <span className="xs faint mono">{c.depositRef}</span> : null}

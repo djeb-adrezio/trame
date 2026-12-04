@@ -5,6 +5,7 @@
  */
 @import "./trame.css";
 @import "./motion.css";
+@import "./motion-app.css";
 
 @theme inline {
   --color-ink: var(--ink);

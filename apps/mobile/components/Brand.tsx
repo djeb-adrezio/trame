@@ -1,10 +1,13 @@
 import { FIL_STEPS } from "@trame/core";
 import { Zap } from "lucide-react-native";
 import type { ReactNode } from "react";
-import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import Animated from "react-native-reanimated";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { colors, fonts } from "@/theme";
+import { useEntering, useLayoutTransition } from "@/lib/motion";
 import { Icon, type LucideIcon } from "./Icon";
+import { PressableScale } from "./Pressable";
 import { T } from "./Text";
 
 /** Logo trame : carré noir arrondi, « T » d'un seul trait, point mauve. */
@@ -36,24 +39,31 @@ export function BoostMark({ size = 22, radius = 7 }: { size?: number; radius?: n
   );
 }
 
-/** Encadré Boost (fond mauve clair). */
+/** Encadré Boost (fond mauve clair) : apparition en cascade, appui à ressort si cliquable. */
 export function BoostCard({ children, onPress, row, style }: { children: ReactNode; onPress?: () => void; row?: boolean; style?: StyleProp<ViewStyle> }) {
+  const entering = useEntering();
+  const layout = useLayoutTransition();
   const s = [styles.boost, row && styles.boostRow, style];
-  if (!onPress) return <View style={s}>{children}</View>;
+  if (!onPress)
+    return (
+      <Animated.View entering={entering} layout={layout} style={s}>
+        {children}
+      </Animated.View>
+    );
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [s, pressed && { opacity: 0.85 }]}>
+    <PressableScale entering={entering} layout={layout} accessibilityRole="button" onPress={onPress} style={({ pressed }) => [s, pressed && { opacity: 0.9 }]}>
       {children}
-    </Pressable>
+    </PressableScale>
   );
 }
 
 /** Puce Boost (suggestion cliquable). */
 export function BoostChip({ label, onPress, icon, height = 40 }: { label: string; onPress?: () => void; icon?: LucideIcon; height?: number }) {
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [styles.chip, { minHeight: height }, pressed && { backgroundColor: colors.mauveTint }]}>
+    <PressableScale accessibilityRole="button" accessibilityLabel={label} onPress={onPress} haptic="selection" scaleTo={0.95} style={({ pressed }) => [styles.chip, { minHeight: height }, pressed && { backgroundColor: colors.mauveTint }]}>
       {icon ? <Icon as={icon} size={14} c="mauve" /> : null}
       <T style={{ color: colors.mauve, fontFamily: fonts.medium, fontSize: 12.5 }}>{label}</T>
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -85,7 +95,7 @@ export function FilBar({ index, total = FIL_STEPS.length, dark, alert }: { index
 const styles = StyleSheet.create({
   logo: { flexDirection: "row", alignItems: "center", gap: 10 },
   mark: { backgroundColor: colors.mauve, alignItems: "center", justifyContent: "center" },
-  boost: { backgroundColor: colors.mauveTint, borderColor: colors.mauveLine, borderWidth: 1, borderRadius: 14, padding: 16, gap: 10 },
+  boost: { backgroundColor: colors.mauveTint, borderColor: colors.mauveLine, borderWidth: 1, borderRadius: 14, borderCurve: "continuous", padding: 16, gap: 10 },
   boostRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, paddingHorizontal: 14 },
   chip: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, borderRadius: 999, backgroundColor: colors.bg, borderWidth: 1, borderColor: colors.mauveLine },
   fil: { flexDirection: "row", gap: 4 },

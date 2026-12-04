@@ -1,0 +1,401 @@
+/*
+ * Direction « vibe iOS » des applications de travail : back-office web (/app), console Super Admin
+ * et coquille du bureau. Complète motion.css (variables --ease-*, --t-*, --glass, --sh-float) sans
+ * la modifier.
+ *
+ * Portée : tout est préfixé par une classe posée par les applications elles-mêmes, pour ne jamais
+ * toucher le site public ni les portails :
+ *   .app-shell   coquille du back-office et de la console (barre latérale + contenu) ;
+ *   .app-sheet   feuille modale (rendue dans un portail, hors de .app-shell) ;
+ *   .app-toasts  pile de toasts du back-office ;
+ *   .screen      écrans plein cadre du bureau (déjà définis dans apps/desktop/src/styles.css).
+ *
+ * Cascade : les règles vivent dans @layer components, après trame.css. Elles priment donc sur le
+ * thème (sélecteurs plus précis) mais cèdent aux utilitaires Tailwind et aux styles en ligne. Un petit
+ * bloc hors couche, en fin de fichier, reprend la main sur les rares règles de motion.css à ajuster.
+ */
+
+:root {
+  --app-r-card: 16px;
+  --app-r-sm-card: 12px;
+  --app-content-px: 28px;
+  --app-sh-card: 0 1px 2px rgba(10, 10, 11, .04), 0 2px 6px -2px rgba(10, 10, 11, .04), 0 10px 24px -14px rgba(10, 10, 11, .10);
+  --app-sh-raise: 0 1px 2px rgba(10, 10, 11, .05), 0 10px 24px -8px rgba(10, 10, 11, .14), 0 24px 48px -20px rgba(10, 10, 11, .12);
+  --app-sh-pill: 0 1px 1px rgba(10, 10, 11, .04), 0 1px 3px rgba(10, 10, 11, .08), 0 4px 10px -4px rgba(10, 10, 11, .10);
+  --app-line-soft: color-mix(in srgb, var(--line) 72%, transparent);
+  --app-hover: color-mix(in srgb, var(--bg-3) 75%, transparent);
+  --app-seg-bg: color-mix(in srgb, var(--bg-4) 62%, transparent);
+}
+.theme-dark {
+  --app-sh-card: 0 1px 2px rgba(0, 0, 0, .45), 0 10px 24px -14px rgba(0, 0, 0, .7);
+  --app-sh-raise: 0 1px 2px rgba(0, 0, 0, .5), 0 16px 36px -12px rgba(0, 0, 0, .75);
+  --app-sh-pill: 0 1px 2px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .04);
+  --app-hover: color-mix(in srgb, var(--bg-3) 85%, transparent);
+  --app-seg-bg: var(--bg-3);
+}
+@media (max-width: 760px) { :root { --app-content-px: 18px; } }
+
+@layer components {
+
+/* ================= Coquille ================= */
+.app-shell { position: relative; isolation: isolate; background: var(--bg-2); }
+/* Halo très léger derrière le verre de la barre latérale (fixe : aucun coût au défilement). */
+.app-shell::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(720px 420px at 0% -8%, color-mix(in srgb, var(--mauve) 7%, transparent), transparent 62%),
+    radial-gradient(640px 380px at 100% 0%, color-mix(in srgb, var(--roi) 5%, transparent), transparent 60%);
+}
+
+/* Barre latérale en verre, collée au bord et défilant seule */
+.app-shell > .side {
+  position: sticky; top: 0; align-self: flex-start; height: 100vh; overflow-y: auto; overscroll-behavior: contain;
+  background: color-mix(in srgb, var(--bg) 68%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  border-right: 1px solid var(--app-line-soft);
+  scrollbar-width: thin;
+}
+@media (max-width: 760px) {
+  .app-shell > .side { position: relative; height: auto; max-height: none; border-right: 0; border-bottom: 1px solid var(--app-line-soft); }
+}
+.app-shell .side-brand { padding: 0 6px 10px; }
+.app-shell .side-brand .logo { color: var(--text); }
+.app-shell .side .nav-sec { padding: 16px 10px 6px; font-size: 10.5px; letter-spacing: .09em; }
+
+/* Entrées du menu : la pastille active (.nav-pill) glisse d'une entrée à l'autre */
+.app-shell .side .nav-item { position: relative; isolation: isolate; border-radius: 10px; min-height: 34px; }
+.app-shell .side a.nav-item.on { background: transparent; color: var(--text); }
+.app-shell .side a.nav-item:hover:not(.on), .app-shell button.nav-item:hover:not(:disabled), .app-pop button.nav-item:hover:not(:disabled) { background: var(--app-hover); color: var(--text); }
+.app-shell .nav-pill {
+  position: absolute; inset: 0; z-index: -1; border-radius: 10px; pointer-events: none;
+  background: var(--bg);
+  box-shadow: var(--app-sh-pill), inset 0 0 0 1px var(--app-line-soft);
+}
+.theme-dark .app-shell .nav-pill, .app-shell.theme-dark .nav-pill { background: var(--bg-3); }
+.app-shell .side .nav-item .count { font-variant-numeric: tabular-nums; }
+
+/* Carte d'espace et accès Boost en pied de barre */
+.app-shell .side-space { display: flex; flex-direction: row; align-items: center; gap: 10px; width: 100%; padding: 10px; margin-bottom: 6px; color: var(--text); font: inherit; text-align: left; border-radius: 14px; }
+.app-shell button.side-space { cursor: pointer; }
+.app-shell .side-boost { flex-direction: row; align-items: center; gap: 10px; padding: 12px; color: var(--mauve-2); border-radius: 14px; }
+.app-shell a.side-boost { transition: transform var(--t) var(--ease-spring), box-shadow var(--t) var(--ease-out); }
+.app-shell a.side-boost:hover { color: var(--mauve-2); box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--mauve) 45%, transparent); transform: translateY(-1px); }
+.app-shell .space-mark { width: var(--mark, 28px); height: var(--mark, 28px); flex: none; border-radius: 7px; object-fit: contain; background: var(--bg); border: 1px solid var(--line); }
+
+/* Barre du haut : verre plus discret, hauteur publiée pour les barres collantes */
+.app-shell .topbar { position: sticky; top: 0; z-index: 40; border-bottom-color: var(--app-line-soft); }
+
+/* Bandeaux d'état (cyclone, essai, impayé, lecture seule) collés sous la barre du haut */
+.app-shell .app-banner { border-radius: 0; border: 0; border-bottom: 1px solid var(--line); padding: 10px var(--app-content-px); align-items: center; }
+.app-shell .app-banner.alert-rouge { border-bottom-color: var(--rouge-line); }
+.app-shell .app-banner.alert-roi { border-bottom-color: var(--roi-line); }
+.app-shell .app-banner.alert-mauve { border-bottom-color: var(--mauve-line); }
+
+/* ================= En-tête de page ================= */
+.app-shell .h1 { font-size: 32px; letter-spacing: -.028em; line-height: 1.1; }
+@media (max-width: 760px) { .app-shell .h1 { font-size: 26px; } }
+.app-shell .page-crumbs { margin-bottom: -12px; }
+/* Barre titre + actions : collée sous la barre du haut, elle devient du verre au défilement */
+.app-shell .page-bar {
+  position: sticky; top: var(--stick-top, 64px); z-index: 30;
+  margin: 0 calc(var(--app-content-px) * -1); padding: 6px var(--app-content-px);
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--t) var(--ease-out), border-color var(--t) var(--ease-out), box-shadow var(--t) var(--ease-out);
+}
+.app-shell .page-bar .h1 { transform-origin: left center; transition: transform var(--t-slow) var(--ease-ios); }
+.app-shell .page-bar.is-stuck {
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+  border-bottom-color: var(--app-line-soft);
+  box-shadow: 0 8px 20px -18px rgba(10, 10, 11, .35);
+}
+.app-shell .page-bar.is-stuck .h1 { transform: scale(.66); }
+.app-shell .page-bar + .page-sub { margin-top: -20px; }
+.app-shell .page-sub { max-width: 860px; }
+
+/* ================= Cartes ================= */
+.app-shell .card { border-radius: var(--app-r-card); border-color: var(--app-line-soft); box-shadow: var(--app-sh-card); }
+.app-shell .card-tight { border-radius: 14px; }
+.app-shell .card-sunk { border-radius: var(--app-r-sm-card); }
+.app-shell .card-ink { border-color: var(--ink); }
+.app-shell .boost { border-radius: var(--app-r-card); }
+.app-shell .alert { border-radius: var(--app-r-sm-card); }
+.app-shell .sticky-note { border-radius: var(--app-r-sm-card); }
+.app-shell a.card-sunk { transition: background-color var(--t-fast) var(--ease-out), transform var(--t) var(--ease-spring); }
+.app-shell a.card-sunk:hover { background: var(--bg-3); }
+.app-shell a.card-sunk:active { transform: scale(.985); }
+/* En-tête de fiche : léger halo de marque et grand avatar en relief */
+.app-shell .fiche-hero {
+  background:
+    radial-gradient(520px 220px at 100% 0%, color-mix(in srgb, var(--mauve) 6%, transparent), transparent 70%),
+    radial-gradient(420px 200px at 0% 100%, color-mix(in srgb, var(--roi) 4%, transparent), transparent 70%),
+    var(--bg);
+}
+.app-shell .fiche-hero .avatar-xl, .app-shell .fiche-hero .avatar-lg { box-shadow: 0 10px 24px -12px rgba(10, 10, 11, .45); animation: trame-pop var(--t-slow) var(--ease-spring) both; }
+
+/* Bandeau d'outils d'une carte « flush » (filtres, recherche) */
+.card-bar { padding: 12px 16px; border-bottom: 1px solid var(--line-2); }
+.card-sec { padding: 16px 20px; }
+.card-foot { padding: 12px 16px; border-top: 1px solid var(--line-2); }
+
+/* Le Fil : couloirs groupés et cartes glissables */
+.kanban { display: flex; gap: 12px; align-items: flex-start; min-width: max-content; }
+.kanban-lane {
+  width: 272px; flex: none; display: flex; flex-direction: column; gap: 10px; padding: 10px; border-radius: 18px;
+  background: var(--app-seg-bg); outline: 2px solid transparent; outline-offset: -2px;
+  transition: background-color var(--t) var(--ease-out), outline-color var(--t) var(--ease-out);
+}
+.kanban-lane.is-hl { outline-color: var(--mauve); }
+.kanban-lane.is-over { background: var(--mauve-tint); outline: 2px dashed var(--mauve); }
+.kanban-count { background: var(--bg); box-shadow: var(--app-sh-pill); }
+.kanban-card { gap: 10px; cursor: grab; position: relative; }
+.kanban-card:active { cursor: grabbing; }
+.kanban-card.is-alert { border-color: var(--rouge-line); box-shadow: var(--app-sh-card), inset 3px 0 0 var(--rouge); }
+.kanban-drop { padding: 14px 6px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; }
+
+/* Messagerie : boîte de réception en panneaux, bulles façon iOS */
+.inbox {
+  display: flex; flex-wrap: wrap; align-items: stretch; min-height: 560px; overflow: hidden;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--app-r-card); box-shadow: var(--app-sh-card);
+}
+.inbox-pane { display: flex; flex-direction: column; min-width: 0; }
+.inbox-list { flex: 1 1 300px; border-right: 1px solid var(--line-2); }
+.inbox-thread { flex: 999 1 520px; }
+.inbox-side { flex: 1 1 260px; gap: 14px; padding: 16px; border-left: 1px solid var(--line-2); background: color-mix(in srgb, var(--bg-2) 55%, var(--bg)); }
+.inbox-head { padding: 12px; border-bottom: 1px solid var(--line-2); }
+.inbox-scroll { overflow-y: auto; max-height: 640px; padding: 6px; }
+.app-shell .inbox-row { align-items: flex-start; gap: 12px; padding: 12px; border-bottom: 0; border-radius: 12px; color: var(--text); }
+.inbox-bar { padding: 14px 18px; border-bottom: 1px solid var(--line-2); }
+.inbox-msgs { flex: 1; padding: 20px 18px; background: var(--bg-2); overflow-y: auto; max-height: 520px; }
+.inbox-compose { padding: 12px 18px 16px; border-top: 1px solid var(--line-2); }
+.bubble-row { display: flex; gap: 10px; align-items: flex-end; max-width: 80%; }
+.bubble-row.out { align-self: flex-end; flex-direction: row-reverse; }
+.bubble {
+  display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 10px 14px;
+  background: var(--bg); color: var(--text); border: 1px solid var(--line);
+  border-radius: 18px 18px 18px 6px; box-shadow: 0 1px 2px rgba(10, 10, 11, .05);
+  animation: trame-pop var(--t) var(--ease-spring) both;
+}
+.bubble-row.out .bubble { background: var(--ink); color: var(--on-ink); border-color: var(--ink); border-radius: 18px 18px 6px 18px; }
+.bubble-meta { color: var(--text-4); }
+.bubble-row.out .bubble-meta { color: inherit; opacity: .7; }
+.badge-xs { height: 18px; font-size: 10.5px; }
+
+/* Barre d'enregistrement collante, en verre */
+.save-bar {
+  position: sticky; bottom: 12px; z-index: 5; align-items: center; padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px);
+  border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--app-sh-raise);
+}
+
+/* Pastilles d'icônes compactes */
+.ic-box-sm { width: 28px; height: 28px; border-radius: 8px; }
+.ic-box-md { width: 30px; height: 30px; border-radius: 9px; }
+
+/* ================= Commandes ================= */
+.app-shell .btn { border-radius: 10px; }
+.app-shell .btn:not(.btn-ghost):not(.btn-primary):not(.btn-mauve):not(.btn-roi):not(.btn-danger):not(.btn-emeraude):not(.btn-soft-mauve) { box-shadow: 0 1px 2px rgba(10, 10, 11, .05); }
+.app-shell .btn-sm { border-radius: 9px; }
+.app-shell .input, .app-shell .select, .app-shell .textarea { border-radius: 10px; }
+.app-shell .chip { height: 32px; padding: 0 13px; }
+.app-shell a.chip:hover:not(.on), .app-shell button.chip:hover:not(.on) { background: var(--bg-3); color: var(--text); }
+
+/* Contrôle segmenté : .seg (boutons ou liens) et les onglets .tabs, présentés de la même façon */
+.app-shell .seg, .app-shell .tabs {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px; max-width: 100%; width: fit-content;
+  background: var(--app-seg-bg); border: 0; border-radius: 12px; overflow-x: auto; scrollbar-width: none;
+}
+.app-shell .seg::-webkit-scrollbar, .app-shell .tabs::-webkit-scrollbar { display: none; }
+.app-shell .seg > button, .app-shell .seg > a, .app-shell .tabs .tab {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; margin: 0;
+  border: 0; border-radius: 9px; background: transparent; color: var(--text-3);
+  font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; text-decoration: none;
+}
+.app-shell .seg > button:hover:not(.on), .app-shell .seg > a:hover:not(.on), .app-shell .tabs .tab:hover:not(.on) { color: var(--text); background: color-mix(in srgb, var(--bg) 45%, transparent); }
+.app-shell .seg > .on, .app-shell .tabs .tab.on {
+  background: var(--bg); color: var(--text); font-weight: 600; box-shadow: var(--app-sh-pill);
+}
+.theme-dark .app-shell .seg > .on, .theme-dark .app-shell .tabs .tab.on { background: var(--bg-4); }
+.app-shell .tabs .tab .badge, .app-shell .tabs .tab .count { height: 18px; padding: 0 6px; font-size: 11px; }
+
+/* ================= Tableaux : listes groupées en retrait ================= */
+.app-shell .table { border-collapse: separate; border-spacing: 0; }
+.app-shell .table th {
+  background: transparent; text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 500;
+  color: var(--text-4); padding: 10px 16px 8px; border-bottom: 1px solid var(--line-2);
+}
+.app-shell .table td { border-bottom-color: var(--line-2); padding-top: 11px; padding-bottom: 11px; }
+.app-shell .card-flush > .table-wrap, .app-shell .card-flush > .table { padding: 2px 6px 6px; }
+.app-shell .table tbody tr:hover td:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+.app-shell .table tbody tr:hover td:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+.app-shell .table tbody tr:has(a):hover { cursor: default; }
+
+/* Listes : lignes cliquables arrondies */
+.app-shell a.list-item, .app-shell button.list-item { border-radius: 10px; }
+.app-shell .list-pad { padding: 4px 6px; }
+.app-shell .list-pad .list-item { padding: 11px 12px; }
+
+/* ================= États vides illustrés ================= */
+.app-shell .empty, .app-sheet .empty, .screen .empty {
+  position: relative; isolation: isolate; overflow: hidden;
+  border: 0; padding: 44px 24px 40px; gap: 6px; color: var(--text-3);
+}
+.app-shell .content > .empty, .app-shell .empty.is-card { background: var(--bg); border: 1px solid var(--app-line-soft); border-radius: var(--app-r-card); box-shadow: var(--app-sh-card); }
+.app-shell .empty > .ic-box:first-child, .app-sheet .empty > .ic-box:first-child, .screen .empty > .ic-box:first-child {
+  position: relative; width: 52px; height: 52px; border-radius: 16px; margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(10, 10, 11, .05), 0 6px 16px -8px rgba(10, 10, 11, .18), inset 0 0 0 1px color-mix(in srgb, currentColor 14%, transparent);
+  animation: trame-pop var(--t-slow) var(--ease-spring) 80ms both;
+}
+.app-shell .empty > .ic-box:first-child .i, .app-sheet .empty > .ic-box:first-child .i, .screen .empty > .ic-box:first-child .i { width: 24px; height: 24px; }
+/* Cercles concentriques en fondu derrière l'icône */
+.app-shell .empty > .ic-box:first-child::before, .app-sheet .empty > .ic-box:first-child::before, .screen .empty > .ic-box:first-child::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 336px; height: 336px; z-index: -1; pointer-events: none;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 39px, var(--line) 39px 40px, transparent 40px 48px);
+  -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 18%, transparent 68%);
+}
+.app-shell .empty .h3, .app-sheet .empty .h3, .screen .empty .h3 { color: var(--text); font-size: 15.5px; }
+.app-shell .empty > .small, .app-sheet .empty > .small { max-width: 420px; }
+.app-shell .empty > .btn, .app-shell .empty > a.btn, .app-shell .empty > div:last-child { margin-top: 8px; }
+
+/* Ligne vide compacte des widgets */
+.empty-line { display: flex; align-items: center; gap: 10px; padding: 18px 4px; font-size: 12.5px; color: var(--text-3); }
+
+/* ================= Indicateurs : apparition et remplissage ================= */
+@keyframes app-kpi-in { from { opacity: 0; transform: translateY(6px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes app-fill-x { from { transform: scaleX(0); } }
+@keyframes app-fill-y { from { transform: scaleY(0); } }
+.app-shell .kpi-value { display: inline-block; animation: app-kpi-in 560ms var(--ease-ios) 60ms both; }
+.app-shell .progress > span { transform-origin: left center; animation: app-fill-x 900ms var(--ease-ios) 120ms both; }
+.app-shell .bars > i { transform-origin: bottom center; animation: app-fill-y 700ms var(--ease-ios) both; }
+.app-shell .bars > i:nth-child(2n) { animation-delay: 40ms; }
+.app-shell .bars > i:nth-child(3n) { animation-delay: 80ms; }
+.app-shell .bars > i:nth-child(4n) { animation-delay: 120ms; }
+.app-shell .kpi { gap: 4px; }
+/* Le Fil (composant signature) : le trait se remplit étape par étape, l'étape en cours respire deux fois */
+@keyframes app-fil-now { 0%, 100% { box-shadow: 0 0 0 4px var(--mauve-tint); } 50% { box-shadow: 0 0 0 7px var(--mauve-tint); } }
+.app-shell .fil-step.done::before { transform-origin: left center; animation: app-fill-x 520ms var(--ease-ios) both; }
+.app-shell .fil-step:nth-child(2)::before { animation-delay: 60ms; }
+.app-shell .fil-step:nth-child(3)::before { animation-delay: 120ms; }
+.app-shell .fil-step:nth-child(4)::before { animation-delay: 180ms; }
+.app-shell .fil-step:nth-child(5)::before { animation-delay: 240ms; }
+.app-shell .fil-step:nth-child(n+6)::before { animation-delay: 300ms; }
+.app-shell .fil-step.now .fil-node { animation: app-fil-now 1.6s var(--ease-out) 400ms 2; }
+.app-shell .kpi-label .i { color: var(--text-4); }
+
+/* ================= Feuilles modales ================= */
+.modal-back:has(> .app-sheet) {
+  background: rgba(10, 10, 11, .32);
+  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  backdrop-filter: blur(8px) saturate(150%);
+}
+.theme-dark .modal-back:has(> .app-sheet), .theme-dark.modal-back:has(> .app-sheet) { background: rgba(0, 0, 0, .55); }
+.app-sheet.modal {
+  border-radius: 22px; border-color: var(--app-line-soft);
+  box-shadow: 0 1px 2px rgba(10, 10, 11, .06), 0 24px 60px -16px rgba(10, 10, 11, .30), 0 48px 96px -32px rgba(10, 10, 11, .18);
+}
+.app-sheet .h2 { font-size: 19px; }
+/* Sur téléphone : la feuille monte du bas, avec sa poignée */
+@media (max-width: 640px) {
+  .modal-back:has(> .app-sheet) { align-items: flex-end !important; padding: 0 !important; }
+  .app-sheet.modal {
+    width: 100% !important; max-height: 92dvh; border-radius: 22px 22px 0 0;
+    border-bottom: 0; padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  .app-sheet.modal::before {
+    content: ""; flex: none; align-self: center; width: 38px; height: 5px; border-radius: 3px;
+    background: var(--line); margin: -12px 0 -6px;
+  }
+}
+
+/* Palette de commandes (⌘K) : résultats en lignes arrondies */
+.cmdk-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border: 0; border-radius: 10px; text-align: left; cursor: pointer; background: transparent; color: var(--text); }
+.cmdk-item[aria-selected="true"] { background: var(--bg-3); }
+.cmdk-item .ic-box { transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out); }
+.cmdk-item[aria-selected="true"] .ic-box { background: var(--bg); color: var(--text); box-shadow: var(--app-sh-pill); }
+.cmdk-foot { padding: 10px 16px; border-top: 1px solid var(--line-2); }
+
+/* Panneaux flottants : en-tête, notifications */
+.pop-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line-2); }
+.notif-badge {
+  position: absolute; top: -6px; right: -8px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--rouge); color: #fff; font-size: 10px; font-weight: 700; border: 2px solid var(--bg);
+  animation: trame-pop var(--t-slow) var(--ease-spring) both;
+}
+.notif-row {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--line-2);
+  background: transparent; color: var(--text); text-align: left; cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+.notif-row.unread { background: color-mix(in srgb, var(--roi-tint) 60%, transparent); }
+.notif-row:hover { background: var(--app-hover); }
+
+/* ================= Toasts ================= */
+.app-toasts { right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); }
+@media (max-width: 640px) { .app-toasts { left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); } .app-toasts .toast { width: 100%; } }
+
+/* ================= Menus flottants ================= */
+.app-pop {
+  position: absolute; z-index: 60; max-width: calc(100vw - 24px); overflow: hidden;
+  border: 1px solid var(--app-line-soft); border-radius: 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--sh-float);
+}
+
+/* ================= Tactile : zones d'appui de 44 px ================= */
+@media (pointer: coarse) {
+  .app-shell .nav-item, .app-shell .tabs .tab, .app-shell .seg > button, .app-shell .seg > a, .app-shell .chip, .app-shell .btn, .app-sheet .btn, .cmdk-item { min-height: 44px; }
+  .app-shell .btn-sm, .app-sheet .btn-sm, .app-shell .btn-icon, .app-sheet .btn-icon { position: relative; }
+  .app-shell .btn-sm::after, .app-sheet .btn-sm::after { content: ""; position: absolute; inset: -7px -4px; }
+  .app-shell .input, .app-shell .select, .app-sheet .input, .app-sheet .select { min-height: 44px; font-size: 16px; }
+}
+
+/* ================= Utilitaires de l'app ================= */
+.t-root a.link-quiet, .t-root a.link-quiet:hover { color: var(--text); }
+.t-root a.link-quiet:hover .strong { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+
+} /* fin @layer components */
+
+/* Conversation active : la teinte mauve tient aussi au survol (motion.css colore le survol hors couche) */
+.t-root .app-shell a.list-item.inbox-row[aria-current="true"] { background: var(--mauve-tint); }
+
+/* ---------- Hors couche : ajustements de motion.css pour l'app ---------- */
+.t-root .app-shell .side a.nav-item.on { box-shadow: none; }
+.app-shell .table tbody tr:hover td { background: var(--app-hover); }
+.app-shell .table tbody tr.sel td, .app-shell .table tbody tr.sel:hover td { background: var(--mauve-tint); }
+.app-shell .tabs .tab {
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), box-shadow var(--t) var(--ease-out), transform var(--t) var(--ease-spring);
+}
+.app-shell .tabs .tab:active, .app-shell .seg > a:active { transform: scale(.96); transition-duration: 80ms; }
+.app-shell .seg > .on { box-shadow: var(--app-sh-pill); }
+/* motion.css stylise aussi `.seg a` hors couche : on garde ici les mesures du contrôle segmenté de l'app */
+.t-root .app-shell .seg > a { height: 30px; padding: 0 12px; border-radius: 9px; font-size: 13px; }
+.t-root .app-shell .seg > a.on, .t-root .app-shell .seg > a[aria-current] { background: var(--bg); color: var(--text); font-weight: 600; box-shadow: var(--app-sh-pill); }
+.t-root.theme-dark .app-shell .seg > a.on, .t-root.theme-dark .app-shell .seg > a[aria-current] { background: var(--bg-4); }
+.app-shell a.card:hover, .app-shell button.card:hover, .app-shell .card.is-link:hover { box-shadow: var(--app-sh-raise); border-color: var(--line); }
+.app-sheet.modal { border-radius: 22px; }
+/* Toasts et feuilles animés par motion/react (ressort) : on retire l'animation CSS générique en doublon. */
+.app-toasts > * { animation: none; }
+@media (max-width: 640px) { .app-sheet.modal { border-radius: 22px 22px 0 0; } }
+
+/* ---------- Transitions de page (View Transitions de React 19.3) ---------- */
+/* La coquille reste immobile ; l'ancien contenu s'efface vite, le nouveau arrive avec la cascade .content > *. */
+@keyframes app-page-out { to { opacity: 0; transform: translateY(-4px); } }
+html:has(.app-shell)::view-transition-old(root) { display: none; }
+html:has(.app-shell)::view-transition-new(root) { animation: none; }
+::view-transition-old(.app-page-out) { animation: app-page-out 140ms var(--ease-out) both; }
+::view-transition-group(.app-page-out) { animation-duration: 140ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell *, .app-shell *::before, .app-shell *::after, .app-sheet, .app-sheet *, .app-toasts > * {
+    animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important;
+  }
+  .app-shell .page-bar.is-stuck .h1 { transform: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

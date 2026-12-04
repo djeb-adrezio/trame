@@ -7,6 +7,11 @@
 import { aiUsage, getDb } from "@trame/db";
 import { env } from "@trame/env";
 import Groq from "groq-sdk";
+import { boostAgent, type AgentEvent, type AgentMessage, type AgentToolDef, type AgentToolResult } from "./agent";
+import { BOOST_CORE, TRAME_VOCABULARY } from "./expertise";
+
+export { boostAudience, BOOST_CORE, BOOST_EXPERTISE, BOOST_KNOWLEDGE, KNOWLEDGE_THEMES, TRAME_VOCABULARY } from "./expertise";
+export type { AgentEvent, AgentMessage, AgentToolDef, AgentToolResult } from "./agent";
 
 /** Modèles Groq disponibles (vérifiés le 4 décembre 2026 via /openai/v1/models). */
 export const BOOST_MODEL = "openai/gpt-oss-120b";
@@ -17,8 +22,11 @@ const budget = (n: number) => Math.max(600, n * 2 + 400);
 
 const SYSTEM = `Tu es Boost, l'assistant de trame, logiciel de gestion pour les CFA et organismes de formation à La Réunion.
 Tu réponds toujours en français, de façon concise, concrète et professionnelle.
-Tu connais Qualiopi (7 critères, 32 indicateurs), l'apprentissage (CERFA FA13, NPEC, OPCO), le CPF et le contexte réunionnais.
-Tu ne inventes jamais de chiffres : tu t'appuies uniquement sur les données fournies. Si une donnée manque, dis-le.`;
+Tu es expert de la formation professionnelle : Code du travail (6e partie), apprentissage (CERFA FA13, NPEC, OPCO), Qualiopi (7 critères, 32 indicateurs), CPF et EDOF, France Compétences, handicap, spécificités de La Réunion.
+Tu n'inventes jamais de chiffres : tu t'appuies uniquement sur les données fournies. Si une donnée manque, dis-le. Un montant, un taux ou une date réglementaire incertains sont signalés « à vérifier » avec la source officielle.`;
+
+/** Bloc d'expertise complet (assistant conversationnel). */
+const EXPERT = `${BOOST_CORE}\n\n${TRAME_VOCABULARY}`;
 
 export type BoostContext = { organizationId?: string | null; userId?: string | null; feature: string };
 export type BoostResult<T = string> = { ok: boolean; fallback: boolean; data: T; model?: string; latencyMs?: number; error?: string };
@@ -43,7 +51,7 @@ async function logUsage(ctx: BoostContext, model: string, tokensIn: number, toke
 }
 
 /** Réponse texte libre. */
-export async function boostText(ctx: BoostContext, prompt: string, opts: { system?: string; fast?: boolean; maxTokens?: number; fallback?: string } = {}): Promise<BoostResult<string>> {
+export async function boostText(ctx: BoostContext, prompt: string, opts: { system?: string; fast?: boolean; maxTokens?: number; fallback?: string; expert?: boolean } = {}): Promise<BoostResult<string>> {
   const fallback = opts.fallback ?? "Boost n'est pas encore activé sur cette installation (clé Groq manquante).";
   if (!boostEnabled()) return { ok: true, fallback: true, data: fallback };
   const model = opts.fast ? BOOST_FAST_MODEL : BOOST_MODEL;
@@ -55,7 +63,7 @@ export async function boostText(ctx: BoostContext, prompt: string, opts: { syste
       max_completion_tokens: budget(opts.maxTokens ?? 700),
       ...REASONING,
       messages: [
-        { role: "system", content: opts.system ? `${SYSTEM}\n\n${opts.system}` : SYSTEM },
+        { role: "system", content: [SYSTEM, opts.expert ? EXPERT : null, opts.system].filter(Boolean).join("\n\n") },
         { role: "user", content: prompt },
       ],
     });
@@ -121,6 +129,52 @@ export async function boostStream(ctx: BoostContext, prompt: string, opts: { sys
       }
     },
   });
+}
+
+/** Nombre maximal d'appels au modèle pour une demande (outils compris). */
+export const BOOST_MAX_STEPS = 5;
+
+/**
+ * Conversation outillée : Boost expert + appel d'outils, diffusée au fil de l'eau.
+ * L'appelant vérifie `boostEnabled()` et ne fournit que les outils autorisés pour l'utilisateur.
+ * Un seul enregistrement `ai_usage` est écrit par demande, même interrompue.
+ */
+export async function* boostChat(ctx: BoostContext, o: {
+  system: string;
+  messages: AgentMessage[];
+  tools?: AgentToolDef[];
+  execute?: (name: string, args: unknown) => Promise<AgentToolResult>;
+  maxSteps?: number;
+  signal?: AbortSignal;
+}): AsyncGenerator<AgentEvent> {
+  const t0 = Date.now();
+  let tokensIn = 0;
+  let tokensOut = 0;
+  let chars = 0;
+  let model = BOOST_MODEL;
+  try {
+    for await (const ev of boostAgent({
+      client: groq(),
+      model: BOOST_MODEL,
+      system: `${SYSTEM}\n\n${EXPERT}\n\n${o.system}`,
+      messages: o.messages,
+      tools: o.tools ?? [],
+      execute: o.execute ?? (async () => ({ content: { erreur: "Aucun outil disponible." } })),
+      maxSteps: o.maxSteps ?? BOOST_MAX_STEPS,
+      signal: o.signal,
+      fallbackModel: BOOST_FAST_MODEL,
+    })) {
+      if (ev.type === "text") chars += ev.delta.length;
+      if (ev.type === "done") {
+        tokensIn = ev.tokensIn;
+        tokensOut = ev.tokensOut;
+        model = ev.model;
+      }
+      yield ev;
+    }
+  } finally {
+    await logUsage(ctx, model, tokensIn || Math.round((SYSTEM.length + EXPERT.length + o.system.length) / 4), tokensOut || Math.round(chars / 4), Date.now() - t0);
+  }
 }
 
 /* ---------- Fonctions métier prêtes à l'emploi ---------- */

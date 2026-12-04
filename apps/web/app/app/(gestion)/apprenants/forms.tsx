@@ -13,15 +13,15 @@ type Learner = typeof learnerTable.$inferSelect;
 export function IdentityFields({ l }: { l?: Partial<Learner> }) {
   return (
     <>
-      <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="field"><label className="label" htmlFor="firstName">Prénom</label><input id="firstName" name="firstName" className="input" required defaultValue={l?.firstName ?? ""} autoComplete="off" /></div>
         <div className="field"><label className="label" htmlFor="lastName">Nom</label><input id="lastName" name="lastName" className="input" required defaultValue={l?.lastName ?? ""} autoComplete="off" /></div>
       </div>
-      <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="field"><label className="label" htmlFor="email">E-mail</label><input id="email" name="email" type="email" className="input" required defaultValue={l?.email ?? ""} autoComplete="off" /></div>
         <div className="field"><label className="label" htmlFor="phone">Téléphone</label><input id="phone" name="phone" type="tel" className="input" placeholder="0692 00 00 00" defaultValue={l?.phone ?? ""} /></div>
       </div>
-      <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="field"><label className="label" htmlFor="birthDate">Date de naissance</label><input id="birthDate" name="birthDate" type="date" className="input" defaultValue={l?.birthDate ?? ""} /></div>
         <div className="field">
           <label className="label" htmlFor="city">Commune</label>
@@ -30,7 +30,7 @@ export function IdentityFields({ l }: { l?: Partial<Learner> }) {
         </div>
       </div>
       <div className="field"><label className="label" htmlFor="address">Adresse</label><input id="address" name="address" className="input" defaultValue={l?.address ?? ""} /></div>
-      <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="field">
           <label className="label" htmlFor="situation">Situation</label>
           <select id="situation" name="situation" className="select" defaultValue={l?.situation ?? ""}>
@@ -62,7 +62,7 @@ export function NewLearnerDialog({ options, label = "Ajouter une personne" }: { 
     >
       <ActionForm action={createLearner} className="col g12">
         <IdentityFields />
-        <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="field">
             <label className="label" htmlFor="nl-step">Étape du Fil</label>
             <select id="nl-step" name="filStep" className="select" defaultValue="preinscription">
@@ -77,10 +77,10 @@ export function NewLearnerDialog({ options, label = "Ajouter une personne" }: { 
             </select>
           </div>
         </div>
-        <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <FormationSessionFields prefix="nl" formations={options.formations} sessions={options.sessions} />
         </div>
-        <div className="row g8" style={{ justifyContent: "flex-end" }}>
+        <div className="row g8 justify-end">
           <SubmitButton pendingLabel="Création…">Créer la fiche</SubmitButton>
         </div>
       </ActionForm>
@@ -93,7 +93,7 @@ export function EditIdentityDialog({ l }: { l: Learner }) {
     <Dialog trigger="Modifier" triggerClassName="btn btn-sm" title="Modifier l'identité" width={620}>
       <ActionForm action={updateIdentity.bind(null, l.id)} className="col g12">
         <IdentityFields l={l} />
-        <div className="row g8" style={{ justifyContent: "flex-end" }}>
+        <div className="row g8 justify-end">
           <SubmitButton pendingLabel="Enregistrement…">Enregistrer</SubmitButton>
         </div>
       </ActionForm>

@@ -80,11 +80,11 @@ export default async function ContratPage({ params }: { params: Promise<{ id: st
           <>
             <StatusBadge status={c.status} label={label(c.status)} />
             <Popover button={<>Changer le statut<ChevronDown className="i i-sm" /></>} buttonClassName="btn" width={240}>
-              <div className="col" style={{ padding: 6 }} role="menu" aria-label="Statuts du contrat">
+              <div className="col p-1.5" role="menu" aria-label="Statuts du contrat">
                 {Object.entries(CONTRACT_STATUSES).map(([k, v]) => (
                   <ActionButton key={k} action={setContractStatus.bind(null, id, k)} className="nav-item w-full border-0 bg-transparent cursor-pointer text-left" disabled={k === c.status}
                     confirm={k === "rompu" ? "Déclarer la rupture de ce contrat ? L'apprenant sera signalé en alerte sur le Fil." : undefined}>
-                    <StatusBadge status={k} label={v} />{k === c.status ? <Check className="i i-sm" style={{ marginLeft: "auto" }} /> : null}
+                    <StatusBadge status={k} label={v} />{k === c.status ? <Check className="i i-sm ml-auto" /> : null}
                   </ActionButton>
                 ))}
               </div>
@@ -103,7 +103,7 @@ export default async function ContratPage({ params }: { params: Promise<{ id: st
         <Fil current={l.filStep as FilStepKey} alert={l.filAlert} compact />
       </Card>
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start" }}>
+      <div className="flex flex-wrap gap-4 items-start">
         {/* Colonne synthèse */}
         <div className="col g16" style={{ flex: "1 1 340px", minWidth: 0 }}>
           <Card>
@@ -112,11 +112,11 @@ export default async function ContratPage({ params }: { params: Promise<{ id: st
                 <ActionForm action={updateContract.bind(null, id)} className="col g16">
                   <ContractFields companies={companies} tutors={tutors.map((x) => ({ id: x.id, name: fullName(x), companyId: x.companyId }))}
                     initial={{ type: c.type, companyId: c.companyId, tutorId: c.tutorId, funder: c.funder, startDate: c.startDate, endDate: c.endDate, trialEndDate: c.trialEndDate, npec: cents(c.npecCents), total: cents(c.totalCents) }} />
-                  <div className="row" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Enregistrement…">Enregistrer</SubmitButton></div>
+                  <div className="row justify-end"><SubmitButton pendingLabel="Enregistrement…">Enregistrer</SubmitButton></div>
                 </ActionForm>
               </Dialog>
             } />
-            <dl className="col g10" style={{ margin: 0 }}>
+            <dl className="col g10 m-0">
               {([
                 ["Type", CONTRACT_TYPES[c.type as keyof typeof CONTRACT_TYPES] ?? c.type],
                 ["Financeur", c.funder ?? "À préciser"],
@@ -128,19 +128,19 @@ export default async function ContratPage({ params }: { params: Promise<{ id: st
                 [ctx.tenant.type === "of" ? "Session" : "Promotion", s ? <Link href={`/app/promotions/${s.id}`}>{s.name}</Link> : "—"],
                 ["Âge au début", age !== null ? `${age} ans${minPct !== null && c.type === "apprentissage" ? ` · minimum ${minPct} % du SMIC en 1ʳᵉ année` : ""}` : "—"],
               ] as [string, ReactNode][]).map(([k, v]) => (
-                <div key={k} className="row between g12" style={{ alignItems: "flex-start" }}><dt className="small muted">{k}</dt><dd className="small strong" style={{ margin: 0, textAlign: "right" }}>{v}</dd></div>
+                <div key={k} className="row between g12 items-start"><dt className="small muted">{k}</dt><dd className="small strong" style={{ margin: 0, textAlign: "right" }}>{v}</dd></div>
               ))}
             </dl>
             <hr className="hr" />
             <div className="col g10">
               {co ? (
-                <Link href={`/app/entreprises/${co.id}`} className="row g10" style={{ color: "var(--text)" }}>
+                <Link href={`/app/entreprises/${co.id}`} className="row g10 text-text">
                   <span className="ic-box ic-soft"><Building2 className="i" /></span>
-                  <span className="col" style={{ lineHeight: 1.3 }}><span className="small strong">{co.name}</span><span className="xs faint">{[co.sector, co.city, co.opco].filter(Boolean).join(" · ")}</span></span>
+                  <span className="col leading-[1.3]"><span className="small strong">{co.name}</span><span className="xs faint">{[co.sector, co.city, co.opco].filter(Boolean).join(" · ")}</span></span>
                 </Link>
               ) : <span className="small muted">Aucune entreprise rattachée.</span>}
               {t ? (
-                <div className="row g10"><Avatar name={fullName(t)} /><span className="col" style={{ lineHeight: 1.3 }}><Link href={`/app/tuteurs?entreprise=${t.companyId}`} className="small strong" style={{ color: "var(--text)" }}>{fullName(t)}</Link><span className="xs faint">{[t.jobTitle ?? "Maître d'apprentissage", t.email].filter(Boolean).join(" · ")}</span></span></div>
+                <div className="row g10"><Avatar name={fullName(t)} /><span className="col leading-[1.3]"><Link href={`/app/tuteurs?entreprise=${t.companyId}`} className="small strong text-text">{fullName(t)}</Link><span className="xs faint">{[t.jobTitle ?? "Maître d'apprentissage", t.email].filter(Boolean).join(" · ")}</span></span></div>
               ) : <span className="small muted">Aucun maître d'apprentissage désigné.</span>}
             </div>
           </Card>
@@ -170,7 +170,7 @@ export default async function ContratPage({ params }: { params: Promise<{ id: st
                     <span className="hint">Un autre financeur ? Saisissez son nom.</span>
                   </div>
                   {meta.missingRequired.length ? <Alert tone="rouge" icon={AlertTriangle} title="CERFA incomplet">{meta.missingRequired.length} champ(s) obligatoire(s) vide(s) : {meta.missingRequired.slice(0, 4).map(cerfaFieldLabel).join(", ")}{meta.missingRequired.length > 4 ? "…" : ""}</Alert> : null}
-                  <div className="row" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Enregistrement…">Enregistrer le dépôt</SubmitButton></div>
+                  <div className="row justify-end"><SubmitButton pendingLabel="Enregistrement…">Enregistrer le dépôt</SubmitButton></div>
                 </ActionForm>
               </Dialog>
             ) : null}
@@ -185,7 +185,7 @@ export default async function ContratPage({ params }: { params: Promise<{ id: st
           <Card>
             <CardHeader title="Échéancier de facturation" subtitle="Calendrier indicatif, ajustable selon le financeur." actions={base ? <span className="badge badge-outline">{c.npecCents ? "NPEC" : "Total"} : {euros(base)}</span> : null} />
             {base ? (
-              <div className="table-wrap card-sunk" style={{ padding: 0 }}>
+              <div className="table-wrap card-sunk p-0">
                 <table className="table">
                   <thead><tr><th>Échéance</th><th>Part</th><th className="r">Montant</th>{billing ? <th /> : null}</tr></thead>
                   <tbody>
@@ -206,7 +206,7 @@ export default async function ContratPage({ params }: { params: Promise<{ id: st
               <div className="col g6">
                 <span className="eyebrow">Factures liées</span>
                 {invoices.map((inv) => (
-                  <Link key={inv.id} href={`/app/facturation?q=${encodeURIComponent(inv.number)}`} className="row between small" style={{ color: "var(--text)" }}>
+                  <Link key={inv.id} href={`/app/facturation?q=${encodeURIComponent(inv.number)}`} className="row between small text-text">
                     <span className="mono">{inv.number}</span><span className="num">{euros(inv.amountCents)}</span><StatusBadge status={inv.status} />
                   </Link>
                 ))}
@@ -224,7 +224,7 @@ export default async function ContratPage({ params }: { params: Promise<{ id: st
           {c.boostFilled ? (
             <div className="boost">
               <div className="boost-h"><span className="boost-mark"><Zap className="i" /></span>Boost a pré-rempli {nombre(meta.boostFields.size)} champ{meta.boostFields.size > 1 ? "s" : ""}{meta.boostAt ? ` le ${dateHeure(meta.boostAt)}` : ""}</div>
-              <span className="small" style={{ color: "var(--text-2)" }}>Les champs surlignés en mauve viennent de Boost (dossier de l'apprenant, fiche entreprise, formation) : vérifiez-les avant signature et dépôt.</span>
+              <span className="small text-text-2">Les champs surlignés en mauve viennent de Boost (dossier de l'apprenant, fiche entreprise, formation) : vérifiez-les avant signature et dépôt.</span>
               {meta.warnings.length || payTooLow ? (
                 <ul className="small col g4" style={{ margin: 0, paddingLeft: 18, color: "var(--text-2)" }}>
                   {payTooLow ? <li className="c-rouge">Rémunération de {payPct} % du SMIC : {minPct} % minimum attendus pour un apprenti de {age} ans en 1ʳᵉ année.</li> : null}
@@ -237,9 +237,9 @@ export default async function ContratPage({ params }: { params: Promise<{ id: st
           )}
           <ActionForm key={c.updatedAt.toISOString()} action={saveCerfa.bind(null, id)} className="col g20">
             {CERFA_SECTIONS.map((sec) => (
-              <fieldset key={sec.key} className="col g10" style={{ border: 0, padding: 0, margin: 0 }}>
+              <fieldset key={sec.key} className="col g10 border-0 p-0 m-0">
                 <legend className="eyebrow" style={{ marginBottom: 10 }}>{sec.title}</legend>
-                <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 12 }}>
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-3">
                   {sec.fields.map((fl) => {
                     const v = data[fl.key] ?? (fl.key === "employeur_raison_sociale" ? data.employeur ?? "" : "");
                     const fromBoost = meta.boostFields.has(fl.key) && !!v;

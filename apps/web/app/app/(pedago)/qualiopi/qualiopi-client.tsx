@@ -32,8 +32,8 @@ export function ProofButton({ indicator, title }: { indicator: number; title: st
         <input name="url" className="input" placeholder="https://… ou /app/documents" />
         <span className="hint xs faint">Lien vers le document (espace de stockage, page de trame…).</span>
       </label>
-      <fieldset className="row g12 wrap" style={{ border: 0, padding: 0, margin: 0 }}>
-        <legend className="label" style={{ marginBottom: 6 }}>État</legend>
+      <fieldset className="row g12 wrap border-0 p-0 m-0">
+        <legend className="label mb-1.5">État</legend>
         <label className="check small"><input type="radio" name="status" value="ok" defaultChecked /> Validée</label>
         <label className="check small"><input type="radio" name="status" value="a_revoir" /> À revoir</label>
         <label className="check small"><input type="radio" name="status" value="manquant" /> À produire</label>
@@ -77,12 +77,12 @@ export function BoostSuggest({ indicator }: { indicator: number }) {
     );
   }
   return (
-    <div className="col g6" style={{ width: "100%" }}>
+    <div className="col g6 w-full">
       <span className="row g6 xs c-mauve strong"><BoostMark />{boost ? "Suggestions de Boost" : "Pistes standard"}</span>
       {items.length === 0 ? <span className="xs faint">Aucune nouvelle piste : les preuves usuelles sont déjà listées.</span> : null}
       {items.map((s) => (
-        <div key={s.title} className="row between g8 card-sunk" style={{ padding: "8px 10px" }}>
-          <div className="col" style={{ minWidth: 0 }}>
+        <div key={s.title} className="row between g8 card-sunk px-2.5 py-2">
+          <div className="col min-w-0">
             <span className="small strong">{s.title}</span>
             {s.why ? <span className="xs faint">{s.why}</span> : null}
           </div>

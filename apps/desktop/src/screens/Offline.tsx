@@ -132,8 +132,8 @@ export function Offline({ snap, onBackToWeb }: { snap: Snapshot; onBackToWeb: ()
     : null;
 
   return (
-    <div className="screen t-root">
-      <div className="content" style={{ maxWidth: "none" }}>
+    <div className="screen t-root app-shell">
+      <div className="content max-w-none">
         <div className="page-h">
           <div className="col g6">
             <span className="eyebrow">Émargement · {dateLongue(new Date())}</span>
@@ -153,7 +153,7 @@ export function Offline({ snap, onBackToWeb }: { snap: Snapshot; onBackToWeb: ()
         </div>
 
         {offline ? (
-          <div className="alert alert-rouge" style={{ alignItems: "center" }}>
+          <div className="alert alert-rouge items-center">
             <CloudOff className="i" aria-hidden />
             <span className="grow small">
               <span className="strong">Mode hors ligne actif sur ce poste.</span> Les saisies sont enregistrées localement et partiront dès le retour du réseau
@@ -161,7 +161,7 @@ export function Offline({ snap, onBackToWeb }: { snap: Snapshot; onBackToWeb: ()
             </span>
           </div>
         ) : (
-          <div className="alert alert-roi" style={{ alignItems: "center" }}>
+          <div className="alert alert-roi items-center">
             <Wifi className="i" aria-hidden />
             <span className="grow small">
               <span className="strong">Connexion disponible.</span> Les saisies faites ici sont envoyées au serveur dans les secondes qui suivent.
@@ -182,7 +182,7 @@ export function Offline({ snap, onBackToWeb }: { snap: Snapshot; onBackToWeb: ()
             title={`${rejected.length} saisie${rejected.length > 1 ? "s" : ""} refusée${rejected.length > 1 ? "s" : ""} par le serveur`}
             action={<Button size="sm" onClick={() => api.clearRejected().catch(() => {})}>J'ai compris, effacer</Button>}
           >
-            <ul style={{ margin: "4px 0 0", paddingLeft: 18 }}>
+            <ul className="mt-1 mb-0 pl-[18px]">
               {rejected.slice(0, 5).map((m) => {
                 const l = learners.get(m.learnerId);
                 return <li key={m.clientId}>{l ? fullName(l) : "Apprenant"} · {STATUS_LABEL[m.status]} — {m.message ?? "motif inconnu"}</li>;
@@ -192,7 +192,7 @@ export function Offline({ snap, onBackToWeb }: { snap: Snapshot; onBackToWeb: ()
         )}
 
         {!pack ? (
-          <div className="card">
+          <div className="card card-flush">
             <Empty
               icon={CalendarX2}
               title="Aucun cours en cache sur ce poste"
@@ -203,28 +203,28 @@ export function Offline({ snap, onBackToWeb }: { snap: Snapshot; onBackToWeb: ()
             </Empty>
           </div>
         ) : !courses.length ? (
-          <div className="card">
+          <div className="card card-flush">
             <Empty icon={CalendarX2} title="Aucun cours prévu">
               Aucun cours {pack.user.ownCoursesOnly ? "dont vous êtes l'intervenant " : ""}n'est prévu sur la période du pack ({pack.period.days} jour{pack.period.days > 1 ? "s" : ""}).
             </Empty>
           </div>
         ) : (
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start" }}>
-            <section className="card card-flush" style={{ flex: "1 1 280px", maxWidth: 380 }} aria-label="Feuilles d'émargement">
-              <div className="h3" style={{ padding: "12px 16px", borderBottom: "1px solid var(--line)" }}>Feuilles</div>
+          <div className="flex flex-wrap gap-4 items-start">
+            <section className="card card-flush flex-[1_1_280px] max-w-[380px]" aria-label="Feuilles d'émargement">
+              <div className="h3 card-bar">Feuilles</div>
               {days.map(([day, list]) => (
                 <div key={day}>
-                  <div className="eyebrow" style={{ padding: "10px 16px 4px" }}>{dateLongue(list[0].startsAt)}</div>
+                  <div className="eyebrow px-4 pt-2.5 pb-1">{dateLongue(list[0].startsAt)}</div>
                   {list.map((c) => {
                     const done = c.learnerIds.filter((id) => statusOf(c.id, id).status).length;
                     const total = c.learnerIds.length || 1;
                     const pendingHere = (data?.marks ?? []).filter((m) => m.courseId === c.id && m.state === "pending").length;
                     return (
-                      <button key={c.id} type="button" className={cn("sheet-item list-item", c.id === selected && "sel")} style={{ padding: "12px 16px", alignItems: "flex-start" }} onClick={() => setSelected(c.id)} aria-current={c.id === selected}>
-                        <div className="col g4 grow" style={{ minWidth: 0 }}>
+                      <button key={c.id} type="button" className={cn("sheet-item list-item items-start px-4 py-3", c.id === selected && "sel")} onClick={() => setSelected(c.id)} aria-current={c.id === selected}>
+                        <div className="col g4 grow min-w-0">
                           <span className="small strong truncate">{c.sessionName} · {c.title}</span>
                           <span className="xs faint">{heure(c.startsAt)} – {heure(c.endsAt)}{c.roomName ? ` · ${c.roomName}` : ""}{c.mode === "distanciel" ? " · classe virtuelle" : ""}</span>
-                          <div className="progress" style={{ height: 4 }}><span style={{ width: `${Math.round((done / total) * 100)}%`, background: done === c.learnerIds.length && done > 0 ? "var(--emeraude)" : "var(--ink)" }} /></div>
+                          <div className={cn("progress h-1", done === c.learnerIds.length && done > 0 && "emeraude")}><span style={{ width: `${Math.round((done / total) * 100)}%` }} /></div>
                         </div>
                         {pendingHere > 0 ? <span className="badge badge-roi">{pendingHere} à envoyer</span> : <span className="badge">{done}/{c.learnerIds.length}</span>}
                       </button>
@@ -235,7 +235,7 @@ export function Offline({ snap, onBackToWeb }: { snap: Snapshot; onBackToWeb: ()
             </section>
 
             {course && counts && (
-              <section className="card" style={{ flex: "999 1 620px", gap: 16 }} aria-label="Feuille sélectionnée">
+              <section className="card flex-[999_1_620px] gap-4" aria-label="Feuille sélectionnée">
                 <div className="card-h">
                   <div className="col g2">
                     <span className="h2">{course.sessionName} — {course.title}</span>
@@ -286,7 +286,7 @@ export function Offline({ snap, onBackToWeb }: { snap: Snapshot; onBackToWeb: ()
                                 {!st.mark && st.status && <span className="muted">{st.signedByLearner ? "Signé par l'apprenant" : "Déjà enregistré"}</span>}
                               </td>
                               <td className="r">
-                                <div className="row g4" style={{ justifyContent: "flex-end" }} role="group" aria-label={`Statut de ${name}`}>
+                                <div className="row g4 justify-end" role="group" aria-label={`Statut de ${name}`}>
                                   {STATUSES.map((s) => (
                                     <button
                                       key={s.key}

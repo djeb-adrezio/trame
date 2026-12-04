@@ -1,9 +1,10 @@
 import { Eraser, Signature } from "lucide-react-native";
 import { useMemo, useRef, useState } from "react";
-import { PanResponder, Pressable, StyleSheet, View, type LayoutChangeEvent } from "react-native";
+import { PanResponder, StyleSheet, View, type LayoutChangeEvent } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { colors, fonts } from "@/theme";
 import { Icon } from "./Icon";
+import { PressableScale } from "./Pressable";
 import { T } from "./Text";
 
 type Point = [number, number];
@@ -94,10 +95,10 @@ export function SignaturePad({ onChange, height = 150, label = "Signez ici avec 
         </Svg>
         <View style={styles.baseline} pointerEvents="none" />
       </View>
-      <Pressable onPress={clear} disabled={empty} accessibilityRole="button" hitSlop={10} style={[styles.clear, empty && { opacity: 0.4 }]}>
+      <PressableScale onPress={clear} disabled={empty} haptic="light" hitSlop={10} style={[styles.clear, empty && { opacity: 0.4 }]}>
         <Icon as={Eraser} size={15} c="text3" />
         <T style={{ fontFamily: fonts.medium, fontSize: 13, color: colors.text3 }}>Effacer</T>
-      </Pressable>
+      </PressableScale>
     </View>
   );
 }

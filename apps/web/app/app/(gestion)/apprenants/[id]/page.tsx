@@ -23,6 +23,7 @@ import { PageHeader } from "../../../_components/page-header";
 import { advanceLearner, clearFilAlert } from "../actions";
 import { EditIdentityDialog } from "../forms";
 import { AlertDialog, AmenagementDialog, MessageComposer, MoveDialog, NoteForm, ParcoursDialog, WriteDialog } from "./dialogs";
+import { KpiValue } from "@trame/ui/app-motion";
 
 type Params = { id: string };
 type SP = { onglet?: string };
@@ -191,10 +192,10 @@ export default async function FichePage({ params, searchParams }: { params: Prom
       />
 
       {/* En-tête de fiche */}
-      <section className="card" style={{ gap: 22 }}>
-        <div className="row g16 wrap" style={{ alignItems: "flex-start" }}>
+      <section className="card fiche-hero gap-[22px]">
+        <div className="row g16 wrap items-start">
           <Avatar name={fullName(l)} size="xl" ink />
-          <div className="col g6 grow" style={{ minWidth: 260 }}>
+          <div className="col g6 grow min-w-[260px]">
             <div className="row g10 wrap">
               <Badge tone={l.filAlert ? "rouge" : step === "certification" ? "emeraude" : "mauve"} dot>{filStep(step).label}</Badge>
               {l.funding ? <Badge tone="outline">{fundingLabel(l.funding, true)}</Badge> : null}
@@ -226,7 +227,7 @@ export default async function FichePage({ params, searchParams }: { params: Prom
           </Alert>
         ) : (
           <div className="row between wrap g8">
-            <span className="small muted row g6"><ArrowRight className="i i-sm" />Prochaine action : <span className="strong" style={{ color: "var(--text)" }}>{FIL_NEXT_ACTION[step]}</span></span>
+            <span className="small muted row g6"><ArrowRight className="i i-sm" />Prochaine action : <span className="strong text-text">{FIL_NEXT_ACTION[step]}</span></span>
             <AlertDialog l={l} />
           </div>
         )}
@@ -246,7 +247,7 @@ export default async function FichePage({ params, searchParams }: { params: Prom
         <div className="grid cols-auto-l">
           <Card>
             <CardHeader title="Identité" icon={UserRound} actions={<EditIdentityDialog l={l} />} />
-            <dl className="col g8 small" style={{ margin: 0 }}>
+            <dl className="col g8 small m-0">
               <Row k="Date de naissance" v={l.birthDate ? `${dateCourte(l.birthDate)}${ageY != null ? ` (${ageY} ans)` : ""}` : null} icon={<Cake className="i i-sm faint" />} />
               <Row k="Adresse" v={[l.address, l.city].filter(Boolean).join(", ") || null} />
               <Row k="Situation" v={l.situation} />
@@ -258,16 +259,16 @@ export default async function FichePage({ params, searchParams }: { params: Prom
 
           <Card>
             <CardHeader title="Formation & entreprise" icon={Building2} actions={<ParcoursDialog l={l} options={options} />} />
-            <dl className="col g8 small" style={{ margin: 0 }}>
+            <dl className="col g8 small m-0">
               <InfoRow k="Formation">{row.formation && l.formationId ? (hasModule(ctx, "catalogue") ? <Link href={`/app/catalogue/${l.formationId}`}>{row.formation}</Link> : row.formation) : null}</InfoRow>
               <InfoRow k={ctx.tenant.type === "of" ? "Session" : "Promotion"}>{row.session ? <Link href={`/app/promotions/${row.session.id}`}>{row.session.name}</Link> : null}</InfoRow>
               {row.session ? <Row k="Dates" v={`${dateCourte(row.session.startDate)} → ${dateCourte(row.session.endDate)}`} /> : null}
               <Row k="Financement" v={fundingLabel(l.funding)} />
             </dl>
             {row.company ? (
-              <Link href={`/app/entreprises/${row.company.id}`} className="card-sunk row g10" style={{ color: "var(--text)" }}>
+              <Link href={`/app/entreprises/${row.company.id}`} className="card-sunk row g10 text-text">
                 <Avatar name={row.company.name} square />
-                <div className="col grow" style={{ lineHeight: 1.3, minWidth: 0 }}>
+                <div className="col grow leading-[1.3] min-w-0">
                   <span className="small strong truncate">{row.company.name}</span>
                   <span className="xs faint truncate">{[row.company.sector, row.company.city, row.company.opco].filter(Boolean).join(" · ")}</span>
                 </div>
@@ -281,8 +282,8 @@ export default async function FichePage({ params, searchParams }: { params: Prom
             {row.tutor ? (
               <div className="card-sunk row g10">
                 <Avatar name={fullName(row.tutor)} />
-                <div className="col grow" style={{ lineHeight: 1.3, minWidth: 0 }}>
-                  <Link href={`/app/tuteurs?entreprise=${row.tutor.companyId}`} className="small strong" style={{ color: "var(--text)" }}>{fullName(row.tutor)}</Link>
+                <div className="col grow leading-[1.3] min-w-0">
+                  <Link href={`/app/tuteurs?entreprise=${row.tutor.companyId}`} className="small strong text-text">{fullName(row.tutor)}</Link>
                   <span className="xs faint truncate">{row.tutor.jobTitle ?? "Maître d'apprentissage"}{row.tutor.email ? ` · ${row.tutor.email}` : ""}</span>
                 </div>
                 {row.tutor.phone ? <a className="btn btn-icon btn-sm" href={`tel:${row.tutor.phone.replace(/\s/g, "")}`} aria-label={`Appeler ${fullName(row.tutor)}`}><Phone className="i i-sm" /></a> : null}
@@ -298,7 +299,7 @@ export default async function FichePage({ params, searchParams }: { params: Prom
             />
             {lastContract ? (
               <>
-                <dl className="col g8 small" style={{ margin: 0 }}>
+                <dl className="col g8 small m-0">
                   <Row k="Période" v={lastContract.c.startDate ? `${dateCourte(lastContract.c.startDate)} → ${dateCourte(lastContract.c.endDate)}` : null} />
                   <Row k="Employeur" v={lastContract.company} />
                   <Row k="Financeur" v={lastContract.c.funder} />
@@ -309,12 +310,12 @@ export default async function FichePage({ params, searchParams }: { params: Prom
                 {trialDays != null && trialDays >= 0 && trialDays <= 15 ? (
                   <Alert tone="rouge" icon={AlertTriangle}>Fin de la période d'essai dans {trialDays} jour{trialDays > 1 ? "s" : ""} : planifiez l'entretien de suivi.</Alert>
                 ) : null}
-                {contractsOn ? <Link href={`/app/contrats/${lastContract.c.id}`} className="btn btn-sm" style={{ alignSelf: "flex-start" }}>Ouvrir le contrat</Link> : null}
+                {contractsOn ? <Link href={`/app/contrats/${lastContract.c.id}`} className="btn btn-sm self-start">Ouvrir le contrat</Link> : null}
               </>
             ) : (
               <>
                 <p className="small muted">Aucun contrat ni convention pour ce parcours.</p>
-                {contractsOn ? <Link href={`/app/contrats?nouveau=${l.id}`} className="btn btn-sm btn-primary" style={{ alignSelf: "flex-start" }}>Établir le contrat</Link> : null}
+                {contractsOn ? <Link href={`/app/contrats?nouveau=${l.id}`} className="btn btn-sm btn-primary self-start">Établir le contrat</Link> : null}
               </>
             )}
           </Card>
@@ -325,7 +326,7 @@ export default async function FichePage({ params, searchParams }: { params: Prom
               <>
                 <div className="row g16">
                   <div className="kpi">
-                    <span className={cn("kpi-value", attRate != null && attRate < 0.9 && "c-rouge")}>{attRate == null ? "—" : pourcent(attRate, 1)}</span>
+                    <span className={cn("kpi-value", attRate != null && attRate < 0.9 && "c-rouge")}><KpiValue value={attRate == null ? "—" : pourcent(attRate, 1)} /></span>
                     <span className="kpi-foot">sur {nombre(attTotal)} séance{attTotal > 1 ? "s" : ""}</span>
                   </div>
                   <div className="col g2 small grow">
@@ -376,7 +377,7 @@ export default async function FichePage({ params, searchParams }: { params: Prom
                 {livret.slice(0, 4).map((e) => (
                   <div key={e.id} className="list-item">
                     <span className={cn("ic-box", e.tutorSignedAt ? "ic-soft-emeraude" : "ic-soft-roi")} style={{ width: 28, height: 28 }}><NotebookPen className="i i-sm" /></span>
-                    <div className="col grow" style={{ lineHeight: 1.3, minWidth: 0 }}>
+                    <div className="col grow leading-[1.3] min-w-0">
                       <span className="small strong">Livret — {e.period}</span>
                       <span className="xs faint truncate">{e.tutorComment ?? e.activities ?? "Activités à renseigner"}</span>
                     </div>
@@ -389,12 +390,12 @@ export default async function FichePage({ params, searchParams }: { params: Prom
 
           <Card>
             <CardHeader title="Accompagnement handicap" icon={Accessibility} actions={<Badge tone="outline">Confidentiel</Badge>} />
-            <dl className="col g8 small" style={{ margin: 0 }}>
+            <dl className="col g8 small m-0">
               <Row k="Situation déclarée" v={l.disability ? "Oui" : "Non"} />
               <Row k="Référent·e handicap" v={referentHandicap} />
             </dl>
             {notes.amenagements.length ? (
-              <ul className="col g6 small" style={{ margin: 0, paddingLeft: 18 }}>{notes.amenagements.map((a, i) => <li key={i}>{a}</li>)}</ul>
+              <ul className="col g6 small m-0 pl-[18px]">{notes.amenagements.map((a, i) => <li key={i}>{a}</li>)}</ul>
             ) : <p className="small muted">{l.disability ? "Aucun aménagement enregistré." : "Aucun besoin d'aménagement signalé."}</p>}
             <div className="row between wrap g8"><span className="xs faint">Visible par l'équipe du centre uniquement.</span><AmenagementDialog learnerId={l.id} /></div>
           </Card>
@@ -407,14 +408,14 @@ export default async function FichePage({ params, searchParams }: { params: Prom
           <Card>
             <CardHeader title="Derniers échanges" icon={MessageSquare} actions={<Link href={`/app/messagerie?fil=${encodeURIComponent(thread)}`} className="small">Messagerie</Link>} />
             {msgs.length ? <div className="col g12">{msgs.slice(0, 3).map((m) => <MessageRow key={m.id} m={m} me={ctx.user.id} />)}</div> : <p className="small muted">Aucun échange pour le moment.</p>}
-            <Link href={tabHref("echanges")} className="btn btn-sm" style={{ alignSelf: "flex-start" }} scroll={false}>Répondre</Link>
+            <Link href={tabHref("echanges")} className="btn btn-sm self-start" scroll={false}>Répondre</Link>
           </Card>
 
           <Card style={{ gridColumn: "1 / -1" }}>
             <CardHeader title="Notes internes" icon={NotebookPen} subtitle="Visibles par l'équipe du centre uniquement" />
             <NoteForm learnerId={l.id} />
             {notes.internal.length ? (
-              <div className="list">{notes.internal.slice(0, 10).map((n, i) => <div key={i} className="list-item small" style={{ alignItems: "flex-start" }}>{n}</div>)}</div>
+              <div className="list">{notes.internal.slice(0, 10).map((n, i) => <div key={i} className="list-item small items-start">{n}</div>)}</div>
             ) : null}
           </Card>
         </div>
@@ -433,13 +434,13 @@ export default async function FichePage({ params, searchParams }: { params: Prom
                 <tbody>
                   {attRows.map((r) => (
                     <tr key={r.a.id}>
-                      <td><span className="col" style={{ lineHeight: 1.3 }}><span className="small strong">{r.title}</span>{r.module ? <span className="xs faint">{r.module}</span> : null}</span></td>
+                      <td><span className="col leading-[1.3]"><span className="small strong">{r.title}</span>{r.module ? <span className="xs faint">{r.module}</span> : null}</span></td>
                       <td className="small">{dateHeure(r.startsAt)}</td>
                       <td><StatusBadge status={r.a.status} label={ATT_LABEL[r.a.status] ?? r.a.status} /></td>
                       <td className="small muted">{r.a.method === "qr" ? "QR code" : r.a.method === "signature" ? "Signature" : r.a.method === "manuel" ? "Saisie manuelle" : "—"}</td>
                       <td className="small">
                         {r.a.justification ? (
-                          <span className="row g6"><span className="truncate" style={{ maxWidth: 220 }}>{r.a.justification}</span>{r.a.justificationStatus ? <StatusBadge status={r.a.justificationStatus} label={JUSTIF[r.a.justificationStatus] ?? r.a.justificationStatus} /> : null}</span>
+                          <span className="row g6"><span className="truncate max-w-[220px]">{r.a.justification}</span>{r.a.justificationStatus ? <StatusBadge status={r.a.justificationStatus} label={JUSTIF[r.a.justificationStatus] ?? r.a.justificationStatus} /> : null}</span>
                         ) : <span className="faint">—</span>}
                       </td>
                     </tr>
@@ -469,7 +470,7 @@ export default async function FichePage({ params, searchParams }: { params: Prom
                         <td className="small">{dateCourte(e.date)}</td>
                         <td className="r small num">{nombre(Number(e.coefficient), 1)}</td>
                         <td className={cn("r small num strong", low && "c-rouge")}>{g.absent ? <Badge tone="rouge">Absent</Badge> : v == null ? "—" : `${nombre(v, 1)} / ${e.outOf}`}</td>
-                        <td className="small muted truncate" style={{ maxWidth: 260 }}>{g.comment ?? ""}</td>
+                        <td className="small muted truncate max-w-[260px]">{g.comment ?? ""}</td>
                       </tr>
                     );
                   })}
@@ -506,7 +507,7 @@ export default async function FichePage({ params, searchParams }: { params: Prom
           {history.length ? (
             <ol className="col" style={{ margin: 0, padding: 0, listStyle: "none" }}>
               {history.map((h, i) => (
-                <li key={i} className="list-item" style={{ alignItems: "flex-start" }}>
+                <li key={i} className="list-item items-start">
                   <span className={cn("ic-box", h.icon === "fil" ? "ic-soft-mauve" : h.icon === "contrat" ? "ic-soft-roi" : "ic-soft")} style={{ width: 28, height: 28 }}>
                     {h.icon === "fil" ? <ArrowRight className="i i-sm" /> : h.icon === "contrat" ? <Briefcase className="i i-sm" /> : <ShieldCheck className="i i-sm" />}
                   </span>
@@ -539,7 +540,7 @@ function DocRow({ d }: { d: typeof document.$inferSelect }) {
   return (
     <div className="list-item" style={{ padding: "9px 0" }}>
       <FileText className="i faint" />
-      <span className="col grow" style={{ minWidth: 0, lineHeight: 1.3 }}>
+      <span className="col grow min-w-0 leading-[1.3]">
         {d.url ? <a className="small truncate" href={d.url} target="_blank" rel="noreferrer">{d.title}</a> : <span className="small truncate">{d.title}</span>}
         <span className="xs faint">{dateCourte(d.createdAt)}</span>
       </span>
@@ -551,9 +552,9 @@ function DocRow({ d }: { d: typeof document.$inferSelect }) {
 function MessageRow({ m, me, full }: { m: typeof message.$inferSelect; me: string; full?: boolean }) {
   const mine = m.fromUserId === me;
   return (
-    <div className="row g10" style={{ alignItems: "flex-start" }}>
+    <div className="row g10 items-start">
       <Avatar name={m.fromName} ink={mine} />
-      <div className="col g2" style={{ minWidth: 0 }}>
+      <div className="col g2 min-w-0">
         <span className="small"><span className="strong">{mine ? "Vous" : m.fromName}</span> <span className="faint xs">· {m.channel === "email" ? "e-mail" : m.channel === "sms" ? "SMS" : "messagerie"} · {depuis(m.createdAt)}</span></span>
         {m.subject && full ? <span className="xs strong">{m.subject}</span> : null}
         <span className="small muted" style={full ? { whiteSpace: "pre-wrap" } : undefined}>{full ? m.body : m.body.length > 180 ? `${m.body.slice(0, 180)}…` : m.body}</span>

@@ -12,7 +12,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
     <main className="col" style={{ minHeight: "100dvh", padding: 24, gap: 28, alignItems: "center", justifyContent: "center", textAlign: "center" }}>
       <Link href="/" aria-label="Vue d’ensemble de la console"><Logo tag="Console" inverse /></Link>
       <div className="card" style={{ maxWidth: 460, width: "100%", padding: 32 }}>
-        <div className="col g12" style={{ alignItems: "center" }}>
+        <div className="col g12 items-center">
           <span className="ic-box ic-soft-rouge"><AlertTriangle className="i" aria-hidden="true" /></span>
           <h1 className="h2">Un problème est survenu</h1>
           <p className="small muted">La page n'a pas pu s'afficher. Réessayez dans un instant ; si le problème persiste, contactez le support en indiquant la référence ci-dessous.</p>

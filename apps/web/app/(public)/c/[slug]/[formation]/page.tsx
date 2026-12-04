@@ -1,6 +1,6 @@
 import { euros, FUNDINGS, initiales, pourcent } from "@trame/core";
 import { Alert, Badge } from "@trame/ui";
-import { Accessibility, Award, Calendar, Check, Clock, Download, Euro, MapPin, Phone } from "lucide-react";
+import { Accessibility, Award, Calendar, Check, ChevronRight, Clock, Download, Euro, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
@@ -71,8 +71,8 @@ export default async function FichePage({ params }: Params) {
 
   return (
     <CentrePage centre={centre} active="catalogue" cta={{ href: `${base}/${f.slug}/inscription`, label: "Me pré-inscrire" }}>
-      <section style={{ background: "var(--bg)", borderBottom: "1px solid var(--line)" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "28px 24px 36px", display: "flex", flexDirection: "column", gap: 18 }}>
+      <section>
+        <div className="page-w-l col anim-rise-lg" style={{ paddingBlock: "28px 32px", gap: 18 }}>
           <nav className="row g6 small muted wrap" aria-label="Fil d'Ariane">
             <Link href={base}>Formations</Link><span aria-hidden="true">/</span>
             <Link href={`${base}?domaine=${encodeURIComponent(f.domain)}`}>{f.domain}</Link><span aria-hidden="true">/</span>
@@ -84,11 +84,11 @@ export default async function FichePage({ params }: Params) {
             {f.rncpCode ? <Badge tone="outline">Inscrit au RNCP · {f.rncpCode}</Badge> : null}
             {f.fundings.includes("cpf") ? <Badge tone="roi">Éligible CPF</Badge> : null}
           </div>
-          <h1 className="display" style={{ fontSize: "clamp(30px, 4vw, 46px)", lineHeight: 1.08, fontWeight: 600, maxWidth: 880 }}>{f.title}</h1>
-          {f.audience ? <p className="muted" style={{ fontSize: 16.5, maxWidth: 760 }}>Pour qui ? {f.audience}.</p> : null}
+          <h1 className="title-lg" style={{ maxWidth: 900 }}>{f.title}</h1>
+          {f.audience ? <p className="lead" style={{ maxWidth: 760 }}>Pour qui ? {f.audience}.</p> : null}
           <div className="grid cols-auto-s" style={{ maxWidth: 980, gap: 12 }}>
             {facts.map((x) => (
-              <div key={x.k} className="card-sunk col g4">
+              <div key={x.k} className="card card-tight col g4" style={{ gap: 4 }}>
                 <span className="row g6 xs faint"><x.icon className="i i-sm" aria-hidden="true" />{x.k}</span>
                 <span className="strong small">{x.v}</span>
               </div>
@@ -97,7 +97,7 @@ export default async function FichePage({ params }: Params) {
         </div>
       </section>
 
-      <div style={{ maxWidth: 1280, width: "100%", margin: "0 auto", padding: "0 24px", position: "sticky", top: 0, zIndex: 2, background: "var(--bg-2)" }}>
+      <div className="glass-bar sticky-tabs" style={{ paddingTop: 0 }}><div className="page-w-l">
         <nav className="tabs" aria-label="Sections de la fiche">
           <a className="tab" href="#objectifs">Objectifs</a>
           <a className="tab" href="#programme">Programme</a>
@@ -107,11 +107,11 @@ export default async function FichePage({ params }: Params) {
           <a className="tab" href="#debouches">Débouchés</a>
           {offers.length ? <a className="tab" href="#offres">Offres d'alternance</a> : null}
         </nav>
-      </div>
+      </div></div>
 
-      <div style={{ maxWidth: 1280, width: "100%", margin: "0 auto", padding: "28px 24px 56px", display: "flex", flexWrap: "wrap-reverse", gap: 28, alignItems: "flex-start" }}>
+      <div className="page-w-l row" style={{ paddingBlock: "28px 56px", flexWrap: "wrap-reverse", gap: 28, alignItems: "flex-start" }}>
         <main style={{ flex: "999 1 560px", minWidth: 0, display: "flex", flexDirection: "column", gap: 20 }}>
-          <section id="objectifs" className="card" style={{ scrollMarginTop: 56 }}>
+          <section id="objectifs" className="card card-lg reveal" style={{ scrollMarginTop: 52 }}>
             <h2 className="h2">Objectifs de la formation</h2>
             <p className="muted">À l'issue du parcours, vous serez capable de :</p>
             <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 10, gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))" }}>
@@ -124,7 +124,7 @@ export default async function FichePage({ params }: Params) {
             </ul>
           </section>
 
-          <section id="programme" className="card" style={{ scrollMarginTop: 56 }}>
+          <section id="programme" className="card card-lg reveal" style={{ scrollMarginTop: 52 }}>
             <div className="card-h">
               <h2 className="h2">Programme par blocs de compétences</h2>
               <a className="btn btn-sm" href={`${base}/${f.slug}/programme`} target="_blank" rel="noopener"><Download className="i i-sm" aria-hidden="true" />Programme détaillé (PDF)</a>
@@ -132,9 +132,9 @@ export default async function FichePage({ params }: Params) {
             <div className="col">
               {f.programme.map((b, i) => (
                 <details key={b.title} className="list-item" style={{ display: "block" }} open={i === 0}>
-                  <summary className="row between g12" style={{ cursor: "pointer" }}>
+                  <summary className="row between g12" style={{ cursor: "pointer", minHeight: 36 }}>
                     <span className="row g12"><span className="badge badge-outline num">B{i + 1}</span><span className="strong">{b.title}</span></span>
-                    <span className="small faint">{b.hours ? `${b.hours} h` : "Bloc professionnel"}</span>
+                    <span className="row g8 small faint" style={{ flex: "none" }}>{b.hours ? `${b.hours} h` : "Bloc professionnel"}<ChevronRight className="i i-sm sum-chev" aria-hidden="true" /></span>
                   </summary>
                   {b.skills?.length ? (
                     <ul className="small muted" style={{ margin: "8px 0 0", paddingLeft: 74 }}>
@@ -150,7 +150,7 @@ export default async function FichePage({ params }: Params) {
             </div>
           </section>
 
-          <section id="admission" className="card" style={{ scrollMarginTop: 56 }}>
+          <section id="admission" className="card card-lg reveal" style={{ scrollMarginTop: 52 }}>
             <h2 className="h2">Prérequis &amp; admission</h2>
             <div className="split">
               <div className="col g10">
@@ -178,7 +178,7 @@ export default async function FichePage({ params }: Params) {
             </Alert>
           </section>
 
-          <section id="financement" className="card" style={{ scrollMarginTop: 56 }}>
+          <section id="financement" className="card card-lg reveal" style={{ scrollMarginTop: 52 }}>
             <h2 className="h2">Tarifs &amp; financements</h2>
             <div className="grid cols-auto">
               {apprentissage ? (
@@ -210,7 +210,7 @@ export default async function FichePage({ params }: Params) {
             </div>
           </section>
 
-          <section id="resultats" className="card" style={{ scrollMarginTop: 56 }}>
+          <section id="resultats" className="card card-lg reveal" style={{ scrollMarginTop: 52 }}>
             <div className="card-h">
               <h2 className="h2">Indicateurs de résultats</h2>
               <span className="xs faint">{ind.annee ? `Promotion ${ind.annee}` : "Première promotion en cours"}</span>
@@ -225,7 +225,7 @@ export default async function FichePage({ params }: Params) {
             <p className="xs faint">Indicateurs publiés conformément au référentiel national qualité (Qualiopi, indicateur 2).</p>
           </section>
 
-          <section id="debouches" className="card" style={{ scrollMarginTop: 56 }}>
+          <section id="debouches" className="card card-lg reveal" style={{ scrollMarginTop: 52 }}>
             <h2 className="h2">Débouchés &amp; poursuite d'études</h2>
             <p className="muted">{f.outcomes ?? "Insertion professionnelle directe ou poursuite d'études."}</p>
             {others.length ? (
@@ -234,14 +234,14 @@ export default async function FichePage({ params }: Params) {
           </section>
 
           {offers.length ? (
-            <section id="offres" className="card" style={{ scrollMarginTop: 56 }}>
+            <section id="offres" className="card card-lg reveal" style={{ scrollMarginTop: 52 }}>
               <div className="card-h">
                 <h2 className="h2">Entreprises qui recrutent pour cette formation</h2>
                 <Link className="btn btn-sm" href={`${base}/offres`}>Toutes les offres</Link>
               </div>
               <div className="grid cols-auto">
                 {offers.slice(0, 6).map(({ o, c }) => (
-                  <Link key={o.id} className="card-sunk col g6" href={`${base}/offres?offre=${o.id}`} style={{ color: "var(--text)" }}>
+                  <Link key={o.id} className="card card-tight col g6 card-link" href={`${base}/offres?offre=${o.id}`} style={{ color: "var(--text)", gap: 6 }}>
                     <span className="row g8"><span className="avatar avatar-sq" aria-hidden="true">{initiales(c.name)}</span><span className="strong small">{c.name}</span></span>
                     <span className="small">{o.title}</span>
                     <span className="row g6 xs faint"><MapPin className="i i-sm" aria-hidden="true" />{o.city ?? c.city ?? "La Réunion"}</span>
@@ -252,8 +252,8 @@ export default async function FichePage({ params }: Params) {
           ) : null}
         </main>
 
-        <aside style={{ flex: "1 1 320px", maxWidth: 400, display: "flex", flexDirection: "column", gap: 16, position: "sticky", top: 56 }} aria-label="Sessions et inscription">
-          <div className="card" style={{ boxShadow: "var(--sh-2)" }}>
+        <aside className="col sticky-under" style={{ flex: "1 1 320px", maxWidth: 400, gap: 16 }} aria-label="Sessions et inscription">
+          <div className="card card-lg card-lift">
             <h2 className="h3">Prochaines sessions</h2>
             <SessionPicker sessions={sessions} href={`${base}/${f.slug}/inscription`} />
             <a className="btn btn-block" href={`${base}/${f.slug}/programme`} target="_blank" rel="noopener"><Download className="i i-sm" aria-hidden="true" />Télécharger le programme</a>

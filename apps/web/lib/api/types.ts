@@ -240,7 +240,60 @@ export type NotificationsResponse = { unread: number; items: NotificationItem[] 
 
 /* ---------- /boost ---------- */
 export type BoostQuiz = { question: string; options: string[]; answer: number; explanation: string };
-export type BoostResponse = { answer: string; fallback: boolean; quiz?: BoostQuiz; suggestions?: string[] };
+export type BoostResponse = {
+  answer: string;
+  fallback: boolean;
+  quiz?: BoostQuiz;
+  suggestions?: string[];
+  /** Actions proposées par Boost : rien n'est exécuté avant confirmation. */
+  proposals?: BoostProposal[];
+  /** Liens vers des écrans de l'application web. */
+  links?: BoostLink[];
+  /** Point d'entrée de confirmation des actions (POST { tool, args }). */
+  actionEndpoint?: string;
+};
+
+/* ---------- Boost : actions à la volée ---------- */
+export type BoostFieldType = "text" | "email" | "tel" | "date" | "time" | "number" | "textarea" | "select";
+export type BoostField = {
+  key: string;
+  label: string;
+  /** Valeur envoyée à la confirmation (identifiant pour une référence). */
+  value: string;
+  /** Libellé lisible de la valeur (nom d'une entreprise, d'une formation…). */
+  display?: string;
+  type: BoostFieldType;
+  options?: { value: string; label: string }[];
+  required?: boolean;
+  readOnly?: boolean;
+  hint?: string;
+};
+export type BoostProposal = {
+  id: string;
+  tool: string;
+  title: string;
+  summary: string;
+  fields: BoostField[];
+  args: Record<string, string>;
+  /** Champs obligatoires encore vides : la carte s'ouvre en mode édition. */
+  missing: string[];
+  confirmLabel: string;
+  /** Formulaire complet de l'application, pour aller plus loin. */
+  formHref?: string;
+  /** Avertissement non bloquant (ex. un élément du même nom existe déjà). */
+  warning?: string;
+};
+export type BoostLink = { href: string; label: string };
+/** Événements du flux NDJSON de l'assistant du back-office (une ligne JSON par événement). */
+export type BoostStreamEvent =
+  | { t: "text"; d: string }
+  | { t: "step"; label: string }
+  | { t: "proposal"; p: BoostProposal }
+  | { t: "link"; l: BoostLink }
+  | { t: "done"; fallback?: boolean }
+  | { t: "error"; message: string };
+export type BoostActionRequest = { tool: string; args: Record<string, string> };
+export type BoostActionResult = { ok: boolean; message: string; href?: string; conflict?: boolean; fieldErrors?: Record<string, string> };
 
 /* ---------- /tutor ---------- */
 export type ApprenticeItem = {

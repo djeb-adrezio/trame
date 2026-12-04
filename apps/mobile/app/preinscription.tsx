@@ -1,7 +1,8 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Check } from "lucide-react-native";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { View } from "react-native";
+import Animated, { FadeIn, ReduceMotion, SlideInRight } from "react-native-reanimated";
 import type { PreRegistrationResponse, PublicCatalogueResponse } from "@api/types";
 import { FilBar } from "@/components/Brand";
 import { Button } from "@/components/Button";
@@ -17,7 +18,24 @@ import { api, ApiError, useApi } from "@/lib/api";
 import { EMAIL_RE } from "@/lib/authErrors";
 import { CATALOGUE_SLUG } from "@/lib/config";
 import { dateLongue } from "@/lib/format";
-import { colors, fonts } from "@/theme";
+import { haptic } from "@/lib/haptics";
+import { useReducedMotion } from "@/lib/motion";
+import { colors, fonts, motion } from "@/theme";
+
+/** Volet d'une étape : glisse depuis la droite à ressort (simple fondu si animations réduites). */
+function StepPane({ children }: { children: ReactNode }) {
+  const reduce = useReducedMotion();
+  const [entering] = useState(() =>
+    reduce
+      ? FadeIn.duration(150)
+      : SlideInRight.springify().damping(motion.sheet.damping).stiffness(motion.sheet.stiffness).mass(motion.sheet.mass).reduceMotion(ReduceMotion.System),
+  );
+  return (
+    <Animated.View entering={entering} style={{ gap: 16 }}>
+      {children}
+    </Animated.View>
+  );
+}
 
 const SITUATIONS = [
   { key: "lyceen", label: "Lycéen·ne" },
@@ -62,6 +80,15 @@ export default function PreInscription() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<PreRegistrationResponse | null>(null);
   const submitting = useRef(false);
+
+  // Retours haptiques des résultats : erreur d'envoi ou de saisie, pré-inscription reçue.
+  const invalid = Object.values(errors).some(Boolean);
+  useEffect(() => {
+    if (error || invalid) haptic.error();
+  }, [error, invalid]);
+  useEffect(() => {
+    if (step === 3) haptic.success();
+  }, [step]);
 
   const set = (k: keyof typeof form) => (v: string) => {
     setForm((x) => ({ ...x, [k]: k === "birth" ? maskDate(v) : v }));
@@ -128,14 +155,13 @@ export default function PreInscription() {
         right={null}
         onBack={() => (step === 2 ? setStep(1) : router.back())}
         backLabel={step === 2 ? "Étape précédente" : "Fermer"}
+        accessory={<FilBar index={step === 3 ? 3 : step - 1} total={3} />}
       />
-      <View style={{ paddingHorizontal: 20, paddingBottom: 14 }}>
-        <FilBar index={step === 3 ? 3 : step - 1} total={3} />
-      </View>
       <Body gap={16}>
         <Loader state={state} rows={3}>
-          {() =>
-            !f ? (
+          {() => (
+            <StepPane key={f ? step : "introuvable"}>
+              {!f ? (
               <Alert tone="rouge" title="Formation introuvable">
                 Revenez au catalogue pour choisir une formation.
               </Alert>
@@ -236,8 +262,9 @@ export default function PreInscription() {
                   <Step label="Admission" />
                 </Card>
               </>
-            )
-          }
+            )}
+            </StepPane>
+          )}
         </Loader>
       </Body>
       <Foot>

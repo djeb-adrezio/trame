@@ -40,8 +40,8 @@ function FlagFields({ orgs, initial }: { orgs: Org[]; initial?: { description: s
           aria-valuetext={`${rollout} % des espaces`} />
         <span className="hint">0 % avec des espaces ciblés = bêta réservée à ces espaces · 100 % = tous les espaces.</span>
       </div>
-      <fieldset className="field" style={{ border: 0, padding: 0, margin: 0 }}>
-        <legend className="label row between" style={{ width: "100%" }}><span>Espaces ciblés</span><span className="xs faint">{selected.length} sélectionné{selected.length > 1 ? "s" : ""}</span></legend>
+      <fieldset className="field border-0 p-0 m-0">
+        <legend className="label row between w-full"><span>Espaces ciblés</span><span className="xs faint">{selected.length} sélectionné{selected.length > 1 ? "s" : ""}</span></legend>
         {orgs.length > 6 ? <input className="input" style={{ height: 32 }} placeholder="Filtrer les espaces…" aria-label="Filtrer les espaces" value={filter} onChange={(e) => setFilter(e.target.value)} /> : null}
         <div className="col g6" style={{ maxHeight: 180, overflowY: "auto", padding: "6px 2px" }}>
           {shown.map((o) => (

@@ -52,7 +52,7 @@ export function NewInvoiceButton({ contracts }: { contracts: ContractOption[] })
           <span className="hint">Organismes de formation : exonération de TVA (article 261-4-4° a du CGI) si applicable.</span>
         </div>
         <label className="check"><input type="checkbox" name="emit" />Émettre immédiatement (échéance à 30 jours)</label>
-        <div className="row" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Création…">Créer la facture</SubmitButton></div>
+        <div className="row justify-end"><SubmitButton pendingLabel="Création…">Créer la facture</SubmitButton></div>
       </ActionForm>
     </Dialog>
   );

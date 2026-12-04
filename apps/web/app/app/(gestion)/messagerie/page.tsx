@@ -13,6 +13,7 @@ import { PageHeader } from "../../_components/page-header";
 import { deleteCampaign, draftCampaign, draftThreadReply, markThreadRead, saveCampaign, sendCampaignNow, sendThreadMessage } from "./actions";
 import { AUDIENCES, MAX_RECIPIENTS, audienceRecipients, resolveParticipants, type AudienceKey, type Participant } from "./_lib";
 import { CampaignForm, Composer, MarkRead } from "./client";
+import { KpiValue } from "@trame/ui/app-motion";
 
 export const metadata: Metadata = { title: "Messagerie" };
 
@@ -82,7 +83,7 @@ async function NewThreadDialog({ orgId }: { orgId: string }) {
             ]}
             create={{ kind: "apprenant", valuePrefix: "learner:", label: "Nouvel apprenant…" }} />
         </Field>
-        <div className="row" style={{ justifyContent: "flex-end" }}><button type="submit" className="btn btn-primary">Ouvrir la conversation</button></div>
+        <div className="row justify-end"><button type="submit" className="btn btn-primary">Ouvrir la conversation</button></div>
       </form>
     </Dialog>
   );
@@ -131,9 +132,9 @@ async function Conversations({ ctx, sp }: { ctx: { orgId: string; userId: string
 
   let lastDay = "";
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "stretch", border: "1px solid var(--line)", borderRadius: 14, overflow: "hidden", background: "var(--bg)", minHeight: 560 }}>
-      <section aria-label="Conversations" style={{ flex: "1 1 300px", borderRight: "1px solid var(--line)", minWidth: 0, display: "flex", flexDirection: "column" }}>
-        <div className="col g8" style={{ padding: 12, borderBottom: "1px solid var(--line)" }}>
+    <div className="inbox">
+      <section aria-label="Conversations" className="inbox-pane inbox-list">
+        <div className="col g8 inbox-head">
           <form action="/app/messagerie" method="get" className="input-wrap">
             {sp.filtre ? <input type="hidden" name="filtre" value={sp.filtre} /> : null}
             <Search className="i i-sm" aria-hidden="true" />
@@ -141,24 +142,23 @@ async function Conversations({ ctx, sp }: { ctx: { orgId: string; userId: string
           </form>
           <div className="row g6 wrap">
             {chips.map((c) => (
-              <Link key={c.label} href={qs(base, { filtre: c.key })} className={`chip${sp.filtre === c.key ? " on" : ""}`} style={{ color: sp.filtre === c.key ? "var(--on-ink)" : "var(--text-2)" }}>{c.label}</Link>
+              <Link key={c.label} href={qs(base, { filtre: c.key })} className={`chip${sp.filtre === c.key ? " on" : ""}`}>{c.label}</Link>
             ))}
           </div>
         </div>
-        <div className="list" style={{ overflowY: "auto", maxHeight: 640 }}>
+        <div className="list inbox-scroll">
           {threads.length === 0 ? <Empty icon={Inbox} title="Aucune conversation">Démarrez un échange avec « Nouveau message ».</Empty> : null}
           {threads.map((t) => {
             const on = validSelected?.key === t.threadKey;
             return (
-              <Link key={t.threadKey} href={qs(base, { fil: t.threadKey })} className="list-item" aria-current={on ? "true" : undefined}
-                style={{ alignItems: "flex-start", padding: "12px 14px", background: on ? "var(--mauve-tint)" : "transparent", color: "var(--text)" }}>
+              <Link key={t.threadKey} href={qs(base, { fil: t.threadKey })} className="list-item inbox-row" aria-current={on ? "true" : undefined}>
                 <Avatar name={t.p.name} />
-                <div className="col g2 grow" style={{ minWidth: 0 }}>
-                  <div className="row between g8"><span className="small truncate" style={{ fontWeight: t.unread ? 600 : 500 }}>{t.p.name}</span><span className="xs faint" style={{ whiteSpace: "nowrap" }}>{depuis(t.createdAt)}</span></div>
+                <div className="col g2 grow min-w-0">
+                  <div className="row between g8"><span className={`small truncate ${t.unread ? "font-semibold" : "font-medium"}`}>{t.p.name}</span><span className="xs faint whitespace-nowrap">{depuis(t.createdAt)}</span></div>
                   <span className="xs muted truncate">{t.fromUserId === userId ? "Vous : " : ""}{t.body}</span>
                   <div className="row g6">
-                    <span className="badge badge-outline" style={{ height: 18, fontSize: 10.5 }}>{KIND_LABEL[t.p.kind]}</span>
-                    <span className="badge badge-outline" style={{ height: 18, fontSize: 10.5 }}>{CHANNEL_LABEL[t.channel] ?? t.channel}</span>
+                    <span className="badge badge-outline badge-xs">{KIND_LABEL[t.p.kind]}</span>
+                    <span className="badge badge-outline badge-xs">{CHANNEL_LABEL[t.channel] ?? t.channel}</span>
                     {t.unread ? <span className="dot dot-roi" aria-label={`${t.unread} non lu${t.unread > 1 ? "s" : ""}`} /> : null}
                   </div>
                 </div>
@@ -168,21 +168,21 @@ async function Conversations({ ctx, sp }: { ctx: { orgId: string; userId: string
         </div>
       </section>
 
-      <section aria-label="Conversation" style={{ flex: "999 1 520px", display: "flex", flexDirection: "column", minWidth: 0 }}>
+      <section aria-label="Conversation" className="inbox-pane inbox-thread">
         {validSelected ? (
           <>
             {(unread.get(validSelected.key) ?? 0) > 0 ? <MarkRead key={validSelected.key} action={markThreadRead.bind(null, validSelected.key)} /> : null}
-            <div className="row between g12 wrap" style={{ padding: "14px 18px", borderBottom: "1px solid var(--line)" }}>
+            <div className="row between g12 wrap inbox-bar">
               <div className="row g10">
                 <Avatar name={validSelected.name} />
-                <div className="col" style={{ lineHeight: 1.3 }}>
+                <div className="col leading-[1.3]">
                   <span className="strong">{validSelected.name}</span>
                   <span className="xs faint">{[KIND_LABEL[validSelected.kind], validSelected.sub].filter(Boolean).join(" · ")}</span>
                 </div>
               </div>
               {validSelected.href ? <Link href={validSelected.href} className="btn btn-sm"><ExternalLink className="i i-sm" />Voir le dossier</Link> : null}
             </div>
-            <div className="col g16" style={{ flex: 1, padding: "20px 18px", background: "var(--bg-2)", overflowY: "auto", maxHeight: 520 }}>
+            <div className="col g16 inbox-msgs">
               {msgs.length === 0 ? <Empty icon={MessageSquare} title="Nouvelle conversation">Aucun message échangé avec {validSelected.name} pour le moment.</Empty> : null}
               {msgs.map((m) => {
                 const incoming = validSelected.userId ? m.fromUserId === validSelected.userId : !m.fromUserId;
@@ -190,22 +190,22 @@ async function Conversations({ ctx, sp }: { ctx: { orgId: string; userId: string
                 const sep = day !== lastDay ? (lastDay = day) : null;
                 return (
                   <div key={m.id} className="col g16">
-                    {sep ? <div className="row g8 center xs faint"><span className="hr" style={{ width: 60 }} />{dateLongue(m.createdAt)}<span className="hr" style={{ width: 60 }} /></div> : null}
-                    <div className="row g10" style={{ alignItems: "flex-start", maxWidth: "80%", ...(incoming ? {} : { alignSelf: "flex-end", flexDirection: "row-reverse" }) }}>
+                    {sep ? <div className="row g8 center xs faint"><span className="hr w-[60px]" />{dateLongue(m.createdAt)}<span className="hr w-[60px]" /></div> : null}
+                    <div className={`bubble-row${incoming ? "" : " out"}`}>
                       <span className={`avatar${incoming ? "" : " avatar-ink"}`}>{initiales(m.fromName)}</span>
-                      <div className="card card-tight" style={{ gap: 4, ...(incoming ? {} : { background: "var(--ink)", color: "var(--on-ink)", borderColor: "var(--ink)" }) }}>
-                        <span className="xs" style={{ opacity: incoming ? 1 : 0.7, color: incoming ? "var(--text-4)" : undefined }}>
+                      <div className="bubble">
+                        <span className="xs bubble-meta">
                           {m.fromName} · {CHANNEL_LABEL[m.channel] ?? m.channel} · {heure(m.createdAt)}{!incoming && m.readAt ? " · lu" : ""}
                         </span>
                         {m.subject ? <span className="small strong">{m.subject}</span> : null}
-                        <span className="small" style={{ whiteSpace: "pre-wrap" }}>{m.body}</span>
+                        <span className="small whitespace-pre-wrap">{m.body}</span>
                       </div>
                     </div>
                   </div>
                 );
               })}
             </div>
-            <div style={{ padding: "12px 18px 16px", borderTop: "1px solid var(--line)" }}>
+            <div className="inbox-compose">
               <Composer
                 send={sendThreadMessage.bind(null, validSelected.key)}
                 draft={draftThreadReply.bind(null, validSelected.key)}
@@ -216,7 +216,7 @@ async function Conversations({ ctx, sp }: { ctx: { orgId: string; userId: string
             </div>
           </>
         ) : (
-          <div className="col center" style={{ flex: 1, padding: 32 }}>
+          <div className="col center flex-1 p-8">
             <Empty icon={Mail} title={selectedKey ? "Conversation introuvable" : "Sélectionnez une conversation"}>
               {selectedKey ? "Ce destinataire n'existe pas dans votre espace." : "Choisissez un fil à gauche ou démarrez un nouveau message."}
             </Empty>
@@ -224,7 +224,7 @@ async function Conversations({ ctx, sp }: { ctx: { orgId: string; userId: string
         )}
       </section>
 
-      <aside aria-label="Campagnes récentes" style={{ flex: "1 1 260px", borderLeft: "1px solid var(--line)", padding: 16, display: "flex", flexDirection: "column", gap: 14, minWidth: 0 }}>
+      <aside aria-label="Campagnes récentes" className="inbox-pane inbox-side">
         <div className="row between"><span className="h3">Campagnes récentes</span><Link href="/app/messagerie?vue=campagnes" className="btn btn-ghost btn-sm">Toutes</Link></div>
         {camps.length === 0 ? <span className="small muted">Aucune campagne pour le moment.</span> : null}
         {camps.map((c) => {
@@ -255,12 +255,12 @@ async function Campaigns({ orgId }: { orgId: string }) {
   return (
     <>
       <div className="grid cols-auto-s">
-        <div className="card card-tight kpi"><span className="kpi-label">Campagnes</span><span className="kpi-value">{nombre(rows.length)}</span><span className="kpi-foot">dont {rows.filter((r) => r.status === "programmee").length} programmée(s)</span></div>
-        <div className="card card-tight kpi"><span className="kpi-label">Messages envoyés</span><span className="kpi-value">{nombre(totalSent)}</span><span className="kpi-foot">{sent.length} campagne(s) envoyée(s)</span></div>
-        <div className="card card-tight kpi"><span className="kpi-label">Taux d'ouverture</span><span className="kpi-value">{totalSent ? pourcent(totalOpens / totalSent) : "—"}</span><span className="kpi-foot">sur les campagnes envoyées</span></div>
+        <div className="card card-tight kpi"><span className="kpi-label">Campagnes</span><span className="kpi-value"><KpiValue value={nombre(rows.length)} /></span><span className="kpi-foot">dont {rows.filter((r) => r.status === "programmee").length} programmée(s)</span></div>
+        <div className="card card-tight kpi"><span className="kpi-label">Messages envoyés</span><span className="kpi-value"><KpiValue value={nombre(totalSent)} /></span><span className="kpi-foot">{sent.length} campagne(s) envoyée(s)</span></div>
+        <div className="card card-tight kpi"><span className="kpi-label">Taux d'ouverture</span><span className="kpi-value"><KpiValue value={totalSent ? pourcent(totalOpens / totalSent) : "—"} /></span><span className="kpi-foot">sur les campagnes envoyées</span></div>
       </div>
       <section className="card card-flush">
-        <div className="row between wrap g12" style={{ padding: 16, borderBottom: "1px solid var(--line)" }}>
+        <div className="row between wrap g12 card-bar p-4">
           <div className="col g2"><span className="h3">Campagnes</span><span className="xs faint">Envoi par e-mail, {MAX_RECIPIENTS} destinataires au maximum par campagne.</span></div>
           <Dialog trigger={<><Plus className="i i-sm" />Nouvelle campagne</>} triggerClassName="btn btn-primary btn-sm" title="Nouvelle campagne" width={640}>
             <CampaignForm save={saveCampaign} draft={draftCampaign} audiences={counts} max={MAX_RECIPIENTS} />
@@ -277,15 +277,15 @@ async function Campaigns({ orgId }: { orgId: string }) {
                   const st = CAMPAIGN_STATUS[c.status] ?? { label: c.status, cls: "badge" };
                   return (
                     <tr key={c.id}>
-                      <td style={{ whiteSpace: "normal", minWidth: 240 }}>
-                        <div className="col" style={{ lineHeight: 1.3 }}><span className="strong">{c.name}</span><span className="xs faint">{c.audience}</span></div>
+                      <td className="whitespace-normal min-w-60">
+                        <div className="col leading-[1.3]"><span className="strong">{c.name}</span><span className="xs faint">{c.audience}</span></div>
                       </td>
                       <td><span className="badge badge-outline">{CHANNEL_LABEL[c.channel] ?? c.channel}</span></td>
                       <td><span className={st.cls}>{st.label}</span></td>
                       <td className="muted num">{c.sentAt ? dateHeure(c.sentAt) : c.scheduledAt ? dateHeure(c.scheduledAt) : dateCourte(c.createdAt)}</td>
                       <td className="r num">{nombre(c.recipients)}</td>
                       <td className="r num">{c.status === "envoyee" ? `${nombre(c.opens)}${c.recipients ? ` (${pourcent(c.opens / c.recipients)})` : ""}` : "—"}</td>
-                      <td className="r" style={{ whiteSpace: "nowrap" }}>
+                      <td className="r whitespace-nowrap">
                         {c.status !== "envoyee" && c.channel === "email" ? (
                           <ActionButton action={sendCampaignNow.bind(null, c.id)} className="btn btn-sm" confirm={`Envoyer maintenant « ${c.name} » à ${c.audience.toLowerCase()} ?`}><Send className="i i-sm" />Envoyer</ActionButton>
                         ) : null}

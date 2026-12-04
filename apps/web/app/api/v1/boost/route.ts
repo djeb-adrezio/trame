@@ -1,12 +1,14 @@
-import { boostJson, boostText } from "@trame/ai";
+import { boostEnabled, boostJson } from "@trame/ai";
 import { dateLongue, FIL_STEPS, roleLabel } from "@trame/core";
-import { aiUsage, and, count, course, db, eq, gte } from "@trame/db";
+import { and, course, db, eq, gte } from "@trame/db";
 import { z } from "zod";
 import { apiContext, learnerOf } from "@/lib/api/context";
 import { ApiError, handle, ok, readJson } from "@/lib/api/http";
 import { learnerProfile } from "@/lib/api/people";
 import { dayStart, reunionYmd } from "@/lib/api/time";
 import type { BoostQuiz, BoostResponse } from "@/lib/api/types";
+import { collectBoost } from "@/lib/boost/engine";
+import { QUOTA_MESSAGE, quotaReached } from "@/lib/boost/policy";
 import type { OrgContext } from "@/lib/session";
 
 const Body = z.object({
@@ -51,15 +53,14 @@ async function facts(ctx: OrgContext) {
 }
 
 async function assertQuota(ctx: OrgContext) {
-  const ymd = reunionYmd();
-  const monthStart = dayStart(`${ymd.slice(0, 8)}01`);
-  const [used] = await db.select({ n: count() }).from(aiUsage).where(and(eq(aiUsage.organizationId, ctx.org.id), gte(aiUsage.createdAt, monthStart)));
-  if ((used?.n ?? 0) >= ctx.tenant.boostQuota) throw new ApiError(429, "Le quota mensuel de Boost de votre centre est atteint. Il sera renouvelé le mois prochain.");
+  if (await quotaReached(ctx)) throw new ApiError(429, QUOTA_MESSAGE);
 }
 
 /**
  * POST /api/v1/boost — l'assistant IA.
- * - `{ mode: "chat", question, history? }` : réponse libre ;
+ * - `{ mode: "chat", question, history? }` : réponse experte ; pour l'équipe, Boost peut aussi
+ *   consulter les données (outils de lecture) et proposer des actions (`proposals`), exécutées
+ *   seulement après confirmation via `POST /api/v1/boost/action` ;
  * - `{ mode: "quiz", question? }` : une question de quiz (QCM) sur le sujet demandé ;
  * - `{ mode: "suggestions", context }` : deux réponses courtes suggérées pour la messagerie.
  */
@@ -100,12 +101,21 @@ Réponds en JSON : {"question": string, "options": [3 propositions courtes], "an
     return ok(out);
   }
 
-  const transcript = body.history.slice(-8).map((h) => `${h.role === "user" ? "Utilisateur" : "Boost"} : ${h.content}`).join("\n");
-  const res = await boostText(aiCtx, transcript ? `${transcript}\nUtilisateur : ${body.question}` : body.question, {
-    system,
-    maxTokens: 600,
-    fallback: "Boost n'est pas disponible pour le moment. Votre équipe pédagogique reste joignable depuis la messagerie.",
-  });
-  const out: BoostResponse = { answer: res.data, fallback: res.fallback };
-  return ok(out);
+  const fallbackAnswer = "Boost n'est pas disponible pour le moment. Votre équipe pédagogique reste joignable depuis la messagerie.";
+  if (!boostEnabled()) return ok({ answer: fallbackAnswer, fallback: true } satisfies BoostResponse);
+  const messages = [...body.history.slice(-8).filter((h) => h.content.trim()), { role: "user" as const, content: body.question }];
+  try {
+    const r = await collectBoost(ctx, messages, { channel: "mobile", feature: aiCtx.feature, extraSystem: system });
+    const out: BoostResponse = {
+      answer: r.answer || (r.proposals.length ? "Voici ce que je vous propose : vérifiez puis confirmez." : fallbackAnswer),
+      fallback: !r.answer && !r.proposals.length,
+      proposals: r.proposals.length ? r.proposals : undefined,
+      links: r.links.length ? r.links : undefined,
+      actionEndpoint: r.proposals.length ? "/boost/action" : undefined,
+    };
+    return ok(out);
+  } catch (e) {
+    console.warn("[api/v1/boost] repli :", (e as Error).message);
+    return ok({ answer: fallbackAnswer, fallback: true } satisfies BoostResponse);
+  }
 });

@@ -62,10 +62,10 @@ export default async function ExamensPage({ searchParams }: { searchParams: SP }
       />
 
       <div className="grid cols-auto">
-        <Card><Kpi icon={CalendarClock} label="Prochain jury" value={next ? fmtYmd(next.exam.date, { day: "numeric", month: "short" }) : "—"} foot={next ? `${daysUntil(next.exam.date) === 0 ? "aujourd'hui" : `dans ${daysUntil(next.exam.date)} j`} · ${next.sessionName}` : "Aucun jury programmé"} /></Card>
-        <Card><Kpi icon={Gavel} label="En délibération" value={inDelib.length} foot={inDelib.length ? "Notes et décisions à saisir" : "Aucune délibération en cours"} tone={inDelib.length ? "mauve" : undefined} /></Card>
-        <Card><Kpi icon={FileSignature} label="PV signés à publier" value={toPublish.length} foot="Publication aux candidats" /></Card>
-        <Card><Kpi icon={Award} label="Taux de réussite" value={pubStats.present ? pourcent(pubStats.admis / pubStats.present) : "—"} foot={`${pubStats.admis} admis sur ${pubStats.present} présents · résultats publiés`} tone="emeraude" /></Card>
+        <Kpi icon={CalendarClock} label="Prochain jury" value={next ? fmtYmd(next.exam.date, { day: "numeric", month: "short" }) : "—"} foot={next ? `${daysUntil(next.exam.date) === 0 ? "aujourd'hui" : `dans ${daysUntil(next.exam.date)} j`} · ${next.sessionName}` : "Aucun jury programmé"} />
+        <Kpi icon={Gavel} label="En délibération" value={inDelib.length} foot={inDelib.length ? "Notes et décisions à saisir" : "Aucune délibération en cours"} tone={inDelib.length ? "mauve" : undefined} />
+        <Kpi icon={FileSignature} label="PV signés à publier" value={toPublish.length} foot="Publication aux candidats" />
+        <Kpi icon={Award} label="Taux de réussite" value={pubStats.present ? pourcent(pubStats.admis / pubStats.present) : "—"} foot={`${pubStats.admis} admis sur ${pubStats.present} présents · résultats publiés`} tone="emeraude" />
       </div>
 
       <nav className="tabs" aria-label="Filtrer par statut">
@@ -98,12 +98,12 @@ export default async function ExamensPage({ searchParams }: { searchParams: SP }
                       </td>
                       <td>
                         <span className="num">{fmtYmd(exam.date, { day: "numeric", month: "short", year: "numeric" })}</span>
-                        {past ? <div className="xs" style={{ color: "var(--rouge)" }}>Date passée · délibération à ouvrir</div> : null}
+                        {past ? <div className="xs text-rouge">Date passée · délibération à ouvrir</div> : null}
                       </td>
                       <td><StatusBadge status={exam.status} label={EXAM_STATUS_LABEL[exam.status]} /></td>
                       <td className="r num">{s?.n ?? 0}</td>
                       <td className="r num">{exam.status === "preparation" ? <span className="faint">—</span> : `${s?.admis ?? 0}${s?.decided ? ` / ${s.decided}` : ""}`}</td>
-                      <td className="small muted" style={{ whiteSpace: "normal", maxWidth: 260 }}>{exam.jury.map((j) => j.name).join(", ") || "À composer"}</td>
+                      <td className="small muted whitespace-normal max-w-[260px]">{exam.jury.map((j) => j.name).join(", ") || "À composer"}</td>
                       <td className="r"><Link href={`/app/examens/${exam.id}`} className="btn btn-ghost btn-sm btn-icon" aria-label={`Ouvrir ${exam.title}`}><ChevronRight className="i i-sm" /></Link></td>
                     </tr>
                   );

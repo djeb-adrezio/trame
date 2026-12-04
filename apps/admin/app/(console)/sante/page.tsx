@@ -12,6 +12,7 @@ import { dirname, join, resolve } from "node:path";
 import { version as reactVersion } from "react";
 import nextPkg from "next/package.json";
 import adminPkg from "@/package.json";
+import { PageHeader } from "@/components/page";
 import { HBars } from "@/components/charts";
 import { CYCLONE_LEVEL } from "@/lib/labels";
 import { requireConsole } from "@/lib/session";
@@ -192,14 +193,17 @@ export default async function SantePage() {
 
   return (
     <div className="col g24">
-      <div className="page-h">
-        <div className="col g6"><span className="eyebrow">Plateforme</span><h1 className="h1">Santé & infrastructure</h1></div>
-        <div className="row g10 wrap" style={{ alignItems: "center" }}>
-          <span className="small muted">Mesuré à {heure(now)}</span>
-          <Link className="btn btn-sm" href="/sante" prefetch={false}><Activity className="i i-sm" />Mesurer à nouveau</Link>
-          <Link className="btn btn-sm" href="/communication">Programmer une maintenance</Link>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Plateforme"
+        title="Santé & infrastructure"
+        actions={
+          <>
+            <span className="small muted">Mesuré à {heure(now)}</span>
+            <Link className="btn btn-sm" href="/sante" prefetch={false}><Activity className="i i-sm" />Mesurer à nouveau</Link>
+            <Link className="btn btn-sm" href="/communication">Programmer une maintenance</Link>
+          </>
+        }
+      />
 
       {activeCyclone ? (
         <Alert tone="rouge" icon={CloudLightning} title={`${CYCLONE_LEVEL[activeCyclone.level] ?? activeCyclone.level}${activeCyclone.name ? ` · ${activeCyclone.name}` : ""} en cours`}
@@ -216,29 +220,29 @@ export default async function SantePage() {
           <p className="strong">{criticalDown ? "La base de données ne répond pas" : "La base de données et la console répondent"}</p>
           <p className="small" style={{ opacity: 0.75 }}>{configured} service{configured > 1 ? "s" : ""} configuré{configured > 1 ? "s" : ""} sur {totalServices} · la disponibilité historique n’est pas encore mesurée (aucune sonde externe)</p>
         </div>
-        <div className="col" style={{ alignItems: "flex-end" }}>
-          <span className="display num" style={{ fontSize: 26, fontWeight: 600 }}>{lat ? ms(lat.avg) : "—"}</span>
+        <div className="col items-end">
+          <span className="display num text-[26px] font-semibold">{lat ? ms(lat.avg) : "—"}</span>
           <span className="xs" style={{ opacity: 0.75 }}>latence moyenne de la base ({dbm.ms.length} mesure{dbm.ms.length > 1 ? "s" : ""})</span>
         </div>
       </div>
 
       <section className="card card-flush" aria-labelledby="services-t">
-        <div className="card-h" style={{ padding: "16px 20px" }}>
+        <div className="card-h px-5 py-4">
           <h2 id="services-t" className="h3">Services</h2>
           <div className="legend"><span><i className="sw" style={{ background: "var(--emeraude)" }} />Configuré</span><span><i className="sw" style={{ background: "var(--text-4)" }} />Non configuré</span><span><i className="sw" style={{ background: "var(--rouge)" }} />En panne</span></div>
         </div>
         <div className="list list-pad">
-          <div className="list-item" style={{ flexWrap: "wrap" }}>
-            <div className="col" style={{ width: 230 }}><span className="small strong">Console d’administration</span><span className="xs muted">Next.js {nextPkg.version} · cette page</span></div>
-            <span className="small grow muted" style={{ minWidth: 220 }}>Rendue côté serveur à {heure(now)}</span>
+          <div className="list-item flex-wrap">
+            <div className="col w-[230px]"><span className="small strong">Console d’administration</span><span className="xs muted">Next.js {nextPkg.version} · cette page</span></div>
+            <span className="small grow muted min-w-[220px]">Rendue côté serveur à {heure(now)}</span>
             <Badge tone="emeraude" dot>En ligne</Badge>
           </div>
           {SERVICES.map((s) => {
             const down = s.critical && !dbOk;
             return (
-              <div key={s.name} className="list-item" style={{ flexWrap: "wrap" }}>
-                <div className="col" style={{ width: 230 }}><span className="small strong">{s.name}</span><span className="xs muted">{s.sub}</span></div>
-                <span className="small grow muted" style={{ minWidth: 220 }}>{s.on ? s.detail : s.offDetail}</span>
+              <div key={s.name} className="list-item flex-wrap">
+                <div className="col w-[230px]"><span className="small strong">{s.name}</span><span className="xs muted">{s.sub}</span></div>
+                <span className="small grow muted min-w-[220px]">{s.on ? s.detail : s.offDetail}</span>
                 {down ? <Badge tone="rouge" dot><X className="i i-sm" />En panne</Badge> : s.on ? <Badge tone="emeraude" dot>Configuré</Badge> : <Badge tone="outline">Non configuré</Badge>}
               </div>
             );
@@ -306,11 +310,11 @@ export default async function SantePage() {
       </div>
 
       <section className="card card-flush" aria-labelledby="tables-t">
-        <div className="card-h" style={{ padding: "16px 20px" }}><h2 id="tables-t" className="h3">Tables principales</h2><span className="small muted">Taille totale (index compris) · lignes estimées par Postgres</span></div>
+        <div className="card-h px-5 py-4"><h2 id="tables-t" className="h3">Tables principales</h2><span className="small muted">Taille totale (index compris) · lignes estimées par Postgres</span></div>
         {tables.length ? (
           <div className="table-wrap">
             <table className="table">
-              <thead><tr><th>Table</th><th className="r">Lignes</th><th className="r">Taille</th><th style={{ minWidth: 200 }}>Part de la base</th></tr></thead>
+              <thead><tr><th>Table</th><th className="r">Lignes</th><th className="r">Taille</th><th className="min-w-[200px]">Part de la base</th></tr></thead>
               <tbody>
                 {tables.map((t) => (
                   <tr key={t.name}>
@@ -323,11 +327,11 @@ export default async function SantePage() {
               </tbody>
             </table>
           </div>
-        ) : <div style={{ padding: 20 }}><Empty icon={Database} title="Tailles indisponibles">Les statistiques de Postgres n’ont pas pu être lues.</Empty></div>}
+        ) : <div className="p-5"><Empty icon={Database} title="Tailles indisponibles">Les statistiques de Postgres n’ont pas pu être lues.</Empty></div>}
       </section>
 
       <section className="card card-flush" aria-labelledby="err-t">
-        <div className="card-h" style={{ padding: "16px 20px" }}><h2 id="err-t" className="h3">Erreurs et blocages · 7 jours</h2><Link className="btn btn-sm" href="/securite?periode=7j&resultat=erreur">Voir le journal</Link></div>
+        <div className="card-h px-5 py-4"><h2 id="err-t" className="h3">Erreurs et blocages · 7 jours</h2><Link className="btn btn-sm" href="/securite?periode=7j&resultat=erreur">Voir le journal</Link></div>
         {errors.length ? (
           <div className="table-wrap">
             <table className="table">
@@ -335,7 +339,7 @@ export default async function SantePage() {
               <tbody>
                 {errors.map((e) => (
                   <tr key={`${e.action}-${e.result}`}>
-                    <td className="strong" style={{ whiteSpace: "normal" }}>{e.action}</td>
+                    <td className="strong whitespace-normal">{e.action}</td>
                     <td className="r num">{nombre(e.n)}</td>
                     <td className="r num">{nombre(e.orgs)}</td>
                     <td className="small">{depuis(e.last)}</td>
@@ -345,7 +349,7 @@ export default async function SantePage() {
               </tbody>
             </table>
           </div>
-        ) : <div style={{ padding: 20 }}><Empty icon={Check} title="Aucune erreur sur 7 jours">Le journal d’audit ne contient ni erreur ni blocage récent.</Empty></div>}
+        ) : <div className="p-5"><Empty icon={Check} title="Aucune erreur sur 7 jours">Le journal d’audit ne contient ni erreur ni blocage récent.</Empty></div>}
         <p className="xs faint" style={{ padding: "0 20px 16px" }}>D’après le journal d’audit (actions de la console, des automatisations et des postes desktop). Les erreurs applicatives non journalisées ne sont pas mesurées ici.</p>
       </section>
     </div>

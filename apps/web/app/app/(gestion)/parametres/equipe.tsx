@@ -40,7 +40,7 @@ export async function Equipe({ ctx, canAdmin }: { ctx: OrgContext; canAdmin: boo
   return (
     <>
       <section className="card card-flush">
-        <div className="row between wrap g10" style={{ padding: 16, borderBottom: "1px solid var(--line)" }}>
+        <div className="row between wrap g10 card-bar p-4">
           <div className="col g2">
             <span className="h3">Équipe & rôles</span>
             <span className="xs faint">{rows.length} membre{rows.length > 1 ? "s" : ""} sur {nombre(ctx.tenant.quotaSeats)} sièges · connexion par code e-mail, lien magique ou mot de passe</span>
@@ -54,7 +54,7 @@ export async function Equipe({ ctx, canAdmin }: { ctx: OrgContext; canAdmin: boo
                     {roleOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                   </select>
                 </Field>
-                <div className="row" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Envoi…"><Mail className="i i-sm" />Envoyer l'invitation</SubmitButton></div>
+                <div className="row justify-end"><SubmitButton pendingLabel="Envoi…"><Mail className="i i-sm" />Envoyer l'invitation</SubmitButton></div>
               </ActionForm>
             </Dialog>
           ) : null}
@@ -72,7 +72,7 @@ export async function Equipe({ ctx, canAdmin }: { ctx: OrgContext; canAdmin: boo
                     <td>
                       <div className="row g10">
                         <Avatar name={m.name} />
-                        <div className="col" style={{ lineHeight: 1.3 }}>
+                        <div className="col leading-[1.3]">
                           <span className="strong">{m.name}{self ? <span className="xs faint"> (vous)</span> : null}</span>
                           <span className="xs faint">{m.email}</span>
                         </div>
@@ -96,7 +96,7 @@ export async function Equipe({ ctx, canAdmin }: { ctx: OrgContext; canAdmin: boo
       </section>
 
       <section className="card card-flush">
-        <div className="row between" style={{ padding: 16, borderBottom: "1px solid var(--line)" }}>
+        <div className="row between card-bar p-4">
           <div className="col g2"><span className="h3">Invitations en attente</span><span className="xs faint">Les invitations expirent au bout de 7 jours.</span></div>
           <span className="badge">{invites.length}</span>
         </div>

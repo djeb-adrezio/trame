@@ -45,7 +45,7 @@ export function TutorFields({ companyId, t, prefix = "t" }: { companyId: string;
     <>
       <input type="hidden" name="companyId" value={companyId} />
       {t ? <input type="hidden" name="id" value={t.id} /> : null}
-      <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="field"><label className="label" htmlFor={id("first")}>Prénom</label><input id={id("first")} name="firstName" className="input" required defaultValue={t?.firstName ?? ""} /></div>
         <div className="field"><label className="label" htmlFor={id("last")}>Nom</label><input id={id("last")} name="lastName" className="input" required defaultValue={t?.lastName ?? ""} /></div>
         <div className="field"><label className="label" htmlFor={id("email")}>E-mail</label><input id={id("email")} name="email" type="email" className="input" defaultValue={t?.email ?? ""} /></div>

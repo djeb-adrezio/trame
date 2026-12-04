@@ -100,7 +100,7 @@ export default async function LicencesPage({ searchParams }: { searchParams: Pro
 
       <div className="grid cols-auto-s">
         <KpiCard label="Licences actives" value={nombre(kpi.active)} foot={`${nombre(kpi.activeLinked)} liée${kpi.activeLinked > 1 ? "s" : ""} à un espace · ${nombre(kpi.pending)} en attente d’activation`} />
-        <KpiCard label="Postes desktop activés" value={<>{nombre(seats!.used)} <span className="muted" style={{ fontSize: 16 }}>/ {nombre(seats!.max)}</span></>}>
+        <KpiCard label="Postes desktop activés" value={<>{nombre(seats!.used)} <span className="muted text-[16px]">/ {nombre(seats!.max)}</span></>}>
           <Progress value={seatPct} />
         </KpiCard>
         <KpiCard label="Expirent sous 30 jours" value={nombre(expiring!.n)} tone={expiring!.n ? "roi" : undefined} foot={expiring!.n ? `${nombre(expiring!.linked)} liée${expiring!.linked > 1 ? "s" : ""} à un espace` : "Aucune échéance proche"} />
@@ -109,23 +109,23 @@ export default async function LicencesPage({ searchParams }: { searchParams: Pro
 
       <div className="split-2-1">
         <div className="card card-flush" style={{ alignSelf: "start" }}>
-          <div className="col g12" style={{ padding: "16px 20px", borderBottom: "1px solid var(--line)" }}>
-            <nav className="tabs" style={{ border: 0 }} aria-label="Statut des licences">
+          <div className="col g12 card-bar px-5 py-4">
+            <nav className="tabs border-0" aria-label="Statut des licences">
               {STATUT_VIEWS.map((s) => (
                 <Link key={s.value} href={hrefWith(BASE, sp, { statut: s.value || null, cle: null })} scroll={false} className={`tab${f.statut === s.value ? " on" : ""}`} aria-current={f.statut === s.value ? "page" : undefined}>{s.label}</Link>
               ))}
             </nav>
             <Form action={BASE} className="row g8 wrap" role="search" aria-label="Filtrer les licences">
               {f.statut ? <input type="hidden" name="statut" value={f.statut} /> : null}
-              <div className="input-wrap grow" style={{ minWidth: 200 }}>
+              <div className="input-wrap grow min-w-[200px]">
                 <Search className="i i-sm" />
                 <input className="input mono" name="q" defaultValue={f.q} aria-label="Rechercher une clé, un lot ou un espace" placeholder="TRM-…, lot, espace" style={{ height: 34 }} />
               </div>
               <AutoSubmitSelect name="plan" value={f.plan} label="Plan" width={130} options={[{ value: "", label: "Tous les plans" }, ...plans.map((p) => ({ value: p.value, label: p.label }))]} />
               <AutoSubmitSelect name="canal" value={f.canal} label="Canal" width={160} options={[{ value: "", label: "Tous les canaux" }, ...channels]} />
               <AutoSubmitSelect name="lot" value={f.lot} label="Lot" width={190} options={[{ value: "", label: "Tous les lots" }, ...batches.map((b) => ({ value: b.label!, label: `${b.label} (${b.n})` }))]} />
-              <button type="submit" className="btn btn-sm" style={{ height: 34 }}>Filtrer</button>
-              {hasFilters ? <Link href={BASE} className="btn btn-sm btn-ghost" style={{ height: 34 }}>Effacer</Link> : null}
+              <button type="submit" className="btn btn-sm h-[34px]">Filtrer</button>
+              {hasFilters ? <Link href={BASE} className="btn btn-sm btn-ghost h-[34px]">Effacer</Link> : null}
             </Form>
           </div>
 
@@ -160,7 +160,7 @@ export default async function LicencesPage({ searchParams }: { searchParams: Pro
                         <td className="num">{l.expiresAt ? dateCourte(l.expiresAt) : "—"}</td>
                         <td><Badge tone={st.tone}>{st.label}</Badge></td>
                         <td className="r">
-                          <div className="row g4" style={{ justifyContent: "flex-end" }}>
+                          <div className="row g4 justify-end">
                             <CopyButton text={l.key} label={`Copier la clé ${l.key}`} />
                             {writable && (l.status === "active" || l.status === "non_activee") ? (
                               <IconConfirm action={suspendLicence.bind(null, l.id)} variant="ghost" iconOnly icon="pause" ariaLabel={`Suspendre ${l.key}`}
@@ -184,7 +184,7 @@ export default async function LicencesPage({ searchParams }: { searchParams: Pro
               </table>
             </div>
           ) : (
-            <div style={{ padding: 20 }}>
+            <div className="p-5">
               <Empty icon={hasFilters ? SearchX : KeyRound} title={hasFilters ? "Aucune licence ne correspond" : "Aucune licence pour l’instant"}
                 action={hasFilters ? <Link href={BASE} className="btn btn-sm">Effacer les filtres</Link> : undefined}>
                 {hasFilters ? "Modifiez la recherche ou les filtres." : "Générez une première clé avec le formulaire ci-contre."}
@@ -198,17 +198,17 @@ export default async function LicencesPage({ searchParams }: { searchParams: Pro
           {writable ? (
             <GenerateKeys action={generateLicences} plans={plans} orgs={orgs} channels={channels} />
           ) : (
-            <div className="card" style={{ gap: 12 }}>
+            <div className="card gap-3">
               <h2 className="h3">Générer des clés</h2>
               <Alert tone="roi" icon={Lock} title="Lecture seule">Votre rôle (support) permet de consulter les licences, pas d’en générer ni de les modifier.</Alert>
             </div>
           )}
 
-          <div className="card" style={{ gap: 10 }}>
+          <div className="card gap-2.5">
             {lastBatch ? (
               <>
                 <div className="card-h">
-                  <div className="col g2" style={{ minWidth: 0 }}>
+                  <div className="col g2 min-w-0">
                     <h2 className="h3 truncate">Dernier lot · {lastBatch.label}</h2>
                     <span className="xs faint">Généré le {dateHeure(lastBatch.last)}</span>
                   </div>
@@ -262,7 +262,7 @@ export default async function LicencesPage({ searchParams }: { searchParams: Pro
                           <td>{p.userName ?? <span className="faint">—</span>}</td>
                           <td title={p.lastSeenAt ? dateHeure(p.lastSeenAt) : undefined}>{p.lastSeenAt ? depuis(p.lastSeenAt, now) : "—"}</td>
                           <td className="r">
-                            <div className="row g8" style={{ justifyContent: "flex-end" }}>
+                            <div className="row g8 justify-end">
                               {p.revokedAt ? <Badge tone="outline">Révoqué le {dateCourte(p.revokedAt)}</Badge> : (
                                 <>
                                   {outdated ? <Badge tone="roi">Mise à jour dispo</Badge> : null}

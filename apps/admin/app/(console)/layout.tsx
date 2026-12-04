@@ -30,7 +30,7 @@ export default async function ConsoleLayout({ children }: { children: React.Reac
 
   const c = cyclone[0];
   const banner = c ? (
-    <div className="alert alert-rouge" role="alert" style={{ borderRadius: 0, borderLeft: 0, borderRight: 0, alignItems: "center", padding: "10px 28px" }}>
+    <div className="alert alert-rouge app-banner" role="alert">
       <CloudLightning className="i" />
       <span className="small grow"><span className="strong">{CYCLONE_LEVEL[c.level] ?? c.level}{c.name ? ` · ${c.name}` : ""}</span> — {c.message} Le bandeau est affiché dans tous les espaces.</span>
       <Link className="btn btn-sm" href="/securite#cyclone">Gérer l’alerte</Link>

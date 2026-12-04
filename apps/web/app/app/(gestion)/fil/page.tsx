@@ -122,7 +122,7 @@ export default async function FilPage({ searchParams }: { searchParams: Promise<
           <>
             <div className="seg" role="tablist" aria-label="Affichage">
               <button type="button" className="on" role="tab" aria-selected="true">Colonnes</button>
-              <Link href="/app/apprenants" role="tab" aria-selected="false" className="row g4" style={{ height: 28, padding: "0 11px", borderRadius: 7, color: "var(--text-3)", fontSize: 12.5, fontWeight: 500 }}><List className="i i-sm" />Liste</Link>
+              <Link href="/app/apprenants" role="tab" aria-selected="false"><List className="i i-sm" />Liste</Link>
             </div>
             <a className="btn" href="/app/apprenants/export"><Download className="i i-sm" />Exporter</a>
             <NewLearnerDialog options={options} />
@@ -143,14 +143,14 @@ export default async function FilPage({ searchParams }: { searchParams: Promise<
       {total === 0 ? (
         <div className="empty">
           <span className="ic-box ic-soft"><GitMerge className="i" /></span>
-          <span className="h3" style={{ color: "var(--text)" }}>Aucun parcours ne correspond</span>
+          <span className="h3 text-text">Aucun parcours ne correspond</span>
           <span className="small">Modifiez les filtres ou ajoutez une personne pour démarrer son Fil.</span>
         </div>
       ) : (
         <FilBoard columns={columns} highlight={highlight} moreHref={moreHref} />
       )}
 
-      <div className="grid cols-auto" style={{ gap: 16 }}>
+      <div className="grid cols-auto gap-4">
         {bottleneck ? (
           <Link href={`/app/fil?etape=${bottleneck.key}`} className="card card-tight row g12" style={{ flexDirection: "row", alignItems: "center", color: "var(--text)" }}>
             <span className="ic-box ic-soft-mauve"><GitMerge className="i" /></span>

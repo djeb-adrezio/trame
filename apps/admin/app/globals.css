@@ -4,7 +4,6 @@
 
 /* ---------- Console : compléments au thème ---------- */
 .t-root :focus-visible { outline: 2px solid var(--roi); outline-offset: 2px; }
-.t-root .table tbody tr:hover td { background: var(--bg-2); }
 .t-root .table tbody tr.sel td, .t-root .table tbody tr.sel:hover td { background: var(--mauve-tint); }
 .t-root a.row-link { color: var(--text); }
 .t-root a.row-link:hover .strong { text-decoration: underline; text-underline-offset: 3px; }

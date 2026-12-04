@@ -36,13 +36,13 @@ export default async function ConnexionPage({ searchParams }: Props) {
   const suiteUrl = `/connexion/suite${suite.size ? `?${suite}` : ""}`;
 
   return (
-    <div className="t-root" style={{ minHeight: "100vh", display: "flex", flexWrap: "wrap", background: "var(--bg)" }}>
-      <aside className="theme-dark t-root" style={{ flex: "1 1 420px", minHeight: 280, padding: 40, display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 32, background: "#0A0A0B" }}>
-        <Link href="/" aria-label="trame, accueil" style={{ color: "inherit", alignSelf: "flex-start" }}><Logo inverse size={34} /></Link>
-        <div className="col g20" style={{ maxWidth: 460 }}>
-          <p className="display" style={{ fontSize: "clamp(30px, 3.4vw, 44px)", lineHeight: 1.08, fontWeight: 600 }}>Le fil conducteur de votre centre de formation.</p>
-          <p style={{ color: "var(--text-3)" }}>Candidatures, contrats, planning, émargement, notes, examens et Qualiopi : tout se suit au même endroit, du premier contact au diplôme.</p>
-          <div className="fil login-fil" aria-hidden="true" style={{ marginTop: 8 }}>
+    <div className="t-root ios login-page">
+      <aside className="theme-dark t-root login-aside">
+        <Link href="/" aria-label="trame, accueil" className="tap" style={{ color: "inherit", alignSelf: "flex-start", borderRadius: 10 }}><Logo inverse size={34} /></Link>
+        <div className="col g20 anim-rise-lg" style={{ maxWidth: 460 }}>
+          <p className="title-lg">Le fil conducteur de votre centre de formation.</p>
+          <p className="lead login-aside-extra">Candidatures, contrats, planning, émargement, notes, examens et Qualiopi : tout se suit au même endroit, du premier contact au diplôme.</p>
+          <div className="fil login-fil login-aside-extra" aria-hidden="true" style={{ marginTop: 8 }}>
             {(["done", "done", "done", "now", "todo", "todo"] as const).map((s, i) => (
               <div key={i} className={`fil-step ${s}`} style={{ minWidth: 0 }}>
                 <span className="fil-node">{s === "done" ? <svg className="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></svg> : null}</span>
@@ -50,14 +50,14 @@ export default async function ConnexionPage({ searchParams }: Props) {
             ))}
           </div>
         </div>
-        <p className="xs" style={{ color: "var(--text-4)" }}>Hébergé en France · Données chiffrées · Conforme RGPD</p>
+        <p className="xs login-aside-extra" style={{ color: "var(--text-4)" }}>Hébergé en France · Données chiffrées · Conforme RGPD</p>
       </aside>
 
-      <main style={{ flex: "1 1 480px", display: "flex", alignItems: "center", justifyContent: "center", padding: "40px 24px" }}>
-        <div style={{ width: "100%", maxWidth: 400, display: "flex", flexDirection: "column", gap: 22 }}>
+      <main className="login-main ios-bg-white">
+        <div className="glass-card auth-card anim-rise-lg" style={{ maxWidth: 448, gap: 22 }}>
           {centre ? (
             <div className="row g10">
-              <span className="avatar avatar-ink avatar-sq" style={{ width: 36, height: 36 }} aria-hidden="true">{initiales(centre.org.name)}</span>
+              <span className="avatar avatar-ink avatar-sq" style={{ width: 36, height: 36, borderRadius: 11 }} aria-hidden="true">{initiales(centre.org.name)}</span>
               <div className="col"><span className="strong">{centre.org.name}</span><span className="xs faint">{centre.tenant.city ? `${centre.tenant.city} · ` : ""}espace sur trame</span></div>
             </div>
           ) : null}

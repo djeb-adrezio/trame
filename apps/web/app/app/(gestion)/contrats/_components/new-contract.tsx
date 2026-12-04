@@ -52,7 +52,7 @@ export function NewContractButton({ learners, companies, tutors, initialLearnerI
           tutors={tutors}
           initial={{ companyId: current?.companyId, tutorId: current?.tutorId, funder: companies.find((c) => c.id === current?.companyId)?.opco ?? "", startDate: current?.startDate, endDate: current?.endDate }}
         />
-        <div className="row g8" style={{ justifyContent: "flex-end" }}>
+        <div className="row g8 justify-end">
           <SubmitButton pendingLabel="Création…">Créer le contrat</SubmitButton>
         </div>
       </ActionForm>

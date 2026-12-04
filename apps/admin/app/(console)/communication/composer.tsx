@@ -84,7 +84,7 @@ export function Composer({ action, tenants, initial, defaultSchedule, readOnly }
 
   return (
     <div className="split">
-      <form className="card" style={{ gap: 16 }} onSubmit={onSubmit} aria-labelledby={`${id}-h`}>
+      <form className="card gap-4" onSubmit={onSubmit} aria-labelledby={`${id}-h`}>
         <div className="card-h">
           <h2 className="h3" id={`${id}-h`}>{initial ? "Modifier l’annonce" : "Rédiger une annonce"}</h2>
           {initial ? <a className="btn btn-sm btn-ghost" href="/communication"><X className="i i-sm" />Annuler</a> : null}
@@ -183,7 +183,7 @@ export function Composer({ action, tenants, initial, defaultSchedule, readOnly }
             </div>
           </div>
 
-          <div className="row g8 wrap" style={{ alignItems: "flex-end" }}>
+          <div className="row g8 wrap items-end">
             <div className="field" style={{ flex: "1 1 180px" }}>
               <label className="label" htmlFor={`${id}-w`}>Envoi</label>
               <select id={`${id}-w`} className="select" value={when} onChange={(e) => setWhen(e.target.value as "programmer" | "maintenant")}>
@@ -200,7 +200,7 @@ export function Composer({ action, tenants, initial, defaultSchedule, readOnly }
           </div>
         </fieldset>
 
-        <div className="row g8 wrap" style={{ justifyContent: "flex-end" }}>
+        <div className="row g8 wrap justify-end">
           {readOnly ? <span className="small muted grow">Lecture seule : votre rôle ne permet pas de publier d’annonce.</span> : null}
           <Button type="submit" name="intent" value="brouillon" icon={Save} disabled={readOnly || pending || !channels.length} loading={pending}>Enregistrer le brouillon</Button>
           <Button type="submit" name="intent" value={when} variant="primary" icon={when === "maintenant" ? Send : CalendarClock} disabled={readOnly || pending || !channels.length || !est.spaces} loading={pending}>
@@ -210,7 +210,7 @@ export function Composer({ action, tenants, initial, defaultSchedule, readOnly }
       </form>
 
       <div className="col g16">
-        <div className="card" style={{ gap: 14 }}>
+        <div className="card gap-3.5">
           <div className="card-h">
             <h2 className="h3">Aperçu · application web</h2>
             <div className="seg" role="group" aria-label="Thème de l’aperçu">
@@ -243,21 +243,21 @@ export function Composer({ action, tenants, initial, defaultSchedule, readOnly }
         </div>
 
         {channels.includes("push") ? (
-          <div className="card" style={{ gap: 14 }}>
+          <div className="card gap-3.5">
             <h2 className="h3">Aperçu · notification mobile</h2>
             <div className="row g10" style={{ borderRadius: 14, background: "var(--bg-2)", border: "1px solid var(--line)", padding: 12, alignItems: "flex-start" }}>
-              <span className="ic-box ic-soft" style={{ width: 30, height: 30, borderRadius: 8 }}><Bell className="i i-sm" /></span>
-              <div className="col g2 grow" style={{ minWidth: 0 }}>
+              <span className="ic-box ic-soft ic-box-md"><Bell className="i i-sm" /></span>
+              <div className="col g2 grow min-w-0">
                 <div className="row between"><span className="xs strong">trame</span><span className="xs faint">maintenant</span></div>
                 <span className="small strong truncate">{title || "Titre de l’annonce"}</span>
-                <span className="xs muted" style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{body || "Le message s’affiche ici."}</span>
+                <span className="xs muted line-clamp-2">{body || "Le message s’affiche ici."}</span>
               </div>
             </div>
           </div>
         ) : null}
 
         {channels.includes("email") ? (
-          <div className="card" style={{ gap: 14 }}>
+          <div className="card gap-3.5">
             <h2 className="h3">Aperçu · e-mail</h2>
             <div className="col g12" style={{ borderRadius: 12, border: "1px solid var(--line)", background: "#FFFFFF", color: "#0A0A0B", padding: 24 }}>
               <div className="row g8">

@@ -31,7 +31,18 @@ export default function TuteurSuivi() {
 
   return (
     <Screen soft>
-      <Loader state={state} rows={3}>
+      {/* Chargement : barre et squelette dans le corps, comme les autres écrans. */}
+      {state.data === undefined ? (
+        <>
+          <Header right={<HeaderActions profile={false} />} />
+          <Body gap={14}>
+            <Loader state={state} rows={3}>
+              {() => null}
+            </Loader>
+          </Body>
+        </>
+      ) : (
+      <Loader state={state} rows={0}>
         {(data) => {
           const list = data.apprentices;
           const a = list.find((x) => x.id === selected) ?? list[0] ?? null;
@@ -61,6 +72,7 @@ export default function TuteurSuivi() {
           );
         }}
       </Loader>
+      )}
       <TabBar />
     </Screen>
   );

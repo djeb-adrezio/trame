@@ -148,10 +148,10 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
       ) : null}
 
       <div className="grid cols-auto">
-        <Card><Kpi icon={Users} label="Candidats" value={results.length} foot={exam.status === "preparation" ? `${convoked.size} convoqué${convoked.size > 1 ? "s" : ""}` : `${present.length} présent${present.length > 1 ? "s" : ""}`} /></Card>
-        <Card><Kpi icon={Gavel} label="Décisions" value={`${decided.length} / ${results.length}`} foot={decided.length < results.length ? "Délibération en cours" : "Toutes saisies"} tone={decided.length < results.length && editable ? "mauve" : undefined} /></Card>
-        <Card><Kpi icon={Award} label="Admis" value={present.length && decided.length ? pourcent(admis.length / present.length) : "—"} foot={`${admis.length} admis · ${results.filter((r) => r.r.decision === "admis_partiel").length} validation partielle`} tone="emeraude" /></Card>
-        <Card><Kpi icon={FileText} label="Moyenne du groupe" value={groupAvg === null ? "—" : `${noteFr(groupAvg, 2)}`} foot={`sur 20 · ${blocks.length} bloc${blocks.length > 1 ? "s" : ""} de compétences`} /></Card>
+        <Kpi icon={Users} label="Candidats" value={results.length} foot={exam.status === "preparation" ? `${convoked.size} convoqué${convoked.size > 1 ? "s" : ""}` : `${present.length} présent${present.length > 1 ? "s" : ""}`} />
+        <Kpi icon={Gavel} label="Décisions" value={`${decided.length} / ${results.length}`} foot={decided.length < results.length ? "Délibération en cours" : "Toutes saisies"} tone={decided.length < results.length && editable ? "mauve" : undefined} />
+        <Kpi icon={Award} label="Admis" value={present.length && decided.length ? pourcent(admis.length / present.length) : "—"} foot={`${admis.length} admis · ${results.filter((r) => r.r.decision === "admis_partiel").length} validation partielle`} tone="emeraude" />
+        <Kpi icon={FileText} label="Moyenne du groupe" value={groupAvg === null ? "—" : `${noteFr(groupAvg, 2)}`} foot={`sur 20 · ${blocks.length} bloc${blocks.length > 1 ? "s" : ""} de compétences`} />
       </div>
 
       <div className="split-2-1" style={{ alignItems: "start" }}>
@@ -200,7 +200,7 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
                         <td>{r.decision ? <Badge tone={DECISION_TONE[r.decision] ?? "outline"} dot>{DECISION_LABEL[r.decision] ?? r.decision}</Badge> : <span className="xs faint">À délibérer</span>}</td>
                         <td className="small">{r.mention ?? <span className="faint">—</span>}</td>
                         <td className="r">
-                          <div className="row g4" style={{ justifyContent: "flex-end" }}>
+                          <div className="row g4 justify-end">
                             {exam.status === "pv_signe" || exam.status === "publie" ? (
                               <a className="btn btn-ghost btn-sm btn-icon" href={`/app/examens/${id}/releve/${r.learnerId}`} target="_blank" rel="noreferrer" title="Relevé de notes (PDF)" aria-label={`Relevé de notes de ${name}`}><Download className="i i-sm" /></a>
                             ) : null}
@@ -229,11 +229,11 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
               <div className="list">
                 {exam.jury.map((j, i) => (
                   <div key={`${j.name}-${i}`} className="list-item">
-                    <div className="col grow" style={{ minWidth: 0 }}>
+                    <div className="col grow min-w-0">
                       <span className="small strong">{j.name}</span>
                       <span className="xs faint">{j.role}</span>
                     </div>
-                    {exam.pvSignedAt ? <Badge tone="emeraude"><Check className="i" style={{ width: 11, height: 11 }} />Signé</Badge> : <Badge tone="outline">À signer</Badge>}
+                    {exam.pvSignedAt ? <Badge tone="emeraude"><Check className="i size-[11px]" />Signé</Badge> : <Badge tone="outline">À signer</Badge>}
                   </div>
                 ))}
               </div>
@@ -245,7 +245,7 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
             <div className="list">
               <div className="list-item">
                 <span className="ic-box ic-soft"><FileSignature className="i i-sm" /></span>
-                <div className="col grow" style={{ minWidth: 0 }}>
+                <div className="col grow min-w-0">
                   <span className="small strong">PV de délibération</span>
                   <span className="xs faint">{exam.pvSignedAt ? `n° ${pvRef} · signé le ${dateHeure(exam.pvSignedAt)}` : "Généré à la signature du jury"}</span>
                 </div>

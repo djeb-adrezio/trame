@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { staffPage } from "@/lib/app/ctx";
 import { navFor, type NavIcon } from "@/lib/app/nav";
 import { NavProvider } from "./_components/nav-context";
+import { PageTransition } from "./_components/page-transition";
 import { Sidebar, type SpaceOption } from "./_components/sidebar";
 import { Toaster } from "./_components/toaster";
 import { Topbar } from "./_components/topbar";
@@ -48,11 +49,11 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   return (
     <Toaster>
       <NavProvider nav={nav}>
-      <div className="shell">
+      <div className="shell app-shell">
         <Sidebar nav={nav} counts={counts} spaces={spaceOptions} orgName={ctx.org.name} orgLogo={ctx.org.logo} tenantType={t.type} />
         <div className="main">
           {cyclone ? (
-            <div className="alert alert-rouge" role="alert" style={{ borderRadius: 0, border: 0, borderBottom: "1px solid var(--rouge-line)", padding: "10px 28px", alignItems: "center" }}>
+            <div className="alert alert-rouge app-banner" role="alert">
               <CloudLightning className="i" />
               <span className="grow small">
                 <span className="strong">{CYCLONE_LEVELS[cyclone.level as keyof typeof CYCLONE_LEVELS]?.label ?? "Alerte cyclonique"}{cyclone.name ? ` — ${cyclone.name}` : ""} : </span>
@@ -62,7 +63,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
             </div>
           ) : null}
           {t.status === "essai" ? (
-            <div className="alert alert-roi" role="status" style={{ borderRadius: 0, border: 0, borderBottom: "1px solid var(--roi-line)", padding: "10px 28px", alignItems: "center" }}>
+            <div className="alert alert-roi app-banner" role="status">
               <Hourglass className="i" />
               <span className="grow small">
                 <span className="strong">Période d'essai : </span>
@@ -72,14 +73,14 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
             </div>
           ) : null}
           {t.status === "impaye" ? (
-            <div className="alert alert-rouge" role="alert" style={{ borderRadius: 0, border: 0, borderBottom: "1px solid var(--rouge-line)", padding: "10px 28px", alignItems: "center" }}>
+            <div className="alert alert-rouge app-banner" role="alert">
               <CreditCard className="i" />
               <span className="grow small"><span className="strong">Paiement en attente : </span>la dernière facture de votre abonnement {planLabel} n'a pas été réglée. Régularisez-la pour éviter la suspension de l'espace.</span>
               <Link href="/app/parametres?onglet=abonnement" className="btn btn-sm btn-danger">Régulariser</Link>
             </div>
           ) : null}
           {t.status === "lecture_seule" ? (
-            <div className="alert alert-mauve" role="status" style={{ borderRadius: 0, border: 0, borderBottom: "1px solid var(--mauve-line)", padding: "10px 28px", alignItems: "center" }}>
+            <div className="alert alert-mauve app-banner" role="status">
               <AlertTriangle className="i" />
               <span className="grow small"><span className="strong">Lecture seule : </span>votre espace est consultable mais les modifications sont désactivées.</span>
             </div>
@@ -90,7 +91,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
             nav={nav}
             notifications={notifs.map((n) => ({ id: n.id, kind: n.kind, title: n.title, body: n.body, href: n.href, readAt: n.readAt?.toISOString() ?? null, createdAt: n.createdAt.toISOString() }))}
           />
-          <main className="content" id="contenu">{children}</main>
+          <main className="content" id="contenu"><PageTransition>{children}</PageTransition></main>
         </div>
       </div>
       </NavProvider>

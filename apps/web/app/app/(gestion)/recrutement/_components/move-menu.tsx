@@ -22,7 +22,7 @@ export function MoveMenu({ id, current, name, options, compact = true }: { id: s
     >
       {(close) => (
         <div className="col" role="menu" aria-label="Déplacer vers" style={{ padding: 6 }}>
-          <span className="eyebrow" style={{ padding: "6px 8px" }}>Déplacer vers…</span>
+          <span className="eyebrow px-2 py-1.5">Déplacer vers…</span>
           {options.map((o) => (
             <button
               key={o.value}

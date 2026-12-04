@@ -48,7 +48,7 @@ export function OfferForm({ options, defaults }: { options: { companies: Opt[]; 
         </Field>
       </div>
       <Field label="Description" htmlFor={`${p}-desc`}><textarea id={`${p}-desc`} name="description" className="textarea" defaultValue={d.description ?? ""} placeholder="Missions, horaires, qualités recherchées…" /></Field>
-      <div className="row g8" style={{ justifyContent: "flex-end" }}>
+      <div className="row g8 justify-end">
         <SubmitButton pendingLabel="Enregistrement…">{d.id ? <><Save className="i i-sm" />Enregistrer l'offre</> : <><Briefcase className="i i-sm" />Publier l'offre</>}</SubmitButton>
       </div>
     </ActionForm>

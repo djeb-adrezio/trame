@@ -22,8 +22,8 @@ export function JuryEditor({ initial }: { initial: Jury[] }) {
   const listId = useId();
   const set = (k: number, patch: Partial<Jury>) => setRows((r) => r.map((x) => (x.k === k ? { ...x, ...patch } : x)));
   return (
-    <fieldset className="col g8" style={{ border: 0, padding: 0, margin: 0 }}>
-      <legend className="label" style={{ marginBottom: 6 }}>Composition du jury</legend>
+    <fieldset className="col g8 border-0 p-0 m-0">
+      <legend className="label mb-1.5">Composition du jury</legend>
       <datalist id={listId}>{ROLES.map((r) => <option key={r} value={r} />)}</datalist>
       {rows.map((j, i) => (
         <div key={j.k} className="row g8">
@@ -138,7 +138,7 @@ export function ConvocationButton({ examId, defaultBody, count, place }: { examI
     >
       <input type="hidden" name="examId" value={examId} />
       <div className="row g12 wrap">
-        <label className="field" style={{ width: 140 }}>
+        <label className="field w-[140px]">
           <span className="label">Heure</span>
           <input type="time" name="time" className="input" defaultValue="08:00" required />
         </label>
@@ -153,8 +153,8 @@ export function ConvocationButton({ examId, defaultBody, count, place }: { examI
         <span className="hint xs faint">Variables : {"{{prenom}} {{nom}} {{formation}} {{date}} {{heure}} {{site}} {{centre}}"}…</span>
       </label>
       <details className="card-sunk small">
-        <summary className="strong" style={{ cursor: "pointer" }}>Aperçu avec un exemple</summary>
-        <p style={{ whiteSpace: "pre-wrap", marginTop: 8, color: "var(--text-2)" }}>{preview}</p>
+        <summary className="strong cursor-pointer">Aperçu avec un exemple</summary>
+        <p className="whitespace-pre-wrap mt-2 text-text-2">{preview}</p>
       </details>
       <label className="check small"><input type="checkbox" name="email" defaultChecked /> Envoyer aussi chaque convocation par e-mail</label>
     </FormModal>
@@ -227,7 +227,7 @@ export function ResultRow({ examId, learnerId, name, blocks, initial }: {
         <ActionForm id={formId} action={saveExamResult} onSuccess={() => { setDirty(false); router.refresh(); }} className="g0">
           <input type="hidden" name="examId" value={examId} />
           <input type="hidden" name="learnerId" value={learnerId} />
-          {invalid ? <span className="xs" style={{ color: "var(--rouge)" }}>Note entre 0 et 20</span> : (
+          {invalid ? <span className="xs text-rouge">Note entre 0 et 20</span> : (
             <SubmitButton size="sm" variant={dirty ? "primary" : "ghost"}><Save className="i i-sm" />Enregistrer</SubmitButton>
           )}
         </ActionForm>

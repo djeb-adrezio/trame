@@ -161,7 +161,7 @@ export function App() {
 
   if (fatal) {
     return (
-      <div className="t-root" style={{ height: "100%" }}>
+      <div className="t-root h-full">
         <TitleBar snap={null} minimal onClose={() => api.quit()} />
         <div className="screen"><div className="center-card"><div className="alert alert-rouge">{fatal}</div></div></div>
       </div>

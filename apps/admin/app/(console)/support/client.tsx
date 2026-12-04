@@ -64,7 +64,7 @@ export function ReplyBox({ reply, suggest, authorEmail, authorName }: {
             {body ? "Proposer une autre réponse" : "Proposer une réponse"}
           </Button>
         </div>
-        <p className="xs" style={{ color: "var(--text-3)" }}>Boost rédige un brouillon à partir des messages publics du fil (jamais des notes internes). Rien n’est envoyé sans votre relecture.</p>
+        <p className="xs text-text-3">Boost rédige un brouillon à partir des messages publics du fil (jamais des notes internes). Rien n’est envoyé sans votre relecture.</p>
       </div>
 
       <div className="field">

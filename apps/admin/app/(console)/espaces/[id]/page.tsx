@@ -20,6 +20,7 @@ import {
   seConnecterEnTantQue, suspendre,
 } from "../actions";
 import { DeleteSpaceButton } from "./client";
+import { KpiValue } from "@trame/ui/app-motion";
 
 export const metadata = { title: "Fiche espace" };
 
@@ -137,10 +138,10 @@ export default async function EspacePage({ params, searchParams }: { params: Pro
 
   return (
     <>
-      <div className="card" style={{ padding: 24, gap: 18 }}>
-        <div className="row g16 wrap" style={{ alignItems: "flex-start" }}>
+      <div className="card p-6 gap-[18px]">
+        <div className="row g16 wrap items-start">
           <span className="avatar avatar-xl avatar-sq" aria-hidden="true" style={t.brandColor ? { background: t.brandColor, color: "#fff" } : undefined}>{initials(o.name)}</span>
-          <div className="col g8 grow" style={{ minWidth: 260 }}>
+          <div className="col g8 grow min-w-[260px]">
             <div className="row g10 wrap">
               <h1 className="h1">{o.name}</h1>
               <TenantStatus status={t.status} suffix={trialLeft !== null ? (trialLeft >= 0 ? `J-${trialLeft}` : "échu") : undefined} />
@@ -178,13 +179,13 @@ export default async function EspacePage({ params, searchParams }: { params: Pro
       {tab === "apercu" ? (
         <>
           <div className="grid cols-auto-s">
-            <div className="card kpi"><span className="kpi-label">Apprenants</span><span className="kpi-value">{nombre(learners!.n)} {quotaLearners ? <span className="muted" style={{ fontSize: 16 }}>/ {nombre(quotaLearners)}</span> : <span className="muted" style={{ fontSize: 14 }}>· illimité</span>}</span>
+            <div className="card kpi"><span className="kpi-label">Apprenants</span><span className="kpi-value">{nombre(learners!.n)} {quotaLearners ? <span className="muted text-[16px]">/ {nombre(quotaLearners)}</span> : <span className="muted" style={{ fontSize: 14 }}>· illimité</span>}</span>
               {learnerPct !== null ? <div className={cn("progress", learnerPct >= 90 && "rouge")}><span style={{ width: `${Math.min(100, learnerPct)}%` }} /></div> : null}</div>
-            <div className="card kpi"><span className="kpi-label">Sièges utilisateurs</span><span className="kpi-value">{seats!.n} <span className="muted" style={{ fontSize: 16 }}>/ {t.quotaSeats}</span></span><div className={cn("progress", seatPct >= 90 && "rouge")}><span style={{ width: `${Math.min(100, seatPct)}%` }} /></div></div>
-            <div className="card kpi"><span className="kpi-label">Requêtes Boost ce mois</span><span className="kpi-value">{nombre(boostMonth!.n)}</span><div className="progress mauve"><span style={{ width: `${Math.min(100, boostPct)}%` }} /></div><span className="kpi-foot">{boostPct} % du quota {boostPlus ? "Boost+" : "Boost"} ({nombre(t.boostQuota)})</span></div>
-            <div className="card kpi"><span className="kpi-label">Documents générés</span><span className="kpi-value">{nombre(docs!.n)}</span><Sparkline values={boostSeries} color="mauve" height={28} ariaLabel="Requêtes Boost par jour sur 30 jours" /><span className="kpi-foot">Boost, 30 derniers jours</span></div>
+            <div className="card kpi"><span className="kpi-label">Sièges utilisateurs</span><span className="kpi-value">{seats!.n} <span className="muted text-[16px]">/ {t.quotaSeats}</span></span><div className={cn("progress", seatPct >= 90 && "rouge")}><span style={{ width: `${Math.min(100, seatPct)}%` }} /></div></div>
+            <div className="card kpi"><span className="kpi-label">Requêtes Boost ce mois</span><span className="kpi-value"><KpiValue value={nombre(boostMonth!.n)} /></span><div className="progress mauve"><span style={{ width: `${Math.min(100, boostPct)}%` }} /></div><span className="kpi-foot">{boostPct} % du quota {boostPlus ? "Boost+" : "Boost"} ({nombre(t.boostQuota)})</span></div>
+            <div className="card kpi"><span className="kpi-label">Documents générés</span><span className="kpi-value"><KpiValue value={nombre(docs!.n)} /></span><Sparkline values={boostSeries} color="mauve" height={28} ariaLabel="Requêtes Boost par jour sur 30 jours" /><span className="kpi-foot">Boost, 30 derniers jours</span></div>
             <div className="card kpi"><span className="kpi-label">Santé du client</span>
-              <div className="row g12" style={{ alignItems: "center" }}>{t.healthScore !== null ? <Gauge value={t.healthScore} size={52} label={`Santé ${t.healthScore} sur 100`} /> : <span className="kpi-value muted">—</span>}<span className="kpi-foot" style={{ margin: 0 }}>{healthFoot}</span></div></div>
+              <div className="row g12 items-center">{t.healthScore !== null ? <Gauge value={t.healthScore} size={52} label={`Santé ${t.healthScore} sur 100`} /> : <span className="kpi-value muted">—</span>}<span className="kpi-foot m-0">{healthFoot}</span></div></div>
           </div>
 
           <div className="split-2-1">
@@ -199,13 +200,13 @@ export default async function EspacePage({ params, searchParams }: { params: Pro
                         const bg = s.key === "contrat" && awaitingOpco!.n ? "var(--rouge)" : s.key === "formation" ? "var(--mauve)" : "var(--ink)";
                         return (
                           <div key={s.key} className="col g6 grow" style={{ height: "100%", justifyContent: "flex-end", alignItems: "stretch" }}>
-                            <span className="xs num strong" style={{ textAlign: "center" }}>{n}</span>
+                            <span className="xs num strong text-center">{n}</span>
                             <div style={{ height: `${Math.max(4, Math.round((n / filMax) * 100))}%`, background: n ? bg : "var(--bg-4)", borderRadius: 6 }} />
                           </div>
                         );
                       })}
                     </div>
-                    <div className="row g8" aria-hidden="true">{FIL_STEPS.map((s) => <span key={s.key} className="grow xs faint" style={{ textAlign: "center" }}>{s.short}</span>)}</div>
+                    <div className="row g8" aria-hidden="true">{FIL_STEPS.map((s) => <span key={s.key} className="grow xs faint text-center">{s.short}</span>)}</div>
                   </>
                 ) : <p className="small muted">Aucune personne suivie pour l’instant.</p>}
                 {awaitingOpco!.n ? <div className="alert alert-rouge"><AlertTriangle className="i" /><p className="small"><span className="strong">{awaitingOpco!.n} contrat{awaitingOpco!.n > 1 ? "s" : ""}</span> signé{awaitingOpco!.n > 1 ? "s" : ""} attend{awaitingOpco!.n > 1 ? "ent" : ""} leur dépôt OPCO depuis plus de 5 jours. Un e-mail d’accompagnement peut être proposé à l’espace.</p></div> : null}
@@ -329,7 +330,7 @@ function Contact({ name, role, sub }: { name: string; role: string; sub?: string
   return (
     <div className="list-item">
       <span className="avatar" aria-hidden="true">{initials(name)}</span>
-      <div className="col grow" style={{ minWidth: 0 }}><span className="small strong" style={{ overflowWrap: "anywhere" }}>{name}</span><span className="xs muted">{role}{sub ? ` · ${sub}` : ""}</span></div>
+      <div className="col grow min-w-0"><span className="small strong" style={{ overflowWrap: "anywhere" }}>{name}</span><span className="xs muted">{role}{sub ? ` · ${sub}` : ""}</span></div>
     </div>
   );
 }
@@ -433,14 +434,14 @@ async function UsersTab({ id, page, sp, write, ownerVerified }: { id: string; pa
             <tbody>
               {rows.map((u) => (
                 <tr key={u.id}>
-                  <td><div className="row g10"><span className="avatar" aria-hidden="true">{initials(u.name)}</span><div className="col" style={{ minWidth: 0 }}><span className="strong">{u.name}</span><span className="xs faint" style={{ overflowWrap: "anywhere" }}>{u.email}</span></div></div></td>
+                  <td><div className="row g10"><span className="avatar" aria-hidden="true">{initials(u.name)}</span><div className="col min-w-0"><span className="strong">{u.name}</span><span className="xs faint" style={{ overflowWrap: "anywhere" }}>{u.email}</span></div></div></td>
                   <td>{u.role.split(",").map((r) => ROLE_LABEL[r.trim()] ?? r).join(" · ")}</td>
                   <td className="muted small">{dateCourte(u.since)}</td>
                   <td className="muted small">{u.last ? depuis(u.last) : "Jamais"}</td>
                   <td>{u.banned ? <Badge tone="rouge">Bloqué</Badge> : u.tfa ? <Badge tone="emeraude">2FA</Badge> : u.verified ? <Badge>E-mail vérifié</Badge> : <Badge tone="outline">Non vérifié</Badge>}</td>
                 </tr>
               ))}
-              {!rows.length ? <tr><td colSpan={5} className="muted small" style={{ padding: 24, textAlign: "center" }}>Aucun utilisateur.</td></tr> : null}
+              {!rows.length ? <tr><td colSpan={5} className="muted small p-6 text-center">Aucun utilisateur.</td></tr> : null}
             </tbody>
           </table>
         </div>
@@ -464,13 +465,13 @@ async function BillingTab({ id, t, lics, cycle, write, planForm }: { id: string;
   return (
     <div className="col g16">
       <div className="grid cols-auto-s">
-        <div className="card kpi"><span className="kpi-label">Revenu mensuel</span><span className="kpi-value">{euros(t.mrrCents)}</span><span className="kpi-foot">{t.status === "essai" ? "Essai : facturation à la conversion" : `ARR ${euros(t.mrrCents * 12)}`}</span></div>
-        <div className="card kpi"><span className="kpi-label">Encaissé (factures listées)</span><span className="kpi-value">{euros(paid)}</span><span className="kpi-foot">Facturation {cycle === "annuel" ? "annuelle" : "mensuelle"}</span></div>
-        <div className="card kpi"><span className="kpi-label">Impayés</span><span className={cn("kpi-value", due > 0 && "c-rouge")}>{euros(due)}</span><span className="kpi-foot">{invoices.filter((i) => i.status === "impayee").length} facture(s)</span></div>
+        <div className="card kpi"><span className="kpi-label">Revenu mensuel</span><span className="kpi-value"><KpiValue value={euros(t.mrrCents)} /></span><span className="kpi-foot">{t.status === "essai" ? "Essai : facturation à la conversion" : `ARR ${euros(t.mrrCents * 12)}`}</span></div>
+        <div className="card kpi"><span className="kpi-label">Encaissé (factures listées)</span><span className="kpi-value"><KpiValue value={euros(paid)} /></span><span className="kpi-foot">Facturation {cycle === "annuel" ? "annuelle" : "mensuelle"}</span></div>
+        <div className="card kpi"><span className="kpi-label">Impayés</span><span className={cn("kpi-value", due > 0 && "c-rouge")}><KpiValue value={euros(due)} /></span><span className="kpi-foot">{invoices.filter((i) => i.status === "impayee").length} facture(s)</span></div>
         <div className="card kpi"><span className="kpi-label">Offre</span><span className="kpi-value" style={{ fontSize: 22 }}>{planLabel(t.plan)}</span><span className="kpi-foot">{t.trialEndsAt && t.status === "essai" ? `Essai jusqu’au ${dateCourte(t.trialEndsAt)}` : `${nombre(t.quotaLearners)} apprenants · ${t.quotaSeats} sièges`}</span></div>
       </div>
       <div className="card card-flush">
-        <div style={{ padding: "16px 20px 0" }}>
+        <div className="px-5 pt-4">
           <SectionTitle title="Licences" sub="Clés desktop et droits rattachés à l’espace" right={<>{planForm}<Link className={buttonClass("default", "sm")} href="/licences">Gérer les licences</Link></>} />
         </div>
         <div className="table-wrap">
@@ -485,13 +486,13 @@ async function BillingTab({ id, t, lics, cycle, write, planForm }: { id: string;
                   <td><Badge tone={LICENCE_TONE[l.status] ?? "outline"}>{LICENCE_LABEL[l.status] ?? l.status}</Badge></td>
                 </tr>
               ))}
-              {!lics.length ? <tr><td colSpan={7} className="muted small" style={{ padding: 24, textAlign: "center" }}>Aucune licence.</td></tr> : null}
+              {!lics.length ? <tr><td colSpan={7} className="muted small p-6 text-center">Aucune licence.</td></tr> : null}
             </tbody>
           </table>
         </div>
       </div>
       <div className="card card-flush">
-        <div style={{ padding: "16px 20px 0" }}>
+        <div className="px-5 pt-4">
           <SectionTitle title="Factures trame" sub={`${invoices.length} dernière${invoices.length > 1 ? "s" : ""} facture${invoices.length > 1 ? "s" : ""}`}
             right={write ? (
               <FormModal trigger="Nouvelle facture" triggerIcon="Plus" title="Créer une facture ou un avoir" action={creerFacture} submitLabel="Créer">
@@ -516,14 +517,14 @@ async function BillingTab({ id, t, lics, cycle, write, planForm }: { id: string;
                   <td className="small muted">{dateCourte(i.dueAt)}</td><td className="small muted">{i.method ? METHOD_LABEL[i.method] ?? i.method : "—"}</td>
                   <td><Badge tone={INVOICE_TONE[i.status] ?? "outline"}>{INVOICE_LABEL[i.status] ?? i.status}</Badge></td>
                   <td className="r">{write && (i.status === "impayee" || i.status === "en_attente") ? (
-                    <div className="row g4" style={{ justifyContent: "flex-end" }}>
+                    <div className="row g4 justify-end">
                       <ActionButton action={relancerFacture.bind(null, i.id)} icon="Send" variant="ghost">Relancer</ActionButton>
                       <ConfirmButton action={marquerPayee.bind(null, i.id)} icon="Check" variant="ghost" title={`Marquer ${i.number} payée ?`} confirmLabel="Marquer payée">Payée</ConfirmButton>
                     </div>
                   ) : null}</td>
                 </tr>
               ))}
-              {!invoices.length ? <tr><td colSpan={7} className="muted small" style={{ padding: 24, textAlign: "center" }}>Aucune facture pour cet espace.</td></tr> : null}
+              {!invoices.length ? <tr><td colSpan={7} className="muted small p-6 text-center">Aucune facture pour cet espace.</td></tr> : null}
             </tbody>
           </table>
         </div>
@@ -539,14 +540,14 @@ async function JournalTab({ id, page, sp }: { id: string; page: number; sp: Reco
   ]);
   return (
     <div className="card card-flush">
-      <div style={{ padding: "16px 20px 0" }}><SectionTitle title="Journal de l’espace" sub="Actions de la console et des utilisateurs de l’espace" /></div>
+      <div className="px-5 pt-4"><SectionTitle title="Journal de l’espace" sub="Actions de la console et des utilisateurs de l’espace" /></div>
       <div className="table-wrap">
         <table className="table">
           <thead><tr><th>Date</th><th>Auteur</th><th>Action</th><th>Cible</th><th>Résultat</th><th>IP</th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.id}>
-                <td className="small muted" style={{ whiteSpace: "nowrap" }}>{dateHeure(r.createdAt)}</td>
+                <td className="small muted whitespace-nowrap">{dateHeure(r.createdAt)}</td>
                 <td className="small strong">{r.actorLabel}</td>
                 <td className="small">{actionLabel(r.action)}</td>
                 <td className="small muted">{r.target && !looksLikeId(r.target) ? r.target : "—"}</td>
@@ -554,7 +555,7 @@ async function JournalTab({ id, page, sp }: { id: string; page: number; sp: Reco
                 <td className="mono xs faint">{r.ip ?? "—"}</td>
               </tr>
             ))}
-            {!rows.length ? <tr><td colSpan={6} className="muted small" style={{ padding: 24, textAlign: "center" }}>Aucune entrée au journal.</td></tr> : null}
+            {!rows.length ? <tr><td colSpan={6} className="muted small p-6 text-center">Aucune entrée au journal.</td></tr> : null}
           </tbody>
         </table>
       </div>
@@ -572,7 +573,7 @@ async function TicketsCard({ id }: { id: string }) {
         <div className="list">
           {tickets.map((k) => (
             <Link key={k.id} href={`/support?ticket=${k.id}`} className="list-item row-link">
-              <div className="col grow" style={{ minWidth: 0 }}><span className="small strong">#{k.number} · {k.subject}</span><span className="xs muted">{k.authorName} · {dateCourte(k.createdAt)} · priorité {PRIORITY_LABEL[k.priority]?.toLowerCase() ?? k.priority}</span></div>
+              <div className="col grow min-w-0"><span className="small strong">#{k.number} · {k.subject}</span><span className="xs muted">{k.authorName} · {dateCourte(k.createdAt)} · priorité {PRIORITY_LABEL[k.priority]?.toLowerCase() ?? k.priority}</span></div>
               <Badge tone={TICKET_TONE[k.status] ?? "roi"}>{TICKET_STATUS[k.status] ?? k.status}</Badge>
             </Link>
           ))}
