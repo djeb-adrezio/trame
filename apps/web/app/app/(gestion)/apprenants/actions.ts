@@ -1,5 +1,6 @@
 "use server";
-import { sendEmail } from "@trame/auth";
+import { sendTemplate, templates } from "@trame/auth/email";
+import { emailBrand } from "@/lib/brand/assets";
 import { dateCourte, filStep, fullName, nextFilStep } from "@trame/core";
 import { and, company, db, eq, filEvent, formation, learner, message, trainingSession, tutor } from "@trame/db";
 import { revalidatePath } from "next/cache";
@@ -200,14 +201,10 @@ export async function sendLearnerMessage(learnerId: string, _prev: R, fd: FormDa
     const viaEmail = str(fd, "channel") === "email";
     if (viaEmail) {
       const subj = subject ?? `Message de ${ctx.org.name}`;
-      const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      const res = await sendEmail({
-        to: l.email,
-        subject: subj,
-        text: `Bonjour ${l.firstName},\n\n${body}\n\n${actorLabel(ctx)}\n${ctx.org.name}`,
-        html: `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;line-height:1.55;color:#0A0A0B"><p>Bonjour ${esc(l.firstName)},</p>${body.split(/\n{2,}/).map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}<p>${esc(actorLabel(ctx))}<br><span style="color:#6B6B73">${esc(ctx.org.name)}</span></p></div>`,
-        tag: "apprenant",
-      });
+      const res = await sendTemplate(l.email, templates.teamMessageEmail({
+        brand: emailBrand(ctx), kind: "apprenant", subject: subj, body,
+        recipientName: l.firstName, senderName: actorLabel(ctx), orgName: ctx.org.name,
+      }));
       if (!res.ok) throw new ActionError("L'e-mail n'a pas pu être envoyé. Réessayez plus tard.");
     }
     await db.insert(message).values({

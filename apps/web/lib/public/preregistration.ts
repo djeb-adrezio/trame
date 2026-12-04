@@ -1,5 +1,5 @@
 "use server";
-import { layout, sendEmail } from "@trame/auth/email";
+import { sendTemplate, templates } from "@trame/auth/email";
 import { emailBrand } from "@/lib/brand/assets";
 import { FUNDINGS, preRegistrationSchema } from "@trame/core";
 import {
@@ -23,8 +23,6 @@ const SITUATIONS: Record<string, string> = {
   lyceen: "Lycéen(ne)", etudiant: "Étudiant(e)", demandeur_emploi: "Demandeur(se) d'emploi", salarie: "Salarié(e)", autre: "Autre situation",
 };
 const PIECES_DEFAUT =["Pièce d'identité", "CV", "Dernier diplôme ou relevé de notes"];
-
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 const hits = new Map<string, number[]>();
 function limited(ip: string): boolean {
@@ -181,19 +179,11 @@ export async function submitPreRegistration(_prev: PreRegistrationState, form: F
   if (!result.already) {
     const espaceUrl = `${env.WEB_URL}/connexion?espace=${encodeURIComponent(slug)}&retour=${encodeURIComponent("/portail/candidat")}`;
     const fundingTxt = input.funding ? (FUNDINGS as Record<string, string>)[input.funding] ?? input.funding : null;
-    await sendEmail({
-      to: email,
-      subject: `Pré-inscription reçue — ${f.f.title}`,
-      tag: "preinscription",
-      html: layout({
-        brand: emailBrand({ org: f.org, tenant: f.t }),
-        title: "Votre pré-inscription est bien reçue",
-        intro: `Bonjour ${esc(input.firstName)}, merci pour votre intérêt pour la formation <b>${esc(f.f.title)}</b> chez ${esc(f.org.name)}. Votre dossier porte le numéro <b>${dossier}</b>.<br><br>Prochaines étapes : déposez vos pièces justificatives depuis votre espace candidat, puis l'équipe vous propose un entretien de motivation.${fundingTxt ? `<br><br>Financement envisagé : ${esc(fundingTxt)}.` : ""}`,
-        cta: { label: "Accéder à mon espace candidat", url: espaceUrl },
-        outro: "Pour vous connecter, saisissez simplement cette adresse e-mail : un code à usage unique vous sera envoyé. Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail.",
-      }),
-      text: `Bonjour ${input.firstName}, votre pré-inscription à « ${f.f.title} » chez ${f.org.name} est bien reçue (dossier ${dossier}).\nAccédez à votre espace candidat : ${espaceUrl}`,
-    }).catch((e) => console.warn("[preinscription] e-mail non envoyé", (e as Error).message));
+    await sendTemplate(email, templates.preRegistrationEmail({
+      brand: emailBrand({ org: f.org, tenant: f.t }),
+      firstName: input.firstName, formation: f.f.title, orgName: f.org.name,
+      dossier, funding: fundingTxt, url: espaceUrl,
+    })).catch((e) => console.warn("[preinscription] e-mail non envoyé", (e as Error).message));
   }
 
   return { ok: true, dossier, firstName: input.firstName, email, already: result.already };

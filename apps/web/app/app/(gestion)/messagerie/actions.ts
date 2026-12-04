@@ -1,15 +1,13 @@
 "use server";
 import { draftMessage } from "@trame/ai";
-import { layout, sendEmail } from "@trame/auth/email";
+import { sendTemplate, templates } from "@trame/auth/email";
 import { emailBrand, type EmailBrand } from "@/lib/brand/assets";
 import { and, campaign, db, desc, eq, isNull, message, notification } from "@trame/db";
 import { refresh, revalidatePath } from "next/cache";
 import { ActionError, staffAction } from "@/lib/app/ctx";
 import type { ActionResult } from "@/lib/app/result";
 import { optStr, safe, str } from "@/lib/app/safe";
-import { AUDIENCES, MAX_RECIPIENTS, audienceKeyFromLabel, audienceRecipients, escapeHtml, resolveParticipants, type AudienceKey } from "./_lib";
-
-const htmlBody = (body: string) => escapeHtml(body).replace(/\n/g, "<br>");
+import { AUDIENCES, MAX_RECIPIENTS, audienceKeyFromLabel, audienceRecipients, resolveParticipants, type AudienceKey } from "./_lib";
 
 /** Envoie un message dans un fil (application ou e-mail). */
 export async function sendThreadMessage(threadKey: string, _: unknown, fd: FormData): Promise<ActionResult> {
@@ -24,11 +22,9 @@ export async function sendThreadMessage(threadKey: string, _: unknown, fd: FormD
     const subject = optStr(fd, "subject") ?? (channel === "email" ? `Message de ${ctx.org.name}` : null);
     if (channel === "email") {
       if (!p.email) throw new ActionError(`Aucune adresse e-mail connue pour ${p.name}.`);
-      const r = await sendEmail({
-        to: p.email, subject: subject!, tag: "messagerie",
-        html: layout({ brand: emailBrand(ctx), title: subject!, intro: htmlBody(body), outro: `Message envoyé par ${escapeHtml(ctx.user.name)} — ${escapeHtml(ctx.org.name)}. Répondez directement à cet e-mail ou depuis votre espace trame.` }),
-        text: `${body}\n\n— ${ctx.user.name}, ${ctx.org.name}`,
-      });
+      const r = await sendTemplate(p.email, templates.teamMessageEmail({
+        brand: emailBrand(ctx), kind: "fil", subject: subject!, body, senderName: ctx.user.name, orgName: ctx.org.name,
+      }));
       if (!r.ok) throw new ActionError("L'e-mail n'a pas pu être envoyé. Réessayez dans un instant.");
     }
     await db.insert(message).values({
@@ -98,11 +94,7 @@ async function deliver(orgId: string, orgName: string, senderName: string, c: { 
   const subject = c.subject || c.name;
   let sent = 0;
   for (const r of list) {
-    const res = await sendEmail({
-      to: r.email, subject, tag: "campagne",
-      html: layout({ brand, title: subject, intro: htmlBody(c.body), outro: `Vous recevez cet e-mail de la part de ${escapeHtml(orgName)} (${escapeHtml(senderName)}).` }),
-      text: `${c.body}\n\n— ${orgName}`,
-    });
+    const res = await sendTemplate(r.email, templates.teamMessageEmail({ brand, kind: "campagne", subject, body: c.body, senderName, orgName }));
     if (res.ok) sent++;
   }
   return { sent, total: all.length };

@@ -1,5 +1,6 @@
 "use server";
-import { sendEmail } from "@trame/auth";
+import { sendTemplate, templates } from "@trame/auth/email";
+import { emailBrand } from "@/lib/brand/assets";
 import { euros, dateCourte, fullName } from "@trame/core";
 import { and, company, contract, db, eq, ilike, inArray, invoice, learner, message } from "@trame/db";
 import { revalidatePath } from "next/cache";
@@ -136,7 +137,7 @@ async function remindOne(ctx: OrgContext, inv: typeof invoice.$inferSelect): Pro
     if (l) who = fullName(l);
   }
   const amount = euros(inv.amountCents, { decimals: true });
-  const subject = `Relance — facture ${inv.number} (${amount})`;
+  const subject = `Relance : facture ${inv.number} (${amount})`;
   const text = [
     "Bonjour,",
     "",
@@ -148,8 +149,12 @@ async function remindOne(ctx: OrgContext, inv: typeof invoice.$inferSelect): Pro
     "Bien cordialement,",
     `${actorLabel(ctx)} — ${ctx.org.name}`,
   ].join("\n");
-  const html = `<div style="font-family:Inter,Arial,sans-serif;font-size:14px;color:#0A0A0B;line-height:1.6">${text.split("\n").map((l) => (l ? `<p style="margin:0 0 6px">${l.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</p>` : "<br>")).join("")}</div>`;
-  const r = await sendEmail({ to, subject, text, html, tag: "relance_facture" });
+  // `text` est journalisé dans la messagerie ; l'e-mail suit le modèle (même objet).
+  const r = await sendTemplate(to, templates.invoiceReminderEmail({
+    brand: emailBrand(ctx), number: inv.number, amount, label: inv.label, who: who || null,
+    dueDate: inv.dueAt ? dateCourte(inv.dueAt) : null, overdue: isOverdue(inv),
+    senderName: actorLabel(ctx), orgName: ctx.org.name,
+  }));
   if (!r.ok) return { sent: false, failed: true, to };
   await db.insert(message).values({
     organizationId: ctx.org.id, threadKey: `invoice:${inv.id}`, fromUserId: ctx.user.id, fromName: actorLabel(ctx),

@@ -1,4 +1,4 @@
-import { layout, sendEmail } from "@trame/auth/email";
+import { sendTemplate, templates } from "@trame/auth/email";
 import { emailBrand } from "@/lib/brand/assets";
 import { preRegistrationSchema } from "@trame/core";
 import { and, application, db, eq, filEvent, formation, learner, organization, tenant, trainingSession } from "@trame/db";
@@ -102,18 +102,10 @@ export const POST = handle(async (req) => {
       status: "nouvelle",
       needs: input.disability ? "Situation de handicap signalée : contacter la référente handicap." : null,
     });
-    await sendEmail({
-      to: email,
-      subject: `Pré-inscription reçue — ${f.f.title}`,
-      tag: "preinscription",
-      html: layout({
-        brand: emailBrand({ org: { name: f.orgName, logo: f.orgLogo }, tenant: { brandColor: f.brandColor } }),
-        title: "Votre pré-inscription est bien reçue",
-        intro: `Bonjour ${input.firstName}, merci pour votre intérêt pour la formation <b>${f.f.title}</b> chez ${f.orgName}. Notre équipe revient vers vous très vite pour la suite : test de positionnement puis entretien.`,
-        outro: "Vous pouvez suivre votre candidature dans l'application trame avec cette adresse e-mail.",
-      }),
-      text: `Bonjour ${input.firstName}, votre pré-inscription à « ${f.f.title} » chez ${f.orgName} est bien reçue. Nous revenons vers vous très vite.`,
-    }).catch((e) => console.warn("[preinscription] e-mail non envoyé", (e as Error).message));
+    await sendTemplate(email, templates.preRegistrationEmail({
+      brand: emailBrand({ org: { name: f.orgName, logo: f.orgLogo }, tenant: { brandColor: f.brandColor } }),
+      firstName: input.firstName, formation: f.f.title, orgName: f.orgName,
+    })).catch((e) => console.warn("[preinscription] e-mail non envoyé", (e as Error).message));
   }
 
   const body: PreRegistrationResponse = { ok: true, already, formationTitle: f.f.title, orgName: f.orgName };

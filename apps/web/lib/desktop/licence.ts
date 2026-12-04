@@ -3,7 +3,7 @@ import { dateCourte, DEFAULT_MODULES, PLANS, slugify, type Plan } from "@trame/c
 import {
   and, auditLog, count, db, eq, isNull, licence, licenceActivation, member, organization, tenant, user,
 } from "@trame/db";
-import { sendEmail } from "@trame/auth";
+import { sendTemplate, templates } from "@trame/auth/email";
 import { env } from "@trame/env";
 import type { ActivateInput } from "./schemas";
 import { signToken, verifyDeviceToken, type DeviceTokenPayload } from "./token";
@@ -252,19 +252,7 @@ export async function activateDevice(input: ActivateInput, ip: string): Promise<
 
 async function sendWelcome(w: { email: string; name: string; orgName: string }) {
   const url = `${env.WEB_URL}/connexion`;
-  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-  await sendEmail({
-    to: w.email,
-    tag: "desktop-espace",
-    subject: `Votre espace ${w.orgName} est prêt sur trame`,
-    html: `<div style="font-family:Inter,system-ui,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#0A0A0B">
-<h1 style="font-size:20px;margin:0 0 12px">Bienvenue sur trame, ${esc(w.name)}</h1>
-<p style="font-size:14px;line-height:1.6;margin:0 0 12px">L'espace <b>${esc(w.orgName)}</b> vient d'être créé lors de l'activation de l'application de bureau. Vous en êtes le responsable.</p>
-<p style="font-size:14px;line-height:1.6;margin:0 0 20px">Pour vous connecter, saisissez votre adresse e-mail : un code à usage unique vous sera envoyé.</p>
-<a href="${url}" style="display:inline-block;background:#0A0A0B;color:#fff;text-decoration:none;padding:10px 16px;border-radius:9px;font-size:14px;font-weight:600">Me connecter</a>
-<p style="font-size:12px;color:#6B6B73;margin-top:20px">trame — le fil conducteur de votre centre de formation.</p></div>`,
-    text: `Bienvenue sur trame, ${w.name}.\n\nL'espace ${w.orgName} vient d'être créé lors de l'activation de l'application de bureau.\nConnectez-vous avec votre adresse e-mail (code à usage unique) : ${url}`,
-  });
+  await sendTemplate(w.email, templates.desktopWelcomeEmail({ name: w.name, orgName: w.orgName, url }));
 }
 
 /** Met à jour la présence d'un poste ; renvoie le statut à jour. */

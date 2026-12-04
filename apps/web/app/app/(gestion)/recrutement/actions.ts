@@ -1,7 +1,6 @@
 "use server";
 import { summarizeApplication } from "@trame/ai";
-import { sendEmail } from "@trame/auth";
-import { layout } from "@trame/auth/email";
+import { sendTemplate, templates } from "@trame/auth/email";
 import { emailBrand } from "@/lib/brand/assets";
 import { FIL_KEYS, filIndex, fullName, type FilStepKey } from "@trame/core";
 import { and, application, db, document, eq, filEvent, formation, learner, message, trainingSession } from "@trame/db";
@@ -180,13 +179,11 @@ export async function remindMissingDocuments(_: unknown, fd: FormData): Promise<
     const body = str(fd, "body");
     if (body.length < 10) throw new ActionError("Le message est trop court.");
     const subject = str(fd, "subject") || `Votre candidature ${f.title} : pièces à fournir`;
-    const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const portal = `${env.WEB_URL}/portail/candidat`;
-    const sent = await sendEmail({
-      to: l.email, subject, tag: "relance-pieces",
-      html: layout({ brand: emailBrand(ctx), title: subject, intro: esc(body).replace(/\n/g, "<br>"), cta: { label: "Déposer mes pièces", url: portal }, outro: `${ctx.org.name} — envoyé via trame.` }),
-      text: `${body}\n\nDéposer mes pièces : ${portal}`,
-    });
+    const sent = await sendTemplate(l.email, templates.missingDocumentsEmail({
+      brand: emailBrand(ctx), subject, body, url: portal, orgName: ctx.org.name, senderName: ctx.user.name,
+      missing: a.missingDocuments ?? [],
+    }));
     if (!sent.ok) throw new ActionError("L'e-mail n'a pas pu être envoyé. Réessayez plus tard.");
     await db.insert(message).values({
       organizationId: ctx.org.id, threadKey: `learner:${l.id}`, fromUserId: ctx.user.id, fromName: ctx.user.name,

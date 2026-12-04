@@ -1,13 +1,12 @@
 "use server";
 
 import { asStaff, audit, bool, fail, ok, optStr, str, type ActionState } from "@/lib/pedago/action";
-import { escapeHtml } from "@/lib/pedago/attendance";
 import { ACTIVE_STEPS } from "@/lib/pedago/data";
 import { learnerVars } from "@/lib/pedago/documents";
 import { DOC_KIND_LABEL, DOC_STATUS_LABEL, STANDARD_TEMPLATES, renderTemplate, unknownVariables } from "@/lib/pedago/templates";
 import { fmtYmd, isHhmm, isYmd } from "@/lib/pedago/time";
-import { sendEmail } from "@trame/auth";
-import { layout } from "@trame/auth/email";
+import { sendTemplate, templates } from "@trame/auth/email";
+import { env } from "@trame/env";
 import { emailBrand } from "@/lib/brand/assets";
 import { and, db, document, documentTemplate, eq, inArray, learner, notification, trainingSession } from "@trame/db";
 import { revalidatePath } from "next/cache";
@@ -111,10 +110,10 @@ export async function generateDocuments(_: ActionState, fd: FormData): Promise<A
       for (const p of people) {
         if (!p.email) continue;
         const content = rows.find((r) => r.learnerId === p.learnerId)!.content;
-        const res = await sendEmail({
-          to: p.email, subject: `${kindLabel} — ${ctx.org.name}`, tag: `document-${tpl.kind}`, text: content,
-          html: layout({ brand: emailBrand(ctx), title: tpl.name, intro: escapeHtml(content).replace(/\n/g, "<br>"), outro: status === "a_signer" ? "Ce document vous attend pour signature dans votre espace apprenant." : `${escapeHtml(ctx.org.name)} — envoyé via trame.` }),
-        });
+        const res = await sendTemplate(p.email, templates.documentEmail({
+          brand: emailBrand(ctx), kind: tpl.kind, kindLabel, title: tpl.name, content, orgName: ctx.org.name,
+          toSign: status === "a_signer", url: `${env.WEB_URL}/portail/apprenant/documents`,
+        }));
         if (res.ok) mailed++;
       }
     }

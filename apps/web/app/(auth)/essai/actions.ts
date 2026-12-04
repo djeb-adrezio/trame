@@ -1,5 +1,5 @@
 "use server";
-import { layout, sendEmail } from "@trame/auth/email";
+import { sendTemplate, templates } from "@trame/auth/email";
 import { COMMUNES_REUNION } from "@trame/core";
 import { db, eq, user } from "@trame/db";
 import { env } from "@trame/env";
@@ -38,8 +38,6 @@ function limited(ip: string): boolean {
   if (hits.size > 5000) hits.clear();
   return false;
 }
-
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 function fieldErrors(issues: z.ZodIssue[]): TrialState {
   const fe: Record<string, string> = {};
@@ -108,18 +106,8 @@ export async function createTrial(_prev: TrialState, form: FormData): Promise<Tr
 
   const end = new Intl.DateTimeFormat("fr-FR", { timeZone: "Indian/Reunion", day: "numeric", month: "long", year: "numeric" }).format(new Date(Date.now() + 14 * 86_400_000));
   const url = `${env.WEB_URL}/connexion`;
-  await sendEmail({
-    to: owner.email,
-    subject: `Bienvenue sur trame : l'espace ${c.centre} est prêt`,
-    tag: "essai",
-    html: layout({
-      title: `L'espace ${esc(c.centre)} est prêt`,
-      intro: `Bonjour ${esc(owner.name.split(" ")[0] ?? "")}, votre essai gratuit de trame est ouvert jusqu'au ${end}. Toutes les fonctionnalités de l'offre Pro sont disponibles : catalogue public, recrutement, contrats, planning, émargement, notes, examens, Qualiopi et facturation.`,
-      cta: { label: "Ouvrir mon espace", url },
-      outro: "Pour démarrer : ajoutez vos formations, invitez votre équipe, puis publiez votre catalogue. Notre équipe vous répond à contact@trame.re.",
-    }),
-    text: `Bonjour,\n\nL'espace ${c.centre} est prêt. Essai gratuit jusqu'au ${end}.\nConnexion : ${url}\n\nL'équipe trame`,
-  }).catch((e) => console.error("[trame:essai] e-mail de bienvenue", e));
+  await sendTemplate(owner.email, templates.trialWelcomeEmail({ name: owner.name, centre: c.centre, endDate: end, url }))
+    .catch((e) => console.error("[trame:essai] e-mail de bienvenue", e));
 
   redirect(`/connexion/suite?espace=${encodeURIComponent(created.slug)}&retour=${encodeURIComponent("/app")}`);
 }

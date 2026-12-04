@@ -58,6 +58,7 @@ export default async function DevMailsPage({ searchParams }: { searchParams: Pro
           </div>
           <button className="btn" type="submit">Filtrer</button>
           <Link className="btn btn-ghost" href="/dev/mails">Actualiser</Link>
+          <Link className="btn btn-ghost" href="/dev/mails/modeles">Modèles</Link>
         </form>
       </header>
 

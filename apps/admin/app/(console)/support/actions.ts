@@ -1,6 +1,6 @@
 "use server";
 import { and, asc, db, eq, inArray, supportMessage, supportTicket, user } from "@trame/db";
-import { sendEmail } from "@trame/auth";
+import { sendTemplate, templates } from "@trame/auth/email";
 import { draftMessage } from "@trame/ai";
 import { env } from "@trame/env";
 import { revalidatePath } from "next/cache";
@@ -17,10 +17,6 @@ async function loadTicket(id: string) {
   return t ?? null;
 }
 const label = (t: { number: number; subject: string }) => `#${t.number} · ${t.subject}`;
-
-function escapeHtml(s: string) {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-}
 
 /** Comptes console pouvant recevoir un ticket. */
 async function isConsoleUser(id: string) {
@@ -60,14 +56,9 @@ export async function replyTicket(ticketId: string, fd: FormData): Promise<Actio
   if (!internal && notify && t.authorUserId) {
     const [author] = await db.select({ email: user.email, name: user.name }).from(user).where(eq(user.id, t.authorUserId)).limit(1);
     if (author?.email) {
-      const intro = `Bonjour ${escapeHtml(author.name || t.authorName)},<br/><br/>${escapeHtml(body).replace(/\n/g, "<br/>")}`;
-      const r = await sendEmail({
-        to: author.email,
-        subject: `Réponse à votre demande ${label(t)}`,
-        tag: "support",
-        html: `<!doctype html><html lang="fr"><body style="margin:0;background:#FAFAFA;font-family:Inter,Segoe UI,Arial,sans-serif;color:#0A0A0B"><div style="max-width:560px;margin:0 auto;padding:32px 24px"><p style="font-weight:600;font-size:18px;margin:0 0 20px">trame · Support</p><div style="background:#FFFFFF;border:1px solid #E4E4E7;border-radius:16px;padding:24px"><p style="font-size:13px;color:#6B6B73;margin:0 0 12px">Demande ${escapeHtml(label(t))}</p><p style="font-size:15px;line-height:1.55;margin:0">${intro}</p><p style="font-size:14px;color:#3F3F46;margin:20px 0 0">${escapeHtml(g.ctx.user.name)}<br/>Équipe support trame</p></div><p style="font-size:12px;color:#6B6B73;margin-top:16px">Pour compléter votre demande, répondez depuis votre espace : <a href="${escapeHtml(env.WEB_URL)}">${escapeHtml(env.WEB_URL)}</a></p></div></body></html>`,
-        text: `Bonjour ${author.name || t.authorName},\n\n${body}\n\n${g.ctx.user.name}\nÉquipe support trame\n\nDemande ${label(t)}\n${env.WEB_URL}`,
-      });
+      const r = await sendTemplate(author.email, templates.supportReplyEmail({
+        name: author.name || t.authorName, ticket: label(t), body, agentName: g.ctx.user.name, url: `${env.WEB_URL}/app`,
+      }));
       if (r.ok) emailedTo = author.email; else emailFailed = true;
     }
   }

@@ -1,15 +1,12 @@
 "use server";
 import { euros, dateCourte } from "@trame/core";
 import { and, db, eq, member, organization, platformInvoice, sql, tenant, user } from "@trame/db";
-import { sendEmail } from "@trame/auth";
-import { layout } from "@trame/auth/email";
+import { sendTemplate, templates } from "@trame/auth/email";
 import { env } from "@trame/env";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { audit } from "@/lib/audit";
 import { fail, guard, ok, type ActionResult } from "@/lib/actions";
-
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 /** Adresse de facturation d'un espace : contact de l'espace, sinon propriétaire. */
 async function billingContact(orgId: string) {
@@ -28,13 +25,11 @@ export async function relancerFacture(id: string): Promise<ActionResult> {
   const c = await billingContact(inv.organizationId);
   if (!c.to) return fail("Aucune adresse de facturation pour cet espace.");
   const late = Math.max(0, Math.floor((Date.now() - new Date(`${inv.dueAt}T00:00:00+04:00`).getTime()) / 86_400_000));
-  const subject = `Rappel : facture ${inv.number} (${euros(inv.amountCents, { decimals: true })})`;
-  const intro = `Bonjour${c.ownerName ? ` ${esc(c.ownerName)}` : ""},<br><br>Sauf erreur de notre part, la facture <b>${esc(inv.number)}</b> (${esc(inv.label)}) d’un montant de <b>${euros(inv.amountCents, { decimals: true })}</b>, échue le ${dateCourte(inv.dueAt)}, reste à régler${late ? ` (${late} jour${late > 1 ? "s" : ""} de retard)` : ""}.`;
-  const res = await sendEmail({
-    to: c.to, subject, tag: "relance",
-    html: layout({ title: "Facture à régler", intro, cta: { label: "Régler ma facture", url: `${env.WEB_URL}/app` }, outro: "Si le paiement est déjà parti, merci d’ignorer ce message. Pour toute question, répondez simplement à cet e-mail." }),
-    text: `Rappel : la facture ${inv.number} (${inv.label}) de ${euros(inv.amountCents, { decimals: true })}, échue le ${dateCourte(inv.dueAt)}, reste à régler.`,
-  });
+  const res = await sendTemplate(c.to, templates.platformInvoiceEmail({
+    ownerName: c.ownerName, orgName: c.orgName, number: inv.number, label: inv.label,
+    amount: euros(inv.amountCents, { decimals: true }), dueDate: dateCourte(inv.dueAt), lateDays: late,
+    url: `${env.WEB_URL}/app`,
+  }));
   await audit(g.ctx, "Relance d’une facture impayée", { organizationId: inv.organizationId, target: c.orgName, result: res.ok ? "ok" : "erreur", meta: { facture: inv.number, destinataire: c.to, retard_jours: late } });
   if (!res.ok) return fail("L’e-mail de relance n’a pas pu être envoyé (Resend).");
   revalidatePath("/revenus");

@@ -1,14 +1,13 @@
 "use server";
 
 import { asStaff, audit, bool, fail, num, ok, optStr, str, type ActionState } from "@/lib/pedago/action";
-import { escapeHtml } from "@/lib/pedago/attendance";
 import { learnerVars } from "@/lib/pedago/documents";
 import { DECISION_LABEL, DECISIONS, PASS_MARK, examBlocks, examMention, proposeDecision, type Decision, type ExamBlock } from "@/lib/pedago/exams";
 import { renderTemplate } from "@/lib/pedago/templates";
 import { fmtYmd, isHhmm, isYmd } from "@/lib/pedago/time";
 import type { OrgContext } from "@/lib/session";
-import { sendEmail } from "@trame/auth";
-import { layout } from "@trame/auth/email";
+import { sendTemplate, templates } from "@trame/auth/email";
+import { env } from "@trame/env";
 import { emailBrand } from "@/lib/brand/assets";
 import { and, db, document, eq, examResult, examSession, filEvent, formation, inArray, learner, notification, trainingSession } from "@trame/db";
 import { revalidatePath } from "next/cache";
@@ -160,11 +159,11 @@ export async function sendConvocations(_: ActionState, fd: FormData): Promise<Ac
         content, url: `/app/documents/${docId}/pdf`, status: "genere",
       });
       if (email && p.email) {
-        const subject = `Convocation : ${cur.exam.title}`;
-        const res = await sendEmail({
-          to: p.email, subject, tag: "convocation-examen", text: content,
-          html: layout({ brand: emailBrand(ctx), title: "Convocation à l'examen", intro: escapeHtml(content).replace(/\n/g, "<br>"), outro: `${escapeHtml(ctx.org.name)} — envoyé via trame.` }),
-        });
+        const res = await sendTemplate(p.email, templates.examConvocationEmail({
+          brand: emailBrand(ctx), examTitle: cur.exam.title, content, orgName: ctx.org.name,
+          date: fmtYmd(cur.exam.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" }), time: heure, place,
+          url: `${env.WEB_URL}/portail/apprenant/documents`,
+        }));
         if (res.ok) mailed++;
       }
       if (p.userId) {
@@ -311,15 +310,12 @@ export async function publishResults(examId: string): Promise<ActionState> {
         });
       }
       if (x.email) {
-        await sendEmail({
-          to: x.email, subject: `Résultats : ${cur.formationTitle}`, tag: "resultats-examen",
-          text: `Bonjour ${x.firstName},\n\nLe jury du ${fmtYmd(cur.exam.date, { day: "numeric", month: "long", year: "numeric" })} a délibéré. Décision : ${label}${x.r.mention ? `, mention ${x.r.mention}` : ""}.\nVotre relevé de notes est disponible dans votre espace.\n\n${ctx.org.name}`,
-          html: layout({ brand: emailBrand(ctx),
-            title: x.r.decision === "admis" ? `Félicitations ${escapeHtml(x.firstName)} !` : "Vos résultats sont disponibles",
-            intro: `Le jury du ${fmtYmd(cur.exam.date, { day: "numeric", month: "long", year: "numeric" })} a délibéré pour <b>${escapeHtml(cur.formationTitle)}</b>.<br>Décision : <b>${escapeHtml(label)}</b>${x.r.mention ? `, mention ${escapeHtml(x.r.mention)}` : ""}.`,
-            outro: "Votre relevé de notes est disponible dans votre espace apprenant.",
-          }),
-        });
+        await sendTemplate(x.email, templates.examResultsEmail({
+          brand: emailBrand(ctx), firstName: x.firstName, formation: cur.formationTitle,
+          juryDate: fmtYmd(cur.exam.date, { day: "numeric", month: "long", year: "numeric" }),
+          decision: label, admitted: x.r.decision === "admis", mention: x.r.mention, orgName: ctx.org.name,
+          url: `${env.WEB_URL}/portail/apprenant/notes`,
+        }));
       }
     }
     await audit(ctx, "examen.resultats_publies", examId, { candidats: results.length, admis: admitted.length });
