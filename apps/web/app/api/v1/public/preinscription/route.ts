@@ -1,4 +1,5 @@
 import { layout, sendEmail } from "@trame/auth/email";
+import { emailBrand } from "@/lib/brand/assets";
 import { preRegistrationSchema } from "@trame/core";
 import { and, application, db, eq, filEvent, formation, learner, organization, tenant, trainingSession } from "@trame/db";
 import { ApiError, handle, notFound, ok, readJson } from "@/lib/api/http";
@@ -34,7 +35,7 @@ export const POST = handle(async (req) => {
   const input = await readJson(req, preRegistrationSchema);
 
   const [f] = await db
-    .select({ f: formation, orgName: organization.name, status: tenant.status })
+    .select({ f: formation, orgName: organization.name, orgLogo: organization.logo, brandColor: tenant.brandColor, status: tenant.status })
     .from(formation)
     .innerJoin(organization, eq(organization.id, formation.organizationId))
     .innerJoin(tenant, eq(tenant.id, formation.organizationId))
@@ -106,6 +107,7 @@ export const POST = handle(async (req) => {
       subject: `Pré-inscription reçue — ${f.f.title}`,
       tag: "preinscription",
       html: layout({
+        brand: emailBrand({ org: { name: f.orgName, logo: f.orgLogo }, tenant: { brandColor: f.brandColor } }),
         title: "Votre pré-inscription est bien reçue",
         intro: `Bonjour ${input.firstName}, merci pour votre intérêt pour la formation <b>${f.f.title}</b> chez ${f.orgName}. Notre équipe revient vers vous très vite pour la suite : test de positionnement puis entretien.`,
         outro: "Vous pouvez suivre votre candidature dans l'application trame avec cette adresse e-mail.",

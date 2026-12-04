@@ -1,3 +1,15 @@
 @import "tailwindcss";
 @import "@trame/ui/styles.css";
 @source "../../../packages/ui/src";
+
+/* Couleur de marque d'un espace (catalogue public, portails) : variables posées par brandVars(). */
+.centre-brand .btn-primary,
+.t-root.centre-brand a.btn-primary,
+.centre-brand .chip.on { background: var(--brand); border-color: var(--brand); color: var(--brand-on); }
+.centre-brand .btn-primary:hover { background: var(--brand); opacity: .9; }
+.centre-brand input[type="checkbox"],
+.centre-brand input[type="radio"] { accent-color: var(--brand); }
+.centre-brand a.nav-item.on { box-shadow: inset 0 -2px 0 var(--brand); }
+.centre-brand .side a.nav-item.on { box-shadow: inset 3px 0 0 var(--brand); }
+.centre-brand .brand-bar { background: var(--brand); }
+.brand-logo { display: block; width: auto; object-fit: contain; }

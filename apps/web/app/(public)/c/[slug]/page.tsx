@@ -8,6 +8,8 @@ import { notFound } from "next/navigation";
 import {
   aggregateIndicators, fundingLabel, getCentre, kindModes, levelLabel, listCatalogue, trackPageView, type CatalogueItem,
 } from "@/lib/public/catalog";
+import { absoluteUrl } from "@/lib/brand/assets";
+import { DEFAULT_CATALOG_TITLE } from "@/lib/brand/shared";
 import { CentrePage } from "@/lib/public/chrome";
 import { AutoSubmitForm } from "@/lib/public/filters-form";
 import { PublicBoost } from "@/lib/public/public-boost";
@@ -20,9 +22,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const centre = await getCentre(slug);
   if (!centre) return { title: "Catalogue introuvable" };
+  const description = centre.tenant.tagline ?? centre.tenant.catalogIntro?.slice(0, 160) ?? `Catalogue des formations de ${centre.org.name} à La Réunion : alternance, formation continue, financements et pré-inscription en ligne.`;
+  const banner = absoluteUrl(centre.tenant.bannerUrl);
   return {
     title: `Formations — ${centre.org.name}`,
-    description: centre.tenant.tagline ?? `Catalogue des formations de ${centre.org.name} à La Réunion : alternance, formation continue, financements et pré-inscription en ligne.`,
+    description,
+    openGraph: { title: `Formations — ${centre.org.name}`, description, ...(banner ? { images: [banner] } : {}) },
   };
 }
 
@@ -156,15 +161,25 @@ export default async function CataloguePage({ params, searchParams }: { params: 
 
   return (
     <CentrePage centre={centre} active="catalogue">
+      {centre.tenant.bannerUrl ? (
+        <div
+          role="img"
+          aria-label={`Bannière de ${centre.org.name}`}
+          style={{ height: "clamp(150px, 22vw, 300px)", backgroundImage: `url("${centre.tenant.bannerUrl.replace(/"/g, "%22")}")`, backgroundSize: "cover", backgroundPosition: "center", borderBottom: "1px solid var(--line)" }}
+        />
+      ) : null}
       <section style={{ background: "var(--bg)", borderBottom: "1px solid var(--line)" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "56px 24px 40px", display: "flex", flexDirection: "column", gap: 22 }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto", padding: centre.tenant.bannerUrl ? "40px 24px 40px" : "56px 24px 40px", display: "flex", flexDirection: "column", gap: 22 }}>
           <div className="row g8 wrap">
             {centre.tenant.qualiopiExpiresAt ? <span className="badge badge-outline"><ShieldCheck className="i i-sm" aria-hidden="true" />Certifié Qualiopi</span> : null}
             <span className="badge badge-outline">{centre.sites.length > 1 ? `${centre.sites.length} sites à La Réunion` : `${centre.tenant.city ?? "La Réunion"}`}</span>
             <span className="badge badge-outline">{all.length} formation{all.length > 1 ? "s" : ""}</span>
           </div>
-          <h1 className="display" style={{ fontSize: "clamp(34px, 5vw, 56px)", lineHeight: 1.04, fontWeight: 600, maxWidth: 820 }}>Trouvez la formation qui vous lance, près de chez vous.</h1>
-          <p className="muted" style={{ fontSize: 17, maxWidth: 640 }}>{centre.tenant.tagline ? `${centre.tenant.tagline}. ` : ""}Comparez les parcours, vérifiez vos financements et pré-inscrivez-vous en quelques minutes.</p>
+          <h1 className="display" style={{ fontSize: "clamp(34px, 5vw, 56px)", lineHeight: 1.04, fontWeight: 600, maxWidth: 820 }}>{centre.tenant.catalogTitle?.trim() || DEFAULT_CATALOG_TITLE}</h1>
+          <p className="muted" style={{ fontSize: 17, maxWidth: 640 }}>{centre.tenant.tagline ? `${centre.tenant.tagline.replace(/[.!?…\s]+$/, "")}. ` : ""}Comparez les parcours, vérifiez vos financements et pré-inscrivez-vous en quelques minutes.</p>
+          {centre.tenant.catalogIntro?.trim() ? (
+            <p className="muted" style={{ fontSize: 15, maxWidth: 760, whiteSpace: "pre-line", marginTop: -8 }}>{centre.tenant.catalogIntro.trim()}</p>
+          ) : null}
           <form action={base} method="get" className="card" style={{ padding: 10, flexDirection: "row", flexWrap: "wrap", gap: 10, alignItems: "center", boxShadow: "var(--sh-2)", maxWidth: 980 }} role="search">
             <div className="input-wrap grow" style={{ minWidth: 240 }}>
               <Search className="i" aria-hidden="true" />

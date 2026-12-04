@@ -7,7 +7,7 @@
  * migrations/custom (défense en profondeur).
  */
 import {
-  boolean, date, index, integer, jsonb, numeric, pgTable, text, timestamp, uniqueIndex,
+  boolean, date, index, integer, jsonb, numeric, pgTable, primaryKey, text, timestamp, uniqueIndex,
 } from "drizzle-orm/pg-core";
 import { organization, user } from "./auth";
 
@@ -40,6 +40,15 @@ export const tenant = pgTable("tenant", {
   customDomain: text("custom_domain"),
   brandColor: text("brand_color"),
   tagline: text("tagline"),
+  /** Personnalisation de l'espace (Paramètres › Identité et personnalisation). */
+  legalName: text("legal_name"),
+  socials: jsonb("socials").$type<TenantSocials>().default({}),
+  catalogTitle: text("catalog_title"),
+  catalogIntro: text("catalog_intro"),
+  legalNotice: text("legal_notice"),
+  /** Chemins versionnés servis par /api/marque (le logo principal est dans `organization.logo`). */
+  iconUrl: text("icon_url"),
+  bannerUrl: text("banner_url"),
   qualiopiExpiresAt: date("qualiopi_expires_at"),
   nextAuditAt: date("next_audit_at"),
   trialEndsAt: ts("trial_ends_at"),
@@ -54,6 +63,25 @@ export const tenant = pgTable("tenant", {
   createdAt: createdAt(),
   updatedAt: updatedAt(),
 });
+
+export type TenantSocials = { facebook?: string; instagram?: string; linkedin?: string; youtube?: string; tiktok?: string; x?: string };
+
+/**
+ * Images de marque d'un espace (logo, logo carré / favicon, bannière du catalogue).
+ * Stockées en base (base64, déjà redimensionnées et compressées) : aucun stockage
+ * objet requis, fonctionne sur Vercel dont le système de fichiers est en lecture seule.
+ */
+export const brandAsset = pgTable("brand_asset", {
+  organizationId: orgRef(),
+  kind: text("kind").notNull(), // logo | icon | banner
+  mime: text("mime").notNull(),
+  data: text("data").notNull(),
+  width: integer("width"),
+  height: integer("height"),
+  bytes: integer("bytes").notNull(),
+  hash: text("hash").notNull(),
+  updatedAt: updatedAt(),
+}, (t) => [primaryKey({ columns: [t.organizationId, t.kind] })]);
 
 export const site = pgTable("site", {
   id: id(),

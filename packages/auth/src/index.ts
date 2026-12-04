@@ -7,7 +7,7 @@
  * Google, Microsoft, e-mail + mot de passe.
  */
 import { expo } from "@better-auth/expo";
-import { getDb } from "@trame/db";
+import { eq, getDb } from "@trame/db";
 import * as schema from "@trame/db/schema";
 import { env } from "@trame/env";
 import { betterAuth, type BetterAuthOptions } from "better-auth";
@@ -101,7 +101,11 @@ export function createAuth(app: App = "web") {
         invitationExpiresIn: 60 * 60 * 24 * 7,
         async sendInvitationEmail(data) {
           const url = `${env.WEB_URL}/invitation/${data.id}`;
-          await emails.invitation(data.email, data.organization.name, data.inviter.user.name, url, data.role);
+          // Habillage aux couleurs de l'espace (logo et couleur saisis dans ses paramètres).
+          const logo = data.organization.logo ?? null;
+          const logoUrl = logo ? (/^https?:\/\//i.test(logo) ? logo : logo.startsWith("/") ? `${env.WEB_URL.replace(/\/+$/, "")}${logo}` : null) : null;
+          const [t] = await getDb().select({ brandColor: schema.tenant.brandColor }).from(schema.tenant).where(eq(schema.tenant.id, data.organization.id)).limit(1).catch(() => []);
+          await emails.invitation(data.email, data.organization.name, data.inviter.user.name, url, data.role, { name: data.organization.name, logoUrl, color: t?.brandColor ?? null });
         },
       }),
       admin({ ac: platformAc, roles: platformRoles, defaultRole: "user", adminRoles: ["superadmin", "support"], impersonationSessionDuration: 60 * 30 }),
