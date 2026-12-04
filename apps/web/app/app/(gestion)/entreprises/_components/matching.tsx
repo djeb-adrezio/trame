@@ -15,16 +15,16 @@ export function MatchingList({ candidates, offers, tutors }: { candidates: Match
       {candidates.map((c) => {
         const pairs = rankOffers(c, offers).slice(0, 3);
         return (
-          <div key={c.id} className="list-item" style={{ alignItems: "flex-start", flexWrap: "wrap" }}>
+          <div key={c.id} className="list-item items-start flex-wrap">
             <div className="row g10" style={{ flex: "1 1 260px", minWidth: 0, alignItems: "flex-start" }}>
               <Avatar name={c.name} />
-              <div className="col g2" style={{ minWidth: 0 }}>
-                <Link href={`/app/apprenants/${c.id}`} className="small strong" style={{ color: "var(--text)" }}>{c.name}</Link>
+              <div className="col g2 min-w-0">
+                <Link href={`/app/apprenants/${c.id}`} className="small strong text-text">{c.name}</Link>
                 <span className="xs muted truncate">{c.formationTitle ?? "Formation non renseignée"}</span>
                 <span className="row g6 wrap">
                   <Badge tone="mauve">{c.stepLabel}</Badge>
-                  {c.city ? <span className="xs faint row g4"><MapPin className="i i-sm" style={{ width: 12, height: 12 }} />{c.city}</span> : null}
-                  {c.alert ? <Badge tone="rouge"><AlertTriangle className="i i-sm" style={{ width: 12, height: 12 }} />{c.alertReason ?? "Alerte"}</Badge> : null}
+                  {c.city ? <span className="xs faint row g4"><MapPin className="i i-sm size-3" />{c.city}</span> : null}
+                  {c.alert ? <Badge tone="rouge"><AlertTriangle className="i i-sm size-3" />{c.alertReason ?? "Alerte"}</Badge> : null}
                 </span>
               </div>
             </div>
@@ -33,7 +33,7 @@ export function MatchingList({ candidates, offers, tutors }: { candidates: Match
                 <span className="small muted">Aucune offre ouverte compatible. Prospectez une entreprise du secteur ou publiez une offre.</span>
               ) : pairs.map((p) => (
                 <div key={p.offer.id} className="card-sunk row g10 wrap" style={{ padding: 10 }}>
-                  <div className="col g2 grow" style={{ minWidth: 200 }}>
+                  <div className="col g2 grow min-w-[200px]">
                     <span className="small strong">{p.offer.title}</span>
                     <span className="xs muted">
                       <Link href={`/app/entreprises/${p.offer.companyId}`}>{p.offer.companyName}</Link>

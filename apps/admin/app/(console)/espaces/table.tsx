@@ -33,7 +33,7 @@ export function SpacesTable({ rows, canWrite, canImpersonate }: { rows: SpaceRow
   return (
     <>
       {canWrite && sel.size > 0 ? (
-        <div className="alert alert-ink" style={{ alignItems: "center", flexWrap: "wrap" }} role="region" aria-label="Actions groupées">
+        <div className="alert alert-ink items-center flex-wrap" role="region" aria-label="Actions groupées">
           <span className="small strong">{sel.size} espace{sel.size > 1 ? "s" : ""} sélectionné{sel.size > 1 ? "s" : ""}</span>
           <div className="grow" />
           <Link className="btn btn-sm" href="/communication">Envoyer une annonce</Link>
@@ -65,7 +65,7 @@ export function SpacesTable({ rows, canWrite, canImpersonate }: { rows: SpaceRow
                   <td>
                     <Link href={`/espaces/${t.id}`} className="row g10 row-link">
                       <span className="avatar avatar-sq" aria-hidden="true">{t.initials}</span>
-                      <span className="col" style={{ minWidth: 0 }}><span className="strong">{t.name}</span><span className="xs faint mono">{t.slug}.trame.re</span></span>
+                      <span className="col min-w-0"><span className="strong">{t.name}</span><span className="xs faint mono">{t.slug}.trame.re</span></span>
                     </Link>
                   </td>
                   <td>{t.type}</td>
@@ -82,7 +82,7 @@ export function SpacesTable({ rows, canWrite, canImpersonate }: { rows: SpaceRow
                   <td className="r num strong">{t.mrr}</td>
                   <td><Badge tone={t.statusTone} dot>{t.statusLabel}</Badge></td>
                   <td className="r">
-                    <div className="row g4" style={{ justifyContent: "flex-end" }}>
+                    <div className="row g4 justify-end">
                       {canImpersonate && !t.suspended ? (
                         <span title="Se connecter en tant que propriétaire de l’espace">
                           <ActionLinkButton action={seConnecterEnTantQue.bind(null, t.id)} variant="ghost" size="sm" className="btn-icon"><LogIn className="i i-sm" aria-hidden="true" /><span className="sr-only">Se connecter en tant que propriétaire de {t.name}</span></ActionLinkButton>

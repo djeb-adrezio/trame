@@ -82,7 +82,7 @@ export default async function OffresPage({ searchParams }: { searchParams: SP })
       </div>
 
       <section className="card card-flush">
-        <div className="row g8 wrap" style={{ padding: "12px 16px", borderBottom: "1px solid var(--line)" }}>
+        <div className="row g8 wrap card-bar">
           <SegParam param="statut" label="Statut des offres" options={[{ value: "ouverte", label: `Ouvertes (${n("ouverte")})` }, { value: "pourvue", label: "Pourvues" }, { value: "fermee", label: "Fermées" }, { value: "toutes", label: "Toutes" }]} />
           <SearchParamInput placeholder="Poste, entreprise, commune" label="Rechercher une offre" />
           <SelectParam param="formation" label="Formation" allLabel="Toutes les formations" options={options.formations.map((f) => ({ value: f.id, label: f.label }))} style={{ maxWidth: 240 }} />
@@ -90,7 +90,7 @@ export default async function OffresPage({ searchParams }: { searchParams: SP })
           {filtered ? <Link href={status === "ouverte" ? "/app/offres" : `/app/offres?statut=${status}`} className="btn btn-ghost btn-sm"><Filter className="i i-sm" />Réinitialiser</Link> : null}
         </div>
         {rows.length === 0 ? (
-          <div style={{ padding: 24 }}><Empty icon={Briefcase} title="Aucune offre">{filtered ? "Aucune offre ne correspond à ces filtres." : options.companies.length ? "Publiez une offre pour la proposer aux candidats admis." : "Ajoutez d'abord une entreprise partenaire."}</Empty></div>
+          <div className="p-6"><Empty icon={Briefcase} title="Aucune offre">{filtered ? "Aucune offre ne correspond à ces filtres." : options.companies.length ? "Publiez une offre pour la proposer aux candidats admis." : "Ajoutez d'abord une entreprise partenaire."}</Empty></div>
         ) : (
           <div className="table-wrap">
             <table className="table">
@@ -98,7 +98,7 @@ export default async function OffresPage({ searchParams }: { searchParams: SP })
               <tbody>
                 {rows.map((o) => (
                   <tr key={o.id}>
-                    <td><Link href={`/app/offres/${o.id}`} className="strong" style={{ color: "var(--text)" }}>{o.title}</Link></td>
+                    <td><Link href={`/app/offres/${o.id}`} className="strong text-text">{o.title}</Link></td>
                     <td><Link href={`/app/entreprises/${o.companyId}`}>{o.companyName}</Link></td>
                     <td className="muted">{o.formationTitle ?? "Toutes formations"}</td>
                     <td className="muted">{o.city ?? "—"}</td>

@@ -85,7 +85,7 @@ export default async function AutomatisationsPage({ searchParams }: { searchPara
       {!writable ? <Alert tone="roi" title="Lecture seule">Votre rôle (support) permet de consulter et de simuler les règles, pas de les modifier ni de les exécuter.</Alert> : null}
 
       <div className="grid cols-auto-s">
-        <KpiCard label="Règles actives" value={<>{activeCount} <span className="muted" style={{ fontSize: 16 }}>/ {rules.length}</span></>} foot={activeCount === rules.length ? "Toutes les règles sont actives" : `${rules.length - activeCount} désactivée${rules.length - activeCount > 1 ? "s" : ""}`} />
+        <KpiCard label="Règles actives" value={<>{activeCount} <span className="muted text-[16px]">/ {rules.length}</span></>} foot={activeCount === rules.length ? "Toutes les règles sont actives" : `${rules.length - activeCount} désactivée${rules.length - activeCount > 1 ? "s" : ""}`} />
         <KpiCard label="Cibles aujourd’hui" value={nombre(targetsToday)} tone={targetsToday ? "roi" : undefined} foot="Sur les règles actives exécutables" />
         <KpiCard label="Exécutions (30 j)" value={nombre(execs30)} foot={execs30 ? `${Math.round((ok30 / execs30) * 100)} % de succès` : "Aucune exécution récente"} tone={execs30 && ok30 < execs30 ? "rouge" : undefined} />
         <KpiCard label="Licences en attente" value={nombre(pendingAuto!.n)} foot="Créeront leur espace à l’activation" />
@@ -116,7 +116,7 @@ export default async function AutomatisationsPage({ searchParams }: { searchPara
       </div>
 
       <div className="card card-flush">
-        <div className="card-h" style={{ padding: "16px 20px" }}>
+        <div className="card-h px-5 py-4">
           <h2 className="h3">Règles</h2>
           <span className="small muted">{rules.length} règles · {activeCount === rules.length ? "toutes actives" : `${activeCount} active${activeCount > 1 ? "s" : ""}`}</span>
         </div>
@@ -138,12 +138,12 @@ export default async function AutomatisationsPage({ searchParams }: { searchPara
                       </div>
                     </td>
                     <td><Badge tone="outline">{r.trigger(r.delayDays)}</Badge></td>
-                    <td className="muted small" style={{ whiteSpace: "normal", minWidth: 200 }}>{r.actions}</td>
+                    <td className="muted small whitespace-normal min-w-[200px]">{r.actions}</td>
                     <td className="r num">{n ? <span className="strong">{n}</span> : <span className="faint">0</span>}</td>
                     <td className="r num">{s ? <>{s.runs}{s.ok < s.runs ? <span className="xs c-rouge"> · {s.runs - s.ok} échec{s.runs - s.ok > 1 ? "s" : ""}</span> : null}</> : <span className="faint">—</span>}</td>
                     <td><ActionSwitch on={r.enabled} action={setRuleEnabled.bind(null, r.key)} label={`Activer la règle ${r.name}`} disabled={!writable} /></td>
                     <td className="r">
-                      <div className="row g4" style={{ justifyContent: "flex-end" }}>
+                      <div className="row g4 justify-end">
                         <Link className="btn btn-sm" href={`/automatisations?simuler=${r.key}#simulation`} scroll={false} aria-label={`Simuler la règle ${r.name}`}><Eye className="i i-sm" />Simuler</Link>
                         {writable && r.delay ? (
                           <FormModal trigger={<>Délai<span className="sr-only"> de la règle {r.name}</span></>} title={`Délai · ${r.name}`} description={r.delay.help} action={setRuleDelay.bind(null, r.key)} submitLabel="Enregistrer" width={440}>
@@ -174,7 +174,7 @@ export default async function AutomatisationsPage({ searchParams }: { searchPara
 
       {sim ? (
         <div className="card card-flush" id="simulation" style={{ scrollMarginTop: 80 }}>
-          <div className="card-h" style={{ padding: "16px 20px" }}>
+          <div className="card-h px-5 py-4">
             <div className="col g2">
               <h2 className="h3">Simulation · {sim.rule.name}</h2>
               <span className="small muted">Aperçu en lecture seule au {dateHeure(now)} : rien n’est envoyé ni modifié.{!sim.rule.enabled ? " La règle est désactivée." : ""}</span>
@@ -200,12 +200,12 @@ export default async function AutomatisationsPage({ searchParams }: { searchPara
               </table>
             </div>
           ) : (
-            <div style={{ padding: 20 }}><Empty icon={Eye} title="Aucune cible aujourd’hui">Si la règle s’exécutait maintenant, elle ne ferait rien.</Empty></div>
+            <div className="p-5"><Empty icon={Eye} title="Aucune cible aujourd’hui">Si la règle s’exécutait maintenant, elle ne ferait rien.</Empty></div>
           )}
           {sim.data.skipped.length ? (
             <div className="col g6" style={{ padding: "14px 20px", borderTop: "1px solid var(--line)" }}>
               <span className="small strong">Écartés ({sim.data.skipped.length})</span>
-              <ul className="col g4" style={{ margin: 0, paddingLeft: 18 }}>
+              <ul className="col g4 m-0 pl-[18px]">
                 {sim.data.skipped.map((s, k) => <li key={k} className="xs muted">{s.label} — {s.reason}</li>)}
               </ul>
             </div>
@@ -223,9 +223,9 @@ export default async function AutomatisationsPage({ searchParams }: { searchPara
                 const rule = meta.rule && isRuleKey(meta.rule) ? RULE_BY_KEY.get(meta.rule) : null;
                 const config = meta.kind === "config";
                 return (
-                  <div key={h.id} className="list-item" style={{ alignItems: "flex-start" }}>
+                  <div key={h.id} className="list-item items-start">
                     <Badge tone={config ? "outline" : h.result === "ok" ? "emeraude" : "rouge"}>{config ? "Réglage" : h.result === "ok" ? "Succès" : h.result === "bloque" ? "Bloqué" : "Échec"}</Badge>
-                    <div className="grow col g2" style={{ minWidth: 0 }}>
+                    <div className="grow col g2 min-w-0">
                       <p className="small strong">{h.action.replace(/^Automatisation · /, "").replace(/^./, (c) => c.toUpperCase())}{h.target ? ` — ${h.target}` : ""}</p>
                       <p className="xs muted">{dateHeure(h.createdAt)} · {h.actorLabel}{rule && !config ? ` · ${rule.name}` : ""}{meta.detail ? ` · ${meta.detail}` : ""}{config && meta.from !== undefined ? ` · ${meta.from} j → ${meta.to} j` : ""}</p>
                     </div>

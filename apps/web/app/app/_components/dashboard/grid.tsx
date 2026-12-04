@@ -89,7 +89,7 @@ export function DashboardGrid({ initial, nodes, library, isDefault }: {
       <style>{CSS}</style>
       <div className="row between wrap g12">
         {edit ? (
-          <div className="alert alert-mauve grow" style={{ alignItems: "center" }}>
+          <div className="alert alert-mauve grow items-center">
             <LayoutGrid className="i" />
             <span className="small grow">Mode personnalisation : réorganisez les widgets par glisser-déposer dans le panneau, changez leur taille ou retirez-les. Chaque modification est enregistrée automatiquement.</span>
           </div>
@@ -110,12 +110,12 @@ export function DashboardGrid({ initial, nodes, library, isDefault }: {
         </div>
       </div>
 
-      <div className="row g20" style={{ alignItems: "flex-start", flexWrap: "wrap" }}>
+      <div className="row g20 items-start flex-wrap">
         <div className="grow" style={{ flex: "999 1 560px", minWidth: 0 }}>
           {widgets.length === 0 ? (
             <div className="empty">
               <span className="ic-box ic-soft-mauve"><LayoutGrid className="i" /></span>
-              <span className="h3" style={{ color: "var(--text)" }}>Votre tableau de bord est vide</span>
+              <span className="h3 text-text">Votre tableau de bord est vide</span>
               <span className="small">Ajoutez des widgets depuis la bibliothèque pour suivre ce qui compte pour vous.</span>
               {!edit ? <button type="button" className="btn btn-mauve btn-sm" onClick={() => setEdit(true)}><Plus className="i i-sm" />Ajouter des widgets</button> : null}
             </div>
@@ -146,7 +146,7 @@ export function DashboardGrid({ initial, nodes, library, isDefault }: {
                         </div>
                       ) : null}
                       {node ?? (
-                        <div className="card" style={{ height: "100%" }}>
+                        <div className="card h-full">
                           <span className="h3">{def.label}</span>
                           <span className="skeleton" style={{ height: 14, width: "70%" }} />
                           <span className="skeleton" style={{ height: 14, width: "50%" }} />
@@ -190,7 +190,7 @@ export function DashboardGrid({ initial, nodes, library, isDefault }: {
                       <span className={cn("ic-box", w.type === "boost_briefing" ? "ic-soft-mauve" : "ic-soft")} style={{ width: 30, height: 30, borderRadius: 8 }}>
                         {w.type === "boost_briefing" ? <Zap className="i i-sm" /> : <LayoutGrid className="i i-sm" />}
                       </span>
-                      <div className="col grow" style={{ minWidth: 0 }}><span className="small strong">{w.label}</span><span className="xs muted">{w.description}</span></div>
+                      <div className="col grow min-w-0"><span className="small strong">{w.label}</span><span className="xs muted">{w.description}</span></div>
                       <button type="button" className="btn btn-sm btn-icon" aria-label={`Ajouter ${w.label}`} disabled={pending} onClick={() => add(w)}><Plus className="i i-sm" /></button>
                     </div>
                   ))}

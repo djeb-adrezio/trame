@@ -22,8 +22,8 @@ export function JuryEditor({ initial }: { initial: Jury[] }) {
   const listId = useId();
   const set = (k: number, patch: Partial<Jury>) => setRows((r) => r.map((x) => (x.k === k ? { ...x, ...patch } : x)));
   return (
-    <fieldset className="col g8" style={{ border: 0, padding: 0, margin: 0 }}>
-      <legend className="label" style={{ marginBottom: 6 }}>Composition du jury</legend>
+    <fieldset className="col g8 border-0 p-0 m-0">
+      <legend className="label mb-1.5">Composition du jury</legend>
       <datalist id={listId}>{ROLES.map((r) => <option key={r} value={r} />)}</datalist>
       {rows.map((j, i) => (
         <div key={j.k} className="row g8">
@@ -153,7 +153,7 @@ export function ConvocationButton({ examId, defaultBody, count, place }: { examI
         <span className="hint xs faint">Variables : {"{{prenom}} {{nom}} {{formation}} {{date}} {{heure}} {{site}} {{centre}}"}…</span>
       </label>
       <details className="card-sunk small">
-        <summary className="strong" style={{ cursor: "pointer" }}>Aperçu avec un exemple</summary>
+        <summary className="strong cursor-pointer">Aperçu avec un exemple</summary>
         <p style={{ whiteSpace: "pre-wrap", marginTop: 8, color: "var(--text-2)" }}>{preview}</p>
       </details>
       <label className="check small"><input type="checkbox" name="email" defaultChecked /> Envoyer aussi chaque convocation par e-mail</label>

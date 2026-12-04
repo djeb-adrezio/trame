@@ -171,7 +171,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: SP
                         <td className="small num">{dateCourte(d.createdAt)}</td>
                         <td><StatusBadge status={d.status} label={DOC_STATUS_LABEL[d.status] ?? d.status} /></td>
                         <td className="r">
-                          <div className="row g4" style={{ justifyContent: "flex-end" }}>
+                          <div className="row g4 justify-end">
                             <a className="btn btn-ghost btn-sm btn-icon" href={pdf} target="_blank" rel="noreferrer" title="Ouvrir le PDF" aria-label={`Ouvrir ${d.title}`}><Download className="i i-sm" /></a>
                             {d.status === "genere" && !official ? <ActionButton action={setDocumentStatus.bind(null, d.id, "a_signer")} variant="ghost" iconOnly title="Demander la signature" icon={<PenLine className="i i-sm" />} /> : null}
                             {d.status === "a_signer" ? <ActionButton action={setDocumentStatus.bind(null, d.id, "signe")} variant="ghost" iconOnly title="Marquer comme signé" icon={<FileCheck2 className="i i-sm" />} /> : null}

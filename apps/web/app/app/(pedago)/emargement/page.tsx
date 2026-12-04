@@ -158,14 +158,14 @@ async function DayView({ orgId, orgName, sender, day, today, selected, hrefBase,
     .sort((a, b) => b.length - a.length).slice(0, 4);
 
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start" }}>
+    <div className="flex flex-wrap gap-4 items-start">
       <section className="card card-flush" style={{ flex: "1 1 280px" }} aria-labelledby="feuilles-t">
         <div className="row between" style={{ padding: "10px 12px 10px 16px", borderBottom: "1px solid var(--line)" }}>
           <h2 id="feuilles-t" className="h3">Feuilles {day === today ? "du jour" : "du " + fmtYmd(day, { day: "numeric", month: "short" })}</h2>
           {nav}
         </div>
         {courses.length === 0 ? (
-          <div style={{ padding: 16 }}>
+          <div className="p-4">
             <Empty icon={ClipboardCheck} title="Aucune feuille à signer ce jour" action={<Link href="/app/planning" className="btn btn-sm">Voir le planning</Link>}>
               Les feuilles d&apos;émargement apparaissent ici pour chaque cours planifié.
             </Empty>
@@ -183,13 +183,13 @@ async function DayView({ orgId, orgName, sender, day, today, selected, hrefBase,
               return (
                 <Link key={c.id} href={hrefBase({ cours: c.id })} className="list-item" aria-current={sel ? "true" : undefined}
                   style={{ background: sel ? "var(--mauve-tint)" : undefined, alignItems: "flex-start", color: "var(--text)" }}>
-                  <div className="col g4 grow" style={{ minWidth: 0 }}>
+                  <div className="col g4 grow min-w-0">
                     <span className="small strong truncate" style={{ textDecoration: c.status === "annulee" ? "line-through" : undefined }}>{c.sessionName}</span>
                     <span className="xs faint truncate">{c.title}</span>
                     <span className="xs faint">{heureFr(c.startsAt)} – {heureFr(c.endsAt)} · {c.mode === "distanciel" ? "À distance" : c.roomName ?? "Sans salle"}</span>
                     <Progress value={expected ? (signed / expected) * 100 : 0} tone={state[1] === "rouge" ? "rouge" : state[1] === "emeraude" ? "emeraude" : undefined} />
                   </div>
-                  <div className="col g4" style={{ alignItems: "flex-end" }}>
+                  <div className="col g4 items-end">
                     <Badge tone={state[1] as "neutral"}>{state[0]}</Badge>
                     <span className="xs faint num">{signed}/{expected}{done > signed ? ` · ${done - signed} abs.` : ""}</span>
                   </div>
@@ -203,13 +203,13 @@ async function DayView({ orgId, orgName, sender, day, today, selected, hrefBase,
       {current ? <Sheet orgId={orgId} c={current} learners={learners.filter((l) => l.sessionId === current.sessionId)} rows={rows.filter((r) => r.courseId === current.id)} /> : null}
 
       <aside className="col g16" style={{ flex: "1 1 320px", minWidth: 0 }}>
-        <section className="card" style={{ gap: 12 }} aria-labelledby="abs-t">
+        <section className="card gap-3" aria-labelledby="abs-t">
           <div className="card-h"><h2 id="abs-t" className="h3">Absences à traiter</h2><Badge tone={toValidate.length + groupedUnjustified.length ? "rouge" : "emeraude"}>{toValidate.length + groupedUnjustified.length}</Badge></div>
           {toValidate.slice(0, 3).map((a) => (
             <div key={a.id} className="card-sunk col g6">
               <div className="row between g8"><span className="small strong truncate">{fullName(a)}</span><Badge tone="roi">Justificatif à valider</Badge></div>
               <span className="xs muted">{slotLabel(a)}</span>
-              <span className="xs" style={{ color: "var(--text-2)" }}>{a.justification ? `« ${a.justification} »` : "Motif non renseigné"}{a.justificationUrl ? <> · <a href={a.justificationUrl} target="_blank" rel="noreferrer">pièce jointe</a></> : null}</span>
+              <span className="xs text-text-2">{a.justification ? `« ${a.justification} »` : "Motif non renseigné"}{a.justificationUrl ? <> · <a href={a.justificationUrl} target="_blank" rel="noreferrer">pièce jointe</a></> : null}</span>
               <div className="row g6 wrap">
                 <ActionButton action={reviewJustification.bind(null, a.id, "acceptee")} variant="emeraude" icon={<Check className="i i-sm" />}>Accepter</ActionButton>
                 <ActionButton action={reviewJustification.bind(null, a.id, "refusee")} variant="danger-ghost" icon={<X className="i i-sm" />}>Refuser</ActionButton>
@@ -263,7 +263,7 @@ async function Sheet({ orgId, c, learners, rows }: {
   return (
     <section className="card" style={{ flex: "999 1 620px", gap: 16 }} aria-labelledby="sheet-t">
       <div className="card-h">
-        <div className="col g2" style={{ minWidth: 0 }}>
+        <div className="col g2 min-w-0">
           <h2 id="sheet-t" className="h2">{c.sessionName} — {c.title}</h2>
           <span className="small muted">{subtitle}</span>
         </div>
@@ -302,7 +302,7 @@ async function Sheet({ orgId, c, learners, rows }: {
                 const r = byLearner.get(p.id);
                 return (
                   <tr key={p.id}>
-                    <td><div className="row g10"><Avatar name={p.name} /><div className="col" style={{ lineHeight: 1.3 }}><span className="strong">{p.name}</span>{p.companyName ? <span className="xs faint">{p.companyName}</span> : null}</div></div></td>
+                    <td><div className="row g10"><Avatar name={p.name} /><div className="col leading-[1.3]"><span className="strong">{p.name}</span>{p.companyName ? <span className="xs faint">{p.companyName}</span> : null}</div></div></td>
                     <td><StatusPicker courseId={c.id} learnerId={p.id} learnerName={p.name} current={r?.status ?? null} disabled={cancelled} /></td>
                     <td className="mono">{fmtTime(r?.signedAt ?? null)}</td>
                     <td className="muted small">{r?.method ? METHOD_LABEL[r.method] ?? r.method : "—"}{r?.syncedFromOffline ? " · hors ligne" : ""}</td>
@@ -337,8 +337,8 @@ function JustifyButton({ attendanceId, name, label = "Justifier" }: { attendance
         </select>
       </label>
       <label className="col g6"><span className="label">Lien vers le justificatif</span><input name="justificationUrl" type="url" className="input" placeholder="https://…" /><span className="hint">Facultatif · document déposé par l&apos;apprenant ou scanné</span></label>
-      <fieldset className="col g6" style={{ border: 0, padding: 0, margin: 0 }}>
-        <legend className="label" style={{ marginBottom: 6 }}>Décision</legend>
+      <fieldset className="col g6 border-0 p-0 m-0">
+        <legend className="label mb-1.5">Décision</legend>
         <label className="check small"><input type="radio" name="decision" value="acceptee" defaultChecked /> Accepter : l&apos;absence devient excusée</label>
         <label className="check small"><input type="radio" name="decision" value="en_attente" /> À valider plus tard</label>
       </fieldset>
@@ -360,7 +360,7 @@ function AbsencesView({ absences, filtre, hrefBase, orgName, sender }: { absence
   const byLearner = absences.reduce((m, a) => m.set(a.learnerId, [...(m.get(a.learnerId) ?? []), a]), new Map<string, Absence[]>());
   return (
     <section className="card card-flush" aria-labelledby="absv-t">
-      <div className="row between wrap g10" style={{ padding: "12px 16px", borderBottom: "1px solid var(--line)" }}>
+      <div className="row between wrap g10 card-bar">
         <div className="col g2"><h2 id="absv-t" className="h3">Absences des 60 derniers jours</h2><span className="xs faint">Justificatifs, décisions et information des employeurs</span></div>
         <nav className="row g6 wrap" aria-label="Filtrer les absences">
           {filters.map(([k, l, fn]) => (
@@ -371,7 +371,7 @@ function AbsencesView({ absences, filtre, hrefBase, orgName, sender }: { absence
         </nav>
       </div>
       {list.length === 0 ? (
-        <div style={{ padding: 16 }}><Empty icon={Check} title="Rien à traiter">Aucune absence dans cette catégorie.</Empty></div>
+        <div className="p-4"><Empty icon={Check} title="Rien à traiter">Aucune absence dans cette catégorie.</Empty></div>
       ) : (
         <div className="table-wrap">
           <table className="table">
@@ -382,8 +382,8 @@ function AbsencesView({ absences, filtre, hrefBase, orgName, sender }: { absence
                 const contact = a.tutorFirst ? `${a.tutorFirst} ${a.tutorLast}` : a.contact;
                 return (
                   <tr key={a.id}>
-                    <td><div className="col" style={{ lineHeight: 1.3 }}><span className="strong">{fullName(a)}</span><span className="xs faint">{a.sessionName}</span></div></td>
-                    <td className="small"><div className="col" style={{ lineHeight: 1.3 }}><span>{fmtYmd(ymdOf(a.startsAt), { weekday: "short", day: "numeric", month: "short" })} · {heureFr(a.startsAt)}–{heureFr(a.endsAt)}</span><span className="xs faint truncate" style={{ maxWidth: 220 }}>{a.courseTitle}</span></div></td>
+                    <td><div className="col leading-[1.3]"><span className="strong">{fullName(a)}</span><span className="xs faint">{a.sessionName}</span></div></td>
+                    <td className="small"><div className="col leading-[1.3]"><span>{fmtYmd(ymdOf(a.startsAt), { weekday: "short", day: "numeric", month: "short" })} · {heureFr(a.startsAt)}–{heureFr(a.endsAt)}</span><span className="xs faint truncate max-w-[220px]">{a.courseTitle}</span></div></td>
                     <td><StatusBadge status={a.status} label={ATT_LABEL[a.status]} /></td>
                     <td className="small" style={{ whiteSpace: "normal", minWidth: 180 }}>
                       {a.justification ? <span>{a.justification}{a.justificationUrl ? <> · <a href={a.justificationUrl} target="_blank" rel="noreferrer">pièce</a></> : null}</span> : <span className="faint">—</span>}
@@ -391,7 +391,7 @@ function AbsencesView({ absences, filtre, hrefBase, orgName, sender }: { absence
                     </td>
                     <td className="small">{a.employerNotifiedAt ? <span className="c-emeraude">Prévenu le {fmtYmd(ymdOf(a.employerNotifiedAt), { day: "2-digit", month: "2-digit" })}</span> : a.companyName ? <span className="muted">{a.companyName}</span> : <span className="faint">Sans entreprise</span>}</td>
                     <td className="r">
-                      <div className="row g6" style={{ justifyContent: "flex-end" }}>
+                      <div className="row g6 justify-end">
                         {a.justificationStatus === "en_attente" ? (
                           <>
                             <ActionButton action={reviewJustification.bind(null, a.id, "acceptee")} variant="emeraude" icon={<Check className="i i-sm" />}>Accepter</ActionButton>
@@ -428,8 +428,8 @@ async function AssiduiteView({ orgId, since, bySession }: { orgId: string; since
   return (
     <div className="split">
       <Card flush>
-        <div style={{ padding: "12px 16px", borderBottom: "1px solid var(--line)" }} className="col g2"><h2 className="h3">Assiduité par session · 30 jours</h2><span className="xs faint">Présences et retards rapportés aux demi-journées émargées</span></div>
-        {sessions.length === 0 ? <div style={{ padding: 16 }}><Empty icon={CalendarDays} title="Pas encore d'émargement sur la période" /></div> : (
+        <div className="col g2 card-bar"><h2 className="h3">Assiduité par session · 30 jours</h2><span className="xs faint">Présences et retards rapportés aux demi-journées émargées</span></div>
+        {sessions.length === 0 ? <div className="p-4"><Empty icon={CalendarDays} title="Pas encore d'émargement sur la période" /></div> : (
           <div className="table-wrap">
             <table className="table">
               <thead><tr><th>Session</th><th style={{ width: 200 }}>Assiduité</th><th className="r">Absences</th><th className="r">Retards</th><th className="r">Relevé</th></tr></thead>
@@ -438,7 +438,7 @@ async function AssiduiteView({ orgId, since, bySession }: { orgId: string; since
                   const t = bySession.get(s.id)!;
                   return (
                     <tr key={s.id}>
-                      <td style={{ whiteSpace: "normal" }}><span className="strong small">{s.name}</span></td>
+                      <td className="whitespace-normal"><span className="strong small">{s.name}</span></td>
                       <td><div className="row g8"><Progress value={(t.rate ?? 0) * 100} tone={(t.rate ?? 0) < 0.85 ? "rouge" : "emeraude"} /><span className="num strong small" style={{ width: 44, textAlign: "right" }}>{t.rate === null ? "—" : pourcent(t.rate)}</span></div></td>
                       <td className="r num">{t.absent}</td>
                       <td className="r num">{t.retard}</td>
@@ -452,13 +452,13 @@ async function AssiduiteView({ orgId, since, bySession }: { orgId: string; since
         )}
       </Card>
       <Card flush>
-        <div style={{ padding: "12px 16px", borderBottom: "1px solid var(--line)" }} className="row between"><div className="col g2"><h2 className="h3">Risques de décrochage</h2><span className="xs faint">Assiduité inférieure à 85 % sur 30 jours (indicateur 12)</span></div><Badge tone={atRisk.length ? "mauve" : "emeraude"}>{atRisk.length}</Badge></div>
-        {atRisk.length === 0 ? <div style={{ padding: 16 }}><Empty icon={Check} title="Aucun apprenant sous le seuil" /></div> : (
+        <div className="row between card-bar"><div className="col g2"><h2 className="h3">Risques de décrochage</h2><span className="xs faint">Assiduité inférieure à 85 % sur 30 jours (indicateur 12)</span></div><Badge tone={atRisk.length ? "mauve" : "emeraude"}>{atRisk.length}</Badge></div>
+        {atRisk.length === 0 ? <div className="p-4"><Empty icon={Check} title="Aucun apprenant sous le seuil" /></div> : (
           <div className="list list-pad">
             {atRisk.slice(0, 12).map(({ l, t }) => (
               <div key={l.id} className="list-item">
                 <Avatar name={l.name} />
-                <div className="col grow" style={{ minWidth: 0 }}><span className="small strong truncate">{l.name}</span><span className="xs faint truncate">{sessions.find((s) => s.id === l.sessionId)?.name} · {t!.absent} absence{t!.absent > 1 ? "s" : ""}</span></div>
+                <div className="col grow min-w-0"><span className="small strong truncate">{l.name}</span><span className="xs faint truncate">{sessions.find((s) => s.id === l.sessionId)?.name} · {t!.absent} absence{t!.absent > 1 ? "s" : ""}</span></div>
                 <span className="num strong small c-rouge">{pourcent(t!.rate ?? 0)}</span>
               </div>
             ))}

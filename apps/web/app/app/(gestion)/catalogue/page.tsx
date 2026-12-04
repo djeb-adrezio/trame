@@ -48,7 +48,7 @@ export default async function CataloguePage({ searchParams }: { searchParams: SP
             <Dialog trigger={<><Plus className="i i-sm" />Nouvelle formation</>} triggerClassName="btn btn-primary" title="Nouvelle formation" description="La fiche est créée en brouillon : vous la complétez avant de la publier.">
               <ActionForm action={createFormation} className="col g12">
                 <Field label="Intitulé" htmlFor="nf-title"><input id="nf-title" name="title" className="input" required minLength={3} placeholder="BTS Management commercial opérationnel" /></Field>
-                <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <Field label="Type" htmlFor="nf-kind">
                     <select id="nf-kind" name="kind" className="select" defaultValue="apprentissage">
                       {Object.entries(KIND_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
@@ -68,7 +68,7 @@ export default async function CataloguePage({ searchParams }: { searchParams: SP
                   </Field>
                   <Field label="Durée (heures)" htmlFor="nf-hours"><input id="nf-hours" name="durationHours" type="number" min={1} className="input" /></Field>
                 </div>
-                <div className="row g8" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Création…">Créer la formation</SubmitButton></div>
+                <div className="row g8 justify-end"><SubmitButton pendingLabel="Création…">Créer la formation</SubmitButton></div>
               </ActionForm>
             </Dialog>
           </>
@@ -180,16 +180,16 @@ async function SessionsTab({ org, sp, formationOpts, siteOpts }: { org: string; 
       ) : (
         <div className="table-wrap">
           <table className="table">
-            <thead><tr><th>Session</th><th>Site</th><th>Dates</th><th style={{ minWidth: 180 }}>Remplissage</th><th>Statut</th><th className="r">Actions</th></tr></thead>
+            <thead><tr><th>Session</th><th>Site</th><th>Dates</th><th className="min-w-[180px]">Remplissage</th><th>Statut</th><th className="r">Actions</th></tr></thead>
             <tbody>
               {rows.map(({ s, fTitle, siteName }) => {
                 const n = fm.get(s.id) ?? 0;
                 const ratio = s.capacity ? n / s.capacity : 0;
                 return (
                   <tr key={s.id}>
-                    <td style={{ whiteSpace: "normal", minWidth: 240 }}>
-                      <div className="col" style={{ lineHeight: 1.3 }}>
-                        <Link href={`/app/promotions/${s.id}`} className="strong" style={{ color: "var(--text)" }}>{s.name}</Link>
+                    <td className="whitespace-normal min-w-60">
+                      <div className="col leading-[1.3]">
+                        <Link href={`/app/promotions/${s.id}`} className="strong text-text">{s.name}</Link>
                         <Link href={`/app/catalogue/${s.formationId}`} className="xs">{fTitle}</Link>
                       </div>
                     </td>
@@ -245,7 +245,7 @@ async function SitesTab({ org, sites, siteOpts }: { org: string; sites: (typeof 
               <div className="card-h">
                 <div className="row g10">
                   <span className="ic-box ic-soft"><Building className="i" /></span>
-                  <div className="col" style={{ lineHeight: 1.3 }}>
+                  <div className="col leading-[1.3]">
                     <span className="h3 row g6">{s.name}{s.isHeadquarters ? <span className="badge badge-ink">Siège</span> : null}</span>
                     <span className="xs faint">{[s.address, s.city].filter(Boolean).join(" · ")}</span>
                   </div>

@@ -96,19 +96,19 @@ export function FilBoard({ columns, highlight, moreHref }: { columns: FilColumn[
                     >
                       <div className="row g10">
                         <Avatar name={k.name} />
-                        <div className="col grow" style={{ lineHeight: 1.3, minWidth: 0 }}>
-                          <Link href={`/app/apprenants/${k.id}`} className="small strong truncate" style={{ color: "var(--text)" }} draggable={false}>{k.name}</Link>
+                        <div className="col grow leading-[1.3] min-w-0">
+                          <Link href={`/app/apprenants/${k.id}`} className="small strong truncate text-text" draggable={false}>{k.name}</Link>
                           <span className="xs faint truncate">{k.formation ?? "Formation à définir"}</span>
                         </div>
                         <Popover button={<MoreHorizontal className="i i-sm" />} buttonClassName="btn btn-ghost btn-icon btn-sm" buttonLabel={`Déplacer ${k.name} vers une autre étape`} width={220}>
                           {(close) => (
                             <div className="col" role="menu" aria-label="Déplacer vers…" style={{ padding: 6 }}>
-                              <span className="eyebrow" style={{ padding: "6px 8px" }}>Déplacer vers…</span>
+                              <span className="eyebrow px-2 py-1.5">Déplacer vers…</span>
                               {FIL_STEPS.map((s) => (
                                 <button key={s.key} type="button" role="menuitem" className="nav-item" disabled={s.key === k.step}
                                   style={{ border: 0, background: "none", width: "100%", cursor: s.key === k.step ? "default" : "pointer", minHeight: 32 }}
                                   onClick={() => { close(); move(k.id, s.key); }}>
-                                  <ArrowRight className="i i-sm" />{s.label}{s.key === k.step ? <span className="xs faint" style={{ marginLeft: "auto" }}>actuelle</span> : null}
+                                  <ArrowRight className="i i-sm" />{s.label}{s.key === k.step ? <span className="xs faint ml-auto">actuelle</span> : null}
                                 </button>
                               ))}
                               <Link href={`/app/apprenants/${k.id}`} className="nav-item" style={{ borderTop: "1px solid var(--line-2)", marginTop: 4 }}>Ouvrir la fiche</Link>
@@ -119,7 +119,7 @@ export function FilBoard({ columns, highlight, moreHref }: { columns: FilColumn[
                       <div className="row g6 wrap">
                         {k.company ? <span className="badge badge-outline truncate" style={{ maxWidth: 150 }}>{k.company}</span> : null}
                         {k.funding ? <span className={k.funding === "cpf" ? "badge badge-roi" : "badge"}>{FUNDING[k.funding] ?? k.funding}</span> : null}
-                        <span className="xs faint row g4"><Clock className="i i-sm" style={{ width: 12, height: 12 }} />{k.since}</span>
+                        <span className="xs faint row g4"><Clock className="i i-sm size-3" />{k.since}</span>
                       </div>
                       <div className="row g6 xs" style={{ color: k.alert ? "var(--rouge-ink)" : "var(--text-3)" }}>
                         {k.alert ? <AlertTriangle className="i i-sm" /> : <ArrowRight className="i i-sm" />}

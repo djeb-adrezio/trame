@@ -108,7 +108,7 @@ export async function Abonnement({ ctx }: { ctx: OrgContext }) {
       </section>
 
       <section className="card card-flush">
-        <div className="row between" style={{ padding: 16, borderBottom: "1px solid var(--line)" }}>
+        <div className="row between card-bar p-4">
           <span className="h3">Factures trame</span><span className="xs faint">Abonnement de l'espace</span>
         </div>
         {invoices.length === 0 ? (

@@ -31,14 +31,14 @@ function TutorForm({ companies, t, companyId }: { companies: { id: string; label
             options={companies.map((c) => ({ value: c.id, label: c.label }))} create={{ kind: "entreprise" }} />
         </Field>
       )}
-      <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Field label="Prénom" htmlFor={`${p}-first`}><input id={`${p}-first`} name="firstName" className="input" required defaultValue={t?.firstName ?? ""} /></Field>
         <Field label="Nom" htmlFor={`${p}-last`}><input id={`${p}-last`} name="lastName" className="input" required defaultValue={t?.lastName ?? ""} /></Field>
         <Field label="E-mail" htmlFor={`${p}-email`}><input id={`${p}-email`} name="email" type="email" className="input" defaultValue={t?.email ?? ""} /></Field>
         <Field label="Téléphone" htmlFor={`${p}-phone`}><input id={`${p}-phone`} name="phone" className="input" defaultValue={t?.phone ?? ""} /></Field>
       </div>
       <Field label="Fonction" htmlFor={`${p}-job`}><input id={`${p}-job`} name="jobTitle" className="input" placeholder="Responsable de magasin" defaultValue={t?.jobTitle ?? ""} /></Field>
-      <div className="row g8" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Enregistrement…"><Save className="i i-sm" />{t ? "Enregistrer" : "Ajouter le tuteur"}</SubmitButton></div>
+      <div className="row g8 justify-end"><SubmitButton pendingLabel="Enregistrement…"><Save className="i i-sm" />{t ? "Enregistrer" : "Ajouter le tuteur"}</SubmitButton></div>
     </ActionForm>
   );
 }
@@ -91,13 +91,13 @@ export default async function TuteursPage({ searchParams }: { searchParams: SP }
       </div>
 
       <section className="card card-flush">
-        <div className="row g8 wrap" style={{ padding: "12px 16px", borderBottom: "1px solid var(--line)" }}>
+        <div className="row g8 wrap card-bar">
           <SearchParamInput placeholder="Nom, e-mail, entreprise" label="Rechercher un tuteur" />
           <SelectParam param="entreprise" label="Entreprise" allLabel="Toutes les entreprises" options={companyOpts.map((c) => ({ value: c.id, label: c.label }))} style={{ maxWidth: 260 }} />
           {filtered ? <Link href="/app/tuteurs" className="btn btn-ghost btn-sm"><Filter className="i i-sm" />Réinitialiser</Link> : null}
         </div>
         {rows.length === 0 ? (
-          <div style={{ padding: 24 }}><Empty icon={UserCheck} title="Aucun maître d'apprentissage">{filtered ? "Aucun tuteur ne correspond à ces filtres." : companies.length ? "Ajoutez les tuteurs de vos entreprises partenaires." : "Ajoutez d'abord une entreprise partenaire."}</Empty></div>
+          <div className="p-6"><Empty icon={UserCheck} title="Aucun maître d'apprentissage">{filtered ? "Aucun tuteur ne correspond à ces filtres." : companies.length ? "Ajoutez les tuteurs de vos entreprises partenaires." : "Ajoutez d'abord une entreprise partenaire."}</Empty></div>
         ) : (
           <div className="table-wrap">
             <table className="table">
@@ -108,8 +108,8 @@ export default async function TuteursPage({ searchParams }: { searchParams: SP }
                   const n = apprentices.get(t.id) ?? 0;
                   return (
                     <tr key={t.id}>
-                      <td><span className="row g10"><Avatar name={name} /><span className="col" style={{ lineHeight: 1.3 }}><span className="strong">{name}</span><span className="xs faint">{t.jobTitle ?? "Maître d'apprentissage"}</span></span></span></td>
-                      <td><Link href={`/app/entreprises/${t.companyId}`} className="col" style={{ lineHeight: 1.3 }}><span>{companyName}</span>{companyCity ? <span className="xs faint">{companyCity}</span> : null}</Link></td>
+                      <td><span className="row g10"><Avatar name={name} /><span className="col leading-[1.3]"><span className="strong">{name}</span><span className="xs faint">{t.jobTitle ?? "Maître d'apprentissage"}</span></span></span></td>
+                      <td><Link href={`/app/entreprises/${t.companyId}`} className="col leading-[1.3]"><span>{companyName}</span>{companyCity ? <span className="xs faint">{companyCity}</span> : null}</Link></td>
                       <td>
                         <span className="col g2 small">
                           {t.email ? <a href={`mailto:${t.email}`} className="row g4"><Mail className="i i-sm" />{t.email}</a> : null}

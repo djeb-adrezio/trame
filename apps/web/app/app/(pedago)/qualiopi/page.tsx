@@ -122,8 +122,8 @@ export default async function QualiopiPage({ searchParams }: { searchParams: SP 
                       <summary className="row g12" style={{ padding: "12px 16px", cursor: "pointer", listStyle: "none" }}>
                         <span className={`ic-box ic-soft-${STATE_TONE[v.state]}`} style={{ width: 28, height: 28 }}><Icon className="i i-sm" /></span>
                         <span className="num strong" style={{ width: 28 }}>{v.n}</span>
-                        <span className="small grow" style={{ minWidth: 0 }}>{v.title}{v.cfa ? <Badge tone="outline" className="xs" >CFA</Badge> : null}</span>
-                        <span className="xs faint" style={{ whiteSpace: "nowrap" }}>{v.auto.length + v.manual.length} preuve{v.auto.length + v.manual.length > 1 ? "s" : ""}</span>
+                        <span className="small grow min-w-0">{v.title}{v.cfa ? <Badge tone="outline" className="xs" >CFA</Badge> : null}</span>
+                        <span className="xs faint whitespace-nowrap">{v.auto.length + v.manual.length} preuve{v.auto.length + v.manual.length > 1 ? "s" : ""}</span>
                         <Badge tone={STATE_TONE[v.state]} dot>{STATE_LABEL[v.state]}</Badge>
                       </summary>
                       <div className="col g12" style={{ padding: "4px 16px 16px 72px" }}>
@@ -145,7 +145,7 @@ export default async function QualiopiPage({ searchParams }: { searchParams: SP 
                           {v.manual.length === 0 ? <span className="xs faint">Aucune preuve déposée.</span> : v.manual.map((p) => (
                             <div key={p.id} className="row g8 small wrap">
                               <StatusBadge status={p.status} label={PROOF_STATUS_LABEL[p.status] ?? p.status} />
-                              <span className="grow" style={{ minWidth: 200 }}>{p.title}<span className="xs faint"> · {p.sourceType === "auto" ? "export" : "manuelle"} · {dateCourte(p.createdAt)}</span></span>
+                              <span className="grow min-w-[200px]">{p.title}<span className="xs faint"> · {p.sourceType === "auto" ? "export" : "manuelle"} · {dateCourte(p.createdAt)}</span></span>
                               {p.url ? <a href={p.url} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm btn-icon" aria-label={`Ouvrir ${p.title}`}><ExternalLink className="i i-sm" /></a> : null}
                               {p.status !== "ok" ? <ActionButton action={setProofStatus.bind(null, p.id, "ok")} variant="ghost" iconOnly title="Valider" icon={<Check className="i i-sm" />} /> : (
                                 <ActionButton action={setProofStatus.bind(null, p.id, "a_revoir")} variant="ghost" iconOnly title="Marquer à revoir" icon={<CircleDashed className="i i-sm" />} />
@@ -231,7 +231,7 @@ async function Surveys({ orgId }: { orgId: string }) {
         {comments.length === 0 ? <p className="small muted">Aucun commentaire libre.</p> : (
           <div className="list">
             {comments.map((c, i) => (
-              <div key={i} className="list-item" style={{ alignItems: "flex-start" }}>
+              <div key={i} className="list-item items-start">
                 <Badge tone={c.score !== null && c.score >= 7 ? "emeraude" : c.score !== null && c.score < 5 ? "rouge" : "outline"}>{c.score ?? "—"} / 10</Badge>
                 <div className="col grow"><span className="small">{c.comment}</span><span className="xs faint">{RESPONDENT[c.respondent] ?? c.respondent} · {c.kind === "froid" ? "à froid" : "à chaud"} · {dateCourte(c.at)}</span></div>
               </div>
@@ -261,10 +261,10 @@ async function Complaints({ orgId }: { orgId: string }) {
           {list.map((c) => (
             <div key={c.id} className="row g12" style={{ padding: 16, borderBottom: "1px solid var(--line-2)", alignItems: "flex-start" }}>
               <span className={`ic-box ${c.status === "traitee" ? "ic-soft-emeraude" : "ic-soft-rouge"}`}><MessageSquareWarning className="i i-sm" /></span>
-              <div className="col g4 grow" style={{ minWidth: 0 }}>
+              <div className="col g4 grow min-w-0">
                 <div className="row g8 wrap"><span className="strong">{c.subject}</span><StatusBadge status={c.status} label={COMPLAINT_LABEL[c.status] ?? c.status} /></div>
                 <span className="xs faint">{c.authorName} · reçue le {dateCourte(c.createdAt)}</span>
-                <p className="small" style={{ color: "var(--text-2)" }}>{c.body}</p>
+                <p className="small text-text-2">{c.body}</p>
                 {c.response ? <div className="card-sunk small"><span className="xs strong faint">Réponse et mesure prise</span><p>{c.response}</p></div> : null}
               </div>
               <AnswerButton c={{ id: c.id, subject: c.subject, status: c.status, response: c.response }} />

@@ -68,13 +68,13 @@ export default async function SallesPage({ searchParams }: { searchParams: SP })
       </div>
 
       <section className="card card-flush">
-        <div className="row g8 wrap" style={{ padding: "12px 16px", borderBottom: "1px solid var(--line)" }}>
+        <div className="row g8 wrap card-bar">
           <SearchParamInput placeholder="Nom de la salle" label="Rechercher une salle" />
           <SelectParam param="site" label="Site" allLabel="Tous les sites" options={[...sites.map((s) => ({ value: s.id, label: s.label })), { value: "aucun", label: "Sans site" }]} />
           {filtered ? <Link href="/app/salles" className="btn btn-ghost btn-sm"><Filter className="i i-sm" />Réinitialiser</Link> : null}
         </div>
         {rows.length === 0 ? (
-          <div style={{ padding: 24 }}><Empty icon={DoorOpen} title="Aucune salle">{filtered ? "Aucune salle ne correspond à ces filtres." : "Ajoutez vos salles pour planifier les cours et éviter les conflits."}</Empty></div>
+          <div className="p-6"><Empty icon={DoorOpen} title="Aucune salle">{filtered ? "Aucune salle ne correspond à ces filtres." : "Ajoutez vos salles pour planifier les cours et éviter les conflits."}</Empty></div>
         ) : (
           <div className="table-wrap">
             <table className="table">
@@ -83,8 +83,8 @@ export default async function SallesPage({ searchParams }: { searchParams: SP })
                 {rows.map(({ r, siteName, siteCity }) => (
                   <tr key={r.id}>
                     <td>
-                      <Link href={`/app/salles/${r.id}`} className="row g10" style={{ color: "var(--text)" }}>
-                        <span className="ic-box ic-soft" style={{ width: 30, height: 30, borderRadius: 8 }}><DoorOpen className="i i-sm" /></span>
+                      <Link href={`/app/salles/${r.id}`} className="row g10 text-text">
+                        <span className="ic-box ic-soft ic-box-md"><DoorOpen className="i i-sm" /></span>
                         <span className="strong">{r.name}</span>
                       </Link>
                     </td>

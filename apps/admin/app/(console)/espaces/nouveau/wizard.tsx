@@ -172,7 +172,7 @@ export function Wizard({ communes, neonSimulationForced, inviterName }: { commun
   const sel = (on: boolean, color = "var(--ink)") => ({ gap: 6, cursor: "pointer", borderColor: on ? color : undefined, boxShadow: on ? `0 0 0 1px ${color}` : undefined });
 
   return (
-    <div className="row g20 wrap" style={{ alignItems: "flex-start" }}>
+    <div className="row g20 wrap items-start">
       <nav className="card" style={{ flex: "1 1 220px", maxWidth: 280, gap: 4, padding: 12 }} aria-label="Étapes">
         {STEPS.map((s, i) => {
           const n = i + 1, on = n === step, done = n < step;
@@ -193,7 +193,7 @@ export function Wizard({ communes, neonSimulationForced, inviterName }: { commun
             {step === 1 ? (
               <>
                 <div className="col g4"><h2 className="h2">Organisme</h2><p className="small muted">Identité légale de l’espace. Le SIRET suffit pour pré-remplir le reste.</p></div>
-                <div className="row g8" style={{ alignItems: "flex-end" }}>
+                <div className="row g8 items-end">
                   <div className="field grow"><label className="label" htmlFor={`${uid}-siret`}>SIRET</label><input id={`${uid}-siret`} className="input mono" value={siret} onChange={(e) => setSiret(e.target.value)} placeholder="901 482 337 00015" inputMode="numeric" {...field("siret")} />{err("siret")}</div>
                   <Button variant="mauve" icon={Zap} onClick={prefill} loading={pending} disabled={siret.replace(/\D/g, "").length !== 14}>Pré-remplir</Button>
                 </div>
@@ -205,7 +205,7 @@ export function Wizard({ communes, neonSimulationForced, inviterName }: { commun
                   <div className="field"><label className="label" htmlFor={`${uid}-q`}>Échéance Qualiopi</label><input id={`${uid}-q`} type="date" className="input" value={qualiopi} onChange={(e) => setQualiopi(e.target.value)} /></div>
                   {type !== "of" ? <div className="field"><label className="label" htmlFor={`${uid}-uai`}>UAI</label><input id={`${uid}-uai`} className="input mono" value={uai} onChange={(e) => setUai(e.target.value)} placeholder="9740000X" /></div> : null}
                 </div>
-                <fieldset className="field" style={{ border: 0, padding: 0, margin: 0 }}><legend className="label">Type d’organisme</legend>
+                <fieldset className="field border-0 p-0 m-0"><legend className="label">Type d’organisme</legend>
                   <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))", gap: 10 }}>
                     {TYPES.map((x) => (
                       <label key={x.key} className="card card-tight" style={sel(type === x.key)}>
@@ -240,7 +240,7 @@ export function Wizard({ communes, neonSimulationForced, inviterName }: { commun
                     </label>
                   ))}
                 </div>
-                <fieldset className="field" style={{ border: 0, padding: 0, margin: 0 }}><legend className="label">Options</legend>
+                <fieldset className="field border-0 p-0 m-0"><legend className="label">Options</legend>
                   <div className="col g8">{OPTIONS.map((o) => <label key={o.key} className="check"><input type="checkbox" checked={options.includes(o.key)} onChange={() => toggle(options, setOptions, o.key)} />{o.label}</label>)}</div>
                 </fieldset>
                 <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))" }}>
@@ -279,7 +279,7 @@ export function Wizard({ communes, neonSimulationForced, inviterName }: { commun
                   </label>
                 ) : null}
                 <div className="field"><label className="label" htmlFor={`${uid}-slug`}>Adresse de l’espace</label>
-                  <div className="row g8" style={{ alignItems: "center" }}>
+                  <div className="row g8 items-center">
                     <input id={`${uid}-slug`} className="input mono" value={slug} onChange={(e) => { setSlugTouched(true); setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "")); }} {...field("slug")} />
                     <span className="mono muted">.trame.re</span>
                   </div>
@@ -299,7 +299,7 @@ export function Wizard({ communes, neonSimulationForced, inviterName }: { commun
                   <div className="field"><label className="label" htmlFor={`${uid}-ae`}>E-mail</label><input id={`${uid}-ae`} type="email" className="input" value={adminEmail} onChange={(e) => setAdminEmail(e.target.value)} autoComplete="off" {...field("adminEmail")} />{err("adminEmail")}</div>
                   <div className="field"><label className="label" htmlFor={`${uid}-ap`}>Téléphone (facultatif)</label><input id={`${uid}-ap`} className="input" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="0692 00 00 00" /></div>
                 </div>
-                <fieldset className="field" style={{ border: 0, padding: 0, margin: 0 }}><legend className="label">Méthodes de connexion autorisées</legend>
+                <fieldset className="field border-0 p-0 m-0"><legend className="label">Méthodes de connexion autorisées</legend>
                   <div className="col g8">
                     {METHODS.map((m) => <label key={m.key} className="check"><input type="checkbox" checked={methods.includes(m.key)} onChange={() => toggle(methods, setMethods, m.key)} />{m.label}</label>)}
                     <label className="check"><input type="checkbox" checked={require2fa} onChange={(e) => setRequire2fa(e.target.checked)} />Double facteur obligatoire pour l’équipe</label>

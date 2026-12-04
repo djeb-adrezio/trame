@@ -109,7 +109,7 @@ export function QrProjector({ courseId, title, subtitle, expected }: { courseId:
           {qr ? (
             <>
               {qr.window !== "ouvert" ? (
-                <div className="alert alert-roi small" style={{ width: "100%" }}>
+                <div className="alert alert-roi small w-full">
                   {qr.window === "avant" ? "L'émargement ouvrira 15 minutes avant le début du cours : les apprenants qui scannent maintenant verront un message d'attente." : qr.window === "apres" ? "Le cours est terminé : les scans sont refusés. Utilisez la saisie manuelle." : "Ce cours est annulé."}
                 </div>
               ) : null}
@@ -124,7 +124,7 @@ export function QrProjector({ courseId, title, subtitle, expected }: { courseId:
             </>
           ) : !error ? <div className="row g8 small muted"><Spinner />Génération du QR code…</div> : null}
         </div>
-        <div className="row g8" style={{ justifyContent: "flex-end" }}>
+        <div className="row g8 justify-end">
           <button type="button" className="btn" onClick={() => void load()}><RefreshCw className="i i-sm" />Régénérer</button>
           <button type="button" className="btn btn-primary" onClick={() => box.current?.requestFullscreen?.()}><Expand className="i i-sm" />Plein écran</button>
         </div>
@@ -165,8 +165,8 @@ export function EmployerNotifyButton({ learnerId, learnerName, to, absences, sub
           <Field label="Destinataire" htmlFor="emp-to" hint={to ? undefined : "Aucune adresse connue pour l'employeur : saisissez-la."}>
             <input id="emp-to" name="to" type="email" className="input" defaultValue={to} required />
           </Field>
-          <fieldset className="col g6" style={{ border: 0, padding: 0, margin: 0 }}>
-            <legend className="label" style={{ marginBottom: 6 }}>Absences concernées</legend>
+          <fieldset className="col g6 border-0 p-0 m-0">
+            <legend className="label mb-1.5">Absences concernées</legend>
             {absences.map((a) => (
               <label key={a.id} className="check small"><input type="checkbox" name="attendanceIds" value={a.id} defaultChecked /> {a.label}</label>
             ))}

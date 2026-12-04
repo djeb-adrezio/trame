@@ -58,7 +58,7 @@ export default async function SallePage({ params }: { params: Params }) {
         <tbody>
           {rows.map(({ c, sessionName, trainer }) => (
             <tr key={c.id}>
-              <td><span className="col" style={{ lineHeight: 1.3 }}><span className="strong">{c.title}</span><span className="xs faint">{[c.module, MODE[c.mode] ?? c.mode, c.status === "annulee" ? "Annulé" : null].filter(Boolean).join(" · ")}</span></span></td>
+              <td><span className="col leading-[1.3]"><span className="strong">{c.title}</span><span className="xs faint">{[c.module, MODE[c.mode] ?? c.mode, c.status === "annulee" ? "Annulé" : null].filter(Boolean).join(" · ")}</span></span></td>
               <td className="muted num">{dateHeure(c.startsAt)} – {heure(c.endsAt)}</td>
               <td><Link href={`/app/promotions/${c.sessionId}`}>{sessionName}</Link></td>
               <td>{c.trainerUserId ? <Link href={`/app/formateurs/${c.trainerUserId}`}>{trainer ?? c.trainerName}</Link> : <span className="muted">{c.trainerName ?? "—"}</span>}</td>
@@ -91,18 +91,18 @@ export default async function SallePage({ params }: { params: Params }) {
       <div className="split-2-1">
         <div className="col g16">
           <section className="card card-flush">
-            <div style={{ padding: "16px 20px 12px" }}><CardHeader title="Cours à venir" icon={CalendarDays} subtitle={`${nombre(week)} sur les 7 prochains jours`} /></div>
-            {upcoming.length === 0 ? <div style={{ padding: "0 20px 20px" }}><Empty icon={CalendarDays} title="Aucun cours à venir">La salle est libre : planifiez un cours depuis le planning.</Empty></div> : table(upcoming)}
+            <div className="px-5 pt-4 pb-3"><CardHeader title="Cours à venir" icon={CalendarDays} subtitle={`${nombre(week)} sur les 7 prochains jours`} /></div>
+            {upcoming.length === 0 ? <div className="px-5 pb-5"><Empty icon={CalendarDays} title="Aucun cours à venir">La salle est libre : planifiez un cours depuis le planning.</Empty></div> : table(upcoming)}
           </section>
           <section className="card card-flush">
-            <div style={{ padding: "16px 20px 12px" }}><CardHeader title="Derniers cours" icon={History} /></div>
-            {past.length === 0 ? <div style={{ padding: "0 20px 20px" }}><Empty icon={History} title="Aucun cours passé" /></div> : table(past)}
+            <div className="px-5 pt-4 pb-3"><CardHeader title="Derniers cours" icon={History} /></div>
+            {past.length === 0 ? <div className="px-5 pb-5"><Empty icon={History} title="Aucun cours passé" /></div> : table(past)}
           </section>
         </div>
         <div className="col g16">
           <Card>
             <CardHeader title="Informations" icon={Info} />
-            <dl className="col g8 small" style={{ margin: 0 }}>
+            <dl className="col g8 small m-0">
               <InfoRow k="Site">{row.siteName ? <Link href={`/app/salles?site=${r.siteId}`}>{row.siteName}</Link> : "Sans site"}</InfoRow>
               <InfoRow k="Commune">{row.siteCity}</InfoRow>
               <InfoRow k="Capacité">{`${r.capacity} places`}</InfoRow>
@@ -110,9 +110,9 @@ export default async function SallePage({ params }: { params: Params }) {
               <InfoRow k="Prochain cours">{upcoming[0] ? dateCourte(upcoming[0].c.startsAt) : null}</InfoRow>
             </dl>
           </Card>
-          {hasModule(ctx, "emargement") ? <Link href="/app/emargement" className="card card-tight row g10" style={{ color: "var(--text)" }}>
+          {hasModule(ctx, "emargement") ? <Link href="/app/emargement" className="card card-tight row g10 text-text">
             <span className="ic-box ic-soft"><DoorOpen className="i" /></span>
-            <span className="col grow" style={{ lineHeight: 1.3 }}><span className="small strong">Émargement par QR code</span><span className="xs faint">Le QR code de chaque cours s'affiche depuis l'émargement du jour.</span></span>
+            <span className="col grow leading-[1.3]"><span className="small strong">Émargement par QR code</span><span className="xs faint">Le QR code de chaque cours s'affiche depuis l'émargement du jour.</span></span>
           </Link> : null}
         </div>
       </div>

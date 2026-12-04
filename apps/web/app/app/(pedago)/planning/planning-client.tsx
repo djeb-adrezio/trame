@@ -205,7 +205,7 @@ export function CourseBlock({ ev, style, compact }: { ev: EventData; style: CSSP
         ...eventStyle(ev), ...style,
       }}
     >
-      <span className="strong truncate" style={{ width: "100%" }}>{ev.sessionName}</span>
+      <span className="strong truncate w-full">{ev.sessionName}</span>
       {!compact ? <span className="truncate" style={{ opacity: 0.85, width: "100%" }}>{ev.title}</span> : null}
       <span className="truncate mono" style={{ opacity: 0.8, fontSize: 10.5, width: "100%" }}>{ev.start}–{ev.end}{ev.roomLabel && ev.mode === "presentiel" ? ` · ${ev.roomLabel}` : ev.mode === "distanciel" ? " · à distance" : ev.mode === "entreprise" ? " · entreprise" : ""}</span>
       {!compact && ev.trainerName ? <span className="truncate" style={{ opacity: 0.8, width: "100%" }}>{ev.trainerName}</span> : null}
@@ -263,7 +263,7 @@ export function OverflowBlock({ events, style, label }: { events: EventData[]; s
               style={{ textAlign: "left", background: "none", border: 0, borderBottom: "1px solid var(--line-2)", cursor: "pointer", width: "100%" }}
             >
               <span aria-hidden="true" style={{ width: 10, height: 34, borderRadius: 4, flex: "none", border: "1px solid", ...eventStyle(e) }} />
-              <span className="col grow" style={{ minWidth: 0 }}>
+              <span className="col grow min-w-0">
                 <span className="small strong truncate" style={{ textDecoration: e.status === "annulee" ? "line-through" : undefined }}>{e.sessionName} · {e.title}</span>
                 <span className="xs muted truncate">{e.start}–{e.end} · {e.trainerName ?? "Formateur à définir"} · {e.mode === "presentiel" ? e.roomLabel ?? "Sans salle" : MODE_LABEL[e.mode]}</span>
               </span>

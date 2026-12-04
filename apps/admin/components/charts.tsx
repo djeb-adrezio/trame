@@ -119,7 +119,7 @@ export function BarChart({
           <Tip x={(hover + 0.5) * slot}>
             <div className="strong">{data[hover].label}</div>
             {series.map((s, k) => (
-              <div key={s.name} className="row g6"><i className="sw" style={{ background: color(s.color) }} /><span className="muted">{s.name}</span><span className="num strong" style={{ marginLeft: "auto" }}>{fmt(data[hover].values[k] ?? 0, format)}</span></div>
+              <div key={s.name} className="row g6"><i className="sw" style={{ background: color(s.color) }} /><span className="muted">{s.name}</span><span className="num strong ml-auto">{fmt(data[hover].values[k] ?? 0, format)}</span></div>
             ))}
             {data[hover].hint ? <div className="xs faint">{data[hover].hint}</div> : null}
           </Tip>
@@ -250,7 +250,7 @@ export function Donut({
   let offset = 0;
   const h = hover !== null ? segments[hover] : null;
   return (
-    <div className="row g16 wrap" style={{ alignItems: "center" }}>
+    <div className="row g16 wrap items-center">
       <div className="relative" style={{ width: size, height: size, flex: "none" }}>
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={ariaLabel} style={{ transform: "rotate(-90deg)" }}>
           <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--bg-3)" strokeWidth={thickness} />

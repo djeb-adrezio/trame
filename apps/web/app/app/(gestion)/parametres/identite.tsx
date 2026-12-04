@@ -104,7 +104,7 @@ export function IdentityEditor({ initial, assets, slug, kindLabel, showUai, canA
               <textarea id="id-intro" name="catalogIntro" className="textarea" rows={4} defaultValue={initial.catalogIntro} maxLength={1500} onChange={(e) => setIntro(e.target.value)} />
             </Field>
             <fieldset className="col g8" style={bare}>
-              <legend className="label" style={{ marginBottom: 6 }}>Couleur de marque</legend>
+              <legend className="label mb-1.5">Couleur de marque</legend>
               <input type="hidden" name="brandColor" value={HEX_COLOR.test(color) ? color : ""} />
               <div className="row g8 wrap" role="group" aria-label="Couleurs proposées">
                 <button type="button" className={`chip${color === "" ? " on" : ""}`} aria-pressed={color === ""} onClick={() => pickColor("")}>Par défaut</button>
@@ -114,7 +114,7 @@ export function IdentityEditor({ initial, assets, slug, kindLabel, showUai, canA
                   </button>
                 ))}
               </div>
-              <div className="row g8 wrap" style={{ alignItems: "center" }}>
+              <div className="row g8 wrap items-center">
                 <label htmlFor="id-color-picker" className="small muted">Couleur libre</label>
                 <input id="id-color-picker" type="color" value={HEX_COLOR.test(color) ? color.toLowerCase() : "#0a0a0b"} onChange={(e) => pickColor(e.target.value)} style={{ width: 44, height: 34, padding: 2, border: "1px solid var(--line)", borderRadius: 8, background: "var(--bg)", cursor: "pointer" }} />
                 <label htmlFor="id-color-hex" className="sr-only">Code hexadécimal de la couleur</label>
@@ -312,7 +312,7 @@ function CataloguePreview({ name, kindLabel, logo, banner, color, title, tagline
             <span className="xs faint">{kindLabel}</span>
           </span>
         </div>
-        <div className="row g6" style={{ alignItems: "center" }}>
+        <div className="row g6 items-center">
           <span className="xs" style={{ padding: "3px 8px", borderRadius: 6, background: "var(--bg-3)" }}>Formations</span>
           <span className="xs faint" style={{ padding: "3px 8px" }}>Offres d'alternance</span>
           <span className="xs strong" style={{ padding: "5px 10px", borderRadius: 8, background: accent, color: on }}>Me pré-inscrire</span>
@@ -325,7 +325,7 @@ function CataloguePreview({ name, kindLabel, logo, banner, color, title, tagline
         <span className="display" style={{ fontSize: 20, lineHeight: 1.1, fontWeight: 600 }}>{title.trim() || DEFAULT_CATALOG_TITLE}</span>
         {tagline.trim() ? <span className="small muted">{tagline.trim()}</span> : null}
         {intro.trim() ? <span className="xs muted" style={{ display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden", whiteSpace: "pre-line" }}>{intro.trim()}</span> : null}
-        <div className="row g6 wrap" style={{ marginTop: 4 }}>
+        <div className="row g6 wrap mt-1">
           <span className="xs" style={{ padding: "3px 10px", borderRadius: 99, background: accent, color: on }}>Alternance</span>
           <span className="xs" style={{ padding: "3px 10px", borderRadius: 99, border: "1px solid var(--line)" }}>Formation continue</span>
         </div>

@@ -102,7 +102,7 @@ export default async function RecrutementPage({ searchParams }: { searchParams: 
         actions={
           <Dialog title="Nouvelle candidature" description="La fiche apprenant est créée (ou retrouvée par son e-mail) et placée à l'étape Candidature du Fil." triggerClassName="btn btn-primary" trigger={<><Plus className="i i-sm" />Nouvelle candidature</>}>
             <ActionForm action={createApplication} className="col g12">
-              <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="field"><label className="label" htmlFor="n-first">Prénom</label><input id="n-first" name="firstName" className="input" required autoComplete="off" /></div>
                 <div className="field"><label className="label" htmlFor="n-last">Nom</label><input id="n-last" name="lastName" className="input" required autoComplete="off" /></div>
                 <div className="field"><label className="label" htmlFor="n-email">E-mail</label><input id="n-email" name="email" type="email" className="input" required autoComplete="off" /></div>
@@ -119,7 +119,7 @@ export default async function RecrutementPage({ searchParams }: { searchParams: 
                 </select>
               </div>
               <TargetFields formations={formations} sessions={sessions} />
-              <div className="row g8" style={{ justifyContent: "flex-end" }}>
+              <div className="row g8 justify-end">
                 <SubmitButton pendingLabel="Création…"><UserPlus className="i i-sm" />Créer la candidature</SubmitButton>
               </div>
             </ActionForm>
@@ -148,11 +148,11 @@ export default async function RecrutementPage({ searchParams }: { searchParams: 
       </nav>
 
       <section className="card card-flush">
-        <div className="row g8 wrap" style={{ padding: "12px 16px", borderBottom: "1px solid var(--line)" }}>
+        <div className="row g8 wrap card-bar">
           <SearchParamInput placeholder="Rechercher un candidat" label="Rechercher une candidature" />
           <SelectParam param="formation" label="Formation" allLabel="Toutes formations" options={formations.map((f) => ({ value: f.id, label: f.title }))} />
           <SelectParam param="session" label="Session" allLabel="Toutes sessions" options={sessions.filter((s) => !formationId || s.formationId === formationId).map((s) => ({ value: s.id, label: s.name }))} />
-          <div className="row g8" style={{ marginLeft: "auto" }}>
+          <div className="row g8 ml-auto">
             <Link href={hrefWith({ tri: sortScore ? undefined : "adequation" })} className={`btn btn-sm ${sortScore ? "btn-mauve" : "btn-soft-mauve"}`} aria-pressed={sortScore}>
               <Sparkles className="i i-sm" />Trier par adéquation
             </Link>
@@ -164,13 +164,13 @@ export default async function RecrutementPage({ searchParams }: { searchParams: 
         </div>
 
         {list.length === 0 ? (
-          <div style={{ padding: 24 }}>
+          <div className="p-6">
             <Empty icon={Inbox} title="Aucune candidature" >{q || formationId || sessionId || tab.key ? "Aucune candidature ne correspond à ces filtres." : "Les pré-inscriptions du catalogue public apparaîtront ici."}</Empty>
           </div>
         ) : view === "liste" ? (
           <div className="table-wrap">
             <table className="table">
-              <thead><tr><th>Candidat</th><th>Formation</th><th>Origine</th><th>Statut</th><th className="r">Adéquation</th><th>Reçue</th><th><span className="sr-only" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Actions</span></th></tr></thead>
+              <thead><tr><th>Candidat</th><th>Formation</th><th>Origine</th><th>Statut</th><th className="r">Adéquation</th><th>Reçue</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {list.map((r) => {
                   const name = fullName(r);
@@ -178,12 +178,12 @@ export default async function RecrutementPage({ searchParams }: { searchParams: 
                   return (
                     <tr key={r.id}>
                       <td>
-                        <Link href={`/app/recrutement/${r.id}`} className="row g10" style={{ color: "var(--text)" }}>
+                        <Link href={`/app/recrutement/${r.id}`} className="row g10 text-text">
                           <Avatar name={name} />
-                          <span className="col" style={{ lineHeight: 1.3 }}><span className="strong">{name}</span><span className="xs faint">{[a != null ? `${a} ans` : null, r.city].filter(Boolean).join(" · ") || "—"}</span></span>
+                          <span className="col leading-[1.3]"><span className="strong">{name}</span><span className="xs faint">{[a != null ? `${a} ans` : null, r.city].filter(Boolean).join(" · ") || "—"}</span></span>
                         </Link>
                       </td>
-                      <td><span className="col" style={{ lineHeight: 1.3 }}><span>{r.formationTitle}</span>{r.sessionName ? <span className="xs faint">{r.sessionName}</span> : null}</span></td>
+                      <td><span className="col leading-[1.3]"><span>{r.formationTitle}</span>{r.sessionName ? <span className="xs faint">{r.sessionName}</span> : null}</span></td>
                       <td className="muted">{r.source ? SOURCE_LABELS[r.source] ?? r.source : "—"}</td>
                       <td><StatusBadge status={r.status} label={APPLICATION_STATUSES[r.status as ApplicationStatus]?.label} /></td>
                       <td className="r"><ScoreBar score={r.score} /></td>
@@ -210,7 +210,7 @@ function segStyle(on: boolean): React.CSSProperties {
 function ScoreBar({ score }: { score: number | null }) {
   if (score == null) return <span className="xs faint">À analyser</span>;
   return (
-    <div className="row g8" style={{ justifyContent: "flex-end" }}>
+    <div className="row g8 justify-end">
       <div className="progress mauve" style={{ width: 64 }}><span style={{ width: `${score}%` }} /></div>
       <span className="num strong">{score}</span>
     </div>
@@ -227,7 +227,7 @@ function Pipeline({ rows, statuses }: { rows: Row[]; statuses: ApplicationStatus
   const cols: ApplicationStatus[] = statuses ?? PIPELINE_COLUMNS;
   const closed = statuses ? [] : rows.filter((r) => CLOSED_STATUSES.includes(r.status as ApplicationStatus));
   return (
-    <div className="col g12" style={{ padding: 16 }}>
+    <div className="col g12 p-4">
       <div style={{ display: "grid", gridAutoFlow: "column", gridAutoColumns: "minmax(250px, 1fr)", gap: 12, overflowX: "auto", paddingBottom: 4 }}>
         {cols.map((st) => {
           const items = rows.filter((r) => r.status === st);
@@ -247,7 +247,7 @@ function Pipeline({ rows, statuses }: { rows: Row[]; statuses: ApplicationStatus
       </div>
       {closed.length > 0 ? (
         <details className="card-sunk">
-          <summary className="small strong" style={{ cursor: "pointer" }}>Refusées et désistements ({closed.length})</summary>
+          <summary className="small strong cursor-pointer">Refusées et désistements ({closed.length})</summary>
           <div className="grid cols-auto" style={{ marginTop: 12 }}>
             {closed.map((r) => <AppCard key={r.id} r={r} />)}
           </div>
@@ -263,7 +263,7 @@ function AppCard({ r }: { r: Row }) {
   const soon = r.interviewAt && r.interviewAt.getTime() >= Date.now();
   return (
     <article className="card card-tight" style={{ gap: 8, padding: 12, borderColor: r.filAlert ? "var(--rouge-line)" : undefined }}>
-      <div className="row g8" style={{ alignItems: "flex-start" }}>
+      <div className="row g8 items-start">
         <Avatar name={name} />
         <Link href={`/app/recrutement/${r.id}`} className="col grow" style={{ minWidth: 0, lineHeight: 1.3, color: "var(--text)" }}>
           <span className="small strong truncate">{name}</span>
@@ -278,7 +278,7 @@ function AppCard({ r }: { r: Row }) {
             <div className="progress mauve" style={{ height: 4 }}><span style={{ width: `${r.score}%` }} /></div>
             <span className="xs num strong c-mauve">{r.score}</span>
           </>
-        ) : <span className="xs faint row g4"><Zap className="i i-sm c-mauve" style={{ width: 12, height: 12 }} />À analyser</span>}
+        ) : <span className="xs faint row g4"><Zap className="i i-sm c-mauve size-3" />À analyser</span>}
       </div>
       {(r.missing?.length ?? 0) > 0 || soon || r.testScore != null || r.filAlert ? (
         <div className="row g4 wrap">

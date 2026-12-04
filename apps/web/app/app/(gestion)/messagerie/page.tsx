@@ -83,7 +83,7 @@ async function NewThreadDialog({ orgId }: { orgId: string }) {
             ]}
             create={{ kind: "apprenant", valuePrefix: "learner:", label: "Nouvel apprenant…" }} />
         </Field>
-        <div className="row" style={{ justifyContent: "flex-end" }}><button type="submit" className="btn btn-primary">Ouvrir la conversation</button></div>
+        <div className="row justify-end"><button type="submit" className="btn btn-primary">Ouvrir la conversation</button></div>
       </form>
     </Dialog>
   );
@@ -154,8 +154,8 @@ async function Conversations({ ctx, sp }: { ctx: { orgId: string; userId: string
               <Link key={t.threadKey} href={qs(base, { fil: t.threadKey })} className="list-item" aria-current={on ? "true" : undefined}
                 style={{ alignItems: "flex-start", padding: "12px 14px", background: on ? "var(--mauve-tint)" : "transparent", color: "var(--text)" }}>
                 <Avatar name={t.p.name} />
-                <div className="col g2 grow" style={{ minWidth: 0 }}>
-                  <div className="row between g8"><span className="small truncate" style={{ fontWeight: t.unread ? 600 : 500 }}>{t.p.name}</span><span className="xs faint" style={{ whiteSpace: "nowrap" }}>{depuis(t.createdAt)}</span></div>
+                <div className="col g2 grow min-w-0">
+                  <div className="row between g8"><span className="small truncate" style={{ fontWeight: t.unread ? 600 : 500 }}>{t.p.name}</span><span className="xs faint whitespace-nowrap">{depuis(t.createdAt)}</span></div>
                   <span className="xs muted truncate">{t.fromUserId === userId ? "Vous : " : ""}{t.body}</span>
                   <div className="row g6">
                     <span className="badge badge-outline" style={{ height: 18, fontSize: 10.5 }}>{KIND_LABEL[t.p.kind]}</span>
@@ -176,7 +176,7 @@ async function Conversations({ ctx, sp }: { ctx: { orgId: string; userId: string
             <div className="row between g12 wrap" style={{ padding: "14px 18px", borderBottom: "1px solid var(--line)" }}>
               <div className="row g10">
                 <Avatar name={validSelected.name} />
-                <div className="col" style={{ lineHeight: 1.3 }}>
+                <div className="col leading-[1.3]">
                   <span className="strong">{validSelected.name}</span>
                   <span className="xs faint">{[KIND_LABEL[validSelected.kind], validSelected.sub].filter(Boolean).join(" · ")}</span>
                 </div>
@@ -199,7 +199,7 @@ async function Conversations({ ctx, sp }: { ctx: { orgId: string; userId: string
                           {m.fromName} · {CHANNEL_LABEL[m.channel] ?? m.channel} · {heure(m.createdAt)}{!incoming && m.readAt ? " · lu" : ""}
                         </span>
                         {m.subject ? <span className="small strong">{m.subject}</span> : null}
-                        <span className="small" style={{ whiteSpace: "pre-wrap" }}>{m.body}</span>
+                        <span className="small whitespace-pre-wrap">{m.body}</span>
                       </div>
                     </div>
                   </div>
@@ -261,7 +261,7 @@ async function Campaigns({ orgId }: { orgId: string }) {
         <div className="card card-tight kpi"><span className="kpi-label">Taux d'ouverture</span><span className="kpi-value"><KpiValue value={totalSent ? pourcent(totalOpens / totalSent) : "—"} /></span><span className="kpi-foot">sur les campagnes envoyées</span></div>
       </div>
       <section className="card card-flush">
-        <div className="row between wrap g12" style={{ padding: 16, borderBottom: "1px solid var(--line)" }}>
+        <div className="row between wrap g12 card-bar p-4">
           <div className="col g2"><span className="h3">Campagnes</span><span className="xs faint">Envoi par e-mail, {MAX_RECIPIENTS} destinataires au maximum par campagne.</span></div>
           <Dialog trigger={<><Plus className="i i-sm" />Nouvelle campagne</>} triggerClassName="btn btn-primary btn-sm" title="Nouvelle campagne" width={640}>
             <CampaignForm save={saveCampaign} draft={draftCampaign} audiences={counts} max={MAX_RECIPIENTS} />
@@ -278,15 +278,15 @@ async function Campaigns({ orgId }: { orgId: string }) {
                   const st = CAMPAIGN_STATUS[c.status] ?? { label: c.status, cls: "badge" };
                   return (
                     <tr key={c.id}>
-                      <td style={{ whiteSpace: "normal", minWidth: 240 }}>
-                        <div className="col" style={{ lineHeight: 1.3 }}><span className="strong">{c.name}</span><span className="xs faint">{c.audience}</span></div>
+                      <td className="whitespace-normal min-w-60">
+                        <div className="col leading-[1.3]"><span className="strong">{c.name}</span><span className="xs faint">{c.audience}</span></div>
                       </td>
                       <td><span className="badge badge-outline">{CHANNEL_LABEL[c.channel] ?? c.channel}</span></td>
                       <td><span className={st.cls}>{st.label}</span></td>
                       <td className="muted num">{c.sentAt ? dateHeure(c.sentAt) : c.scheduledAt ? dateHeure(c.scheduledAt) : dateCourte(c.createdAt)}</td>
                       <td className="r num">{nombre(c.recipients)}</td>
                       <td className="r num">{c.status === "envoyee" ? `${nombre(c.opens)}${c.recipients ? ` (${pourcent(c.opens / c.recipients)})` : ""}` : "—"}</td>
-                      <td className="r" style={{ whiteSpace: "nowrap" }}>
+                      <td className="r whitespace-nowrap">
                         {c.status !== "envoyee" && c.channel === "email" ? (
                           <ActionButton action={sendCampaignNow.bind(null, c.id)} className="btn btn-sm" confirm={`Envoyer maintenant « ${c.name} » à ${c.audience.toLowerCase()} ?`}><Send className="i i-sm" />Envoyer</ActionButton>
                         ) : null}

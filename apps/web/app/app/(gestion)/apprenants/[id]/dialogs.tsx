@@ -29,7 +29,7 @@ export function MessageComposer({ l, compact }: { l: Learner; compact?: boolean 
         <label className="label" htmlFor={`body-${compact ? "c" : "f"}`}>Message</label>
         <textarea id={`body-${compact ? "c" : "f"}`} name="body" className="textarea" required placeholder={`Bonjour ${l.firstName}, …`} style={{ minHeight: compact ? 90 : 120 }} />
       </div>
-      <div className="row g8" style={{ justifyContent: "flex-end" }}>
+      <div className="row g8 justify-end">
         <SubmitButton pendingLabel="Envoi…"><Mail className="i i-sm" />Envoyer</SubmitButton>
       </div>
     </ActionForm>
@@ -58,7 +58,7 @@ export function MoveDialog({ l }: { l: Learner }) {
           <label className="label" htmlFor="mv-note">Commentaire (facultatif)</label>
           <input id="mv-note" name="note" className="input" placeholder="Ex. : contrat signé par l'employeur" />
         </div>
-        <div className="row g8" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Enregistrement…">Enregistrer l'étape</SubmitButton></div>
+        <div className="row g8 justify-end"><SubmitButton pendingLabel="Enregistrement…">Enregistrer l'étape</SubmitButton></div>
       </ActionForm>
     </Dialog>
   );
@@ -78,7 +78,7 @@ export function AlertDialog({ l }: { l: Learner }) {
           <label className="label" htmlFor="al-reason">Motif</label>
           <input id="al-reason" name="reason" className="input" defaultValue={l.filAlertReason ?? ""} placeholder="Ex. : 3 absences non justifiées ce mois-ci" maxLength={200} />
         </div>
-        <div className="row g8" style={{ justifyContent: "flex-end" }}>
+        <div className="row g8 justify-end">
           {l.filAlert ? <SubmitButton className="btn" name="mode" value="lever" pendingLabel="…">Lever l'alerte</SubmitButton> : null}
           <SubmitButton className="btn btn-danger" name="mode" value="poser" pendingLabel="Enregistrement…">{l.filAlert ? "Mettre à jour" : "Poser l'alerte"}</SubmitButton>
         </div>
@@ -91,13 +91,13 @@ export function ParcoursDialog({ l, options }: { l: Learner; options: LearnerOpt
   return (
     <Dialog trigger={<><Pencil className="i i-sm" />Modifier</>} triggerClassName="btn btn-sm" title="Formation, entreprise et financement" width={620}>
       <ActionForm action={updateParcours.bind(null, l.id)} className="col g12">
-        <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <FormationSessionFields
             prefix="pc" formations={options.formations} sessions={options.sessions} formationId={l.formationId} sessionId={l.sessionId}
             labels={{ session: "Session / promotion" }} sessionHint="La session doit appartenir à la formation choisie."
           />
         </div>
-        <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <CompanyTutorFields
             prefix="pc" companies={options.companies} tutors={options.tutors.map((t) => ({ id: t.id, name: fullName(t), companyId: t.companyId }))}
             companyId={l.companyId} tutorId={l.tutorId} labels={{ company: "Entreprise d'accueil" }}
@@ -110,7 +110,7 @@ export function ParcoursDialog({ l, options }: { l: Learner; options: LearnerOpt
             {Object.entries(FUNDINGS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
         </div>
-        <div className="row g8" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Enregistrement…">Enregistrer</SubmitButton></div>
+        <div className="row g8 justify-end"><SubmitButton pendingLabel="Enregistrement…">Enregistrer</SubmitButton></div>
       </ActionForm>
     </Dialog>
   );
@@ -121,7 +121,7 @@ export function NoteForm({ learnerId }: { learnerId: string }) {
     <ActionForm action={addLearnerNote.bind(null, learnerId)} className="col g8" resetOnSuccess>
       <label className="label" htmlFor="note-new" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Nouvelle note interne</label>
       <textarea id="note-new" name="note" className="textarea" placeholder="Ajouter une note interne (visible par l'équipe uniquement)…" style={{ minHeight: 70 }} maxLength={1000} required />
-      <div className="row" style={{ justifyContent: "flex-end" }}><SubmitButton className="btn btn-sm btn-primary" pendingLabel="Ajout…"><Plus className="i i-sm" />Ajouter la note</SubmitButton></div>
+      <div className="row justify-end"><SubmitButton className="btn btn-sm btn-primary" pendingLabel="Ajout…"><Plus className="i i-sm" />Ajouter la note</SubmitButton></div>
     </ActionForm>
   );
 }
@@ -135,7 +135,7 @@ export function AmenagementDialog({ learnerId }: { learnerId: string }) {
           <label className="label" htmlFor="am-note">Aménagement</label>
           <input id="am-note" name="note" className="input" required maxLength={300} placeholder="Ex. : tiers-temps aux évaluations écrites" />
         </div>
-        <div className="row g8" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Enregistrement…">Enregistrer</SubmitButton></div>
+        <div className="row g8 justify-end"><SubmitButton pendingLabel="Enregistrement…">Enregistrer</SubmitButton></div>
       </ActionForm>
     </Dialog>
   );

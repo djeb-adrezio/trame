@@ -80,9 +80,9 @@ export default async function ApprenantsPage({ searchParams }: { searchParams: P
 
       <section className="card card-flush">
         {rows.length === 0 ? (
-          <div className="empty" style={{ border: 0 }}>
+          <div className="empty border-0">
             <span className="ic-box ic-soft"><GraduationCap className="i" /></span>
-            <span className="h3" style={{ color: "var(--text)" }}>{filtered ? "Aucun apprenant ne correspond" : "Aucun apprenant pour l'instant"}</span>
+            <span className="h3 text-text">{filtered ? "Aucun apprenant ne correspond" : "Aucun apprenant pour l'instant"}</span>
             <span className="small">{filtered ? "Modifiez ou réinitialisez les filtres." : "Les pré-inscriptions du catalogue apparaîtront ici automatiquement."}</span>
           </div>
         ) : (
@@ -97,9 +97,9 @@ export default async function ApprenantsPage({ searchParams }: { searchParams: P
                   return (
                     <tr key={r.id}>
                       <td>
-                        <Link href={`/app/apprenants/${r.id}`} className="row g10" style={{ color: "var(--text)" }}>
+                        <Link href={`/app/apprenants/${r.id}`} className="row g10 text-text">
                           <Avatar name={fullName(r)} />
-                          <span className="col" style={{ lineHeight: 1.3, minWidth: 0 }}>
+                          <span className="col leading-[1.3] min-w-0">
                             <span className="small strong row g6">{fullName(r)}{r.disability ? <span className="badge badge-outline" title="Situation de handicap déclarée">RQTH</span> : null}</span>
                             <span className="xs faint">{r.email}</span>
                           </span>
@@ -108,10 +108,10 @@ export default async function ApprenantsPage({ searchParams }: { searchParams: P
                       <td>
                         <div className="col g4">
                           <Badge tone={r.alert ? "rouge" : r.step === "certification" ? "emeraude" : "mauve"} dot>{step.label}</Badge>
-                          {r.alert && r.alertReason ? <span className="xs c-rouge row g4 truncate" style={{ maxWidth: 220 }} title={r.alertReason}><AlertTriangle className="i i-sm" style={{ width: 12, height: 12 }} />{r.alertReason}</span> : null}
+                          {r.alert && r.alertReason ? <span className="xs c-rouge row g4 truncate max-w-[220px]" title={r.alertReason}><AlertTriangle className="i i-sm size-3" />{r.alertReason}</span> : null}
                         </div>
                       </td>
-                      <td><span className="col" style={{ lineHeight: 1.3 }}><span className="small truncate" style={{ maxWidth: 240 }}>{r.formation ?? <span className="faint">À définir</span>}</span>{r.session ? <span className="xs faint truncate" style={{ maxWidth: 240 }}>{r.session}</span> : null}</span></td>
+                      <td><span className="col leading-[1.3]"><span className="small truncate max-w-60">{r.formation ?? <span className="faint">À définir</span>}</span>{r.session ? <span className="xs faint truncate max-w-60">{r.session}</span> : null}</span></td>
                       <td className="small">{r.company ?? <span className="faint">—</span>}</td>
                       <td className="small">{r.funding ? (FUNDINGS as Record<string, string>)[r.funding]?.split(" (")[0] ?? r.funding : <span className="faint">—</span>}</td>
                       <td className="small">{r.city ?? <span className="faint">—</span>}</td>

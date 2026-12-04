@@ -17,7 +17,7 @@ const APP_STATUS: Record<string, string> = {
 function Head({ title, sub, href, linkLabel = "Tout voir", badge }: { title: string; sub?: ReactNode; href?: string; linkLabel?: string; badge?: ReactNode }) {
   return (
     <div className="card-h">
-      <div className="col g2" style={{ minWidth: 0 }}>
+      <div className="col g2 min-w-0">
         <h2 className="h3">{title}</h2>
         {sub ? <span className="xs muted">{sub}</span> : null}
       </div>
@@ -32,7 +32,7 @@ function Head({ title, sub, href, linkLabel = "Tout voir", badge }: { title: str
 function EmptyLine({ icon: Icon, children }: { icon: typeof Inbox; children: ReactNode }) {
   return (
     <div className="row g10 small muted" style={{ padding: "18px 4px" }}>
-      <span className="ic-box ic-soft-emeraude" style={{ width: 30, height: 30, borderRadius: 8 }}><Icon className="i i-sm" /></span>
+      <span className="ic-box ic-soft-emeraude ic-box-md"><Icon className="i i-sm" /></span>
       {children}
     </div>
   );
@@ -50,7 +50,7 @@ function KpiCard({ label, icon: Icon, value, foot, href, tone, children }: { lab
   return href ? (
     <Link href={href} className="card card-tight kpi" style={{ color: "var(--text)", height: "100%" }}>{body}</Link>
   ) : (
-    <div className="card card-tight kpi" style={{ height: "100%" }}>{body}</div>
+    <div className="card card-tight kpi h-full">{body}</div>
   );
 }
 
@@ -100,9 +100,9 @@ export function renderWidget(type: Exclude<WidgetType, "boost_briefing">, size: 
         );
       }
       return (
-        <section className="card" style={{ height: "100%" }}>
+        <section className="card h-full">
           <Head title="Préparation Qualiopi" href="/app/qualiopi" badge={q.nextAuditAt ? <Badge tone="outline">Audit · {dateCourte(q.nextAuditAt)}</Badge> : null} />
-          <div className="row g16" style={{ alignItems: "flex-end" }}>
+          <div className="row g16 items-end">
             <span className="kpi-value"><KpiValue value={pourcent(q.rate)} /></span>
             <span className="small muted" style={{ paddingBottom: 4 }}>des {q.total} indicateurs applicables ont une preuve validée</span>
           </div>
@@ -131,7 +131,7 @@ export function renderWidget(type: Exclude<WidgetType, "boost_briefing">, size: 
     case "fil_entonnoir": {
       const max = Math.max(1, ...d.fil.map((s) => s.n));
       return (
-        <section className="card" style={{ height: "100%" }}>
+        <section className="card h-full">
           <Head title={`Le Fil — où en sont vos ${nombre(d.filTotal)} parcours`} sub="Cliquez sur une étape pour ouvrir le Fil filtré" href="/app/fil" linkLabel="Ouvrir le Fil" />
           <div style={{ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(min(${size === "l" ? 96 : 120}px, 100%), 1fr))`, gap: 8 }}>
             {d.fil.map((s, i) => (
@@ -139,7 +139,7 @@ export function renderWidget(type: Exclude<WidgetType, "boost_briefing">, size: 
                 <span className="xs muted truncate">{s.label}</span>
                 <span className="display num" style={{ fontSize: 24, fontWeight: 600 }}>{nombre(s.n)}</span>
                 <span className={cn("progress", i === 4 || i === 5 ? "mauve" : undefined)} style={{ height: 4 }}><span style={{ width: `${Math.max(4, Math.round((s.n / max) * 100))}%` }} /></span>
-                {s.alerts ? <span className="badge badge-rouge" style={{ alignSelf: "flex-start" }}>{s.alerts} en alerte</span> : <span className="xs faint">&nbsp;</span>}
+                {s.alerts ? <span className="badge badge-rouge self-start">{s.alerts} en alerte</span> : <span className="xs faint">&nbsp;</span>}
               </Link>
             ))}
           </div>
@@ -155,14 +155,14 @@ export function renderWidget(type: Exclude<WidgetType, "boost_briefing">, size: 
       const shown = items.slice(0, size === "l" ? 10 : 6);
       const urgent = items.filter((i) => i.tone === "rouge").length;
       return (
-        <section className="card" style={{ height: "100%" }}>
+        <section className="card h-full">
           <Head title="Alertes de parcours" href="/app/fil" badge={urgent ? <Badge tone="rouge">{urgent} urgente{urgent > 1 ? "s" : ""}</Badge> : null} />
           {shown.length === 0 ? <EmptyLine icon={ShieldCheck}>Aucune alerte : tous les parcours avancent normalement.</EmptyLine> : (
             <div className="col">
               {shown.map((a) => (
                 <div key={a.key} className="row g10" style={{ alignItems: "flex-start", padding: "9px 0", borderBottom: "1px solid var(--line-2)" }}>
                   <span className={cn("ic-box", a.tone === "rouge" ? "ic-soft-rouge" : "ic-soft-roi")} style={{ width: 28, height: 28, borderRadius: 8 }}><a.icon className="i i-sm" /></span>
-                  <div className="col grow" style={{ minWidth: 0 }}><span className="small strong truncate">{a.title}</span><span className="xs muted">{a.sub}</span></div>
+                  <div className="col grow min-w-0"><span className="small strong truncate">{a.title}</span><span className="xs muted">{a.sub}</span></div>
                   <Link className="btn btn-sm" href={a.href}>{a.cta}</Link>
                 </div>
               ))}
@@ -173,14 +173,14 @@ export function renderWidget(type: Exclude<WidgetType, "boost_briefing">, size: 
     }
     case "agenda":
       return (
-        <section className="card" style={{ height: "100%" }}>
+        <section className="card h-full">
           <Head title="Agenda du jour" sub={`${d.agenda.length} rendez-vous`} href="/app/planning" linkLabel="Tout l'agenda" />
           {d.agenda.length === 0 ? <EmptyLine icon={CalendarDays}>Aucun cours ni entretien aujourd'hui.</EmptyLine> : (
             <div className="list">
               {d.agenda.slice(0, size === "l" ? 12 : 6).map((a) => (
-                <div key={`${a.kind}-${a.id}`} className="list-item" style={{ alignItems: "flex-start" }}>
+                <div key={`${a.kind}-${a.id}`} className="list-item items-start">
                   <span className="mono" style={{ width: 46, paddingTop: 2 }}>{heure(a.at)}</span>
-                  <div className="col grow" style={{ minWidth: 0 }}>
+                  <div className="col grow min-w-0">
                     <span className="small strong truncate">{a.title}</span>
                     <span className="xs muted truncate">{a.sub}{a.end ? ` · jusqu'à ${heure(a.end)}` : ""}</span>
                   </div>
@@ -193,14 +193,14 @@ export function renderWidget(type: Exclude<WidgetType, "boost_briefing">, size: 
       );
     case "candidatures":
       return (
-        <section className="card" style={{ height: "100%" }}>
+        <section className="card h-full">
           <Head title="Candidatures récentes" sub={`${d.candidatures.pending} en cours d'étude`} href="/app/recrutement" />
           {d.candidatures.recent.length === 0 ? <EmptyLine icon={UserPlus}>Aucune candidature pour le moment.</EmptyLine> : (
             <div className="list">
               {d.candidatures.recent.map((a) => (
-                <Link key={a.id} href={`/app/recrutement/${a.id}`} className="list-item" style={{ color: "var(--text)" }}>
+                <Link key={a.id} href={`/app/recrutement/${a.id}`} className="list-item text-text">
                   <Avatar name={a.name} />
-                  <div className="col grow" style={{ minWidth: 0 }}>
+                  <div className="col grow min-w-0">
                     <span className="small strong truncate">{a.name}</span>
                     <span className="xs muted truncate">{a.formation} · {depuis(a.createdAt)}{a.missing.length ? ` · ${a.missing.length} pièce${a.missing.length > 1 ? "s" : ""} manquante${a.missing.length > 1 ? "s" : ""}` : ""}</span>
                   </div>
@@ -214,7 +214,7 @@ export function renderWidget(type: Exclude<WidgetType, "boost_briefing">, size: 
       );
     case "factures_retard":
       return (
-        <section className="card" style={{ height: "100%" }}>
+        <section className="card h-full">
           <Head title="Factures en retard" sub={d.factures.lateCount ? `${d.factures.lateCount} facture${d.factures.lateCount > 1 ? "s" : ""} · ${euros(d.factures.lateTotal)}` : undefined} href="/app/facturation?statut=en_retard" />
           {d.factures.late.length === 0 ? <EmptyLine icon={Euro}>Aucune facture en retard. Bravo !</EmptyLine> : (
             <div className="list">
@@ -222,12 +222,12 @@ export function renderWidget(type: Exclude<WidgetType, "boost_briefing">, size: 
                 const days = f.dueAt ? Math.max(0, Math.round((Date.now() - new Date(`${f.dueAt}T12:00:00+04:00`).getTime()) / 86_400_000)) : 0;
                 return (
                   <div key={f.id} className="list-item">
-                    <span className="ic-box ic-soft-rouge" style={{ width: 28, height: 28, borderRadius: 8 }}><FileWarning className="i i-sm" /></span>
-                    <div className="col grow" style={{ minWidth: 0 }}>
+                    <span className="ic-box ic-soft-rouge ic-box-sm"><FileWarning className="i i-sm" /></span>
+                    <div className="col grow min-w-0">
                       <span className="small strong truncate">{f.payerName}</span>
                       <span className="xs muted"><span className="mono">{f.number}</span> · échue le {dateCourte(f.dueAt)}</span>
                     </div>
-                    <div className="col" style={{ alignItems: "flex-end" }}>
+                    <div className="col items-end">
                       <span className="small strong num">{euros(f.amountCents)}</span>
                       <span className="xs c-rouge">{days} j de retard</span>
                     </div>
@@ -245,13 +245,13 @@ export function renderWidget(type: Exclude<WidgetType, "boost_briefing">, size: 
         ...d.contrats.awaitingOpco.map((c) => ({ key: `o-${c.id}`, href: `/app/contrats/${c.id}`, title: `${c.firstName} ${c.lastName}`, sub: `Déposé ${c.depositedAt ? depuis(c.depositedAt) : ""}${c.funder ? ` chez ${c.funder}` : ""}${c.npecCents ? ` · NPEC ${euros(c.npecCents)}` : ""}`, badge: <Badge tone="mauve">En attente OPCO</Badge>, sort: "9" })),
       ];
       return (
-        <section className="card" style={{ height: "100%" }}>
+        <section className="card h-full">
           <Head title="Échéances OPCO" sub="Dépôts, prises en charge et fins de période d'essai" href="/app/contrats" />
           {rows.length === 0 ? <EmptyLine icon={Clock}>Aucune échéance à surveiller.</EmptyLine> : (
             <div className="list">
               {rows.slice(0, size === "l" ? 12 : 6).map((r) => (
-                <Link key={r.key} href={r.href} className="list-item" style={{ color: "var(--text)" }}>
-                  <div className="col grow" style={{ minWidth: 0 }}><span className="small strong truncate">{r.title}</span><span className="xs muted truncate">{r.sub}</span></div>
+                <Link key={r.key} href={r.href} className="list-item text-text">
+                  <div className="col grow min-w-0"><span className="small strong truncate">{r.title}</span><span className="xs muted truncate">{r.sub}</span></div>
                   {r.badge}
                 </Link>
               ))}

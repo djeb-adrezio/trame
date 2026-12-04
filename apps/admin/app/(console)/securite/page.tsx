@@ -124,9 +124,9 @@ export default async function SecuritePage({ searchParams }: { searchParams: Pro
 
       {/* ---------- Journal d'audit ---------- */}
       <section className="card card-flush" aria-labelledby="journal-t">
-        <div className="card-h" style={{ padding: "16px 20px 0" }}>
+        <div className="card-h px-5 pt-4">
           <h2 id="journal-t" className="sr-only">Journal d’audit</h2>
-          <nav className="tabs" style={{ border: 0 }} aria-label="Vues du journal">
+          <nav className="tabs border-0" aria-label="Vues du journal">
             {[["journal", "Journal d’audit"], ["connexions", "Connexions"], ["acces", "Accès support"]].map(([v, l]) => (
               <Link key={v} href={tab(v!)} scroll={false} className={f.vue === v ? "tab on" : "tab"} aria-current={f.vue === v ? "page" : undefined}>{l}</Link>
             ))}
@@ -180,7 +180,7 @@ export default async function SecuritePage({ searchParams }: { searchParams: Pro
             </table>
           </div>
         ) : (
-          <div style={{ padding: 20 }}>
+          <div className="p-5">
             <Empty icon={FileSearch} title="Aucune entrée" action={filtered ? <Link className="btn btn-sm" href="/securite">Réinitialiser les filtres</Link> : undefined}>
               {filtered ? "Aucune action ne correspond à ces filtres." : "Le journal est vide pour cette vue."}
             </Empty>
@@ -191,7 +191,7 @@ export default async function SecuritePage({ searchParams }: { searchParams: Pro
 
       {/* ---------- Sessions ---------- */}
       <section className="card card-flush" aria-labelledby="sessions-t">
-        <div className="card-h" style={{ padding: "16px 20px" }}>
+        <div className="card-h px-5 py-4">
           <div className="col g2"><h2 id="sessions-t" className="h3">Sessions actives de la console</h2><span className="small muted">Comptes Super admin et Support, et sessions ouvertes par usurpation depuis la console</span></div>
           {!canWrite ? <Badge tone="outline">Lecture seule</Badge> : null}
         </div>
@@ -231,7 +231,7 @@ export default async function SecuritePage({ searchParams }: { searchParams: Pro
               </tbody>
             </table>
           </div>
-        ) : <div style={{ padding: 20 }}><Empty icon={MonitorSmartphone} title="Aucune session active">Aucun compte console n’est connecté.</Empty></div>}
+        ) : <div className="p-5"><Empty icon={MonitorSmartphone} title="Aucune session active">Aucun compte console n’est connecté.</Empty></div>}
       </section>
 
       <div className="grid cols-auto-l">
@@ -244,7 +244,7 @@ export default async function SecuritePage({ searchParams }: { searchParams: Pro
               return (
                 <div key={u.id} className="list-item">
                   <span className={u.role === "superadmin" ? "avatar avatar-ink" : "avatar"} aria-hidden="true">{initiales(u.name)}</span>
-                  <div className="grow" style={{ minWidth: 0 }}>
+                  <div className="grow min-w-0">
                     <p className="small strong truncate">{u.name}{u.id === ctx.user.id ? " (vous)" : ""}</p>
                     <p className="xs muted truncate">{u.role === "superadmin" ? "Super admin · tous les droits" : "Support · lecture seule et tickets"} · {u.lastSeen ? `actif ${depuis(u.lastSeen)}` : "jamais connecté"}</p>
                     {!allowed ? <p className="xs c-rouge">Adresse hors liste autorisée : accès console refusé</p> : null}
@@ -298,7 +298,7 @@ export default async function SecuritePage({ searchParams }: { searchParams: Pro
 
       {/* ---------- Drapeaux ---------- */}
       <section id="drapeaux" className="card card-flush" aria-labelledby="drapeaux-t" style={{ scrollMarginTop: 80 }}>
-        <div className="card-h" style={{ padding: "16px 20px" }}>
+        <div className="card-h px-5 py-4">
           <div className="col g2"><h2 id="drapeaux-t" className="h3">Drapeaux de fonctionnalité</h2><span className="small muted">Activation, déploiement progressif et ciblage par espace · les clés « auto_… » sont gérées par les automatisations</span></div>
           {canWrite ? <NewFlagButton action={createFlag} orgs={orgs} /> : <Badge tone="outline">Lecture seule</Badge>}
         </div>
@@ -314,7 +314,7 @@ export default async function SecuritePage({ searchParams }: { searchParams: Pro
                   const names = fl.orgIds.map((id) => orgName.get(id) ?? "Espace supprimé");
                   return (
                     <tr key={fl.key}>
-                      <td style={{ whiteSpace: "normal", minWidth: 220 }}><div className="col g2"><span className="mono small strong">{fl.key}</span><span className="xs muted">{fl.description}</span></div></td>
+                      <td className="whitespace-normal min-w-[220px]"><div className="col g2"><span className="mono small strong">{fl.key}</span><span className="xs muted">{fl.description}</span></div></td>
                       <td><ActionSwitch on={fl.enabled} action={toggleFlag.bind(null, fl.key)} label={`Activer ${fl.key}`} disabled={!canWrite} /></td>
                       <td>
                         <div className="col g4">
@@ -328,7 +328,7 @@ export default async function SecuritePage({ searchParams }: { searchParams: Pro
                       <td className="small muted">{depuis(fl.updatedAt)}</td>
                       {canWrite ? (
                         <td className="r">
-                          <div className="row g6" style={{ justifyContent: "flex-end" }}>
+                          <div className="row g6 justify-end">
                             <EditFlagButton action={updateFlag.bind(null, fl.key)} orgs={orgs} flag={{ key: fl.key, description: fl.description, enabled: fl.enabled, rollout: fl.rollout, orgIds: fl.orgIds }} />
                             <DeleteFlagButton action={deleteFlag.bind(null, fl.key)} flagKey={fl.key} />
                           </div>
@@ -340,7 +340,7 @@ export default async function SecuritePage({ searchParams }: { searchParams: Pro
               </tbody>
             </table>
           </div>
-        ) : <div style={{ padding: 20 }}><Empty icon={Flag} title="Aucun drapeau" action={canWrite ? <NewFlagButton action={createFlag} orgs={orgs} /> : undefined}>Créez un drapeau pour déployer une fonctionnalité progressivement.</Empty></div>}
+        ) : <div className="p-5"><Empty icon={Flag} title="Aucun drapeau" action={canWrite ? <NewFlagButton action={createFlag} orgs={orgs} /> : undefined}>Créez un drapeau pour déployer une fonctionnalité progressivement.</Empty></div>}
       </section>
 
       {/* ---------- Alerte cyclonique ---------- */}
@@ -360,7 +360,7 @@ export default async function SecuritePage({ searchParams }: { searchParams: Pro
             {canWrite ? <LiftCycloneButton action={liftCyclone.bind(null, activeCyclone.id)} label={`${CYCLONE_LEVEL[activeCyclone.level] ?? activeCyclone.level}${activeCyclone.name ? ` ${activeCyclone.name}` : ""}`} /> : null}
           </div>
         ) : (
-          <div className="row g10 card-sunk" style={{ alignItems: "center" }}>
+          <div className="row g10 card-sunk items-center">
             <ShieldCheck className="i c-emeraude" aria-hidden="true" />
             <span className="small">Aucune alerte en cours. {canWrite ? "Déclenchez-en une dès l’annonce d’une pré-alerte par la préfecture." : ""}</span>
           </div>
@@ -374,7 +374,7 @@ export default async function SecuritePage({ searchParams }: { searchParams: Pro
                   <tr key={c.id}>
                     <td><Badge tone={LEVEL_TONE[c.level] ?? "rouge"} dot>{CYCLONE_LEVEL[c.level] ?? c.level}</Badge></td>
                     <td className="small strong">{c.name ?? "—"}</td>
-                    <td className="small" style={{ whiteSpace: "normal", minWidth: 240 }}>{c.message}</td>
+                    <td className="small whitespace-normal min-w-60">{c.message}</td>
                     <td className="small num">{dateHeure(c.startsAt)}</td>
                     <td className="small num">{c.active ? <Badge tone="rouge" dot>En cours</Badge> : dateHeure(c.endsAt)}</td>
                     <td className="small num">{duree(c.startsAt, c.endsAt ?? now)}</td>

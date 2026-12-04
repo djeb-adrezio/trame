@@ -105,7 +105,7 @@ export default async function EspacesPage({ searchParams }: { searchParams: Prom
           {can(ctx.role, "write") ? <Link className={buttonClass("primary", "sm")} href="/espaces/nouveau"><Plus className="i i-sm" />Créer un espace</Link> : null}
         </>} />
 
-      <div className="row g8 wrap" style={{ alignItems: "center" }}>
+      <div className="row g8 wrap items-center">
         <ChipLink href={hrefWith(base, params, { statut: null })} on={!statut}>Tous · {all}</ChipLink>
         {(["actif", "essai", "impaye", "lecture_seule", "suspendu"] as const).map((s) => count(s) || statut === s ? (
           <ChipLink key={s} href={hrefWith(base, params, { statut: statut === s ? null : s })} on={statut === s}>{s === "actif" ? "Actifs" : s === "impaye" ? "Impayés" : statusLabel(s)} · {count(s)}</ChipLink>

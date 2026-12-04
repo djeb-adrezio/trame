@@ -106,7 +106,7 @@ export default async function PlanningPage({ searchParams }: { searchParams: SP 
         <PageHeader
           title="Planning & sessions"
           breadcrumb={[{ label: "Pédagogie" }, { label: "Planning & sessions" }]}
-          subtitle={<>Étape 7 du Fil · <span className="strong" style={{ color: "var(--text)" }}>{rangeLabel}</span></>}
+          subtitle={<>Étape 7 du Fil · <span className="strong text-text">{rangeLabel}</span></>}
           actions={
             <>
               <div className="row g4">
@@ -128,7 +128,7 @@ export default async function PlanningPage({ searchParams }: { searchParams: SP 
         />
 
         {alert ? (
-          <div className="alert alert-rouge" style={{ alignItems: "center" }} role="alert">
+          <div className="alert alert-rouge items-center" role="alert">
             <CloudLightning className="i" />
             <div className="col g2 grow">
               <span className="alert-t">
@@ -143,7 +143,7 @@ export default async function PlanningPage({ searchParams }: { searchParams: SP 
           </div>
         ) : null}
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start" }}>
+        <div className="flex flex-wrap gap-4 items-start">
           <div style={{ flex: "999 1 720px", minWidth: 0 }}>
             {view === "semaine" ? <WeekGrid from={from} today={today} events={shown.map(toEv)} raw={shown} alertDays={alertDays} /> : null}
             {view === "mois" ? <MonthGrid from={from} to={to} month={date.slice(0, 7)} today={today} events={shown.map(toEv)} href={href} /> : null}
@@ -151,7 +151,7 @@ export default async function PlanningPage({ searchParams }: { searchParams: SP 
           </div>
 
           <aside className="col g16" style={{ flex: "1 1 300px", minWidth: 0 }}>
-            <section className="card" style={{ gap: 12 }} aria-labelledby="conflits-t">
+            <section className="card gap-3" aria-labelledby="conflits-t">
               <div className="card-h"><h2 id="conflits-t" className="h3">Conflits détectés</h2><Badge tone={conflicts.length ? "rouge" : "emeraude"}>{conflicts.length}</Badge></div>
               {conflicts.length === 0 ? (
                 <p className="small muted">Aucun conflit de salle ni de formateur sur la période.</p>
@@ -171,7 +171,7 @@ export default async function PlanningPage({ searchParams }: { searchParams: SP 
               {conflicts.length > 6 ? <span className="xs faint">et {conflicts.length - 6} autres conflits…</span> : null}
             </section>
 
-            <section className="card" style={{ gap: 10 }} aria-labelledby="filtres-t">
+            <section className="card gap-2.5" aria-labelledby="filtres-t">
               <h2 id="filtres-t" className="h3">Filtres</h2>
               <form method="get" action="/app/planning" className="col g10">
                 {view !== "semaine" ? <input type="hidden" name="vue" value={view} /> : null}
@@ -206,7 +206,7 @@ export default async function PlanningPage({ searchParams }: { searchParams: SP 
                   {Object.values(filters).some(Boolean) ? <Link href={href({ session: undefined, formateur: undefined, salle: undefined, site: undefined })} className="btn btn-sm btn-ghost">Réinitialiser</Link> : null}
                 </div>
               </form>
-              <div className="legend" style={{ marginTop: 4 }}>
+              <div className="legend mt-1">
                 <span><i className="sw" style={{ background: "var(--ink)" }} />Présentiel</span>
                 <span><i className="sw" style={{ background: "var(--roi)" }} />À distance</span>
                 <span><i className="sw" style={{ background: "var(--bg-4)" }} />Entreprise</span>
@@ -216,7 +216,7 @@ export default async function PlanningPage({ searchParams }: { searchParams: SP 
 
             <Occupancy sites={sites} rooms={rooms} courses={all} from={from} to={to} />
 
-            <section className="card" style={{ gap: 10 }} aria-labelledby="repli-t">
+            <section className="card gap-2.5" aria-labelledby="repli-t">
               <div className="row g10"><span className="ic-box ic-soft-roi"><CloudLightning className="i" /></span>
                 <div className="col g2"><h2 id="repli-t" className="h3">Plan de repli cyclonique</h2><span className="xs muted">Bascule à distance et prévient les apprenants.</span></div>
               </div>
@@ -379,7 +379,7 @@ function AlternanceGrid({ from, today, courses, sessions, filterSession }: { fro
   }
   return (
     <section className="card card-flush" aria-label="Rythme de l'alternance">
-      <div className="row between wrap g10" style={{ padding: "14px 16px", borderBottom: "1px solid var(--line)" }}>
+      <div className="row between wrap g10 card-bar py-3.5">
         <div className="col g2"><span className="h3">Rythme de l&apos;alternance</span><span className="xs faint">Jours au centre (cours planifiés) et jours en entreprise, sur quatre semaines</span></div>
         <div className="legend">
           <span><i className="sw" style={{ background: "var(--ink)" }} />Centre</span>
@@ -391,7 +391,7 @@ function AlternanceGrid({ from, today, courses, sessions, filterSession }: { fro
         <table className="table" style={{ fontSize: 12 }}>
           <thead>
             <tr>
-              <th style={{ minWidth: 220 }}>Session</th>
+              <th className="min-w-[220px]">Session</th>
               {days.map((d) => (
                 <th key={d} style={{ padding: "8px 2px", textAlign: "center", color: d === today ? "var(--mauve)" : undefined, borderLeft: dowOf(d) === 0 ? "1px solid var(--line)" : undefined }}>
                   <span style={{ display: "block", fontSize: 10 }}>{fmtYmd(d, { weekday: "narrow" })}</span>{fmtYmd(d, { day: "numeric" })}
@@ -405,7 +405,7 @@ function AlternanceGrid({ from, today, courses, sessions, filterSession }: { fro
               let centre = 0;
               return (
                 <tr key={s.id}>
-                  <td style={{ whiteSpace: "normal" }}><span className="strong small">{s.name}</span></td>
+                  <td className="whitespace-normal"><span className="strong small">{s.name}</span></td>
                   {days.map((d) => {
                     const list = courses.filter((c) => c.sessionId === s.id && ymdOf(c.startsAt) === d && c.status !== "annulee" && c.mode !== "entreprise");
                     const presentiel = list.some((c) => c.mode === "presentiel");
@@ -442,7 +442,7 @@ function Occupancy({ sites, rooms, courses, from, to }: { sites: { id: string; n
   });
   if (!rows.length) return null;
   return (
-    <section className="card" style={{ gap: 10 }} aria-labelledby="occ-t">
+    <section className="card gap-2.5" aria-labelledby="occ-t">
       <div className="col g2"><h2 id="occ-t" className="h3">Occupation des salles</h2><span className="xs faint">Heures réservées sur la période (base 9 h par jour ouvré)</span></div>
       {rows.map((r) => (
         <div key={r.id} className="row g10 small">

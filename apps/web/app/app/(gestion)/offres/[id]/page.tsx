@@ -77,21 +77,21 @@ export default async function OffrePage({ params }: { params: Params }) {
           </Card>
 
           <section className="card card-flush">
-            <div style={{ padding: "16px 20px 12px" }}>
+            <div className="px-5 pt-4 pb-3">
               <CardHeader title="Candidats compatibles" icon={Handshake} subtitle="Admis sans entreprise : même formation, même commune ou même micro-région."
                 actions={<Link href="/app/entreprises?onglet=rapprochement" className="small">Tout le rapprochement</Link>} />
             </div>
             {!open ? (
-              <div style={{ padding: "0 20px 20px" }}><Empty icon={Handshake} title="Offre non ouverte">Rouvrez l'offre pour la proposer à des candidats.</Empty></div>
+              <div className="px-5 pb-5"><Empty icon={Handshake} title="Offre non ouverte">Rouvrez l'offre pour la proposer à des candidats.</Empty></div>
             ) : ranked.length === 0 ? (
-              <div style={{ padding: "0 20px 20px" }}><Empty icon={Handshake} title="Aucun candidat compatible">Aucun candidat admis sans entreprise ne correspond à cette offre pour l'instant.</Empty></div>
+              <div className="px-5 pb-5"><Empty icon={Handshake} title="Aucun candidat compatible">Aucun candidat admis sans entreprise ne correspond à cette offre pour l'instant.</Empty></div>
             ) : (
               <div className="list list-pad" style={{ borderTop: "1px solid var(--line)" }}>
                 {ranked.map(({ cd, score, reasons }) => (
                   <div key={cd.id} className="row g10 wrap" style={{ padding: "12px 20px", borderBottom: "1px solid var(--line-2)" }}>
                     <Avatar name={cd.name} />
-                    <div className="col g2 grow" style={{ minWidth: 200 }}>
-                      <Link href={`/app/apprenants/${cd.id}`} className="small strong" style={{ color: "var(--text)" }}>{cd.name}</Link>
+                    <div className="col g2 grow min-w-[200px]">
+                      <Link href={`/app/apprenants/${cd.id}`} className="small strong text-text">{cd.name}</Link>
                       <span className="xs muted">{[cd.formationTitle, cd.city, cd.stepLabel].filter(Boolean).join(" · ")}</span>
                       <span className="row g4 wrap">{reasons.map((r) => <Badge key={r.label} tone="outline">{r.label}</Badge>)}</span>
                     </div>
@@ -107,7 +107,7 @@ export default async function OffrePage({ params }: { params: Params }) {
         <div className="col g16">
           <Card>
             <CardHeader title="Informations" icon={Info} />
-            <dl className="col g8 small" style={{ margin: 0 }}>
+            <dl className="col g8 small m-0">
               <InfoRow k="Formation">{o.formationId && row.formationTitle ? (hasModule(ctx, "catalogue") ? <Link href={`/app/catalogue/${o.formationId}`}>{row.formationTitle}</Link> : row.formationTitle) : "Toutes formations"}</InfoRow>
               <InfoRow k="Commune">{o.city ?? c.city}</InfoRow>
               <InfoRow k="Début souhaité">{o.startDate ? dateCourte(o.startDate) : null}</InfoRow>
@@ -116,11 +116,11 @@ export default async function OffrePage({ params }: { params: Params }) {
           </Card>
           <Card>
             <CardHeader title="Entreprise" icon={Building2} actions={<Link href={`/app/entreprises/${c.id}`} className="small">Fiche</Link>} />
-            <Link href={`/app/entreprises/${c.id}`} className="card-sunk row g10" style={{ color: "var(--text)" }}>
+            <Link href={`/app/entreprises/${c.id}`} className="card-sunk row g10 text-text">
               <Avatar name={c.name} square />
-              <span className="col grow" style={{ lineHeight: 1.3, minWidth: 0 }}><span className="small strong truncate">{c.name}</span><span className="xs faint truncate">{[c.sector, c.city, c.opco].filter(Boolean).join(" · ")}</span></span>
+              <span className="col grow leading-[1.3] min-w-0"><span className="small strong truncate">{c.name}</span><span className="xs faint truncate">{[c.sector, c.city, c.opco].filter(Boolean).join(" · ")}</span></span>
             </Link>
-            <dl className="col g8 small" style={{ margin: 0 }}>
+            <dl className="col g8 small m-0">
               <InfoRow k="Contact">{c.contactName}</InfoRow>
               <InfoRow k="E-mail">{c.email ? <a href={`mailto:${c.email}`} className="row g4"><Mail className="i i-sm" />{c.email}</a> : null}</InfoRow>
               <InfoRow k="Téléphone">{c.phone ? <a href={`tel:${c.phone.replace(/\s/g, "")}`} className="row g4"><Phone className="i i-sm" />{c.phone}</a> : null}</InfoRow>

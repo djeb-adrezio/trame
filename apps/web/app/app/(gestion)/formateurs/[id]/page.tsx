@@ -57,7 +57,7 @@ export default async function FormateurPage({ params }: { params: Params }) {
         <tbody>
           {rows.map(({ c, sessionName, roomName }) => (
             <tr key={c.id}>
-              <td><span className="col" style={{ lineHeight: 1.3 }}><span className="strong">{c.title}</span><span className="xs faint">{[c.module, c.status === "annulee" ? "Annulé" : null].filter(Boolean).join(" · ") || " "}</span></span></td>
+              <td><span className="col leading-[1.3]"><span className="strong">{c.title}</span><span className="xs faint">{[c.module, c.status === "annulee" ? "Annulé" : null].filter(Boolean).join(" · ") || " "}</span></span></td>
               <td className="muted num">{dateHeure(c.startsAt)} – {heure(c.endsAt)}</td>
               <td><Link href={`/app/promotions/${c.sessionId}`}>{sessionName}</Link></td>
               <td>{c.roomId && roomName ? (planning ? <Link href={`/app/salles/${c.roomId}`}>{roomName}</Link> : roomName) : <span className="muted">{c.mode === "distanciel" ? "Distanciel" : c.mode === "entreprise" ? "En entreprise" : "—"}</span>}</td>
@@ -91,18 +91,18 @@ export default async function FormateurPage({ params }: { params: Params }) {
       <div className="split-2-1">
         <div className="col g16">
           <section className="card card-flush">
-            <div style={{ padding: "16px 20px 12px" }}><CardHeader title="Cours à venir" icon={CalendarDays} /></div>
-            {upcoming.length === 0 ? <div style={{ padding: "0 20px 20px" }}><Empty icon={CalendarDays} title="Aucun cours à venir">Affectez ce formateur à des cours depuis le planning.</Empty></div> : table(upcoming)}
+            <div className="px-5 pt-4 pb-3"><CardHeader title="Cours à venir" icon={CalendarDays} /></div>
+            {upcoming.length === 0 ? <div className="px-5 pb-5"><Empty icon={CalendarDays} title="Aucun cours à venir">Affectez ce formateur à des cours depuis le planning.</Empty></div> : table(upcoming)}
           </section>
           <section className="card card-flush">
-            <div style={{ padding: "16px 20px 12px" }}><CardHeader title="Derniers cours" icon={History} /></div>
-            {past.length === 0 ? <div style={{ padding: "0 20px 20px" }}><Empty icon={History} title="Aucun cours passé" /></div> : table(past)}
+            <div className="px-5 pt-4 pb-3"><CardHeader title="Derniers cours" icon={History} /></div>
+            {past.length === 0 ? <div className="px-5 pb-5"><Empty icon={History} title="Aucun cours passé" /></div> : table(past)}
           </section>
         </div>
         <div className="col g16">
           <Card>
-            <div className="row g10"><Avatar name={f.name} size="lg" ink /><div className="col" style={{ lineHeight: 1.3, minWidth: 0 }}><span className="strong truncate">{f.name}</span><a className="xs truncate" href={`mailto:${f.email}`}>{f.email}</a></div></div>
-            <dl className="col g8 small" style={{ margin: 0 }}>
+            <div className="row g10"><Avatar name={f.name} size="lg" ink /><div className="col leading-[1.3] min-w-0"><span className="strong truncate">{f.name}</span><a className="xs truncate" href={`mailto:${f.email}`}>{f.email}</a></div></div>
+            <dl className="col g8 small m-0">
               <InfoRow k="Rôle">{roleLabel(f.role)}</InfoRow>
               <InfoRow k="Membre depuis">{dateCourte(f.since)}</InfoRow>
               <InfoRow k="Dernière connexion">{last?.at ? depuis(last.at) : "Jamais connecté·e"}</InfoRow>
@@ -114,7 +114,7 @@ export default async function FormateurPage({ params }: { params: Params }) {
               <div className="list">
                 {promos.map((p) => (
                   <Link key={p.id} href={`/app/promotions/${p.id}`} className="list-item" style={{ padding: "8px 0", color: "var(--text)" }}>
-                    <span className="col grow" style={{ lineHeight: 1.3, minWidth: 0 }}><span className="small strong truncate">{p.name}</span><span className="xs faint truncate">{p.formationTitle}</span></span>
+                    <span className="col grow leading-[1.3] min-w-0"><span className="small strong truncate">{p.name}</span><span className="xs faint truncate">{p.formationTitle}</span></span>
                     {p.status === "terminee" ? <span className="badge">Terminée</span> : null}
                   </Link>
                 ))}

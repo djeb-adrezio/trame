@@ -152,7 +152,7 @@ export default async function VueEnsemble({ searchParams }: { searchParams: Prom
           <div className="card-h"><h2 className="h3">Activité récente</h2><Link className="small" href="/securite">Journal complet</Link></div>
           <div className="list">
             {activity.length === 0 ? <p className="small muted">Aucune action enregistrée.</p> : activity.map((a) => (
-              <div key={a.id} className="list-item" style={{ alignItems: "flex-start" }}>
+              <div key={a.id} className="list-item items-start">
                 <span className="faint xs mono" style={{ width: 44, paddingTop: 2 }} title={dateCourte(a.at)}>{heure(a.at)}</span>
                 <div className="grow small">
                   <span className="strong">{a.org ?? (looksLikeId(a.target) ? a.actor : a.target ?? a.actor)}</span> — {actionLabel(a.action)}{a.org && a.target && !looksLikeId(a.target) && a.target !== a.org ? ` (${a.target})` : ""}
@@ -201,7 +201,7 @@ function Todo({ icon, tone, title, sub, href, cta }: { icon: React.ReactNode; to
   return (
     <div className="list-item">
       <span className={`ic-box ${tone ? `ic-soft-${tone}` : "ic-soft"}`}>{icon}</span>
-      <div className="grow" style={{ minWidth: 0 }}><p className="small strong">{title}</p><p className="xs muted truncate">{sub}</p></div>
+      <div className="grow min-w-0"><p className="small strong">{title}</p><p className="xs muted truncate">{sub}</p></div>
       <Link className={buttonClass("default", "sm")} href={href}>{cta}</Link>
     </div>
   );

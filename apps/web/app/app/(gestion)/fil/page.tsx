@@ -143,14 +143,14 @@ export default async function FilPage({ searchParams }: { searchParams: Promise<
       {total === 0 ? (
         <div className="empty">
           <span className="ic-box ic-soft"><GitMerge className="i" /></span>
-          <span className="h3" style={{ color: "var(--text)" }}>Aucun parcours ne correspond</span>
+          <span className="h3 text-text">Aucun parcours ne correspond</span>
           <span className="small">Modifiez les filtres ou ajoutez une personne pour démarrer son Fil.</span>
         </div>
       ) : (
         <FilBoard columns={columns} highlight={highlight} moreHref={moreHref} />
       )}
 
-      <div className="grid cols-auto" style={{ gap: 16 }}>
+      <div className="grid cols-auto gap-4">
         {bottleneck ? (
           <Link href={`/app/fil?etape=${bottleneck.key}`} className="card card-tight row g12" style={{ flexDirection: "row", alignItems: "center", color: "var(--text)" }}>
             <span className="ic-box ic-soft-mauve"><GitMerge className="i" /></span>

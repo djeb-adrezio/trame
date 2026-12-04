@@ -58,7 +58,7 @@ function TemplateFields({ tpl }: { tpl?: Tpl }) {
         <Alert tone="rouge" icon={AlertTriangle} title="Variables inconnues">{unknown.map((u) => `{{${u}}}`).join(", ")} : vérifiez l&apos;orthographe.</Alert>
       ) : null}
       <details className="card-sunk small" open={!!body}>
-        <summary className="strong" style={{ cursor: "pointer" }}>Aperçu avec un exemple</summary>
+        <summary className="strong cursor-pointer">Aperçu avec un exemple</summary>
         <p style={{ whiteSpace: "pre-wrap", marginTop: 8, color: "var(--text-2)" }}>{preview || "—"}</p>
       </details>
     </>
@@ -126,12 +126,12 @@ export function GenerateButton({ templates, sessions, presetTemplateId, label = 
       </label>
       {kind === "convocation" ? (
         <div className="row g12">
-          <label className="field" style={{ flex: 1 }}><span className="label">Date ({"{{date}}"})</span><input type="date" name="date" className="input" /></label>
+          <label className="field flex-1"><span className="label">Date ({"{{date}}"})</span><input type="date" name="date" className="input" /></label>
           <label className="field" style={{ width: 140 }}><span className="label">Heure ({"{{heure}}"})</span><input type="time" name="time" className="input" /></label>
         </div>
       ) : null}
-      <fieldset className="col g6" style={{ border: 0, padding: 0, margin: 0 }}>
-        <legend className="label" style={{ marginBottom: 6 }}>Statut des documents</legend>
+      <fieldset className="col g6 border-0 p-0 m-0">
+        <legend className="label mb-1.5">Statut des documents</legend>
         <label className="check small"><input type="radio" name="status" value="genere" defaultChecked={kind !== "certificat_realisation"} /> Remis tel quel (pas de signature attendue)</label>
         <label className="check small"><input type="radio" name="status" value="a_signer" defaultChecked={kind === "certificat_realisation"} /> À signer (suivi de signature)</label>
       </fieldset>

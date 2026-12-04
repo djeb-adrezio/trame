@@ -128,7 +128,7 @@ export function ConfirmButton({ action, children, title, body, confirmLabel = "C
         </>}>
         {typeToConfirm ? (
           <div className="field">
-            <label className="label" htmlFor={inputId}>Pour confirmer, saisissez <span className="mono strong" style={{ color: "var(--text)" }}>{typeToConfirm}</span></label>
+            <label className="label" htmlFor={inputId}>Pour confirmer, saisissez <span className="mono strong text-text">{typeToConfirm}</span></label>
             <input id={inputId} className="input mono" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" spellCheck={false} />
           </div>
         ) : null}
@@ -184,7 +184,7 @@ export function FormModal({ trigger, title, description, action, children, submi
       <Modal open={open} onClose={close} title={title} description={description} width={width}>
         <ActionForm id={formId} action={action} className="col g16" onDone={(r) => { if (r.ok) close(); onDone?.(r); }}>
           {typeof children === "function" ? children(close) : children}
-          <div className="row g8" style={{ justifyContent: "flex-end" }}>
+          <div className="row g8 justify-end">
             <Button type="button" onClick={close}>Annuler</Button>
             <SubmitButton variant={submitVariant} size="md">{submitLabel}</SubmitButton>
           </div>

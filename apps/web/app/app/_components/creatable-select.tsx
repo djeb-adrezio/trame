@@ -277,7 +277,7 @@ export function CreatableSelect({
                   }}
                 >
                   {it.type === "create" ? <Plus className="i i-sm" aria-hidden="true" style={{ flex: "none" }} /> : null}
-                  <span className="col grow" style={{ minWidth: 0 }}>
+                  <span className="col grow min-w-0">
                     <span className="small truncate">{it.type === "option" ? it.option.label : it.label}</span>
                     {it.type === "option" && it.option.hint ? <span className="xs faint truncate">{it.option.hint}</span> : null}
                   </span>

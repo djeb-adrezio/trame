@@ -115,11 +115,11 @@ async function Factures({ orgId, sp, year }: { orgId: string; sp: SP; year: stri
         <Kpi label="En retard" value={euros(sum(late))} tone={late.length ? "rouge" : undefined} icon={AlertTriangle} foot={`${nombre(late.length)} factures · ${nombre(late30.length)} à plus de 30 jours`} />
       </div>
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start" }}>
+      <div className="flex flex-wrap gap-4 items-start">
         <section className="card card-flush" style={{ flex: "999 1 640px", minWidth: 0 }}>
-          <div className="row g8 wrap" style={{ padding: "12px 16px", borderBottom: "1px solid var(--line)" }}>
+          <div className="row g8 wrap card-bar">
             <SegParam param="payeur" label="Type de financeur" options={[{ value: "", label: "Toutes" }, { value: "opco", label: "OPCO" }, { value: "region", label: "Région" }, { value: "cpf", label: "CPF" }, { value: "entreprise", label: "Entreprises" }, { value: "france_travail", label: "France Travail" }, { value: "apprenant", label: "Particuliers" }]} />
-            <div className="row g8 wrap" style={{ marginLeft: "auto" }}>
+            <div className="row g8 wrap ml-auto">
               <SelectParam param="statut" label="Statut" allLabel="Tous les statuts" options={Object.entries(INVOICE_STATUSES).map(([k, v]) => ({ value: k, label: v }))} />
               <SearchParamInput placeholder="N°, financeur, apprenant" label="Rechercher une facture" style={{ maxWidth: 260 }} />
             </div>
@@ -139,9 +139,9 @@ async function Factures({ orgId, sp, year }: { orgId: string; sp: SP; year: stri
                     return (
                       <tr key={i.id}>
                         <td className="mono">{i.number}</td>
-                        <td><span className="col" style={{ lineHeight: 1.3 }}><span className="strong">{i.payerName}</span><span className="xs faint">{PAYER_TYPES[i.payerType as keyof typeof PAYER_TYPES] ?? i.payerType}</span></span></td>
-                        <td className="muted" style={{ whiteSpace: "normal", minWidth: 220 }}>
-                          <span className="col" style={{ lineHeight: 1.3 }}>
+                        <td><span className="col leading-[1.3]"><span className="strong">{i.payerName}</span><span className="xs faint">{PAYER_TYPES[i.payerType as keyof typeof PAYER_TYPES] ?? i.payerType}</span></span></td>
+                        <td className="muted whitespace-normal min-w-[220px]">
+                          <span className="col leading-[1.3]">
                             <span>{i.label}</span>
                             {l?.id ? <Link href={`/app/apprenants/${l.id}`} className="xs">{fullName(l)}</Link> : null}
                           </span>
@@ -176,7 +176,7 @@ async function Factures({ orgId, sp, year }: { orgId: string; sp: SP; year: stri
             <div className="boost-h"><span className="boost-mark"><Zap className="i" /></span>Relances prêtes</div>
             {late.length ? (
               <>
-                <span className="small" style={{ color: "var(--text-2)" }}>{nombre(late.length)} facture{late.length > 1 ? "s" : ""} en retard, regroupée{late.length > 1 ? "s" : ""} par financeur. Les entreprises et particuliers sont relancés par e-mail ; les OPCO se relancent depuis leur espace en ligne.</span>
+                <span className="small text-text-2">{nombre(late.length)} facture{late.length > 1 ? "s" : ""} en retard, regroupée{late.length > 1 ? "s" : ""} par financeur. Les entreprises et particuliers sont relancés par e-mail ; les OPCO se relancent depuis leur espace en ligne.</span>
                 <div className="col g6 small">
                   {groups.slice(0, 5).map(([k, v]) => (
                     <div key={k} className="row between g8"><span className="truncate">{k} · {v.n} facture{v.n > 1 ? "s" : ""}</span><span className="strong num">{euros(v.cents)}</span></div>
@@ -188,12 +188,12 @@ async function Factures({ orgId, sp, year }: { orgId: string; sp: SP; year: stri
                   <Link href="/app/facturation?statut=en_retard" className="btn btn-sm btn-soft-mauve">Voir les factures</Link>
                 </div>
               </>
-            ) : <span className="small" style={{ color: "var(--text-2)" }}>Aucune facture en retard : rien à relancer aujourd'hui.</span>}
+            ) : <span className="small text-text-2">Aucune facture en retard : rien à relancer aujourd'hui.</span>}
           </section>
           <Card style={{ gap: 12 }}>
             <CardHeader title="Bilan pédagogique et financier" actions={<span className="badge badge-outline">Exercice {year}</span>} />
             <span className="small muted">trame prépare le cadre C (produits par financeur) et l'effectif formé à partir de vos factures et contrats. À transmettre avant le 31 mai {Number(year) + 1}.</span>
-            <Link href={`/app/facturation?onglet=bpf&annee=${year}`} className="btn btn-sm" style={{ alignSelf: "flex-start" }}><Landmark className="i i-sm" />Préparer le BPF</Link>
+            <Link href={`/app/facturation?onglet=bpf&annee=${year}`} className="btn btn-sm self-start"><Landmark className="i i-sm" />Préparer le BPF</Link>
           </Card>
         </aside>
       </div>
@@ -259,14 +259,14 @@ async function Bpf({ orgId, year }: { orgId: string; year: string }) {
       </div>
       <div className="split">
         <section className="card card-flush">
-          <div style={{ padding: "14px 16px", borderBottom: "1px solid var(--line)" }}><h2 className="h3">Cadre C — Origine des produits</h2><span className="xs faint">Montants hors taxes facturés en {year}</span></div>
+          <div className="card-bar py-3.5"><h2 className="h3">Cadre C — Origine des produits</h2><span className="xs faint">Montants hors taxes facturés en {year}</span></div>
           <div className="table-wrap">
             <table className="table">
               <thead><tr><th>Origine</th><th className="r">Factures</th><th className="r">Montant</th><th className="r">dont encaissé</th></tr></thead>
               <tbody>
                 {lines.map((l) => (
                   <tr key={l.key} style={l.cents ? undefined : { color: "var(--text-4)" }}>
-                    <td style={{ whiteSpace: "normal" }}>{l.label}</td><td className="r num">{nombre(l.n)}</td><td className="r num strong">{euros(l.cents)}</td><td className="r num muted">{euros(l.paid)}</td>
+                    <td className="whitespace-normal">{l.label}</td><td className="r num">{nombre(l.n)}</td><td className="r num strong">{euros(l.cents)}</td><td className="r num muted">{euros(l.paid)}</td>
                   </tr>
                 ))}
                 <tr><td className="strong">Total des produits de la formation</td><td className="r num strong">{nombre(invs.length)}</td><td className="r num strong">{euros(totalCents)}</td><td className="r num strong">{euros(lines.reduce((a, l) => a + l.paid, 0))}</td></tr>
@@ -275,7 +275,7 @@ async function Bpf({ orgId, year }: { orgId: string; year: string }) {
           </div>
         </section>
         <section className="card card-flush">
-          <div style={{ padding: "14px 16px", borderBottom: "1px solid var(--line)" }}><h2 className="h3">Personnes formées et heures</h2><span className="xs faint">Par type de dispositif, contrats actifs en {year}</span></div>
+          <div className="card-bar py-3.5"><h2 className="h3">Personnes formées et heures</h2><span className="xs faint">Par type de dispositif, contrats actifs en {year}</span></div>
           {totalPeople === 0 ? (
             <Empty icon={FileText} title="Aucun contrat actif sur cet exercice" />
           ) : (

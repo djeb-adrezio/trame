@@ -123,7 +123,7 @@ export default async function IaPage({ searchParams }: { searchParams: Promise<R
           <span className="boost-mark" style={{ width: 40, height: 40, borderRadius: 12 }} aria-hidden="true"><Zap className="i" style={{ width: 20, height: 20 }} /></span>
           <div className="col g4"><span className="eyebrow">Plateforme · fournisseur Groq</span><h1 className="h1">Boost IA</h1></div>
         </div>
-        <div className="row g10 wrap" style={{ alignItems: "center" }}>
+        <div className="row g10 wrap items-center">
           {groq ? <Badge tone="emeraude" dot>Groq configuré</Badge> : <Badge tone="rouge" dot>Groq non configuré · mode repli</Badge>}
           <SegLinks base="/ia" params={params} name="periode" label="Période" value={periode} options={[{ value: "7j", label: "7 jours" }, { value: "30j", label: "30 jours" }, { value: "90j", label: "90 jours" }]} />
         </div>
@@ -180,11 +180,11 @@ export default async function IaPage({ searchParams }: { searchParams: Promise<R
             <div className="list">
               {byModel.map((m) => (
                 <div key={m.model ?? "?"} className="list-item">
-                  <div className="grow col g2" style={{ minWidth: 0 }}>
+                  <div className="grow col g2 min-w-0">
                     <p className="small strong">{m.model ? MODEL_INFO[m.model]?.label ?? "Autre modèle" : "Non renseigné"} <span className="mono xs faint">{m.model ?? ""}</span></p>
                     <p className="xs muted">{m.model ? MODEL_INFO[m.model]?.sub ?? "Appel direct" : "Appels sans modèle enregistré"}</p>
                   </div>
-                  <div className="col" style={{ alignItems: "flex-end" }}>
+                  <div className="col items-end">
                     <span className="small num strong">{latence(Math.round(m.avgLatency))}</span>
                     <span className="xs faint num">{nombre(m.tokens)} jetons</span>
                   </div>
@@ -236,7 +236,7 @@ export default async function IaPage({ searchParams }: { searchParams: Promise<R
         </div>
 
         <div className="card card-flush">
-          <div className="card-h" style={{ padding: "16px 20px" }}><h2 className="h3">Acceptation par fonctionnalité</h2><span className="small muted">{periodLabel}</span></div>
+          <div className="card-h px-5 py-4"><h2 className="h3">Acceptation par fonctionnalité</h2><span className="small muted">{periodLabel}</span></div>
           {byFeature.length ? (
             <div className="table-wrap">
               <table className="table">
@@ -254,19 +254,19 @@ export default async function IaPage({ searchParams }: { searchParams: Promise<R
                 </tbody>
               </table>
             </div>
-          ) : <div style={{ padding: 20 }}><Empty icon={BarChart3} title="Pas encore de données">Les taux d’acceptation apparaîtront dès les premiers appels.</Empty></div>}
+          ) : <div className="p-5"><Empty icon={BarChart3} title="Pas encore de données">Les taux d’acceptation apparaîtront dès les premiers appels.</Empty></div>}
         </div>
       </div>
 
       <div className="card card-flush" id="quotas">
-        <div className="card-h" style={{ padding: "16px 20px" }}>
+        <div className="card-h px-5 py-4">
           <div className="col g2"><h2 className="h3">Classement par espace</h2><span className="small muted">Requêtes sur {periodLabel} et consommation du mois en cours par rapport au quota</span></div>
           {overQuota.length ? <Badge tone="rouge" dot>{overQuota.length} espace{overQuota.length > 1 ? "s" : ""} au-delà de 90 %</Badge> : null}
         </div>
         {rows.length ? (
           <div className="table-wrap">
             <table className="table">
-              <thead><tr><th>Espace</th><th className="r">Requêtes</th><th className="r">Jetons</th><th style={{ minWidth: 240 }}>Ce mois / quota</th>{canWrite ? <th className="r"><span className="sr-only">Actions</span></th> : null}</tr></thead>
+              <thead><tr><th>Espace</th><th className="r">Requêtes</th><th className="r">Jetons</th><th className="min-w-60">Ce mois / quota</th>{canWrite ? <th className="r"><span className="sr-only">Actions</span></th> : null}</tr></thead>
               <tbody>
                 {rows.map((r) => {
                   const pct = Number.isFinite(r.ratio) ? r.ratio : 1;
@@ -308,7 +308,7 @@ export default async function IaPage({ searchParams }: { searchParams: Promise<R
               </tbody>
             </table>
           </div>
-        ) : <div style={{ padding: 20 }}><Empty icon={ShieldCheck} title="Aucun espace">Créez un espace pour suivre sa consommation de Boost.</Empty></div>}
+        ) : <div className="p-5"><Empty icon={ShieldCheck} title="Aucun espace">Créez un espace pour suivre sa consommation de Boost.</Empty></div>}
       </div>
 
       {overQuota.length ? (
