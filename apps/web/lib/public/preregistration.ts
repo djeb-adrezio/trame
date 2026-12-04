@@ -1,5 +1,6 @@
 "use server";
 import { layout, sendEmail } from "@trame/auth/email";
+import { emailBrand } from "@/lib/brand/assets";
 import { FUNDINGS, preRegistrationSchema } from "@trame/core";
 import {
   and, application, db, eq, filEvent, formation, inArray, learner, member, notification, organization, sql, tenant, trainingSession, user,
@@ -185,6 +186,7 @@ export async function submitPreRegistration(_prev: PreRegistrationState, form: F
       subject: `Pré-inscription reçue — ${f.f.title}`,
       tag: "preinscription",
       html: layout({
+        brand: emailBrand({ org: f.org, tenant: f.t }),
         title: "Votre pré-inscription est bien reçue",
         intro: `Bonjour ${esc(input.firstName)}, merci pour votre intérêt pour la formation <b>${esc(f.f.title)}</b> chez ${esc(f.org.name)}. Votre dossier porte le numéro <b>${dossier}</b>.<br><br>Prochaines étapes : déposez vos pièces justificatives depuis votre espace candidat, puis l'équipe vous propose un entretien de motivation.${fundingTxt ? `<br><br>Financement envisagé : ${esc(fundingTxt)}.` : ""}`,
         cta: { label: "Accéder à mon espace candidat", url: espaceUrl },

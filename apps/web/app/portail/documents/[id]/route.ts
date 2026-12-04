@@ -2,7 +2,7 @@ import { dateCourte, dateLongue, fullName } from "@trame/core";
 import { and, db, document, eq, formation, learner, trainingSession, tutor } from "@trame/db";
 import { NextResponse, type NextRequest } from "next/server";
 import { orgForApi } from "@/lib/session";
-import { buildPdf, pdfResponse } from "@/lib/public/pdf";
+import { buildPdf, pdfContactLine, pdfResponse } from "@/lib/public/pdf";
 import { releveResponse } from "@/lib/pedago/releve";
 
 const KIND_LABEL: Record<string, string> = {
@@ -78,7 +78,10 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     },
     { heading: label, text: doc.content?.trim() || defaultText(doc.kind, ctx.org.name, who, formationTitle) },
   ];
-  const bytes = await buildPdf({ orgName: ctx.org.name, title: doc.title, subtitle: label, blocks });
+  const bytes = await buildPdf({
+    orgName: ctx.org.name, orgId: ctx.org.id, contact: pdfContactLine(ctx.tenant), brandColor: ctx.tenant.brandColor,
+    title: doc.title, subtitle: label, blocks,
+  });
   return pdfResponse(bytes, doc.title);
 }
 

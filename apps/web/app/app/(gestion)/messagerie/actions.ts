@@ -1,6 +1,7 @@
 "use server";
 import { draftMessage } from "@trame/ai";
 import { layout, sendEmail } from "@trame/auth/email";
+import { emailBrand, type EmailBrand } from "@/lib/brand/assets";
 import { and, campaign, db, desc, eq, isNull, message, notification } from "@trame/db";
 import { refresh, revalidatePath } from "next/cache";
 import { ActionError, staffAction } from "@/lib/app/ctx";
@@ -25,7 +26,7 @@ export async function sendThreadMessage(threadKey: string, _: unknown, fd: FormD
       if (!p.email) throw new ActionError(`Aucune adresse e-mail connue pour ${p.name}.`);
       const r = await sendEmail({
         to: p.email, subject: subject!, tag: "messagerie",
-        html: layout({ title: subject!, intro: htmlBody(body), outro: `Message envoyé par ${escapeHtml(ctx.user.name)} — ${escapeHtml(ctx.org.name)}. Répondez directement à cet e-mail ou depuis votre espace trame.` }),
+        html: layout({ brand: emailBrand(ctx), title: subject!, intro: htmlBody(body), outro: `Message envoyé par ${escapeHtml(ctx.user.name)} — ${escapeHtml(ctx.org.name)}. Répondez directement à cet e-mail ou depuis votre espace trame.` }),
         text: `${body}\n\n— ${ctx.user.name}, ${ctx.org.name}`,
       });
       if (!r.ok) throw new ActionError("L'e-mail n'a pas pu être envoyé. Réessayez dans un instant.");
@@ -88,7 +89,7 @@ export async function draftCampaign(name: string, audience: string, hint: string
   });
 }
 
-async function deliver(orgId: string, orgName: string, senderName: string, c: { name: string; subject: string | null; body: string; audience: string }) {
+async function deliver(orgId: string, orgName: string, senderName: string, c: { name: string; subject: string | null; body: string; audience: string }, brand: EmailBrand) {
   const key = audienceKeyFromLabel(c.audience);
   if (!key) throw new ActionError("Audience inconnue pour cette campagne.");
   const all = await audienceRecipients(orgId, key);
@@ -99,7 +100,7 @@ async function deliver(orgId: string, orgName: string, senderName: string, c: { 
   for (const r of list) {
     const res = await sendEmail({
       to: r.email, subject, tag: "campagne",
-      html: layout({ title: subject, intro: htmlBody(c.body), outro: `Vous recevez cet e-mail de la part de ${escapeHtml(orgName)} (${escapeHtml(senderName)}).` }),
+      html: layout({ brand, title: subject, intro: htmlBody(c.body), outro: `Vous recevez cet e-mail de la part de ${escapeHtml(orgName)} (${escapeHtml(senderName)}).` }),
       text: `${c.body}\n\n— ${orgName}`,
     });
     if (res.ok) sent++;
@@ -129,7 +130,7 @@ export async function saveCampaign(_: unknown, fd: FormData): Promise<ActionResu
     const recipients = (await audienceRecipients(ctx.org.id, audKey)).length;
     const base = { organizationId: ctx.org.id, name, channel: "email", audience: AUDIENCES[audKey], subject, body, recipients: Math.min(recipients, MAX_RECIPIENTS) };
     if (intent === "envoyer") {
-      const { sent, total } = await deliver(ctx.org.id, ctx.org.name, ctx.user.name, base);
+      const { sent, total } = await deliver(ctx.org.id, ctx.org.name, ctx.user.name, base, emailBrand(ctx));
       await db.insert(campaign).values({ ...base, status: "envoyee", sentAt: new Date(), recipients: sent });
       revalidatePath("/app/messagerie");
       return { ok: true, message: `Campagne envoyée à ${sent} destinataire${sent > 1 ? "s" : ""}${total > MAX_RECIPIENTS ? ` (limite de ${MAX_RECIPIENTS} atteinte sur ${total})` : ""}.` };
@@ -148,7 +149,7 @@ export async function sendCampaignNow(id: string): Promise<ActionResult> {
     if (!c) throw new ActionError("Campagne introuvable dans cet espace.");
     if (c.status === "envoyee") throw new ActionError("Cette campagne a déjà été envoyée.");
     if (c.channel !== "email") throw new ActionError("Seules les campagnes e-mail peuvent être envoyées depuis trame pour le moment.");
-    const { sent } = await deliver(ctx.org.id, ctx.org.name, ctx.user.name, c);
+    const { sent } = await deliver(ctx.org.id, ctx.org.name, ctx.user.name, c, emailBrand(ctx));
     await db.update(campaign).set({ status: "envoyee", sentAt: new Date(), recipients: sent }).where(and(eq(campaign.id, c.id), eq(campaign.organizationId, ctx.org.id)));
     revalidatePath("/app/messagerie");
     return { ok: true, message: `Campagne « ${c.name} » envoyée à ${sent} destinataire${sent > 1 ? "s" : ""}.` };

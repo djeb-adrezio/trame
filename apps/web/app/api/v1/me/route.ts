@@ -2,6 +2,7 @@ import { initiales, roleLabel } from "@trame/core";
 import { and, asc, company, count, db, eq, isNull, member, message, ne, notification, or, organization, tenant } from "@trame/db";
 import { apiContext, apprenticesOf, learnerOf } from "@/lib/api/context";
 import { handle, ok } from "@/lib/api/http";
+import { absoluteUrl } from "@/lib/brand/assets";
 import { areaForRole, learnerProfile } from "@/lib/api/people";
 import type { MeResponse } from "@/lib/api/types";
 
@@ -41,7 +42,7 @@ export const GET = handle(async () => {
 
   const body: MeResponse = {
     user: { id: ctx.user.id, name: ctx.user.name, email: ctx.user.email, image: ctx.user.image ?? null, initials: initiales(ctx.user.name) },
-    org: { id: ctx.org.id, name: ctx.org.name, slug: ctx.org.slug, logo: ctx.org.logo, type: ctx.tenant.type, city: ctx.tenant.city, tagline: ctx.tenant.tagline },
+    org: { id: ctx.org.id, name: ctx.org.name, slug: ctx.org.slug, logo: absoluteUrl(ctx.org.logo), type: ctx.tenant.type, city: ctx.tenant.city, tagline: ctx.tenant.tagline },
     role: ctx.role,
     roleLabel: roleLabel(ctx.role),
     area: areaForRole(ctx.role),

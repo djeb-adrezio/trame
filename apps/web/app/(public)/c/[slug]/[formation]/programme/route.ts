@@ -1,6 +1,6 @@
 import { dateCourte, euros, pourcent } from "@trame/core";
 import { fundingLabel, getCentre, getFormationBySlug, kindModes, levelLong } from "@/lib/public/catalog";
-import { buildPdf, pdfResponse, type PdfBlock } from "@/lib/public/pdf";
+import { buildPdf, pdfContactLine, pdfResponse, type PdfBlock } from "@/lib/public/pdf";
 
 /** Programme détaillé d'une formation en PDF (information du public, Qualiopi ind. 1). */
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string; formation: string }> }) {
@@ -43,6 +43,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     { heading: "Prochaines sessions", bullets: f.sessions.length ? f.sessions.map((s) => `Du ${dateCourte(s.startDate)} au ${dateCourte(s.endDate)}${s.city ? ` — ${s.city}` : ""}`) : ["Dates à venir : contactez le centre."] },
     { heading: "Contact", text: [centre.org.name, centre.tenant.phone, centre.tenant.email].filter(Boolean).join(" · ") },
   ];
-  const bytes = await buildPdf({ orgName: centre.org.name, title: f.title, subtitle: "Programme de formation", blocks });
+  const bytes = await buildPdf({
+    orgName: centre.org.name, orgId: centre.org.id, contact: pdfContactLine(centre.tenant), brandColor: centre.tenant.brandColor,
+    title: f.title, subtitle: "Programme de formation", blocks,
+  });
   return pdfResponse(bytes, `Programme ${f.title}`);
 }

@@ -1,6 +1,7 @@
 import "server-only";
 import { dateLongue } from "@trame/core";
 import { PDFDocument, rgb, StandardFonts, type PDFFont, type PDFPage } from "pdf-lib";
+import { embedOrgLogo, hexRgb } from "@/lib/pedago/pdf";
 
 /**
  * Génération de PDF sobres (programme de formation, convocation, attestation…).
@@ -32,16 +33,22 @@ function wrap(text: string, font: PDFFont, size: number, width: number): string[
   return out;
 }
 
-export async function buildPdf(opts: { orgName: string; title: string; subtitle?: string; blocks: PdfBlock[]; footer?: string }): Promise<Uint8Array> {
+export async function buildPdf(opts: {
+  orgName: string; title: string; subtitle?: string; blocks: PdfBlock[]; footer?: string;
+  /** Espace émetteur : son logo et sa couleur de marque remplacent la marque trame en en-tête. */
+  orgId?: string | null; contact?: string | null; brandColor?: string | null;
+}): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.setTitle(pdfSafe(opts.title));
+  doc.setAuthor(pdfSafe(opts.orgName));
   doc.setProducer("trame");
   doc.setCreator("trame");
   const regular = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const logo = await embedOrgLogo(doc, opts.orgId);
   const ink = rgb(0.04, 0.04, 0.045);
   const muted = rgb(0.32, 0.32, 0.36);
-  const mauve = rgb(0.43, 0.16, 0.85);
+  const mauve = hexRgb(opts.brandColor, rgb(0.43, 0.16, 0.85));
   const W = 595.28, H = 841.89, M = 56, CW = W - 2 * M;
 
   let page: PDFPage = doc.addPage([W, H]);
@@ -50,12 +57,20 @@ export async function buildPdf(opts: { orgName: string; title: string; subtitle?
   const need = (h: number) => { if (y - h < M + 30) newPage(); };
   const draw = (t: string, x: number, size: number, font: PDFFont, color = ink) => page.drawText(pdfSafe(t), { x, y, size, font, color });
 
-  // En-tête
-  page.drawRectangle({ x: M, y: y - 22, width: 22, height: 22, color: ink });
-  page.drawCircle({ x: M + 16.5, y: y - 16.5, size: 1.8, color: mauve });
-  y -= 15;
-  draw(opts.orgName, M + 32, 12, bold);
-  y -= 30;
+  // En-tête : logo de l'espace (ou marque trame), nom et coordonnées
+  let textX = M + 32;
+  if (logo) {
+    const scale = Math.min(110 / logo.width, 30 / logo.height);
+    const w = logo.width * scale, h = logo.height * scale;
+    page.drawImage(logo, { x: M, y: y - 26 + (30 - h) / 2, width: w, height: h });
+    textX = M + w + 10;
+  } else {
+    page.drawRectangle({ x: M, y: y - 22, width: 22, height: 22, color: ink });
+    page.drawCircle({ x: M + 16.5, y: y - 16.5, size: 1.8, color: mauve });
+  }
+  y -= 13;
+  draw(opts.orgName, textX, 12, bold);
+  if (opts.contact) { y -= 12; draw(opts.contact.slice(0, 110), textX, 8, regular, muted); y -= 20; } else y -= 32;
   for (const l of wrap(opts.title, bold, 20, CW)) { need(26); draw(l, M, 20, bold); y -= 26; }
   if (opts.subtitle) for (const l of wrap(opts.subtitle, regular, 11, CW)) { need(16); draw(l, M, 11, regular, muted); y -= 16; }
   y -= 8;
@@ -83,6 +98,12 @@ export async function buildPdf(opts: { orgName: string; title: string; subtitle?
     p.drawText(pdfSafe(foot), { x: M, y: 32, size: 8.5, font: regular, color: muted });
   }
   return doc.save();
+}
+
+/** Ligne de coordonnées d'un espace pour l'en-tête des PDF (adresse, téléphone, e-mail, site). */
+export function pdfContactLine(t: { address: string | null; city: string | null; phone: string | null; email: string | null; website: string | null }): string {
+  const city = t.city && !(t.address ?? "").toLowerCase().includes(t.city.toLowerCase()) ? t.city : null;
+  return [t.address, city, t.phone, t.email, t.website?.replace(/^https?:\/\//, "").replace(/\/$/, "")].filter(Boolean).join(" · ");
 }
 
 export function pdfResponse(bytes: Uint8Array, filename: string, inline = true): Response {

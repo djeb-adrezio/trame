@@ -6,6 +6,7 @@ import { learnersOfSession } from "@/lib/pedago/data";
 import { draftMessage } from "@trame/ai";
 import { sendEmail } from "@trame/auth";
 import { layout } from "@trame/auth/email";
+import { emailBrand } from "@/lib/brand/assets";
 import { attendanceStatusSchema } from "@trame/core";
 import { and, attendance, company, course, db, eq, inArray, learner, message, tutor } from "@trame/db";
 import { revalidatePath } from "next/cache";
@@ -145,7 +146,7 @@ export async function notifyEmployer(_: ActionState, fd: FormData): Promise<Acti
     const rows = await db.select({ id: attendance.id }).from(attendance)
       .where(and(eq(attendance.organizationId, ctx.org.id), eq(attendance.learnerId, learnerId), inArray(attendance.id, ids)));
     if (!rows.length) return fail("Absences introuvables.");
-    const html = layout({ title: subject, intro: escapeHtml(body).replace(/\n/g, "<br>"), outro: `Message envoyé par ${escapeHtml(ctx.user.name)} — ${escapeHtml(ctx.org.name)}, via trame.` });
+    const html = layout({ brand: emailBrand(ctx), title: subject, intro: escapeHtml(body).replace(/\n/g, "<br>"), outro: `Message envoyé par ${escapeHtml(ctx.user.name)} — ${escapeHtml(ctx.org.name)}, via trame.` });
     const sent = await sendEmail({ to, subject, html, text: body, tag: "absence-employeur" });
     if (!sent.ok) return fail("L'e-mail n'a pas pu être envoyé. Réessayez plus tard.");
     await db.update(attendance).set({ employerNotifiedAt: new Date() }).where(inArray(attendance.id, rows.map((r) => r.id)));
