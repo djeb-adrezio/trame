@@ -89,7 +89,7 @@ Rôles d'espace (`member.role`, voir `packages/core/src/roles.ts`) :
 `tuteur` (`/portail/entreprise`), `candidat` (`/portail/candidat`).
 Rôles plateforme (`user.role`) : `superadmin`, `support` (console), `user`.
 
-## 6. Comptes de démo (mot de passe `trame-demo`)
+## 6. Comptes de démo (mot de passe : `DEMO_PASSWORD` dans `.env.local`)
 
 | Compte | Rôle |
 |---|---|
@@ -125,7 +125,7 @@ Connexion en ligne de commande (pour tester une page protégée) :
 ```bash
 curl -s -c .data/cj.txt -X POST http://localhost:3000/api/auth/sign-in/email \
   -H "Content-Type: application/json" -H "Origin: http://localhost:3000" \
-  -d '{"email":"direction@lekol.re","password":"trame-demo"}'
+  -d '{"email":"direction@lekol.re","password":"<DEMO_PASSWORD>"}'
 curl -s -b .data/cj.txt http://localhost:3000/app
 ```
 

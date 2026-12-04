@@ -3,7 +3,7 @@
  * Usage : pnpm db:seed            (refuse si les données existent déjà)
  *         pnpm db:seed -- --force (efface d'abord les données de démo)
  *
- * Tous les comptes de démo ont le mot de passe : trame-demo
+ * Mot de passe de tous les comptes de démo : DEMO_PASSWORD (.env.local), sinon « trame-demo ».
  */
 import {
   COMMUNES_REUNION, DEFAULT_MODULES, FIL_KEYS, OPCOS, PLANS, QUALIOPI_INDICATORS,
@@ -18,7 +18,7 @@ import * as s from "../src/schema";
 
 const db = getDb();
 const force = process.argv.includes("--force");
-const PASSWORD = "trame-demo";
+const PASSWORD = process.env.DEMO_PASSWORD?.trim() || "trame-demo";
 
 /* ---------- Aléatoire déterministe ---------- */
 let seed = 20261204;
@@ -235,7 +235,7 @@ async function main() {
 
   /* ---------- Plateforme ---------- */
   await seedPlatform(orgIds, superAdminIds[0]!, supportId);
-  console.log("✓ Données de démo prêtes. Mot de passe de tous les comptes : trame-demo");
+  console.log(`✓ Données de démo prêtes. Mot de passe de tous les comptes : ${process.env.DEMO_PASSWORD?.trim() ? "celui de DEMO_PASSWORD (.env.local)" : "trame-demo"}`);
 }
 
 /* =====================================================================

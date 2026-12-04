@@ -34,7 +34,7 @@ pnpm dev            # web sur http://localhost:3000 + console sur http://localho
 
 ## Comptes de démonstration
 
-Mot de passe commun : `trame-demo`. Liste complète et scénarios de test : `docs/CONVENTIONS.md` §6.
+Mot de passe commun : la valeur de `DEMO_PASSWORD` dans `.env.local` (absente du dépôt ; « trame-demo » si elle est vide). Liste complète et scénarios de test : `docs/CONVENTIONS.md` §6.
 Les codes de connexion (OTP) des comptes fictifs ne partent pas par e-mail : ils s'affichent sur
 http://localhost:3000/dev/mails.
 
@@ -52,8 +52,10 @@ Variables : celles de `.env.local`, plus `TRAME_APP` (`web` ou `admin`). `NEXT_P
 son domaine Vercel. Ajoutez les URL de rappel OAuth de production (Google, Microsoft).
 `.vercelignore` empêche l'envoi des secrets et des données locales.
 
-> Tant que les comptes de démo existent, gardez la protection Vercel active sur tous les
-> domaines (Settings › Deployment Protection) : leur mot de passe figure dans ce dépôt.
+> Le site web de démonstration (`trame-web.vercel.app`) est public ; ses préversions et la console
+> restent derrière la protection Vercel. Ne remettez jamais dans le dépôt le mot de passe des comptes
+> de démo. Pour le changer : nouvelle valeur de `DEMO_PASSWORD` dans `.env.local`, puis
+> `pnpm --filter @trame/db exec tsx scripts/demo-password.ts --ancien <ancienne valeur>`.
 
 ## Documentation
 

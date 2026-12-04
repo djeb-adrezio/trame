@@ -143,7 +143,7 @@ npx tsx scripts/demo-licences.ts --json    # pour les scripts
 
 Les clés `non_activee` créent un espace à l'activation ; les clés `active` rattachent le poste à un
 espace existant (ex. Lékol Pro) ; une clé `revoquee` doit être refusée. Ensuite, connectez-vous au
-back-office avec un compte de démo (`formateur@lekol.re` / `trame-demo` a des cours aujourd'hui).
+back-office avec un compte de démo (`formateur@lekol.re` a des cours aujourd'hui ; mot de passe : `DEMO_PASSWORD` de `.env.local`).
 
 Données locales du poste : `%APPDATA%\re.trame.desktop\trame.json` (supprimer ce fichier remet
 l'application à zéro ; la session du back-office est dans `%LOCALAPPDATA%\re.trame.desktop\EBWebView`).

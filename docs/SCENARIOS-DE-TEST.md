@@ -1,6 +1,8 @@
 # Scénarios de test — trame
 
-Mot de passe de tous les comptes de démo : **`trame-demo`**.
+Mot de passe de tous les comptes de démo : la valeur de `DEMO_PASSWORD` dans `.env.local` (absente du dépôt ; « trame-demo » si elle est vide).
+Site de démonstration en ligne : https://trame-web.vercel.app (public). La console
+https://trame-admin.vercel.app reste réservée à votre compte Vercel.
 Démarrage : `pnpm dev` (web sur http://localhost:3000, console sur http://localhost:3001).
 Les codes reçus par e-mail par les comptes fictifs s'affichent sur http://localhost:3000/dev/mails.
 
@@ -67,9 +69,8 @@ application d'authentification (ou cliquez sur « Plus tard », disponible seule
   `trame-bureau-windows`).
   - Sur Mac : ouvrez le `.dmg`, glissez trame dans Applications, puis clic droit › Ouvrir (version non
     signée par Apple). Sur macOS 15 : Réglages Système › Confidentialité et sécurité › « Ouvrir quand même ».
-  - L'app se connecte à un serveur trame : par défaut `http://localhost:3000`, donc le web doit tourner
-    **sur le même ordinateur** (`pnpm dev`). Les sites Vercel, protégés par votre compte Vercel, ne
-    sont pas joignables depuis l'app.
+  - Adresse du serveur : `https://trame-web.vercel.app` (ou `http://localhost:3000` si le web tourne
+    sur le même ordinateur avec `pnpm dev`).
   - Clés de licence de démo : `npx tsx scripts/demo-licences.ts` dans `apps/desktop` (une clé `active` rattache le poste à Lékol Pro).
 
 ## 4. Vérifié automatiquement avant livraison
