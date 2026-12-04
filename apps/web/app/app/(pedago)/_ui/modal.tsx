@@ -3,6 +3,7 @@
 import { X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useId, useRef, type ReactNode } from "react";
+import { isTopDialog } from "../../_components/dialog";
 
 /**
  * Modale accessible : fermeture par Échap ou clic sur le fond, focus sur le premier champ,
@@ -30,7 +31,9 @@ export function Modal({ open, onClose, title, description, children, width = 560
       el?.focus();
     }, 30);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { e.stopPropagation(); onClose(); }
+      // Une modale de création rapide peut s'ouvrir par-dessus : seule la modale du dessus réagit.
+      if (!isTopDialog(ref.current)) return;
+      if (e.key === "Escape") { if (e.defaultPrevented) return; e.stopPropagation(); onClose(); }
       if (e.key === "Tab" && ref.current) {
         const items = Array.from(ref.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), input:not([disabled]):not([type=hidden]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])"));
         if (!items.length) return;

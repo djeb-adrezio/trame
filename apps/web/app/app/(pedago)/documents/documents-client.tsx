@@ -5,6 +5,7 @@ import { Alert } from "@trame/ui";
 import { AlertTriangle, FilePlus2, Files, Pencil } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { CreatableSelect } from "../../_components/creatable-select";
 import { ActionForm, FormModal, SubmitButton } from "../_ui/forms";
 import { bulkDocuments, generateDocuments, saveTemplate } from "./actions";
 
@@ -94,7 +95,9 @@ export function GenerateButton({ templates, sessions, presetTemplateId, label = 
   variant?: "primary" | "default" | "ghost";
 }) {
   const [tplId, setTplId] = useState(presetTemplateId ?? templates[0]?.id ?? "");
-  const kind = templates.find((t) => t.id === tplId)?.kind;
+  const [extraTpl, setExtraTpl] = useState<Array<{ id: string; name: string; kind: string }>>([]);
+  const allTpl = [...templates, ...extraTpl];
+  const kind = allTpl.find((t) => t.id === tplId)?.kind;
   return (
     <FormModal
       label={label}
@@ -107,12 +110,13 @@ export function GenerateButton({ templates, sessions, presetTemplateId, label = 
       submitLabel="Générer"
       width={560}
     >
-      <label className="field">
-        <span className="label">Modèle</span>
-        <select name="templateId" className="select" value={tplId} onChange={(e) => setTplId(e.target.value)} required>
-          {templates.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
-        </select>
-      </label>
+      <div className="field">
+        <label className="label" htmlFor="gen-template">Modèle</label>
+        <CreatableSelect id="gen-template" name="templateId" value={tplId} onChange={(v) => setTplId(v)} required placeholder="Choisir un modèle…"
+          options={allTpl.map((t) => ({ value: t.id, label: t.name, hint: DOC_KINDS.find((k) => k.key === t.kind)?.label }))}
+          create={{ kind: "modele" }}
+          onCreated={(c) => setExtraTpl((xs) => [...xs, { id: c.id, name: c.label, kind: c.meta?.kind ?? "attestation" }])} />
+      </div>
       <label className="field">
         <span className="label">Session</span>
         <select name="sessionId" className="select" required defaultValue="">

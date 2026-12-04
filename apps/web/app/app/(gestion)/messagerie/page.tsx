@@ -7,6 +7,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { staffPage } from "@/lib/app/ctx";
 import { ActionButton } from "../../_components/action-button";
+import { CreatableSelect } from "../../_components/creatable-select";
 import { Dialog } from "../../_components/dialog";
 import { PageHeader } from "../../_components/page-header";
 import { deleteCampaign, draftCampaign, draftThreadReply, markThreadRead, saveCampaign, sendCampaignNow, sendThreadMessage } from "./actions";
@@ -73,12 +74,13 @@ async function NewThreadDialog({ orgId }: { orgId: string }) {
     <Dialog trigger={<><Plus className="i i-sm" />Nouveau message</>} triggerClassName="btn btn-primary" title="Nouveau message" description="Choisissez le destinataire : la conversation s'ouvre, vous pourrez écrire ou demander à Boost de rédiger.">
       <form action="/app/messagerie" method="get" className="col g12">
         <Field label="Destinataire" htmlFor="nt-fil">
-          <select id="nt-fil" name="fil" className="select" required defaultValue="">
-            <option value="" disabled>Choisir un destinataire</option>
-            <optgroup label="Apprenants">{ls.map((l) => <option key={l.id} value={`learner:${l.id}`}>{l.lastName} {l.firstName}</option>)}</optgroup>
-            <optgroup label="Tuteurs">{ts.map((t) => <option key={t.id} value={`tutor:${t.id}`}>{fullName(t)} — {t.companyName}</option>)}</optgroup>
-            <optgroup label="Entreprises">{cs.map((c) => <option key={c.id} value={`company:${c.id}`}>{c.name}</option>)}</optgroup>
-          </select>
+          <CreatableSelect id="nt-fil" name="fil" required placeholder="Choisir un destinataire"
+            options={[
+              ...ls.map((l) => ({ value: `learner:${l.id}`, label: `${l.lastName} ${l.firstName}`, group: "Apprenants" })),
+              ...ts.map((t) => ({ value: `tutor:${t.id}`, label: fullName(t), hint: t.companyName, group: "Tuteurs" })),
+              ...cs.map((c) => ({ value: `company:${c.id}`, label: c.name, group: "Entreprises" })),
+            ]}
+            create={{ kind: "apprenant", valuePrefix: "learner:", label: "Nouvel apprenant…" }} />
         </Field>
         <div className="row" style={{ justifyContent: "flex-end" }}><button type="submit" className="btn btn-primary">Ouvrir la conversation</button></div>
       </form>

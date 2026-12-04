@@ -4,6 +4,7 @@ import { AlertTriangle, ArrowRightLeft, Mail, Pencil, Plus } from "lucide-react"
 import type { LearnerOptions } from "@/lib/app/apprenants";
 import { ActionForm, SubmitButton } from "../../../_components/action-form";
 import { Dialog } from "../../../_components/dialog";
+import { CompanyTutorFields, FormationSessionFields } from "../../../_components/ref-fields";
 import { addLearnerNote, moveLearnerTo, sendLearnerMessage, setFilAlert, updateParcours } from "../actions";
 
 type Learner = typeof learnerTable.$inferSelect;
@@ -91,44 +92,16 @@ export function ParcoursDialog({ l, options }: { l: Learner; options: LearnerOpt
     <Dialog trigger={<><Pencil className="i i-sm" />Modifier</>} triggerClassName="btn btn-sm" title="Formation, entreprise et financement" width={620}>
       <ActionForm action={updateParcours.bind(null, l.id)} className="col g12">
         <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-          <div className="field">
-            <label className="label" htmlFor="pc-formation">Formation</label>
-            <select id="pc-formation" name="formationId" className="select" defaultValue={l.formationId ?? ""}>
-              <option value="">À définir</option>
-              {options.formations.map((f) => <option key={f.id} value={f.id}>{f.title}</option>)}
-            </select>
-          </div>
-          <div className="field">
-            <label className="label" htmlFor="pc-session">Session / promotion</label>
-            <select id="pc-session" name="sessionId" className="select" defaultValue={l.sessionId ?? ""}>
-              <option value="">À définir</option>
-              {options.formations.map((f) => {
-                const ss = options.sessions.filter((s) => s.formationId === f.id);
-                return ss.length ? <optgroup key={f.id} label={f.title}>{ss.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</optgroup> : null;
-              })}
-            </select>
-            <span className="hint">La session doit appartenir à la formation choisie.</span>
-          </div>
+          <FormationSessionFields
+            prefix="pc" formations={options.formations} sessions={options.sessions} formationId={l.formationId} sessionId={l.sessionId}
+            labels={{ session: "Session / promotion" }} sessionHint="La session doit appartenir à la formation choisie."
+          />
         </div>
         <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-          <div className="field">
-            <label className="label" htmlFor="pc-company">Entreprise d'accueil</label>
-            <select id="pc-company" name="companyId" className="select" defaultValue={l.companyId ?? ""}>
-              <option value="">Sans entreprise</option>
-              {options.companies.map((c) => <option key={c.id} value={c.id}>{c.name}{c.city ? ` · ${c.city}` : ""}</option>)}
-            </select>
-          </div>
-          <div className="field">
-            <label className="label" htmlFor="pc-tutor">Maître d'apprentissage / tuteur</label>
-            <select id="pc-tutor" name="tutorId" className="select" defaultValue={l.tutorId ?? ""}>
-              <option value="">Aucun</option>
-              {options.companies.map((c) => {
-                const ts = options.tutors.filter((t) => t.companyId === c.id);
-                return ts.length ? <optgroup key={c.id} label={c.name}>{ts.map((t) => <option key={t.id} value={t.id}>{fullName(t)}</option>)}</optgroup> : null;
-              })}
-            </select>
-            <span className="hint">Le tuteur doit travailler dans l'entreprise choisie.</span>
-          </div>
+          <CompanyTutorFields
+            prefix="pc" companies={options.companies} tutors={options.tutors.map((t) => ({ id: t.id, name: fullName(t), companyId: t.companyId }))}
+            companyId={l.companyId} tutorId={l.tutorId} labels={{ company: "Entreprise d'accueil" }}
+          />
         </div>
         <div className="field">
           <label className="label" htmlFor="pc-funding">Financement</label>

@@ -7,6 +7,7 @@ import { Badge, cn } from "@trame/ui";
 import { Plus, Save, UserPlus, Users, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useState } from "react";
+import { CreatableSelect } from "../../_components/creatable-select";
 import { ActionForm, FormModal, SubmitButton } from "../_ui/forms";
 import { registerCandidates, saveExamResult, saveExamSession, sendConvocations } from "./actions";
 
@@ -44,12 +45,14 @@ export function JuryEditor({ initial }: { initial: Jury[] }) {
 }
 
 /** Création ou modification d'une session d'examen. */
-export function ExamSessionButton({ sessions, exam, label, variant = "primary", defaultDate }: {
-  sessions: Array<{ id: string; name: string }>;
+export function ExamSessionButton({ sessions, exam, label, variant = "primary", defaultDate, formations }: {
+  sessions: Array<{ id: string; name: string; group?: string }>;
   exam?: { id: string; title: string; date: string; trainingSessionId: string; jury: Jury[] };
   label: string;
   variant?: "primary" | "default" | "ghost";
   defaultDate: string;
+  /** Formations proposées si l'on crée la session de formation à la volée. */
+  formations?: Array<{ id: string; label: string }>;
 }) {
   return (
     <FormModal
@@ -64,13 +67,12 @@ export function ExamSessionButton({ sessions, exam, label, variant = "primary", 
     >
       {exam ? <input type="hidden" name="id" value={exam.id} /> : null}
       {exam ? null : (
-        <label className="field">
-          <span className="label">Session de formation</span>
-          <select name="trainingSessionId" className="select" required defaultValue="">
-            <option value="" disabled>Choisir une session…</option>
-            {sessions.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </select>
-        </label>
+        <div className="field">
+          <label className="label" htmlFor="ex-session">Session de formation</label>
+          <CreatableSelect id="ex-session" name="trainingSessionId" required placeholder="Choisir une session…"
+            options={sessions.map((s) => ({ value: s.id, label: s.name, group: s.group }))}
+            create={{ kind: "session", formations }} />
+        </div>
       )}
       <label className="field">
         <span className="label">Intitulé</span>

@@ -1,6 +1,7 @@
 import { Handshake } from "lucide-react";
 import type { MatchCandidate, MatchOffer, MatchTutor } from "@/lib/app/entreprises";
 import { ActionForm, SubmitButton } from "../../../_components/action-form";
+import { CreatableSelect } from "../../../_components/creatable-select";
 import { Dialog } from "../../../_components/dialog";
 import { placeLearner } from "../actions";
 
@@ -35,19 +36,17 @@ export function PlaceDialog({ candidate, offer, company, tutors, candidates, tri
         {candidate ? <input type="hidden" name="learnerId" value={candidate.id} /> : (
           <div className="field">
             <label className="label" htmlFor={`pl-l-${key}`}>Candidat admis sans entreprise</label>
-            <select id={`pl-l-${key}`} name="learnerId" className="select" required defaultValue="">
-              <option value="" disabled>Choisir un candidat</option>
-              {(candidates ?? []).map((c) => <option key={c.id} value={c.id}>{c.name}{c.formationTitle ? ` — ${c.formationTitle}` : ""}{c.city ? ` (${c.city})` : ""}</option>)}
-            </select>
+            <CreatableSelect id={`pl-l-${key}`} name="learnerId" required placeholder="Choisir un candidat"
+              options={(candidates ?? []).map((c) => ({ value: c.id, label: c.name, hint: [c.formationTitle, c.city].filter(Boolean).join(" · ") || undefined }))}
+              create={{ kind: "apprenant", context: { filStep: "admission" }, label: "Nouveau candidat…" }} />
           </div>
         )}
         <div className="field">
           <label className="label" htmlFor={`pl-t-${key}`}>Maître d'apprentissage / tuteur</label>
-          <select id={`pl-t-${key}`} name="tutorId" className="select" defaultValue={list.length === 1 ? list[0]!.id : ""}>
-            <option value="">À désigner plus tard</option>
-            {list.map((t) => <option key={t.id} value={t.id}>{t.name}{t.jobTitle ? ` — ${t.jobTitle}` : ""}</option>)}
-          </select>
-          {list.length === 0 ? <span className="hint">Aucun tuteur enregistré pour cette entreprise : vous pourrez l'ajouter depuis sa fiche.</span> : null}
+          <CreatableSelect id={`pl-t-${key}`} name="tutorId" defaultValue={list.length === 1 ? list[0]!.id : ""} emptyLabel="À désigner plus tard"
+            options={list.map((t) => ({ value: t.id, label: t.name, hint: t.jobTitle ?? undefined }))}
+            create={companyId ? { kind: "tuteur", context: { companyId } } : undefined} />
+          {list.length === 0 ? <span className="hint">Aucun tuteur enregistré pour cette entreprise : créez-le depuis ce champ.</span> : null}
         </div>
         {offer ? <label className="check"><input type="checkbox" name="markFilled" defaultChecked />Marquer l'offre « {offer.title} » comme pourvue</label> : null}
         <div className="row g8" style={{ justifyContent: "flex-end" }}>
