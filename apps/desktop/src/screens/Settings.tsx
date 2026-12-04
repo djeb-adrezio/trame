@@ -4,20 +4,34 @@ import { Alert, Button, Card, CardHeader } from "@trame/ui";
 import { ArrowRight, Info, KeyRound, Keyboard, LogOut, Monitor, RefreshCw, ShieldCheck, UploadCloud } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useToast } from "../components/Toasts";
+import { isMac } from "../lib/platform";
 import { api } from "../lib/tauri";
 import type { ApiError, Snapshot } from "../lib/types";
 
-const SHORTCUTS: [string, string][] = [
-  ["Ctrl K", "Rechercher dans le back-office"],
-  ["Ctrl Maj E", "Émargement hors ligne"],
-  ["Ctrl Maj S", "Synchroniser maintenant"],
-  ["Ctrl Maj D", "Tableau de bord"],
-  ["Ctrl ,", "Paramètres du poste"],
-  ["F5 · Ctrl R", "Recharger la page"],
-  ["Alt ← · Alt →", "Page précédente / suivante"],
-  ["Ctrl + · Ctrl − · Ctrl 0", "Zoom du back-office"],
-  ["F11", "Plein écran"],
-];
+const SHORTCUTS: [string, string][] = isMac
+  ? [
+      ["⌘ K", "Rechercher dans le back-office"],
+      ["⌘ ⇧ E", "Émargement hors ligne"],
+      ["⌘ ⇧ S", "Synchroniser maintenant"],
+      ["⌘ ⇧ D", "Tableau de bord"],
+      ["⌘ ,", "Paramètres du poste"],
+      ["⌘ R", "Recharger la page"],
+      ["⌘ [ · ⌘ ]", "Page précédente / suivante"],
+      ["⌘ + · ⌘ − · ⌘ 0", "Zoom du back-office"],
+      ["⌃ ⌘ F", "Plein écran"],
+      ["⌘ W", "Fermer la fenêtre (trame reste dans la barre des menus)"],
+    ]
+  : [
+      ["Ctrl K", "Rechercher dans le back-office"],
+      ["Ctrl Maj E", "Émargement hors ligne"],
+      ["Ctrl Maj S", "Synchroniser maintenant"],
+      ["Ctrl Maj D", "Tableau de bord"],
+      ["Ctrl ,", "Paramètres du poste"],
+      ["F5 · Ctrl R", "Recharger la page"],
+      ["Alt ← · Alt →", "Page précédente / suivante"],
+      ["Ctrl + · Ctrl − · Ctrl 0", "Zoom du back-office"],
+      ["F11", "Plein écran"],
+    ];
 
 const STATUS_LABEL: Record<string, string> = {
   actif: "Actif",

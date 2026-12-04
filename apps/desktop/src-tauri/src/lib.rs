@@ -1,6 +1,6 @@
 //! trame — application de bureau (Tauri 2).
 //!
-//! Architecture : une fenêtre sans décorations, deux webviews (voir `shell.rs`) :
+//! Architecture : une fenêtre (Windows et macOS), deux webviews (voir `shell.rs`) :
 //! - « shell » : coquille locale React (barre de titre, activation de licence,
 //!   émargement hors ligne, paramètres du poste, écran de blocage) ;
 //! - « web »   : le back-office trame distant (`/app`), sans aucun accès à l'IPC.
@@ -31,11 +31,12 @@ pub(crate) fn hide_main<R: Runtime>(app: &AppHandle<R>) {
     };
     if first {
         state::save_config(app);
-        tasks::notify(
-            app,
-            "trame reste disponible",
-            "L'application continue de synchroniser vos émargements depuis la zone de notification. Clic droit sur l'icône pour quitter.",
-        );
+        let body = if cfg!(target_os = "macos") {
+            "L'application continue de synchroniser vos émargements depuis la barre des menus. Pour quitter : ⌘Q, ou l'icône trame de la barre des menus."
+        } else {
+            "L'application continue de synchroniser vos émargements depuis la zone de notification. Clic droit sur l'icône pour quitter."
+        };
+        tasks::notify(app, "trame reste disponible", body);
     }
 }
 
@@ -90,6 +91,13 @@ pub fn run() {
             commands::hide_to_tray,
             commands::quit_app,
         ])
-        .run(tauri::generate_context!())
-        .expect("erreur au lancement de trame");
+        .build(tauri::generate_context!())
+        .expect("erreur au lancement de trame")
+        .run(|_app, _event| {
+            // macOS : un clic sur l'icône du Dock rouvre la fenêtre masquée.
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Reopen { .. } = _event {
+                shell::show_main(_app);
+            }
+        });
 }

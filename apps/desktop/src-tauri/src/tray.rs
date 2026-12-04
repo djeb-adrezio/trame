@@ -1,4 +1,4 @@
-//! Icône et menu de la zone de notification.
+//! Icône et menu de la zone de notification (Windows) ou de la barre des menus (macOS).
 
 use tauri::menu::{MenuBuilder, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
@@ -11,6 +11,14 @@ pub const TRAY_ID: &str = "trame-tray";
 
 pub fn create<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
     let item = |id: &str, label: &str| MenuItem::with_id(app, id, label, true, None::<&str>);
+    // Raccourci affiché à droite de l'entrée (menu Windows) ; macOS n'affiche pas ce texte libre.
+    let hint = |label: &str, keys: &str| {
+        if cfg!(target_os = "macos") {
+            label.to_string()
+        } else {
+            format!("{label}\t{keys}")
+        }
+    };
     let menu = MenuBuilder::new(app)
         .item(&item("open", "Ouvrir trame")?)
         .item(&PredefinedMenuItem::separator(app)?)
@@ -18,10 +26,10 @@ pub fn create<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
         .item(&item("planning", "Planning")?)
         .item(&item("emargement", "Émargement")?)
         .item(&PredefinedMenuItem::separator(app)?)
-        .item(&item("offline", "Émargement hors ligne\tCtrl+Maj+E")?)
-        .item(&item("sync", "Synchroniser maintenant\tCtrl+Maj+S")?)
+        .item(&item("offline", &hint("Émargement hors ligne", "Ctrl+Maj+E"))?)
+        .item(&item("sync", &hint("Synchroniser maintenant", "Ctrl+Maj+S"))?)
         .item(&item("licence", "Vérifier la licence")?)
-        .item(&item("settings", "Paramètres du poste\tCtrl+,")?)
+        .item(&item("settings", &hint("Paramètres du poste", "Ctrl+,"))?)
         .item(&PredefinedMenuItem::separator(app)?)
         .item(&item("quit", "Quitter trame")?)
         .build()?;
@@ -29,13 +37,17 @@ pub fn create<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
     let mut builder = TrayIconBuilder::with_id(TRAY_ID)
         .tooltip("trame")
         .menu(&menu)
-        .show_menu_on_left_click(false)
+        // Windows : clic gauche = ouvrir, clic droit = menu. macOS : le menu s'ouvre au clic (usage de la barre des menus).
+        .show_menu_on_left_click(cfg!(target_os = "macos"))
         .on_menu_event(|app, event| match event.id().as_ref() {
             "open" => shell::show_main(app),
             "quit" => app.exit(0),
             other => shell::dispatch_action(app, other),
         })
         .on_tray_icon_event(|tray, event| {
+            if cfg!(target_os = "macos") {
+                return; // le clic ouvre le menu, qui contient « Ouvrir trame »
+            }
             if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. } = event {
                 shell::show_main(tray.app_handle());
             }

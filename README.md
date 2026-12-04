@@ -11,7 +11,7 @@ tableau de bord personnalisable et assistant IA **Boost**.
 | Application web (public, portails, back-office) | `apps/web` | Next.js 16 | 3000 |
 | Console Super Admin | `apps/admin` | Next.js 16 | 3001 |
 | Application mobile | `apps/mobile` | Expo 58 (iOS, Android) | Expo Go |
-| Application de bureau | `apps/desktop` | Tauri 2 (Windows, macOS) | — |
+| Application de bureau | `apps/desktop` | Tauri 2 (Windows, macOS ; installateurs compilés par GitHub Actions) | — |
 
 Paquets partagés : `packages/env` (variables), `core` (métier : Le Fil, rôles, Qualiopi,
 référentiels réunionnais, formats), `db` (Drizzle + Neon), `auth` (Better Auth + e-mails Resend),

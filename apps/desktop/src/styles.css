@@ -55,6 +55,9 @@ textarea,
   position: relative;
   z-index: 10;
 }
+/* macOS : les trois boutons ronds natifs occupent le coin gauche (voir tauri.macos.conf.json). */
+.titlebar-mac { padding-left: 84px; padding-right: 14px; }
+.titlebar-mac.is-fullscreen { padding-left: 14px; }
 .titlebar .drag { align-self: stretch; flex: 1 1 0; min-width: 8px; }
 .win-ctl button {
   width: 46px;

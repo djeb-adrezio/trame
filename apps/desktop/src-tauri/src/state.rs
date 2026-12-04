@@ -25,12 +25,13 @@ pub fn now_ms() -> u64 {
         .as_millis() as u64
 }
 
-/// Adresse proposée au premier lancement.
+/// Adresse proposée au premier lancement. Une version de test peut en fixer une autre à la
+/// compilation : `TRAME_DEFAULT_SERVER_URL=http://localhost:3000 pnpm tauri build`.
 pub fn default_server_url() -> &'static str {
-    if cfg!(debug_assertions) {
-        "http://localhost:3000"
-    } else {
-        "https://app.trame.re"
+    match option_env!("TRAME_DEFAULT_SERVER_URL") {
+        Some(url) if !url.trim().is_empty() => url,
+        _ if cfg!(debug_assertions) => "http://localhost:3000",
+        _ => "https://app.trame.re",
     }
 }
 

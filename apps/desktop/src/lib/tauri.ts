@@ -79,6 +79,7 @@ export const win = {
   minimize: () => (inTauri ? getCurrentWindow().minimize() : Promise.resolve()),
   toggleMaximize: () => (inTauri ? getCurrentWindow().toggleMaximize() : Promise.resolve()),
   isMaximized: () => (inTauri ? getCurrentWindow().isMaximized() : Promise.resolve(false)),
+  isFullscreen: () => (inTauri ? getCurrentWindow().isFullscreen() : Promise.resolve(false)),
   onResized: (cb: () => void) => (inTauri ? getCurrentWindow().onResized(cb) : Promise.resolve(() => {})),
   setFullscreen: async () => {
     if (!inTauri) return;

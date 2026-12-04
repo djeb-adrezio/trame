@@ -1,4 +1,4 @@
-# trame — application de bureau (Windows)
+# trame — application de bureau (Windows et macOS)
 
 Application de bureau de trame construite avec **Tauri 2** : le back-office complet (`/app`) dans
 une fenêtre native, avec activation de licence par poste, émargement hors ligne (saison cyclonique),
@@ -12,7 +12,8 @@ apps/desktop
 ├── src/                                         barre de titre, activation, hors ligne, paramètres, blocage
 ├── scripts/                                     outils (icône, clés de licence de démo)
 └── src-tauri/                                   processus natif (Rust)
-    ├── tauri.conf.json                          fenêtre, CSP, empaquetage MSI / NSIS
+    ├── tauri.conf.json                          fenêtre, CSP, empaquetage MSI / NSIS (Windows)
+    ├── tauri.macos.conf.json                    fenêtre et empaquetage .app / .dmg (macOS)
     ├── capabilities/shell.json                  droits IPC (coquille uniquement)
     └── src/
         ├── lib.rs        démarrage, plugins, événements de fenêtre
@@ -62,7 +63,7 @@ la webview du back-office** (`cookies_for_url`) : pas de second identifiant à s
 
 1. Au premier lancement : adresse du serveur (défaut `http://localhost:3000` en développement,
    `https://app.trame.re` en production), puis clé `TRM-XXXX-XXXX-XXXX` + nom du poste.
-2. `POST /api/desktop/activate` (identifiant d'appareil stable = SHA-256 du MachineGuid Windows,
+2. `POST /api/desktop/activate` (identifiant d'appareil stable = SHA-256 du MachineGuid Windows ou de l'IOPlatformUUID du Mac,
    nom du poste, système, version). Si la clé ouvre un nouvel espace (`autoCreateTenant`), l'écran
    demande le nom du centre et le responsable ; l'espace est créé avec les quotas et modules du plan.
 3. Le serveur renvoie un **jeton de poste** signé (HMAC-SHA256). Il reste dans le processus Rust
@@ -85,19 +86,30 @@ la webview du back-office** (`cookies_for_url`) : pas de second identifiant à s
 
 ### Raccourcis
 
-| Raccourci | Action |
-|---|---|
-| Ctrl K | Rechercher dans le back-office |
-| Ctrl Maj E | Émargement hors ligne |
-| Ctrl Maj S | Synchroniser maintenant |
-| Ctrl Maj D | Tableau de bord |
-| Ctrl , | Paramètres du poste |
-| F5 / Ctrl R, Alt ← / Alt → | Recharger, page précédente / suivante |
-| Ctrl + / Ctrl − / Ctrl 0 | Zoom du back-office |
-| F11 | Plein écran |
+| Windows | macOS | Action |
+|---|---|---|
+| Ctrl K | ⌘ K | Rechercher dans le back-office |
+| Ctrl Maj E | ⌘ ⇧ E | Émargement hors ligne |
+| Ctrl Maj S | ⌘ ⇧ S | Synchroniser maintenant |
+| Ctrl Maj D | ⌘ ⇧ D | Tableau de bord |
+| Ctrl , | ⌘ , | Paramètres du poste |
+| F5 / Ctrl R | ⌘ R | Recharger la page |
+| Alt ← / Alt → | ⌘ [ / ⌘ ] | Page précédente / suivante |
+| Ctrl + / Ctrl − / Ctrl 0 | ⌘ + / ⌘ − / ⌘ 0 | Zoom du back-office |
+| F11 | ⌃ ⌘ F | Plein écran |
 
-Fermer la fenêtre la **réduit dans la zone de notification** (la synchronisation continue) ;
-« Quitter trame » se trouve dans le menu de l'icône.
+Fermer la fenêtre la **réduit dans la zone de notification** (Windows) ou **la barre des menus**
+(macOS) : la synchronisation continue. « Quitter trame » se trouve dans le menu de l'icône
+(et ⌘ Q sur Mac). Sur Mac, un clic sur l'icône du Dock rouvre la fenêtre.
+
+### Différences macOS
+
+- Barre native transparente (`titleBarStyle: Overlay`) : les trois boutons ronds du système restent
+  en haut à gauche et la barre trame leur laisse la place ; les boutons de fenêtre dessinés pour
+  Windows sont masqués.
+- WKWebView n'a pas les raccourcis de navigateur de WebView2 : ⌘ R, ⌘ [ et ⌘ ] sont gérés par le
+  script injecté dans le back-office.
+- Le menu de l'application (Édition : copier, coller…) est le menu par défaut de Tauri.
 
 ## Prérequis (Windows 10/11)
 
@@ -162,9 +174,34 @@ Résultat dans `src-tauri/target/release/bundle/` :
 Construction de contrôle, sans installateur : `npx tauri build --debug --no-bundle`
 (exécutable : `src-tauri/target/debug/trame-desktop.exe`).
 
+## Construire l'installateur macOS
+
+Un `.dmg` ne se fabrique que sur un Mac. Deux possibilités :
+
+- **Compilation automatique GitHub** (`.github/workflows/bureau.yml`) : à chaque envoi sur `main` qui
+  touche l'app de bureau, ou à la demande (onglet « Actions » › « Application de bureau » › « Run
+  workflow »). Elle produit un `.dmg` universel (Apple Silicon et Intel) et les installateurs Windows,
+  à télécharger dans la rubrique « Artifacts » de l'exécution (conservés 30 jours).
+- **Sur un Mac** (Xcode Command Line Tools + Rust + Node 22 + pnpm) :
+  ```bash
+  rustup target add aarch64-apple-darwin x86_64-apple-darwin
+  cd apps/desktop
+  pnpm tauri build --target universal-apple-darwin
+  ```
+  Résultat : `src-tauri/target/universal-apple-darwin/release/bundle/dmg/trame_0.1.0_universal.dmg`.
+
+La version de test n'est **pas signée par Apple** (signature « ad hoc » seulement). Au premier
+lancement, macOS refuse de l'ouvrir : clic droit sur trame dans Applications › **Ouvrir**, puis
+confirmer (sur macOS 15 : Réglages Système › Confidentialité et sécurité › **Ouvrir quand même**).
+Pour une diffusion sans avertissement : compte Apple Developer (99 $/an), certificat « Developer ID
+Application » et notarisation (`APPLE_CERTIFICATE`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`
+en secrets de la CI).
+
 Avant une version : augmenter `version` dans `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`
 et `package.json`. L'adresse proposée par défaut en production est `https://app.trame.re`
-(`src-tauri/src/state.rs`, `default_server_url`).
+(`src-tauri/src/state.rs`, `default_server_url`) ; une version de test peut en imposer une autre à la
+compilation avec la variable `TRAME_DEFAULT_SERVER_URL` (la compilation GitHub utilise
+`http://localhost:3000`).
 
 ## Signer le code
 
@@ -204,4 +241,4 @@ d'environnement de la CI, jamais dans le dépôt. Vérification : `signtool veri
   paiement) ; les autres liens s'ouvrent dans le navigateur par défaut.
 - HTTPS obligatoire pour le serveur (sauf `localhost`).
 - À prévoir : chiffrer `trame.json` (jeton de poste, pack) avec le Gestionnaire d'identification
-  Windows ; mise à jour automatique (`tauri-plugin-updater`, signature des mises à jour).
+  Windows et le trousseau macOS ; mise à jour automatique (`tauri-plugin-updater`, signature des mises à jour).

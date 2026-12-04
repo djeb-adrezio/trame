@@ -10,6 +10,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { TitleBar, type View } from "./components/TitleBar";
 import { useToast } from "./components/Toasts";
 import { api, onAction, onState, onWebLoad, win } from "./lib/tauri";
+import { cmdKey, isMac } from "./lib/platform";
 import type { ApiError, Snapshot } from "./lib/types";
 import { Blocked } from "./screens/Blocked";
 import { Offline } from "./screens/Offline";
@@ -140,13 +141,14 @@ export function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
-      if (e.ctrlKey && !e.shiftKey && !e.altKey && k === "k") { e.preventDefault(); if (mode !== "setup" && mode !== "blocked") void search(); }
-      else if (e.ctrlKey && e.shiftKey && k === "e") { e.preventDefault(); actionRef.current("offline"); }
-      else if (e.ctrlKey && e.shiftKey && k === "s") { e.preventDefault(); actionRef.current("sync"); }
-      else if (e.ctrlKey && e.shiftKey && k === "d") { e.preventDefault(); actionRef.current("home"); }
-      else if (e.ctrlKey && !e.shiftKey && k === ",") { e.preventDefault(); actionRef.current("settings"); }
-      else if (e.key === "F11") { e.preventDefault(); void win.setFullscreen(); }
-      else if (e.key === "F5" && mode === "web") { e.preventDefault(); void api.webAction("reload"); }
+      const cmd = cmdKey(e);
+      if (cmd && !e.shiftKey && !e.altKey && k === "k") { e.preventDefault(); if (mode !== "setup" && mode !== "blocked") void search(); }
+      else if (cmd && e.shiftKey && k === "e") { e.preventDefault(); actionRef.current("offline"); }
+      else if (cmd && e.shiftKey && k === "s") { e.preventDefault(); actionRef.current("sync"); }
+      else if (cmd && e.shiftKey && k === "d") { e.preventDefault(); actionRef.current("home"); }
+      else if (cmd && !e.shiftKey && k === ",") { e.preventDefault(); actionRef.current("settings"); }
+      else if (!isMac && e.key === "F11") { e.preventDefault(); void win.setFullscreen(); }
+      else if (mode === "web" && (e.key === "F5" || (cmd && !e.shiftKey && k === "r"))) { e.preventDefault(); void api.webAction("reload"); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

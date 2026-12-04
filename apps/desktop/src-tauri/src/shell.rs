@@ -1,4 +1,5 @@
-//! Fenêtre principale : deux webviews dans une seule fenêtre sans décorations.
+//! Fenêtre principale : deux webviews dans une seule fenêtre sans décorations natives
+//! (sous macOS : barre native transparente, boutons ronds du système en surimpression).
 //!
 //! ```text
 //! ┌──────────────────────────────────────────────┐
@@ -152,20 +153,31 @@ fn allowed_elsewhere(url: &Url) -> bool {
 /// et relaie les raccourcis propres à l'application. Il ne s'exécute que sur l'origine du serveur.
 fn init_script(origin: &str) -> String {
     let origin = serde_json::to_string(origin).unwrap_or_else(|_| "\"\"".into());
+    // Touche de commande : ⌘ sur macOS, Ctrl ailleurs.
+    let cmd = if cfg!(target_os = "macos") { "(e.metaKey && !e.ctrlKey)" } else { "(e.ctrlKey && !e.metaKey)" };
+    // WebView2 gère seul F5, Ctrl+R et Alt+← ; WKWebView (macOS) n'a pas ces raccourcis de navigateur.
+    let mac = if cfg!(target_os = "macos") { "true" } else { "false" };
     format!(
         r#"(function () {{
   if (window.top !== window || location.origin !== {origin}) return;
   var mark = function () {{ document.documentElement && document.documentElement.setAttribute("data-trame-desktop", "1"); }};
   mark(); document.addEventListener("DOMContentLoaded", mark);
   var send = function (name) {{ try {{ window.open("https://{ACTION_HOST}/" + name, "_blank"); }} catch (e) {{}} }};
+  var mac = {mac};
   window.addEventListener("keydown", function (e) {{
     var k = (e.key || "").toLowerCase();
+    var cmd = {cmd};
     var name = null;
-    if (e.ctrlKey && e.shiftKey && !e.altKey && k === "e") name = "offline";
-    else if (e.ctrlKey && e.shiftKey && !e.altKey && k === "s") name = "sync";
-    else if (e.ctrlKey && e.shiftKey && !e.altKey && k === "d") name = "home";
-    else if (e.ctrlKey && !e.shiftKey && !e.altKey && k === ",") name = "settings";
-    else if (!e.ctrlKey && !e.shiftKey && !e.altKey && e.key === "F11") name = "fullscreen";
+    if (cmd && e.shiftKey && !e.altKey && k === "e") name = "offline";
+    else if (cmd && e.shiftKey && !e.altKey && k === "s") name = "sync";
+    else if (cmd && e.shiftKey && !e.altKey && k === "d") name = "home";
+    else if (cmd && !e.shiftKey && !e.altKey && k === ",") name = "settings";
+    else if (!mac && !e.ctrlKey && !e.shiftKey && !e.altKey && e.key === "F11") name = "fullscreen";
+    else if (mac && cmd && !e.shiftKey && !e.altKey) {{
+      if (k === "r") {{ e.preventDefault(); location.reload(); return; }}
+      if (k === "[" || e.key === "ArrowLeft") {{ e.preventDefault(); history.back(); return; }}
+      if (k === "]" || e.key === "ArrowRight") {{ e.preventDefault(); history.forward(); return; }}
+    }}
     if (!name) return;
     e.preventDefault(); e.stopPropagation();
     send(name);
@@ -209,7 +221,7 @@ pub fn open_web<R: Runtime>(app: &AppHandle<R>, url: Url) -> tauri::Result<Webvi
                 dispatch_action(&win_app, &name);
                 return NewWindowResponse::Deny;
             }
-            // Documents du back-office (PDF, attestations…) : fenêtre WebView2 qui partage la session.
+            // Documents du back-office (PDF, attestations…) : nouvelle fenêtre qui partage la session.
             if same_origin(&u, &win_origin) || allowed_elsewhere(&u) {
                 return NewWindowResponse::Allow;
             }

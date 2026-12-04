@@ -9,7 +9,7 @@ use crate::state::Config;
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DeviceInfo {
-    /// Empreinte SHA-256 de l'identifiant matériel (MachineGuid sous Windows) :
+    /// Empreinte SHA-256 de l'identifiant matériel (MachineGuid sous Windows, IOPlatformUUID sous macOS) :
     /// stable d'une réinstallation à l'autre, sans exposer l'identifiant brut.
     pub id: String,
     /// Nom réseau de l'ordinateur (proposé comme nom du poste).
@@ -37,7 +37,10 @@ fn os_label() -> String {
     let name = info
         .edition()
         .map(|e| e.replace(" Core", " Famille").replace(" Professional", " Professionnel").replace(" Enterprise", " Entreprise"))
-        .unwrap_or_else(|| info.os_type().to_string());
+        .unwrap_or_else(|| match info.os_type() {
+            os_info::Type::Macos => "macOS".to_string(),
+            other => other.to_string(),
+        });
     let version = info.version().to_string();
     if version.is_empty() || version == "Unknown" {
         name

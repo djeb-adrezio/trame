@@ -62,6 +62,15 @@ application d'authentification (ou cliquez sur « Plus tard », disponible seule
 
 - **Mobile** : `pnpm dev:mobile`, puis scannez le QR avec Expo Go. Le téléphone doit être sur le même réseau que le PC. Les comptes sont les mêmes que sur le web.
 - **Bureau** : `pnpm dev:desktop`. Le back-office web s'ouvre dans une fenêtre native.
+- **Installateurs de bureau (Mac et Windows)** : onglet « Actions » du dépôt GitHub › « Application de
+  bureau » › dernière exécution réussie › rubrique « Artifacts » (`trame-bureau-macos`,
+  `trame-bureau-windows`).
+  - Sur Mac : ouvrez le `.dmg`, glissez trame dans Applications, puis clic droit › Ouvrir (version non
+    signée par Apple). Sur macOS 15 : Réglages Système › Confidentialité et sécurité › « Ouvrir quand même ».
+  - L'app se connecte à un serveur trame : par défaut `http://localhost:3000`, donc le web doit tourner
+    **sur le même ordinateur** (`pnpm dev`). Les sites Vercel, protégés par votre compte Vercel, ne
+    sont pas joignables depuis l'app.
+  - Clés de licence de démo : `npx tsx scripts/demo-licences.ts` dans `apps/desktop` (une clé `active` rattache le poste à Lékol Pro).
 
 ## 4. Vérifié automatiquement avant livraison
 

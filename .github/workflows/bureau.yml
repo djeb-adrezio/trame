@@ -1,0 +1,89 @@
+# Compile l'application de bureau (Tauri) pour macOS et Windows.
+# Les installateurs se téléchargent depuis l'onglet « Actions » du dépôt, rubrique « Artifacts ».
+# Version de test : non signée (sans compte Apple Developer ni certificat Windows) et pointée par
+# défaut sur http://localhost:3000.
+name: Application de bureau
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "apps/desktop/**"
+      - "packages/core/**"
+      - "packages/ui/**"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/bureau.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bureau-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  installateur:
+    name: ${{ matrix.nom }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nom: macOS (Apple Silicon et Intel)
+            os: macos-latest
+            cibles: aarch64-apple-darwin,x86_64-apple-darwin
+            args: --target universal-apple-darwin
+            dossier: apps/desktop/src-tauri/target/universal-apple-darwin/release/bundle
+            artefact: trame-bureau-macos
+            fichiers: apps/desktop/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          - nom: Windows
+            os: windows-latest
+            cibles: x86_64-pc-windows-msvc
+            args: ""
+            dossier: apps/desktop/src-tauri/target/release/bundle
+            artefact: trame-bureau-windows
+            fichiers: |
+              apps/desktop/src-tauri/target/release/bundle/msi/*.msi
+              apps/desktop/src-tauri/target/release/bundle/nsis/*.exe
+    env:
+      TRAME_DEFAULT_SERVER_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.cibles }}
+
+      - name: Cache Rust
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri -> target
+
+      - name: Dépendances
+        run: pnpm install --frozen-lockfile
+
+      - name: Compilation de l'installateur
+        working-directory: apps/desktop
+        run: pnpm tauri build ${{ matrix.args }}
+
+      - name: Liste des fichiers produits
+        shell: bash
+        run: ls -la ${{ matrix.dossier }}/*/ || true
+
+      - name: Envoi des installateurs
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artefact }}
+          if-no-files-found: error
+          retention-days: 30
+          path: ${{ matrix.fichiers }}

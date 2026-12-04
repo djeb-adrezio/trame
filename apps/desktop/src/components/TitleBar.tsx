@@ -1,12 +1,15 @@
 /**
  * Barre de titre personnalisée (maquettes/desktop/project/TitleBar.dc.html).
- * Fenêtre sans décorations natives : glisser la fenêtre par les zones `data-tauri-drag-region`,
- * double-clic pour agrandir, boutons réduire / agrandir / fermer à droite.
+ * Windows : fenêtre sans décorations natives, boutons réduire / agrandir / fermer dessinés à droite.
+ * macOS : barre native transparente, les trois boutons ronds du système restent en haut à gauche
+ * (la barre leur laisse la place). Partout : glisser la fenêtre par les zones `data-tauri-drag-region`,
+ * double-clic pour agrandir.
  */
 import { depuis, initiales } from "@trame/core";
 import { LogoMark, cn } from "@trame/ui";
 import { ArrowLeft, Bell, ChevronDown, Copy, Minus, RotateCw, Search, Square, X, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
+import { isMac, kbd, trayPlace } from "../lib/platform";
 import { win } from "../lib/tauri";
 import type { Snapshot } from "../lib/types";
 
@@ -32,12 +35,17 @@ type Props = {
 
 export function TitleBar(p: Props) {
   const [maximized, setMaximized] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
   const [, tick] = useState(0);
 
   useEffect(() => {
     let off: (() => void) | undefined;
-    win.isMaximized().then(setMaximized).catch(() => {});
-    win.onResized(() => { win.isMaximized().then(setMaximized).catch(() => {}); }).then((u) => { off = u; });
+    const refresh = () => {
+      win.isMaximized().then(setMaximized).catch(() => {});
+      if (isMac) win.isFullscreen().then(setFullscreen).catch(() => {});
+    };
+    refresh();
+    win.onResized(refresh).then((u) => { off = u; });
     const t = window.setInterval(() => tick((n) => n + 1), 15_000);
     return () => { off?.(); window.clearInterval(t); };
   }, []);
@@ -50,7 +58,7 @@ export function TitleBar(p: Props) {
   const lastSync = s?.lastSyncMs ?? s?.lastCheckOkMs ?? null;
 
   return (
-    <header className="titlebar t-root" data-tauri-drag-region>
+    <header className={cn("titlebar t-root", isMac && "titlebar-mac", isMac && fullscreen && "is-fullscreen")} data-tauri-drag-region>
       {p.minimal || !p.onHome ? (
         <span className="logo" style={{ gap: 8 }} data-tauri-drag-region>
           <LogoMark size={22} />
@@ -62,7 +70,7 @@ export function TitleBar(p: Props) {
           className="logo"
           style={{ gap: 8, background: "none", border: 0, padding: 0 }}
           aria-label="trame — tableau de bord"
-          title="Tableau de bord (Ctrl+Maj+D)"
+          title={`Tableau de bord (${kbd("Ctrl+Maj+D")})`}
           onClick={p.onHome}
         >
           <LogoMark size={22} />
@@ -82,25 +90,25 @@ export function TitleBar(p: Props) {
           )}
           {p.view === "web" && (
             <div className="row g2" style={{ alignSelf: "center" }}>
-              <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label="Page précédente (Alt+←)" title="Page précédente (Alt+←)" onClick={p.onBack}>
+              <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label={`Page précédente (${isMac ? "⌘[" : "Alt+←"})`} title={`Page précédente (${isMac ? "⌘[" : "Alt+←"})`} onClick={p.onBack}>
                 <ArrowLeft className="i i-sm" aria-hidden />
               </button>
-              <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label="Recharger la page (F5)" title="Recharger la page (F5)" onClick={p.onReload}>
+              <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label={`Recharger la page (${isMac ? "⌘R" : "F5"})`} title={`Recharger la page (${isMac ? "⌘R" : "F5"})`} onClick={p.onReload}>
                 <RotateCw className="i i-sm" aria-hidden />
               </button>
             </div>
           )}
 
           <div className="drag" data-tauri-drag-region />
-          <button type="button" className="btn btn-sm tb-search" onClick={p.onSearch} aria-label="Rechercher un apprenant, une session, une action (Ctrl+K)">
+          <button type="button" className="btn btn-sm tb-search" onClick={p.onSearch} aria-label={`Rechercher un apprenant, une session, une action (${kbd("Ctrl+K")})`}>
             <Search className="i i-sm" aria-hidden />
             <span className="grow truncate" style={{ textAlign: "left" }}>Rechercher un apprenant, une session, une action…</span>
-            <span className="kbd">Ctrl K</span>
+            <span className="kbd">{kbd("Ctrl K")}</span>
           </button>
           <div className="drag" data-tauri-drag-region />
 
           {s && (offline ? (
-            <button type="button" className="badge badge-rouge" style={{ border: "1px solid var(--rouge-line)" }} onClick={p.onOffline} title="Ouvrir l'émargement hors ligne (Ctrl+Maj+E)">
+            <button type="button" className="badge badge-rouge" style={{ border: "1px solid var(--rouge-line)" }} onClick={p.onOffline} title={`Ouvrir l'émargement hors ligne (${kbd("Ctrl+Maj+E")})`}>
               <span className="dot dot-rouge" />Hors ligne · {s.pending} action{s.pending > 1 ? "s" : ""} en attente
             </button>
           ) : s.pending > 0 ? (
@@ -135,7 +143,7 @@ export function TitleBar(p: Props) {
             type="button"
             className={cn("avatar", userName ? "avatar-ink" : "")}
             style={{ width: 26, height: 26, fontSize: 10, border: 0, padding: 0 }}
-            title={userName ? `${userName} — paramètres du poste (Ctrl+,)` : "Paramètres du poste (Ctrl+,)"}
+            title={userName ? `${userName} — paramètres du poste (${kbd("Ctrl+,")})` : `Paramètres du poste (${kbd("Ctrl+,")})`}
             aria-label="Paramètres du poste"
             onClick={p.onSettings}
           >
@@ -145,6 +153,7 @@ export function TitleBar(p: Props) {
       )}
       {p.minimal && <div className="drag" data-tauri-drag-region />}
 
+      {!isMac && (
       <div className="win-ctl" style={{ marginLeft: 4 }}>
         <button type="button" aria-label="Réduire" title="Réduire" onClick={() => win.minimize()}>
           <Minus className="i i-sm" aria-hidden />
@@ -152,10 +161,11 @@ export function TitleBar(p: Props) {
         <button type="button" aria-label={maximized ? "Restaurer" : "Agrandir"} title={maximized ? "Restaurer" : "Agrandir"} onClick={() => win.toggleMaximize()}>
           {maximized ? <Copy className="i i-sm" aria-hidden style={{ transform: "scaleX(-1)" }} /> : <Square className="i i-sm" aria-hidden />}
         </button>
-        <button type="button" className="close" aria-label="Fermer" title="Fermer (trame reste dans la zone de notification)" onClick={p.onClose}>
+        <button type="button" className="close" aria-label="Fermer" title={`Fermer (trame reste dans ${trayPlace})`} onClick={p.onClose}>
           <X className="i i-sm" aria-hidden />
         </button>
       </div>
+      )}
       {p.webLoading && p.view === "web" && <span className="tb-progress" aria-hidden />}
     </header>
   );
