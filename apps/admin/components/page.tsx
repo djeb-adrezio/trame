@@ -3,21 +3,28 @@
  * pagination, badges de statut. Les filtres passent par l'URL (searchParams).
  */
 import { Badge, cn } from "@trame/ui";
+import { KpiValue, StickyBar } from "@trame/ui/app-motion";
 import { dateLongue, heure } from "@trame/core";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { STATUS_TONE, statusLabel } from "@/lib/labels";
 
+/**
+ * En-tête de page : sur-titre, gros titre, description, actions. La barre « titre + actions »
+ * se colle sous la barre du haut au défilement et devient translucide (voir .page-bar, motion-app.css).
+ */
 export function PageHeader({ eyebrow, title, description, actions }: { eyebrow?: ReactNode; title: ReactNode; description?: ReactNode; actions?: ReactNode }) {
   return (
-    <div className="page-h">
-      <div className="col g6" style={{ minWidth: 0 }}>
-        {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
-        <h1 className="h1">{title}</h1>
-        {description ? <p className="muted small" style={{ maxWidth: 720 }}>{description}</p> : null}
-      </div>
-      {actions ? <div className="row g10 wrap">{actions}</div> : null}
-    </div>
+    <>
+      {eyebrow ? <span className="eyebrow page-crumbs">{eyebrow}</span> : null}
+      <StickyBar>
+        <header className="page-h items-center">
+          <h1 className="h1 min-w-0">{title}</h1>
+          {actions ? <div className="row g10 wrap">{actions}</div> : null}
+        </header>
+      </StickyBar>
+      {description ? <p className="muted small page-sub max-w-[720px]">{description}</p> : null}
+    </>
   );
 }
 
@@ -32,7 +39,7 @@ export function KpiCard({ label, value, foot, tone, children }: { label: ReactNo
   return (
     <div className="card kpi">
       <span className="kpi-label">{label}</span>
-      <span className={cn("kpi-value", tone && `c-${tone}`)}>{value}</span>
+      <span className={cn("kpi-value", tone && `c-${tone}`)}><KpiValue value={value} /></span>
       {children}
       {foot ? <span className="kpi-foot">{foot}</span> : null}
     </div>
@@ -63,8 +70,7 @@ export function SegLinks({ base, params, name, options, value, label }: { base: 
   return (
     <div className="seg" role="group" aria-label={label}>
       {options.map((o) => (
-        <Link key={o.value} href={hrefWith(base, params, { [name]: o.value })} scroll={false} className={cn(o.value === value && "on")} aria-current={o.value === value ? "true" : undefined}
-          style={{ height: 28, padding: "0 11px", borderRadius: 7, display: "inline-flex", alignItems: "center", fontSize: 12.5, fontWeight: 500, color: o.value === value ? "var(--text)" : "var(--text-3)", background: o.value === value ? "var(--bg)" : "transparent", boxShadow: o.value === value ? "var(--sh-1)" : undefined }}>
+        <Link key={o.value} href={hrefWith(base, params, { [name]: o.value })} scroll={false} className={cn(o.value === value && "on")} aria-current={o.value === value ? "true" : undefined}>
           {o.label}
         </Link>
       ))}
@@ -74,7 +80,7 @@ export function SegLinks({ base, params, name, options, value, label }: { base: 
 
 export function ChipLink({ href, on, children }: { href: string; on?: boolean; children: ReactNode }) {
   return (
-    <Link href={href} scroll={false} className={cn("chip", on && "on")} aria-current={on ? "true" : undefined} style={{ color: on ? "var(--on-ink)" : "var(--text-2)" }}>
+    <Link href={href} scroll={false} className={cn("chip", on ? "on text-on-ink" : "text-text-2")} aria-current={on ? "true" : undefined}>
       {children}
     </Link>
   );
@@ -85,11 +91,11 @@ export function Pagination({ base, params, page, pageSize, total, label = "élé
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const to = Math.min(total, page * pageSize);
   return (
-    <div className="row between wrap g8" style={{ padding: "12px 20px", borderTop: "1px solid var(--line)" }}>
+    <div className="row between wrap g8 card-foot">
       <span className="small muted">{from}–{to} sur {total} {label}</span>
       <div className="row g6">
         {page > 1 ? <Link className="btn btn-sm" href={hrefWith(base, params, { page: String(page - 1) })} scroll={false}>Précédent</Link> : <span className="btn btn-sm" aria-disabled="true">Précédent</span>}
-        <span className="small muted num" style={{ padding: "0 6px" }}>Page {page} / {pages}</span>
+        <span className="small muted num px-1.5">Page {page} / {pages}</span>
         {page < pages ? <Link className="btn btn-sm" href={hrefWith(base, params, { page: String(page + 1) })} scroll={false}>Suivant</Link> : <span className="btn btn-sm" aria-disabled="true">Suivant</span>}
       </div>
     </div>
@@ -111,7 +117,7 @@ export function SectionTitle({ title, sub, right }: { title: ReactNode; sub?: Re
 
 /** Ligne clé / valeur des listes de détails. */
 export function KV({ k, children }: { k: ReactNode; children: ReactNode }) {
-  return <div className="list-item"><span className="grow small muted">{k}</span><span className="small strong" style={{ textAlign: "right" }}>{children}</span></div>;
+  return <div className="list-item"><span className="grow small muted">{k}</span><span className="small strong text-right">{children}</span></div>;
 }
 
 export function pageParam(v: string | string[] | undefined): number {

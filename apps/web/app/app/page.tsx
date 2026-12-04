@@ -7,6 +7,7 @@ import { availableWidgets, defaultLayout, sanitizeLayout, type WidgetSize, type 
 import { loadDashboardData } from "@/lib/app/dashboard-data";
 import { BoostBriefing, BoostBriefingSkeleton } from "./_components/dashboard/briefing";
 import { DashboardGrid } from "./_components/dashboard/grid";
+import { PageHeader } from "./_components/page-header";
 import { renderWidget } from "./_components/dashboard/widgets";
 
 export const metadata: Metadata = { title: "Tableau de bord" };
@@ -43,13 +44,7 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <div className="page-h">
-        <div className="col g4">
-          <span className="eyebrow">{dateLongue(new Date())}</span>
-          <h1 className="h1">{greeting} {firstName}</h1>
-          <p className="muted small">{ctx.org.name} · {roleLabel(ctx.role)}</p>
-        </div>
-      </div>
+      <PageHeader eyebrow={dateLongue(new Date())} title={`${greeting} ${firstName}`} subtitle={`${ctx.org.name} · ${roleLabel(ctx.role)}`} />
       <DashboardGrid initial={widgets} nodes={nodes} library={library} isDefault={isDefault} />
     </>
   );

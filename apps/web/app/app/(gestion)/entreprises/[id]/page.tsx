@@ -14,6 +14,7 @@ import { saveCompany, saveOffer, saveTutor } from "../actions";
 import { CompanyFields, OfferFields, TutorFields } from "../_components/fields";
 import { OfferStatusMenu } from "../_components/offer-status";
 import { PlaceDialog } from "../_components/place-dialog";
+import { KpiValue } from "@trame/ui/app-motion";
 
 export const metadata: Metadata = { title: "Fiche entreprise" };
 
@@ -86,10 +87,10 @@ export default async function EntreprisePage({ params }: { params: Promise<{ id:
       />
 
       <div className="grid cols-auto-s">
-        <div className="card card-tight kpi"><span className="kpi-label"><GraduationCap className="i i-sm" />Apprentis placés</span><span className="kpi-value">{nombre(apprentices.length)}</span></div>
-        <div className="card card-tight kpi"><span className="kpi-label"><Users className="i i-sm" />Tuteurs</span><span className="kpi-value">{nombre(tutors.length)}</span></div>
-        <div className="card card-tight kpi"><span className="kpi-label"><FileSignature className="i i-sm" />Contrats</span><span className="kpi-value">{nombre(contracts.length)}</span></div>
-        <div className="card card-tight kpi"><span className="kpi-label"><Briefcase className="i i-sm" />Offres ouvertes</span><span className="kpi-value">{nombre(openCount)}</span></div>
+        <div className="card card-tight kpi"><span className="kpi-label"><GraduationCap className="i i-sm" />Apprentis placés</span><span className="kpi-value"><KpiValue value={nombre(apprentices.length)} /></span></div>
+        <div className="card card-tight kpi"><span className="kpi-label"><Users className="i i-sm" />Tuteurs</span><span className="kpi-value"><KpiValue value={nombre(tutors.length)} /></span></div>
+        <div className="card card-tight kpi"><span className="kpi-label"><FileSignature className="i i-sm" />Contrats</span><span className="kpi-value"><KpiValue value={nombre(contracts.length)} /></span></div>
+        <div className="card card-tight kpi"><span className="kpi-label"><Briefcase className="i i-sm" />Offres ouvertes</span><span className="kpi-value"><KpiValue value={nombre(openCount)} /></span></div>
       </div>
 
       <div className="split-2-1">

@@ -1,6 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
+import { sheetMotion } from "@trame/ui/app-motion";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { isTopDialog } from "../../_components/dialog";
@@ -66,21 +67,18 @@ export function Modal({ open, onClose, title, description, children, width = 560
         >
           <motion.div
             ref={ref}
-            className="modal"
+            className="modal app-sheet"
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
             aria-describedby={description ? descId : undefined}
             style={{ width: `min(${width}px, 100%)` }}
-            initial={reduce ? false : { opacity: 0, y: 12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
-            transition={{ duration: reduce ? 0 : 0.18 }}
+            {...sheetMotion(reduce)}
           >
-            <div className="row between g12" style={{ alignItems: "flex-start" }}>
-              <div className="row g10" style={{ alignItems: "flex-start", minWidth: 0 }}>
+            <div className="row between g12 items-start">
+              <div className="row g10 items-start min-w-0">
                 {icon ? <span className="ic-box ic-soft">{icon}</span> : null}
-                <div className="col g4" style={{ minWidth: 0 }}>
+                <div className="col g4 min-w-0">
                   <h2 id={titleId} className="h2">{title}</h2>
                   {description ? <p id={descId} className="small muted">{description}</p> : null}
                 </div>

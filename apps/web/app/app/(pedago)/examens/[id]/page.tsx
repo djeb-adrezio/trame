@@ -148,10 +148,10 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
       ) : null}
 
       <div className="grid cols-auto">
-        <Card><Kpi icon={Users} label="Candidats" value={results.length} foot={exam.status === "preparation" ? `${convoked.size} convoqué${convoked.size > 1 ? "s" : ""}` : `${present.length} présent${present.length > 1 ? "s" : ""}`} /></Card>
-        <Card><Kpi icon={Gavel} label="Décisions" value={`${decided.length} / ${results.length}`} foot={decided.length < results.length ? "Délibération en cours" : "Toutes saisies"} tone={decided.length < results.length && editable ? "mauve" : undefined} /></Card>
-        <Card><Kpi icon={Award} label="Admis" value={present.length && decided.length ? pourcent(admis.length / present.length) : "—"} foot={`${admis.length} admis · ${results.filter((r) => r.r.decision === "admis_partiel").length} validation partielle`} tone="emeraude" /></Card>
-        <Card><Kpi icon={FileText} label="Moyenne du groupe" value={groupAvg === null ? "—" : `${noteFr(groupAvg, 2)}`} foot={`sur 20 · ${blocks.length} bloc${blocks.length > 1 ? "s" : ""} de compétences`} /></Card>
+        <Kpi icon={Users} label="Candidats" value={results.length} foot={exam.status === "preparation" ? `${convoked.size} convoqué${convoked.size > 1 ? "s" : ""}` : `${present.length} présent${present.length > 1 ? "s" : ""}`} />
+        <Kpi icon={Gavel} label="Décisions" value={`${decided.length} / ${results.length}`} foot={decided.length < results.length ? "Délibération en cours" : "Toutes saisies"} tone={decided.length < results.length && editable ? "mauve" : undefined} />
+        <Kpi icon={Award} label="Admis" value={present.length && decided.length ? pourcent(admis.length / present.length) : "—"} foot={`${admis.length} admis · ${results.filter((r) => r.r.decision === "admis_partiel").length} validation partielle`} tone="emeraude" />
+        <Kpi icon={FileText} label="Moyenne du groupe" value={groupAvg === null ? "—" : `${noteFr(groupAvg, 2)}`} foot={`sur 20 · ${blocks.length} bloc${blocks.length > 1 ? "s" : ""} de compétences`} />
       </div>
 
       <div className="split-2-1" style={{ alignItems: "start" }}>

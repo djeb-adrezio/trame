@@ -5,6 +5,7 @@
 import { FIL_STEPS, filStates, initiales, type FilStepKey } from "@trame/core";
 import { Check, Zap, type LucideIcon } from "lucide-react";
 import type { ButtonHTMLAttributes, CSSProperties, HTMLAttributes, ReactNode } from "react";
+import { KpiValue } from "./app-motion";
 
 export function cn(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(" ");
@@ -97,7 +98,7 @@ export function Kpi({ label, value, foot, icon: Icon, tone }: { label: ReactNode
   return (
     <Card tight className="kpi">
       <span className="kpi-label">{Icon ? <Icon className="i i-sm" /> : null}{label}</span>
-      <span className={cn("kpi-value", tone && `c-${tone}`)}>{value}</span>
+      <span className={cn("kpi-value", tone && `c-${tone}`)}><KpiValue value={value} /></span>
       {foot ? <span className="kpi-foot">{foot}</span> : null}
     </Card>
   );

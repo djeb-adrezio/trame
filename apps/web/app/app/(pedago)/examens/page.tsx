@@ -62,10 +62,10 @@ export default async function ExamensPage({ searchParams }: { searchParams: SP }
       />
 
       <div className="grid cols-auto">
-        <Card><Kpi icon={CalendarClock} label="Prochain jury" value={next ? fmtYmd(next.exam.date, { day: "numeric", month: "short" }) : "—"} foot={next ? `${daysUntil(next.exam.date) === 0 ? "aujourd'hui" : `dans ${daysUntil(next.exam.date)} j`} · ${next.sessionName}` : "Aucun jury programmé"} /></Card>
-        <Card><Kpi icon={Gavel} label="En délibération" value={inDelib.length} foot={inDelib.length ? "Notes et décisions à saisir" : "Aucune délibération en cours"} tone={inDelib.length ? "mauve" : undefined} /></Card>
-        <Card><Kpi icon={FileSignature} label="PV signés à publier" value={toPublish.length} foot="Publication aux candidats" /></Card>
-        <Card><Kpi icon={Award} label="Taux de réussite" value={pubStats.present ? pourcent(pubStats.admis / pubStats.present) : "—"} foot={`${pubStats.admis} admis sur ${pubStats.present} présents · résultats publiés`} tone="emeraude" /></Card>
+        <Kpi icon={CalendarClock} label="Prochain jury" value={next ? fmtYmd(next.exam.date, { day: "numeric", month: "short" }) : "—"} foot={next ? `${daysUntil(next.exam.date) === 0 ? "aujourd'hui" : `dans ${daysUntil(next.exam.date)} j`} · ${next.sessionName}` : "Aucun jury programmé"} />
+        <Kpi icon={Gavel} label="En délibération" value={inDelib.length} foot={inDelib.length ? "Notes et décisions à saisir" : "Aucune délibération en cours"} tone={inDelib.length ? "mauve" : undefined} />
+        <Kpi icon={FileSignature} label="PV signés à publier" value={toPublish.length} foot="Publication aux candidats" />
+        <Kpi icon={Award} label="Taux de réussite" value={pubStats.present ? pourcent(pubStats.admis / pubStats.present) : "—"} foot={`${pubStats.admis} admis sur ${pubStats.present} présents · résultats publiés`} tone="emeraude" />
       </div>
 
       <nav className="tabs" aria-label="Filtrer par statut">

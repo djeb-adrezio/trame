@@ -78,10 +78,10 @@ export default async function DocumentsPage({ searchParams }: { searchParams: SP
       />
 
       <div className="grid cols-auto">
-        <Card><Kpi icon={Files} label="Documents actifs" value={nombre(all - (st.archive ?? 0))} foot={`${nombre(st.archive ?? 0)} archivé${(st.archive ?? 0) > 1 ? "s" : ""}`} /></Card>
-        <Card><Kpi icon={FileClock} label="En attente de signature" value={nombre(st.a_signer ?? 0)} foot={st.a_signer ? <Link className="link" href={href({ vue: undefined, statut: "a_signer", page: undefined })}>Voir la liste</Link> : "Rien en attente"} tone={st.a_signer ? "mauve" : undefined} /></Card>
-        <Card><Kpi icon={FileCheck2} label="Signés ce mois-ci" value={nombre(signedMonth)} foot={`${nombre(st.signe ?? 0)} signés au total`} tone="emeraude" /></Card>
-        <Card><Kpi icon={FileText} label="Modèles" value={templates.length} foot={`${new Set(templates.map((t) => t.kind)).size} types de documents`} /></Card>
+        <Kpi icon={Files} label="Documents actifs" value={nombre(all - (st.archive ?? 0))} foot={`${nombre(st.archive ?? 0)} archivé${(st.archive ?? 0) > 1 ? "s" : ""}`} />
+        <Kpi icon={FileClock} label="En attente de signature" value={nombre(st.a_signer ?? 0)} foot={st.a_signer ? <Link className="link" href={href({ vue: undefined, statut: "a_signer", page: undefined })}>Voir la liste</Link> : "Rien en attente"} tone={st.a_signer ? "mauve" : undefined} />
+        <Kpi icon={FileCheck2} label="Signés ce mois-ci" value={nombre(signedMonth)} foot={`${nombre(st.signe ?? 0)} signés au total`} tone="emeraude" />
+        <Kpi icon={FileText} label="Modèles" value={templates.length} foot={`${new Set(templates.map((t) => t.kind)).size} types de documents`} />
       </div>
 
       <nav className="tabs" aria-label="Vues">

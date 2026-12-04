@@ -7,6 +7,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { DashboardData } from "@/lib/app/dashboard-data";
 import type { WidgetSize, WidgetType } from "@/lib/app/dashboard";
+import { KpiValue } from "@trame/ui/app-motion";
 
 const APP_STATUS: Record<string, string> = {
   nouvelle: "Nouvelle", a_completer: "À compléter", test: "Test", entretien: "Entretien", admise: "Admise",
@@ -41,7 +42,7 @@ function KpiCard({ label, icon: Icon, value, foot, href, tone, children }: { lab
   const body = (
     <>
       <span className="kpi-label"><Icon className="i i-sm" />{label}</span>
-      <span className={cn("kpi-value", tone && `c-${tone}`)}>{value}</span>
+      <span className={cn("kpi-value", tone && `c-${tone}`)}><KpiValue value={value} /></span>
       {foot ? <span className="kpi-foot">{foot}</span> : null}
       {children}
     </>
@@ -102,7 +103,7 @@ export function renderWidget(type: Exclude<WidgetType, "boost_briefing">, size: 
         <section className="card" style={{ height: "100%" }}>
           <Head title="Préparation Qualiopi" href="/app/qualiopi" badge={q.nextAuditAt ? <Badge tone="outline">Audit · {dateCourte(q.nextAuditAt)}</Badge> : null} />
           <div className="row g16" style={{ alignItems: "flex-end" }}>
-            <span className="kpi-value">{pourcent(q.rate)}</span>
+            <span className="kpi-value"><KpiValue value={pourcent(q.rate)} /></span>
             <span className="small muted" style={{ paddingBottom: 4 }}>des {q.total} indicateurs applicables ont une preuve validée</span>
           </div>
           <div className="col g8">

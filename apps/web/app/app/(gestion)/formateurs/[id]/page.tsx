@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { hasModule, staffPage } from "@/lib/app/ctx";
 import { InfoRow } from "../../../_components/info-row";
 import { PageHeader } from "../../../_components/page-header";
+import { KpiValue } from "@trame/ui/app-motion";
 
 type Params = Promise<{ id: string }>;
 
@@ -82,9 +83,9 @@ export default async function FormateurPage({ params }: { params: Params }) {
       />
 
       <div className="grid cols-auto-s">
-        <div className="card card-tight kpi"><span className="kpi-label"><CalendarDays className="i i-sm" />Cours sous 30 jours</span><span className="kpi-value">{nombre(month.length)}</span></div>
-        <div className="card card-tight kpi"><span className="kpi-label"><Clock className="i i-sm" />Heures planifiées</span><span className="kpi-value">{nombre(hours, hours % 1 ? 1 : 0)}</span><span className="kpi-foot">sur 30 jours</span></div>
-        <div className="card card-tight kpi"><span className="kpi-label"><School className="i i-sm" />Promotions</span><span className="kpi-value">{nombre(promos.length)}</span></div>
+        <div className="card card-tight kpi"><span className="kpi-label"><CalendarDays className="i i-sm" />Cours sous 30 jours</span><span className="kpi-value"><KpiValue value={nombre(month.length)} /></span></div>
+        <div className="card card-tight kpi"><span className="kpi-label"><Clock className="i i-sm" />Heures planifiées</span><span className="kpi-value"><KpiValue value={nombre(hours, hours % 1 ? 1 : 0)} /></span><span className="kpi-foot">sur 30 jours</span></div>
+        <div className="card card-tight kpi"><span className="kpi-label"><School className="i i-sm" />Promotions</span><span className="kpi-value"><KpiValue value={nombre(promos.length)} /></span></div>
       </div>
 
       <div className="split-2-1">

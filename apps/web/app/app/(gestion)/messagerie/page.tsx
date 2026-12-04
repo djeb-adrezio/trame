@@ -13,6 +13,7 @@ import { PageHeader } from "../../_components/page-header";
 import { deleteCampaign, draftCampaign, draftThreadReply, markThreadRead, saveCampaign, sendCampaignNow, sendThreadMessage } from "./actions";
 import { AUDIENCES, MAX_RECIPIENTS, audienceRecipients, resolveParticipants, type AudienceKey, type Participant } from "./_lib";
 import { CampaignForm, Composer, MarkRead } from "./client";
+import { KpiValue } from "@trame/ui/app-motion";
 
 export const metadata: Metadata = { title: "Messagerie" };
 
@@ -255,9 +256,9 @@ async function Campaigns({ orgId }: { orgId: string }) {
   return (
     <>
       <div className="grid cols-auto-s">
-        <div className="card card-tight kpi"><span className="kpi-label">Campagnes</span><span className="kpi-value">{nombre(rows.length)}</span><span className="kpi-foot">dont {rows.filter((r) => r.status === "programmee").length} programmée(s)</span></div>
-        <div className="card card-tight kpi"><span className="kpi-label">Messages envoyés</span><span className="kpi-value">{nombre(totalSent)}</span><span className="kpi-foot">{sent.length} campagne(s) envoyée(s)</span></div>
-        <div className="card card-tight kpi"><span className="kpi-label">Taux d'ouverture</span><span className="kpi-value">{totalSent ? pourcent(totalOpens / totalSent) : "—"}</span><span className="kpi-foot">sur les campagnes envoyées</span></div>
+        <div className="card card-tight kpi"><span className="kpi-label">Campagnes</span><span className="kpi-value"><KpiValue value={nombre(rows.length)} /></span><span className="kpi-foot">dont {rows.filter((r) => r.status === "programmee").length} programmée(s)</span></div>
+        <div className="card card-tight kpi"><span className="kpi-label">Messages envoyés</span><span className="kpi-value"><KpiValue value={nombre(totalSent)} /></span><span className="kpi-foot">{sent.length} campagne(s) envoyée(s)</span></div>
+        <div className="card card-tight kpi"><span className="kpi-label">Taux d'ouverture</span><span className="kpi-value"><KpiValue value={totalSent ? pourcent(totalOpens / totalSent) : "—"} /></span><span className="kpi-foot">sur les campagnes envoyées</span></div>
       </div>
       <section className="card card-flush">
         <div className="row between wrap g12" style={{ padding: 16, borderBottom: "1px solid var(--line)" }}>

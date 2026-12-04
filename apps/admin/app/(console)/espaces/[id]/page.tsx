@@ -20,6 +20,7 @@ import {
   seConnecterEnTantQue, suspendre,
 } from "../actions";
 import { DeleteSpaceButton } from "./client";
+import { KpiValue } from "@trame/ui/app-motion";
 
 export const metadata = { title: "Fiche espace" };
 
@@ -181,8 +182,8 @@ export default async function EspacePage({ params, searchParams }: { params: Pro
             <div className="card kpi"><span className="kpi-label">Apprenants</span><span className="kpi-value">{nombre(learners!.n)} {quotaLearners ? <span className="muted" style={{ fontSize: 16 }}>/ {nombre(quotaLearners)}</span> : <span className="muted" style={{ fontSize: 14 }}>· illimité</span>}</span>
               {learnerPct !== null ? <div className={cn("progress", learnerPct >= 90 && "rouge")}><span style={{ width: `${Math.min(100, learnerPct)}%` }} /></div> : null}</div>
             <div className="card kpi"><span className="kpi-label">Sièges utilisateurs</span><span className="kpi-value">{seats!.n} <span className="muted" style={{ fontSize: 16 }}>/ {t.quotaSeats}</span></span><div className={cn("progress", seatPct >= 90 && "rouge")}><span style={{ width: `${Math.min(100, seatPct)}%` }} /></div></div>
-            <div className="card kpi"><span className="kpi-label">Requêtes Boost ce mois</span><span className="kpi-value">{nombre(boostMonth!.n)}</span><div className="progress mauve"><span style={{ width: `${Math.min(100, boostPct)}%` }} /></div><span className="kpi-foot">{boostPct} % du quota {boostPlus ? "Boost+" : "Boost"} ({nombre(t.boostQuota)})</span></div>
-            <div className="card kpi"><span className="kpi-label">Documents générés</span><span className="kpi-value">{nombre(docs!.n)}</span><Sparkline values={boostSeries} color="mauve" height={28} ariaLabel="Requêtes Boost par jour sur 30 jours" /><span className="kpi-foot">Boost, 30 derniers jours</span></div>
+            <div className="card kpi"><span className="kpi-label">Requêtes Boost ce mois</span><span className="kpi-value"><KpiValue value={nombre(boostMonth!.n)} /></span><div className="progress mauve"><span style={{ width: `${Math.min(100, boostPct)}%` }} /></div><span className="kpi-foot">{boostPct} % du quota {boostPlus ? "Boost+" : "Boost"} ({nombre(t.boostQuota)})</span></div>
+            <div className="card kpi"><span className="kpi-label">Documents générés</span><span className="kpi-value"><KpiValue value={nombre(docs!.n)} /></span><Sparkline values={boostSeries} color="mauve" height={28} ariaLabel="Requêtes Boost par jour sur 30 jours" /><span className="kpi-foot">Boost, 30 derniers jours</span></div>
             <div className="card kpi"><span className="kpi-label">Santé du client</span>
               <div className="row g12" style={{ alignItems: "center" }}>{t.healthScore !== null ? <Gauge value={t.healthScore} size={52} label={`Santé ${t.healthScore} sur 100`} /> : <span className="kpi-value muted">—</span>}<span className="kpi-foot" style={{ margin: 0 }}>{healthFoot}</span></div></div>
           </div>
@@ -464,9 +465,9 @@ async function BillingTab({ id, t, lics, cycle, write, planForm }: { id: string;
   return (
     <div className="col g16">
       <div className="grid cols-auto-s">
-        <div className="card kpi"><span className="kpi-label">Revenu mensuel</span><span className="kpi-value">{euros(t.mrrCents)}</span><span className="kpi-foot">{t.status === "essai" ? "Essai : facturation à la conversion" : `ARR ${euros(t.mrrCents * 12)}`}</span></div>
-        <div className="card kpi"><span className="kpi-label">Encaissé (factures listées)</span><span className="kpi-value">{euros(paid)}</span><span className="kpi-foot">Facturation {cycle === "annuel" ? "annuelle" : "mensuelle"}</span></div>
-        <div className="card kpi"><span className="kpi-label">Impayés</span><span className={cn("kpi-value", due > 0 && "c-rouge")}>{euros(due)}</span><span className="kpi-foot">{invoices.filter((i) => i.status === "impayee").length} facture(s)</span></div>
+        <div className="card kpi"><span className="kpi-label">Revenu mensuel</span><span className="kpi-value"><KpiValue value={euros(t.mrrCents)} /></span><span className="kpi-foot">{t.status === "essai" ? "Essai : facturation à la conversion" : `ARR ${euros(t.mrrCents * 12)}`}</span></div>
+        <div className="card kpi"><span className="kpi-label">Encaissé (factures listées)</span><span className="kpi-value"><KpiValue value={euros(paid)} /></span><span className="kpi-foot">Facturation {cycle === "annuel" ? "annuelle" : "mensuelle"}</span></div>
+        <div className="card kpi"><span className="kpi-label">Impayés</span><span className={cn("kpi-value", due > 0 && "c-rouge")}><KpiValue value={euros(due)} /></span><span className="kpi-foot">{invoices.filter((i) => i.status === "impayee").length} facture(s)</span></div>
         <div className="card kpi"><span className="kpi-label">Offre</span><span className="kpi-value" style={{ fontSize: 22 }}>{planLabel(t.plan)}</span><span className="kpi-foot">{t.trialEndsAt && t.status === "essai" ? `Essai jusqu’au ${dateCourte(t.trialEndsAt)}` : `${nombre(t.quotaLearners)} apprenants · ${t.quotaSeats} sièges`}</span></div>
       </div>
       <div className="card card-flush">

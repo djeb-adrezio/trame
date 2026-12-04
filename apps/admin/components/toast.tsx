@@ -1,4 +1,5 @@
 "use client";
+import { toastMotion } from "@trame/ui/app-motion";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { AlertTriangle, Check, Info, X } from "lucide-react";
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
@@ -24,25 +25,22 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastCtx.Provider value={value}>
       {children}
-      <div className="toasts" aria-live="polite" aria-atomic="false">
+      <div className="toasts app-toasts" aria-live="polite" aria-atomic="false">
         <AnimatePresence initial={false}>
           {items.map((t) => (
             <motion.div
               key={t.id}
               layout={!reduce}
-              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }}
-              transition={{ duration: 0.18 }}
+              {...toastMotion(reduce)}
               className="toast"
               role={t.tone === "error" ? "alert" : "status"}
             >
               <span className={`toast-ic ${t.tone === "success" ? "ic-emeraude" : t.tone === "error" ? "ic-rouge" : "ic-roi"}`}>
                 {t.tone === "success" ? <Check className="i i-sm" /> : t.tone === "error" ? <AlertTriangle className="i i-sm" /> : <Info className="i i-sm" />}
               </span>
-              <div className="col g2 grow" style={{ minWidth: 0 }}>
+              <div className="col g2 grow">
                 <span className="strong small">{t.title}</span>
-                {t.body ? <span className="xs muted" style={{ whiteSpace: "pre-wrap" }}>{t.body}</span> : null}
+                {t.body ? <span className="xs muted whitespace-pre-wrap">{t.body}</span> : null}
               </div>
               <button className="btn btn-ghost btn-icon btn-sm" aria-label="Fermer la notification" onClick={() => dismiss(t.id)}><X className="i i-sm" /></button>
             </motion.div>

@@ -1,4 +1,5 @@
 "use client";
+import { sheetMotion } from "@trame/ui/app-motion";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
@@ -100,16 +101,13 @@ export function Dialog({
                     aria-modal="true"
                     aria-labelledby={titleId}
                     tabIndex={-1}
-                    className="modal"
+                    className="modal app-sheet"
                     style={{ width: `min(${width}px, 100%)` }}
-                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
-                    transition={{ duration: 0.18 }}
+                    {...sheetMotion(reduce)}
                   >
-                    <div className="row between g12" style={{ alignItems: "flex-start" }}>
+                    <div className="row between g12 items-start">
                       <div className="col g4">
-                        <h2 id={titleId} className="h2" style={{ fontSize: 19 }}>{title}</h2>
+                        <h2 id={titleId} className="h2">{title}</h2>
                         {description ? <p className="small muted">{description}</p> : null}
                       </div>
                       <button type="button" data-close className="btn btn-ghost btn-icon btn-sm" aria-label="Fermer" onClick={() => setOpen(false)}>

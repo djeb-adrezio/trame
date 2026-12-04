@@ -23,6 +23,7 @@ import { PageHeader } from "../../../_components/page-header";
 import { advanceLearner, clearFilAlert } from "../actions";
 import { EditIdentityDialog } from "../forms";
 import { AlertDialog, AmenagementDialog, MessageComposer, MoveDialog, NoteForm, ParcoursDialog, WriteDialog } from "./dialogs";
+import { KpiValue } from "@trame/ui/app-motion";
 
 type Params = { id: string };
 type SP = { onglet?: string };
@@ -325,7 +326,7 @@ export default async function FichePage({ params, searchParams }: { params: Prom
               <>
                 <div className="row g16">
                   <div className="kpi">
-                    <span className={cn("kpi-value", attRate != null && attRate < 0.9 && "c-rouge")}>{attRate == null ? "—" : pourcent(attRate, 1)}</span>
+                    <span className={cn("kpi-value", attRate != null && attRate < 0.9 && "c-rouge")}><KpiValue value={attRate == null ? "—" : pourcent(attRate, 1)} /></span>
                     <span className="kpi-foot">sur {nombre(attTotal)} séance{attTotal > 1 ? "s" : ""}</span>
                   </div>
                   <div className="col g2 small grow">

@@ -189,9 +189,9 @@ async function Surveys({ orgId }: { orgId: string }) {
   return (
     <div className="col g16">
       <div className="grid cols-auto">
-        <Card><Kpi icon={Smile} label="Satisfaction moyenne" value={mean === null ? "—" : `${nombre(mean, 1)} / 10`} tone={mean !== null && mean >= 7 ? "emeraude" : undefined} foot={`${answered} réponse${answered > 1 ? "s" : ""}`} /></Card>
-        <Card><Kpi label="Taux de réponse" value={pourcent(answered / total)} foot={`${answered} sur ${total} enquête${total > 1 ? "s" : ""} envoyée${total > 1 ? "s" : ""}`} /></Card>
-        <Card><Kpi label="Enquêtes à froid" value={groups.filter((g) => g.kind === "froid").reduce((a, g) => a + g.answered, 0)} foot="Insertion et utilité perçue (indicateurs 29 et 30)" /></Card>
+        <Kpi icon={Smile} label="Satisfaction moyenne" value={mean === null ? "—" : `${nombre(mean, 1)} / 10`} tone={mean !== null && mean >= 7 ? "emeraude" : undefined} foot={`${answered} réponse${answered > 1 ? "s" : ""}`} />
+        <Kpi label="Taux de réponse" value={pourcent(answered / total)} foot={`${answered} sur ${total} enquête${total > 1 ? "s" : ""} envoyée${total > 1 ? "s" : ""}`} />
+        <Kpi label="Enquêtes à froid" value={groups.filter((g) => g.kind === "froid").reduce((a, g) => a + g.answered, 0)} foot="Insertion et utilité perçue (indicateurs 29 et 30)" />
       </div>
       <div className="split">
         <Card flush>

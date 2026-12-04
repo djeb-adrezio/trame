@@ -24,11 +24,11 @@ export function Topbar({ user, role, notifications, nav }: {
   nav: NavSection[];
 }) {
   return (
-    <header className="topbar" style={{ position: "sticky", top: 0, zIndex: 40 }}>
+    <header className="topbar">
       <CommandPalette nav={nav} />
-      <div className="row g8" style={{ marginLeft: "auto" }}>
+      <div className="row g8 ml-auto">
         <QuickNewButton />
-        <Link href="/app/boost" className="btn btn-soft-mauve btn-sm" style={{ height: 36 }}>
+        <Link href="/app/boost" className="btn btn-soft-mauve btn-sm h-9">
           <Zap className="i i-sm" />Demander à Boost
         </Link>
         <Notifications items={notifications} />
@@ -133,21 +133,21 @@ function CommandPalette({ nav }: { nav: NavSection[] }) {
                   />
                   {pending ? <span style={{ position: "absolute", right: 16 }}><Spinner /></span> : null}
                 </div>
-                <div id="cmdk-list" role="listbox" style={{ maxHeight: 420, overflowY: "auto", padding: 8 }}>
+                <div id="cmdk-list" role="listbox" className="max-h-[420px] overflow-y-auto p-2">
                   {q.trim().length >= 2 && hits.length === 0 && !pending ? (
-                    <p className="small muted" style={{ padding: "14px 12px" }}>Aucun apprenant, entreprise, contrat, formation ou promotion ne correspond à « {q.trim()} ».</p>
+                    <p className="small muted px-3 py-3.5">Aucun apprenant, entreprise, contrat, formation ou promotion ne correspond à « {q.trim()} ».</p>
                   ) : null}
                   {results.map((r, i) => {
                     const header = r.group !== lastGroup ? (lastGroup = r.group) : null;
                     const Icon = r.icon;
                     return (
                       <div key={r.key}>
-                        {header ? <div className="eyebrow" style={{ padding: "10px 12px 6px" }}>{header}</div> : null}
+                        {header ? <div className="eyebrow px-3 pt-2.5 pb-1.5">{header}</div> : null}
                         <button id={`cmdk-${r.key}`} type="button" role="option" aria-selected={i === active}
                           onMouseEnter={() => setActive(i)} onClick={() => go(r.href)}
-                          className="row g10 w100" style={{ border: 0, padding: "9px 12px", borderRadius: 8, textAlign: "left", cursor: "pointer", background: i === active ? "var(--bg-3)" : "transparent", color: "var(--text)" }}>
-                          <span className="ic-box ic-soft" style={{ width: 28, height: 28, borderRadius: 8 }}><Icon className="i i-sm" /></span>
-                          <span className="col grow" style={{ minWidth: 0 }}>
+                          className="cmdk-item">
+                          <span className="ic-box ic-soft ic-box-sm"><Icon className="i i-sm" /></span>
+                          <span className="col grow">
                             <span className="small strong truncate">{r.title}</span>
                             {r.sub ? <span className="xs faint truncate">{r.sub}</span> : null}
                           </span>
@@ -157,7 +157,7 @@ function CommandPalette({ nav }: { nav: NavSection[] }) {
                     );
                   })}
                 </div>
-                <div className="row g16 xs faint" style={{ padding: "10px 16px", borderTop: "1px solid var(--line)" }}>
+                <div className="row g16 xs faint cmdk-foot">
                   <span className="row g4"><span className="kbd">↑</span><span className="kbd">↓</span> naviguer</span>
                   <span className="row g4"><span className="kbd">Entrée</span> ouvrir</span>
                   <span className="row g4"><span className="kbd">Échap</span> fermer</span>
@@ -188,12 +188,12 @@ function Notifications({ items }: { items: NotificationItem[] }) {
     <Popover
       buttonClassName="btn btn-icon"
       buttonLabel={unread ? `Notifications, ${unread} non lue${unread > 1 ? "s" : ""}` : "Notifications"}
-      button={<span style={{ position: "relative", display: "inline-flex" }}><Bell className="i" />{unread ? <span aria-hidden="true" style={{ position: "absolute", top: -6, right: -8, minWidth: 16, height: 16, borderRadius: 999, background: "var(--rouge)", color: "#fff", fontSize: 10, fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center", padding: "0 4px", border: "2px solid var(--bg)" }}>{unread}</span> : null}</span>}
+      button={<span className="relative inline-flex"><Bell className="i" />{unread ? <span aria-hidden="true" className="notif-badge">{unread}</span> : null}</span>}
       width={380}
     >
       {(close) => (
         <div className="col">
-          <div className="row between" style={{ padding: "12px 14px", borderBottom: "1px solid var(--line)" }}>
+          <div className="pop-h">
             <span className="h3">Notifications</span>
             {unread ? (
               <button type="button" className="btn btn-ghost btn-sm" disabled={pending} onClick={() => start(async () => { await markNotificationsRead(); router.refresh(); })}>
@@ -202,26 +202,26 @@ function Notifications({ items }: { items: NotificationItem[] }) {
             ) : null}
           </div>
           {items.length === 0 ? (
-            <div className="empty" style={{ padding: 28 }}><Bell className="i" /><span className="small">Aucune notification pour le moment.</span></div>
+            <div className="empty"><span className="ic-box ic-soft"><Bell className="i" /></span><span className="small">Aucune notification pour le moment.</span></div>
           ) : (
-            <div className="col" style={{ maxHeight: 420, overflowY: "auto" }}>
+            <div className="col max-h-[420px] overflow-y-auto">
               {items.map((n) => {
                 const ic = NOTIF_IC[n.kind] ?? NOTIF_IC.info!;
                 const Icon = ic.icon;
                 return (
-                  <button key={n.id} type="button" className="row g10" style={{ alignItems: "flex-start", border: 0, borderBottom: "1px solid var(--line-2)", padding: "12px 14px", textAlign: "left", cursor: "pointer", background: n.readAt ? "var(--bg)" : "var(--bg-2)", color: "var(--text)" }}
+                  <button key={n.id} type="button" className={cn("notif-row", !n.readAt && "unread")}
                     onClick={() => start(async () => {
                       if (!n.readAt) await markNotificationsRead(n.id);
                       close();
                       if (n.href && n.href.startsWith("/app")) router.push(n.href); else router.refresh();
                     })}>
-                    <span className={cn("ic-box", ic.cls)} style={{ width: 30, height: 30, borderRadius: 8 }}><Icon className="i i-sm" /></span>
-                    <span className="col g2 grow" style={{ minWidth: 0 }}>
+                    <span className={cn("ic-box ic-box-md", ic.cls)}><Icon className="i i-sm" /></span>
+                    <span className="col g2 grow">
                       <span className="small strong">{n.title}</span>
                       {n.body ? <span className="xs muted">{n.body}</span> : null}
                       <span className="xs faint">{depuis(n.createdAt)}</span>
                     </span>
-                    {!n.readAt ? <span className="dot dot-roi" style={{ marginTop: 6 }} aria-label="Non lue" /> : null}
+                    {!n.readAt ? <span className="dot dot-roi mt-1.5" aria-label="Non lue" /> : null}
                   </button>
                 );
               })}
@@ -240,17 +240,17 @@ function UserMenu({ user, role }: { user: { name: string; email: string }; role:
   return (
     <Popover buttonClassName="btn btn-ghost" buttonStyle={{ padding: "0 6px", height: 38 }} buttonLabel={`Menu de ${user.name}`} button={<Avatar name={user.name} ink />} width={260}>
       <div className="col">
-        <div className="row g10" style={{ padding: 14, borderBottom: "1px solid var(--line)" }}>
+        <div className="row g10 pop-h justify-start p-3.5">
           <Avatar name={user.name} ink />
-          <span className="col" style={{ minWidth: 0, lineHeight: 1.3 }}>
+          <span className="col min-w-0 leading-[1.3]">
             <span className="small strong truncate">{user.name}</span>
             <span className="xs faint truncate">{user.email}</span>
             <span className="xs muted">{roleLabel(role)}</span>
           </span>
         </div>
-        <div className="col" style={{ padding: 6 }}>
+        <div className="col p-1.5">
           <Link href="/app/parametres" className="nav-item"><Settings2 className="i i-sm" />Paramètres de l'espace</Link>
-          <button type="button" className="nav-item" disabled={busy} style={{ border: 0, background: "none", cursor: "pointer", width: "100%", color: "var(--rouge-ink)" }}
+          <button type="button" className="nav-item w-full border-0 bg-transparent cursor-pointer text-rouge-ink" disabled={busy}
             onClick={async () => { setBusy(true); await authClient.signOut(); router.push("/connexion"); router.refresh(); }}>
             {busy ? <Spinner /> : <LogOut className="i i-sm" />}Se déconnecter
           </button>

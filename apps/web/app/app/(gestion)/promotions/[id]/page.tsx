@@ -16,6 +16,7 @@ import { PageHeader } from "../../../_components/page-header";
 import { SESSION_STATUS_LABEL, SESSION_STATUS_TONE } from "../../catalogue/_ui";
 import { setPromotionArchived } from "../actions";
 import { PromotionForm, promotionOptions } from "../_ui";
+import { KpiValue } from "@trame/ui/app-motion";
 
 type Params = Promise<{ id: string }>;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -132,9 +133,9 @@ export default async function PromotionPage({ params }: { params: Params }) {
           <span className="kpi-value">{nombre(learners.length)} <span className="small muted">/ {s.capacity}</span></span>
           <Progress value={Math.min(100, ratio * 100)} tone={ratio > 1 ? "rouge" : ratio >= 0.9 ? "emeraude" : undefined} />
         </div>
-        <div className="card card-tight kpi"><span className="kpi-label"><ClipboardCheck className="i i-sm" />Assiduité</span><span className={`kpi-value${attAll != null && attAll < 0.9 ? " c-rouge" : ""}`}>{attAll == null ? "—" : pourcent(attAll, 1)}</span><span className="kpi-foot">{nombre(att.length)} émargement{att.length > 1 ? "s" : ""}</span></div>
-        <div className="card card-tight kpi"><span className="kpi-label"><PenLine className="i i-sm" />Évaluations</span><span className="kpi-value">{nombre(evals.length)}</span></div>
-        <div className="card card-tight kpi"><span className="kpi-label"><Award className="i i-sm" />Examens</span><span className="kpi-value">{nombre(exams.length)}</span></div>
+        <div className="card card-tight kpi"><span className="kpi-label"><ClipboardCheck className="i i-sm" />Assiduité</span><span className={`kpi-value${attAll != null && attAll < 0.9 ? " c-rouge" : ""}`}><KpiValue value={attAll == null ? "—" : pourcent(attAll, 1)} /></span><span className="kpi-foot">{nombre(att.length)} émargement{att.length > 1 ? "s" : ""}</span></div>
+        <div className="card card-tight kpi"><span className="kpi-label"><PenLine className="i i-sm" />Évaluations</span><span className="kpi-value"><KpiValue value={nombre(evals.length)} /></span></div>
+        <div className="card card-tight kpi"><span className="kpi-label"><Award className="i i-sm" />Examens</span><span className="kpi-value"><KpiValue value={nombre(exams.length)} /></span></div>
       </div>
 
       <div className="split-2-1">
