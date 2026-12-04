@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@trame/ui/styles.css";
+@import "./ios.css";
 @source "../../../packages/ui/src";
 
 /* Couleur de marque d'un espace (catalogue public, portails) : variables posées par brandVars(). */

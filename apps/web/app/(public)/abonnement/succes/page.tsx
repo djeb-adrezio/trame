@@ -15,8 +15,8 @@ export const dynamic = "force-dynamic";
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <SitePage>
-      <div style={{ maxWidth: 640, margin: "0 auto", padding: "56px 24px 72px", width: "100%" }}>
-        <div className="card" style={{ gap: 18, padding: 32, boxShadow: "var(--sh-2)" }}>{children}</div>
+      <div className="page-w" style={{ maxWidth: 640, paddingBlock: "56px 72px" }}>
+        <div className="glass-card auth-card anim-rise-lg" style={{ gap: 18 }}>{children}</div>
       </div>
     </SitePage>
   );

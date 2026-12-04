@@ -4,26 +4,26 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { SOCIALS, brandVars, readableOn, safeHttpUrl } from "@/lib/brand/shared";
 import { centreKind, type Centre } from "./catalog";
-
-const container = { maxWidth: 1280, margin: "0 auto", padding: "0 24px", width: "100%" } as const;
+import { RevealObserver, StickyBarHeight } from "./reveal";
 
 /* ------------------------------------------------------------------ *
  * En-tête et pied de page du site trame (accueil, tarifs, pages légales)
  * ------------------------------------------------------------------ */
 export function SiteHeader({ active }: { active?: "tarifs" | "accueil" }) {
   return (
-    <header style={{ background: "color-mix(in srgb, var(--bg) 88%, transparent)", borderBottom: "1px solid var(--line)", position: "sticky", top: 0, zIndex: 20, backdropFilter: "saturate(1.4) blur(10px)" }}>
+    <header className="glass-bar site-bar" data-sticky-bar>
       <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 btn">Aller au contenu</a>
-      <div style={{ ...container, minHeight: 64, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px 28px" }}>
-        <Link href="/" aria-label="trame — accueil"><Logo /></Link>
-        <nav className="row g4 wrap" aria-label="Navigation principale" style={{ flex: "1 1 auto" }}>
+      <div className="page-w-l site-bar-in">
+        <Link href="/" aria-label="trame — accueil" className="site-bar-logo tap"><Logo /></Link>
+        <nav className="site-nav" aria-label="Navigation principale">
           <Link className="nav-item" href="/#fonctionnalites">Fonctionnalités</Link>
           <Link className="nav-item" href="/#le-fil">Le Fil</Link>
           <Link className={cn("nav-item", active === "tarifs" && "on")} href="/tarifs" aria-current={active === "tarifs" ? "page" : undefined}>Tarifs</Link>
           <Link className="nav-item" href="/c/lekol-pro">Catalogue de démo</Link>
+          <Link className="nav-item site-nav-sm" href="/connexion">Se connecter</Link>
         </nav>
-        <div className="row g8">
-          <Link className="btn btn-ghost" href="/connexion">Se connecter</Link>
+        <div className="site-actions">
+          <Link className="btn btn-ghost site-actions-lg" href="/connexion">Se connecter</Link>
           <Link className="btn btn-primary" href="/essai">Essai gratuit</Link>
         </div>
       </div>
@@ -33,33 +33,33 @@ export function SiteHeader({ active }: { active?: "tarifs" | "accueil" }) {
 
 export function SiteFooter() {
   return (
-    <footer style={{ background: "var(--bg)", borderTop: "1px solid var(--line)" }}>
-      <div style={{ ...container, padding: "40px 24px", display: "grid", gap: 28, gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))" }}>
+    <footer className="site-foot">
+      <div className="page-w-l foot-grid">
         <div className="col g10">
           <Logo />
           <p className="small muted" style={{ maxWidth: 280 }}>Le fil conducteur de votre centre de formation. Conçu à La Réunion pour les CFA et les organismes de formation de l'île.</p>
         </div>
-        <div className="col g6 small">
+        <div className="col g6 small foot-links">
           <span className="eyebrow">Produit</span>
           <Link href="/#fonctionnalites">Fonctionnalités</Link>
           <Link href="/tarifs">Tarifs</Link>
           <Link href="/essai">Essai gratuit de 14 jours</Link>
           <Link href="/c/lekol-pro">Catalogue de démonstration</Link>
         </div>
-        <div className="col g6 small">
+        <div className="col g6 small foot-links">
           <span className="eyebrow">Accès</span>
           <Link href="/connexion">Se connecter</Link>
           <Link href="/espaces">Choisir un espace</Link>
           <Link href="/mot-de-passe-oublie">Accès oublié</Link>
         </div>
-        <div className="col g6 small">
+        <div className="col g6 small foot-links">
           <span className="eyebrow">Informations</span>
           <Link href="/mentions-legales">Mentions légales</Link>
           <Link href="/accessibilite">Accessibilité</Link>
           <a href="mailto:contact@trame.re">contact@trame.re</a>
         </div>
       </div>
-      <div style={{ ...container, padding: "14px 24px 28px", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }} className="xs faint">
+      <div className="page-w-l foot-bottom xs faint">
         <span>© {new Date().getFullYear()} trame · Saint-Denis, La Réunion</span>
         <span>Heure de La Réunion (UTC+4) · Données hébergées en Europe</span>
       </div>
@@ -70,9 +70,11 @@ export function SiteFooter() {
 /** Page simple du site (mentions légales, accessibilité…). */
 export function SitePage({ children }: { children: ReactNode }) {
   return (
-    <div className="t-root" style={{ minHeight: "100vh", background: "var(--bg-2)", display: "flex", flexDirection: "column" }}>
+    <div className="t-root ios ios-bg site-page">
+      <RevealObserver />
+      <StickyBarHeight />
       <SiteHeader />
-      <main id="contenu" style={{ flex: 1 }}>{children}</main>
+      <main id="contenu" className="site-main">{children}</main>
       <SiteFooter />
     </div>
   );
@@ -90,7 +92,7 @@ export function CentreMark({ centre, size = 34 }: { centre: Centre; size?: numbe
   }
   const color = centre.tenant.brandColor;
   return (
-    <span className="avatar avatar-ink avatar-sq" style={{ width: size, height: size, ...(color ? { background: color, color: readableOn(color) } : {}) }} aria-hidden="true">
+    <span className="avatar avatar-ink avatar-sq" style={{ width: size, height: size, borderRadius: Math.round(size * 0.3), ...(color ? { background: color, color: readableOn(color) } : {}) }} aria-hidden="true">
       {initiales(centre.org.name)}
     </span>
   );
@@ -118,22 +120,23 @@ export function CentreHeader({ centre, active, cta }: { centre: Centre; active?:
   const slug = centre.org.slug;
   const contact = centre.tenant.email ? `mailto:${centre.tenant.email}` : centre.tenant.phone ? `tel:${centre.tenant.phone.replace(/\s/g, "")}` : null;
   return (
-    <header style={{ background: "var(--bg)", borderBottom: "1px solid var(--line)", width: "100%" }}>
+    <header className="glass-bar glass-bar-md site-bar" data-sticky-bar>
       <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 btn">Aller au contenu</a>
       {centre.tenant.brandColor ? <div className="brand-bar" style={{ height: 3 }} aria-hidden="true" /> : null}
-      <div style={{ ...container, minHeight: 72, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px 28px", paddingTop: 10, paddingBottom: 10 }}>
-        <Link href={`/c/${slug}`} className="row g10" style={{ color: "var(--text)" }} aria-label={`${centre.org.name} — accueil du catalogue`}>
+      <div className="page-w-l site-bar-in centre-bar-in">
+        <Link href={`/c/${slug}`} className="site-bar-logo row g10 tap" style={{ color: "var(--text)" }} aria-label={`${centre.org.name} — accueil du catalogue`}>
           <CentreMark centre={centre} />
-          <span className="col" style={{ lineHeight: 1.15 }}><span className="strong" style={{ fontSize: 15 }}>{centre.org.name}</span><span className="xs faint">{centreKind(centre.tenant.type)}</span></span>
+          <span className="col" style={{ lineHeight: 1.15, minWidth: 0 }}><span className="strong truncate" style={{ fontSize: 15 }}>{centre.org.name}</span><span className="xs faint">{centreKind(centre.tenant.type)}</span></span>
         </Link>
-        <nav className="row g4 wrap" aria-label="Navigation du catalogue" style={{ flex: "1 1 auto" }}>
+        <nav className="site-nav" aria-label="Navigation du catalogue">
           <Link className={cn("nav-item", active === "catalogue" && "on")} href={`/c/${slug}`} aria-current={active === "catalogue" ? "page" : undefined}>Formations</Link>
           <Link className={cn("nav-item", active === "alternance" && "on")} href={`/c/${slug}/offres`} aria-current={active === "alternance" ? "page" : undefined}>Offres d'alternance</Link>
           <Link className="nav-item" href={`/c/${slug}/offres#employeurs`}>Entreprises</Link>
           {contact ? <a className="nav-item" href={contact}>Nous contacter</a> : null}
+          <Link className="nav-item site-nav-sm" href={`/connexion?espace=${encodeURIComponent(slug)}`}>Se connecter</Link>
         </nav>
-        <div className="row g8">
-          <Link className="btn btn-ghost" href={`/connexion?espace=${encodeURIComponent(slug)}`}>Se connecter</Link>
+        <div className="site-actions">
+          <Link className="btn btn-ghost site-actions-lg" href={`/connexion?espace=${encodeURIComponent(slug)}`}>Se connecter</Link>
           <Link className="btn btn-primary" href={cta?.href ?? `/c/${slug}#formations`}>{cta?.label ?? "Me pré-inscrire"}</Link>
         </div>
       </div>
@@ -153,8 +156,8 @@ export function CentreFooter({ centre }: { centre: Centre }) {
   const longNotice = notice.length > FOOTER_NOTICE_MAX;
   const legal = t.legalName && t.legalName !== centre.org.name ? t.legalName : null;
   return (
-    <footer style={{ background: "var(--bg)", borderTop: "1px solid var(--line)" }}>
-      <div style={{ ...container, padding: "36px 24px", display: "grid", gap: 28, gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))" }}>
+    <footer className="site-foot">
+      <div className="page-w-l foot-grid">
         <div className="col g8">
           <div className="row g10">
             <CentreMark centre={centre} size={30} />
@@ -182,7 +185,7 @@ export function CentreFooter({ centre }: { centre: Centre }) {
             Nous adaptons les parcours et les épreuves à chaque situation de handicap.
           </p>
         </div>
-        <div className="col g6 small">
+        <div className="col g6 small foot-links">
           <span className="eyebrow">Informations légales</span>
           <Link href={`/c/${slug}/mentions-legales`}>Mentions légales</Link>
           <Link href="/accessibilite">Déclaration d'accessibilité</Link>
@@ -200,14 +203,14 @@ export function CentreFooter({ centre }: { centre: Centre }) {
         </div>
       </div>
       {notice ? (
-        <div style={{ ...container, padding: "0 24px 8px" }}>
+        <div className="page-w-l" style={{ paddingBottom: 8 }}>
           <p className="xs faint" style={{ whiteSpace: "pre-line", maxWidth: 900 }}>
             {longNotice ? `${notice.slice(0, FOOTER_NOTICE_MAX).replace(/\s+\S*$/, "")}… ` : notice}
             {longNotice ? <Link href={`/c/${slug}/mentions-legales`}>Lire les mentions légales</Link> : null}
           </p>
         </div>
       ) : null}
-      <div style={{ ...container, padding: "14px 24px 28px", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }} className="xs faint">
+      <div className="page-w-l foot-bottom xs faint">
         <span>© {new Date().getFullYear()} {t.legalName || centre.org.name}</span>
         <Link href="/" className="row g6" style={{ color: "var(--text-4)" }}>propulsé par <LogoMark size={14} /><span className="strong" style={{ color: "var(--text-2)" }}>trame</span></Link>
       </div>
@@ -219,9 +222,11 @@ export function CentreFooter({ centre }: { centre: Centre }) {
 export function CentrePage({ centre, active, cta, children }: { centre: Centre; active?: "catalogue" | "alternance"; cta?: { href: string; label: string }; children: ReactNode }) {
   const vars = brandVars(centre.tenant.brandColor);
   return (
-    <div className={cn("t-root", vars["--brand"] && "centre-brand")} style={{ minHeight: "100vh", background: "var(--bg-2)", display: "flex", flexDirection: "column", ...vars } as CSSProperties}>
+    <div className={cn("t-root ios ios-bg site-page", vars["--brand"] && "centre-brand")} style={vars as CSSProperties}>
+      <RevealObserver />
+      <StickyBarHeight />
       <CentreHeader centre={centre} active={active} cta={cta} />
-      <div id="contenu" style={{ flex: 1, display: "flex", flexDirection: "column" }}>{children}</div>
+      <div id="contenu" className="site-main" style={{ display: "flex", flexDirection: "column" }}>{children}</div>
       <CentreFooter centre={centre} />
     </div>
   );
