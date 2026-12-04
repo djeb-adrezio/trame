@@ -1,6 +1,6 @@
 import { DEFAULT_MODULES, MODULES, PLANS, euros, nombre, type ModuleKey, type Plan } from "@trame/core";
 import { Badge, cn } from "@trame/ui";
-import { ArrowRight, Check, Minus } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Minus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SitePage } from "@/lib/public/chrome";
@@ -26,22 +26,22 @@ export default async function TarifsPage({ searchParams }: { searchParams: Promi
   const allModules = Object.keys(MODULES) as ModuleKey[];
   return (
     <SitePage>
-      <section style={{ background: "var(--bg)", borderBottom: "1px solid var(--line)" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "56px 24px 40px", display: "flex", flexDirection: "column", gap: 14, alignItems: "flex-start" }}>
+      <section>
+        <div className="page-w page-hero anim-rise-lg">
           <span className="eyebrow">Tarifs</span>
-          <h1 className="display" style={{ fontSize: "clamp(32px, 4.6vw, 52px)", lineHeight: 1.05, fontWeight: 600, maxWidth: 820 }}>Un abonnement simple, qui grandit avec votre centre.</h1>
-          <p className="muted" style={{ fontSize: 17, maxWidth: 680 }}>Sans engagement de durée, résiliable à tout moment. Prix hors taxes ; la TVA applicable dans les départements d'outre-mer (8,5 %) est ajoutée à la facture.</p>
+          <h1 className="title-xl" style={{ maxWidth: 860 }}>Un abonnement simple, qui grandit avec votre centre.</h1>
+          <p className="lead" style={{ maxWidth: 680 }}>Sans engagement de durée, résiliable à tout moment. Prix hors taxes ; la TVA applicable dans les départements d'outre-mer (8,5 %) est ajoutée à la facture.</p>
           {annule ? <div className="alert alert-roi" role="status" style={{ maxWidth: 680 }}>Paiement annulé : aucun montant n'a été prélevé. Vous pouvez choisir une offre quand vous le souhaitez.</div> : null}
         </div>
       </section>
 
-      <section style={{ maxWidth: 1200, margin: "0 auto", padding: "40px 24px", width: "100%" }}>
-        <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", alignItems: "stretch" }}>
+      <section className="page-w" style={{ paddingBlock: "12px 40px" }}>
+        <div className="grid reveal-stagger" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", alignItems: "stretch" }}>
           {ORDER.map((k) => {
             const p = PLANS[k];
             const featured = k === "pro";
             return (
-              <article key={k} className="card" style={{ gap: 16, ...(featured ? { borderColor: "var(--ink)", boxShadow: "var(--sh-2)" } : {}) }} aria-labelledby={`plan-${k}`}>
+              <article key={k} className={cn("card card-lg", featured && "card-lift")} style={{ gap: 16, ...(featured ? { borderColor: "var(--ink)" } : {}) }} aria-labelledby={`plan-${k}`}>
                 <div className="row between">
                   <h2 id={`plan-${k}`} className="h3" style={{ fontSize: 17 }}>{p.label}</h2>
                   {featured ? <Badge tone="ink">Le plus choisi</Badge> : k === "essai" ? <Badge tone="emeraude">Gratuit</Badge> : null}
@@ -74,8 +74,8 @@ export default async function TarifsPage({ searchParams }: { searchParams: Promi
         </div>
       </section>
 
-      <section style={{ maxWidth: 1200, margin: "0 auto", padding: "8px 24px 40px", width: "100%" }}>
-        <div className="card card-flush">
+      <section className="page-w" style={{ paddingBlock: "8px 40px" }}>
+        <div className="card card-flush card-lg reveal" style={{ padding: 0 }}>
           <div className="card-h" style={{ padding: "18px 20px" }}><h2 className="h3">Modules inclus</h2><span className="xs muted">Modules complémentaires disponibles sur demande</span></div>
           <div className="table-wrap">
             <table className="table">
@@ -100,9 +100,9 @@ export default async function TarifsPage({ searchParams }: { searchParams: Promi
         </div>
       </section>
 
-      <section style={{ maxWidth: 900, margin: "0 auto", padding: "8px 24px 64px", width: "100%" }} aria-labelledby="faq">
-        <h2 id="faq" className="h2" style={{ marginBottom: 14 }}>Questions fréquentes</h2>
-        <div className="card" style={{ gap: 0, padding: "4px 20px" }}>
+      <section className="page-w-m" style={{ paddingBlock: "8px 72px" }} aria-labelledby="faq">
+        <h2 id="faq" className="title-md" style={{ marginBottom: 18 }}>Questions fréquentes</h2>
+        <div className="ios-group reveal">
           {[
             ["Comment fonctionne l'essai ?", "Vous créez votre espace en quelques minutes. Pendant 14 jours, toutes les fonctionnalités de l'offre Pro sont ouvertes. À la fin de l'essai, choisissez une offre : vos données sont conservées."],
             ["Comment se passe le paiement ?", "Par carte bancaire via Stripe, chaque mois. La facture mentionne la TVA DOM de 8,5 %. Le prélèvement SEPA et le virement sont possibles sur demande."],
@@ -110,9 +110,9 @@ export default async function TarifsPage({ searchParams }: { searchParams: Promi
             ["Mes données sont-elles en sécurité ?", "Chaque centre dispose d'un espace isolé ; les accès sont chiffrés et journalisés. Vous pouvez exporter vos données à tout moment."],
             ["Proposez-vous un accompagnement ?", "Oui : reprise des données de votre ancien logiciel, formation de l'équipe et assistance en français, aux horaires de La Réunion."],
           ].map(([q, a]) => (
-            <details key={q} className="list-item" style={{ display: "block", padding: "14px 0" }}>
-              <summary className="strong" style={{ cursor: "pointer" }}>{q}</summary>
-              <p className="small muted" style={{ marginTop: 8 }}>{a}</p>
+            <details key={q}>
+              <summary className="strong">{q}<ChevronRight className="i i-sm sum-chev" aria-hidden="true" /></summary>
+              <p className="small muted">{a}</p>
             </details>
           ))}
         </div>

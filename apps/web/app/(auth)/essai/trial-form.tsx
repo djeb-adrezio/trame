@@ -70,7 +70,7 @@ export function TrialForm({ signedIn, communes, types, endDate, modules }: Props
         <span className="xs faint">Étape {step + 1} sur 3 · {STEPS[step]}</span>
       </div>
 
-      <form action={action} className="card" style={{ width: "100%", maxWidth: 880, padding: 32, gap: 24 }} noValidate
+      <form action={action} className="glass-card auth-card anim-rise-lg" style={{ maxWidth: 880, gap: 24 }} noValidate
         onSubmit={(e) => { if (step < 2) { e.preventDefault(); if (check(step)) setStep(step + 1); } else if (!check(0) || !check(1)) { e.preventDefault(); } }}>
         {state.error && !pending ? <div className="alert alert-rouge" role="alert">{state.error}{state.fieldErrors?.email && !signedIn ? <> <Link href={`/connexion?email=${encodeURIComponent(v.email.trim())}&retour=%2Fessai`}>Me connecter</Link></> : null}</div> : null}
         <div aria-hidden="true" style={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}>
@@ -78,7 +78,7 @@ export function TrialForm({ signedIn, communes, types, endDate, modules }: Props
         </div>
 
         {/* Étape 1 */}
-        <div className="col g20" hidden={step !== 0}>
+        <div className="col g20 anim-rise" hidden={step !== 0}>
           <div className="col g6">
             <h1 className="h1" tabIndex={-1} ref={step === 0 ? headingRef : undefined} style={{ outline: "none" }}>Créez l'espace de votre centre</h1>
             <p className="muted">14 jours d'essai gratuit, avec toutes les fonctionnalités de l'offre Pro. Vous pourrez tout modifier ensuite dans les paramètres.</p>
@@ -106,7 +106,7 @@ export function TrialForm({ signedIn, communes, types, endDate, modules }: Props
             <legend className="label" style={{ marginBottom: 8 }}>Type de centre</legend>
             <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))", gap: 10 }}>
               {types.map((t, i) => (
-                <label key={t.key} className="card card-tight" style={{ cursor: "pointer", gap: 4, outline: v.type === t.key ? "2px solid var(--ink)" : undefined, outlineOffset: -1 }}>
+                <label key={t.key} className="card card-tight choice" style={{ gap: 4 }}>
                   <span className="row g8">
                     <input id={i === 0 ? "f-type" : undefined} type="radio" name="type" value={t.key} checked={v.type === t.key} onChange={() => set("type", t.key)} style={{ accentColor: "var(--ink)" }} />
                     <span className="strong">{t.label}</span>
@@ -125,7 +125,7 @@ export function TrialForm({ signedIn, communes, types, endDate, modules }: Props
         </div>
 
         {/* Étape 2 */}
-        <div className="col g20" hidden={step !== 1}>
+        <div className="col g20 anim-rise" hidden={step !== 1}>
           <div className="col g6">
             <h2 className="h1" tabIndex={-1} ref={step === 1 ? headingRef : undefined} style={{ outline: "none" }}>Votre compte</h2>
             <p className="muted">Vous serez propriétaire de l'espace : vous pourrez ensuite inviter votre équipe, vos formateurs et vos apprenants.</p>
@@ -163,7 +163,7 @@ export function TrialForm({ signedIn, communes, types, endDate, modules }: Props
         </div>
 
         {/* Étape 3 */}
-        <div className="col g20" hidden={step !== 2}>
+        <div className="col g20 anim-rise" hidden={step !== 2}>
           <div className="col g6">
             <h2 className="h1" tabIndex={-1} ref={step === 2 ? headingRef : undefined} style={{ outline: "none" }}>Tout est prêt</h2>
             <p className="muted">Vérifiez les informations, puis ouvrez votre espace. L'essai court jusqu'au <span className="strong" style={{ color: "var(--text)" }}>{endDate}</span>.</p>
@@ -185,7 +185,7 @@ export function TrialForm({ signedIn, communes, types, endDate, modules }: Props
           </div>
         </div>
 
-        <div className="row between wrap g12" style={{ borderTop: "1px solid var(--line)", paddingTop: 20 }}>
+        <div className="row between wrap g12" style={{ borderTop: "1px solid var(--line-2)", paddingTop: 20 }}>
           {step > 0 ? <button className="btn" type="button" onClick={() => setStep(step - 1)} disabled={pending}>Retour</button> : <Link className="btn btn-ghost" href="/tarifs">Voir les offres</Link>}
           {step < 2
             ? <button className="btn btn-primary" type="submit">Continuer</button>

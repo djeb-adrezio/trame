@@ -15,7 +15,7 @@ export function SessionPicker({ sessions, href }: { sessions: PickerSession[]; h
         <fieldset style={{ border: 0, margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
           <legend className="sr-only">Choisir une session</legend>
           {sessions.map((s) => (
-            <label key={s.id} className={cn(sel === s.id && "card-sunk")} style={{ display: "flex", gap: 12, alignItems: "center", padding: 12, borderRadius: 10, cursor: "pointer", border: "1px solid var(--line)" }}>
+            <label key={s.id} className="card card-tight choice" style={{ flexDirection: "row", gap: 12, alignItems: "center", padding: 12, boxShadow: sel === s.id ? undefined : "none" }}>
               <input type="radio" name="session" value={s.id} checked={sel === s.id} onChange={() => setSel(s.id)} style={{ accentColor: "var(--ink)" }} />
               <span className="col grow"><span className="strong small">{s.label}</span><span className="xs muted">{s.sub}</span></span>
               <span className={cn("badge", s.tone && `badge-${s.tone}`)}>{s.badge}</span>

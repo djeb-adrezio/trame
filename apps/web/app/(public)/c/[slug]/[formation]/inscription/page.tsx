@@ -36,7 +36,7 @@ export default async function InscriptionPage({ params, searchParams }: Props) {
 
   return (
     <CentrePage centre={centre} active="catalogue" cta={{ href: `/c/${slug}/${f.slug}`, label: "Revoir la fiche" }}>
-      <div style={{ maxWidth: 1180, width: "100%", margin: "0 auto", padding: "28px 24px 56px", display: "flex", flexDirection: "column", gap: 22 }}>
+      <div className="page-w col anim-rise-lg" style={{ maxWidth: 1180, paddingBlock: "28px 64px", gap: 22 }}>
         <PreRegistrationForm
           slug={slug}
           formation={{ id: f.id, slug: f.slug, title: f.title, kind: f.kind }}
@@ -46,7 +46,7 @@ export default async function InscriptionPage({ params, searchParams }: Props) {
           communes={COMMUNES_REUNION.map((c) => c.name)}
           aside={(
             <aside style={{ flex: "1 1 300px", maxWidth: 380, display: "flex", flexDirection: "column", gap: 16 }}>
-              <div className="card">
+              <div className="card card-lg">
                 <span className="eyebrow">Formation choisie</span>
                 <div className="col g4">
                   <span className="strong">{f.title}</span>
@@ -58,7 +58,7 @@ export default async function InscriptionPage({ params, searchParams }: Props) {
                 </div>
                 <Link className="small" href={`/c/${slug}/${f.slug}`}>Revoir la fiche formation</Link>
               </div>
-              <div className="card">
+              <div className="card card-lg">
                 <span className="eyebrow">Et ensuite ?</span>
                 <ol className="col g10" style={{ margin: 0, paddingLeft: 18 }}>
                   <li className="small">Vous recevez un e-mail de confirmation et l'accès à votre espace candidat.</li>

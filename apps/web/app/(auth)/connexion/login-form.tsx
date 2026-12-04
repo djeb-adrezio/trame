@@ -98,7 +98,7 @@ export function LoginForm({ suiteUrl, loginPath, social, initialError, initialEm
 
   if (step === "otp") {
     return (
-      <form className="col g20" onSubmit={(e) => { e.preventDefault(); verify(); }} noValidate>
+      <form className="col g20 anim-rise" onSubmit={(e) => { e.preventDefault(); verify(); }} noValidate>
         <div className="col g6">
           <h1 className="h1" tabIndex={-1} ref={headingRef} style={{ outline: "none" }}>Vérifiez vos e-mails</h1>
           <p className="muted">Nous avons envoyé un code à 6 chiffres à <span className="strong" style={{ color: "var(--text)" }}>{cleanEmail}</span>. Il expire dans 10 minutes.</p>
@@ -125,7 +125,7 @@ export function LoginForm({ suiteUrl, loginPath, social, initialError, initialEm
 
   if (step === "lien") {
     return (
-      <div className="col g20">
+      <div className="col g20 anim-rise">
         <div className="col g6">
           <h1 className="h1" tabIndex={-1} ref={headingRef} style={{ outline: "none" }}>Lien envoyé</h1>
           <p className="muted">Ouvrez l'e-mail « Votre lien de connexion trame » envoyé à <span className="strong" style={{ color: "var(--text)" }}>{cleanEmail}</span>, sur cet appareil. Le lien est valable 10 minutes et ne fonctionne qu'une fois.</p>
@@ -142,6 +142,14 @@ export function LoginForm({ suiteUrl, loginPath, social, initialError, initialEm
         <p className="muted">Apprenants, équipe, formateurs, entreprises : un seul accès.</p>
       </div>
       {error ? <Alert tone="rouge">{error}</Alert> : null}
+      <div className="seg seg-lg seg-block" role="group" aria-label="Méthode de connexion">
+        {([["otp", "Code par e-mail", Mail], ["pwd", "Mot de passe", KeyRound]] as const).map(([m, label, Icon]) => (
+          <button key={m} type="button" className={method === m ? "on" : undefined} aria-pressed={method === m}
+            onClick={() => { if (method !== m) { setError(undefined); setMethod(m); } }}>
+            <Icon className="i i-sm" aria-hidden="true" />{label}
+          </button>
+        ))}
+      </div>
       <div className="col g12">
         <div className="field">
           <label className="label" htmlFor="email">Adresse e-mail</label>
@@ -165,9 +173,6 @@ export function LoginForm({ suiteUrl, loginPath, social, initialError, initialEm
           {method === "otp" ? "Recevoir un code de connexion" : "Se connecter"}
         </Button>
         <div className="row g8 wrap" style={{ justifyContent: "center" }}>
-          <button className="btn btn-ghost btn-sm" type="button" onClick={() => { setError(undefined); setMethod(method === "otp" ? "pwd" : "otp"); }}>
-            {method === "otp" ? <><KeyRound className="i i-sm" aria-hidden="true" />Utiliser mon mot de passe</> : <><Mail className="i i-sm" aria-hidden="true" />Recevoir plutôt un code par e-mail</>}
-          </button>
           <button className="btn btn-ghost btn-sm" type="button" onClick={sendMagicLink} disabled={busy === "lien"}>
             <Link2 className="i i-sm" aria-hidden="true" />{busy === "lien" ? "Envoi…" : "Recevoir un lien de connexion"}
           </button>

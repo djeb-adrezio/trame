@@ -61,17 +61,17 @@ export default async function EspacesPage({ searchParams }: Props) {
   const firstName = (s.user.name || "").split(" ")[0] || "";
 
   return (
-    <div className="t-root" style={{ minHeight: "100vh", background: "var(--bg-2)", display: "flex", flexDirection: "column", alignItems: "center", padding: "40px 20px", gap: 28 }}>
-      <header className="row between wrap g12" style={{ width: "100%", maxWidth: 760 }}>
-        <Link href="/" aria-label="trame, accueil" style={{ color: "inherit" }}><Logo /></Link>
-        <div className="row g10">
+    <div className="t-root ios ios-bg auth-screen align-start" style={{ gap: 28 }}>
+      <header className="row between wrap g12 anim-fade" style={{ width: "100%", maxWidth: 760 }}>
+        <Link href="/" aria-label="trame, accueil" className="tap" style={{ color: "inherit", borderRadius: 10 }}><Logo /></Link>
+        <div className="row g10" style={{ minWidth: 0 }}>
           <Avatar name={s.user.name || s.user.email} />
           <span className="small muted" style={{ overflowWrap: "anywhere" }}>{s.user.email}</span>
           <SignOutLink />
         </div>
       </header>
 
-      <main style={{ width: "100%", maxWidth: 760, display: "flex", flexDirection: "column", gap: 20 }}>
+      <main className="anim-rise-lg" style={{ width: "100%", maxWidth: 760, display: "flex", flexDirection: "column", gap: 24 }}>
         {sp.erreur ? <div className="alert alert-rouge" role="alert">L'espace n'a pas pu être ouvert. Choisissez-le de nouveau ci-dessous.</div> : null}
         {items.length ? (
           <>
@@ -90,7 +90,7 @@ export default async function EspacesPage({ searchParams }: Props) {
               <p className="muted">Vous êtes bien connecté, mais aucun centre de formation ne vous a encore ouvert d'accès. Si vous attendez une invitation, vérifiez qu'elle a été envoyée à <span className="strong" style={{ color: "var(--text)" }}>{s.user.email}</span>.</p>
             </div>
             <SpacePicker items={[]} invites={pending} preferred={null} />
-            <div className="card" style={{ gap: 14 }}>
+            <div className="card card-lg" style={{ gap: 14 }}>
               <div className="col g4"><h2 className="h3">Vous dirigez un centre de formation ?</h2><p className="small muted">Créez votre espace en quelques minutes et essayez trame gratuitement pendant 14 jours, sans carte bancaire.</p></div>
               <div className="row g8 wrap"><Link className="btn btn-primary" href="/essai">Créer un espace d'essai</Link><Link className="btn" href="/tarifs">Voir les tarifs</Link></div>
             </div>
