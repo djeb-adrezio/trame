@@ -18,6 +18,9 @@ async function companyOf(ctx: OrgContext, id: string) {
 function revalidate(companyId?: string) {
   revalidatePath("/app/entreprises");
   if (companyId) revalidatePath(`/app/entreprises/${companyId}`);
+  // Offres d'alternance et maîtres d'apprentissage ont aussi leurs propres pages.
+  revalidatePath("/app/offres", "layout");
+  revalidatePath("/app/tuteurs");
 }
 
 const companySchema = z.object({

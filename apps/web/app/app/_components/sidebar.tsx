@@ -2,35 +2,55 @@
 import { cn, LogoMark } from "@trame/ui";
 import { initiales, roleLabel } from "@trame/core";
 import {
-  Award, BookOpen, Briefcase, Building2, CalendarDays, Check, ChevronsUpDown, ClipboardCheck, Euro, FileText,
-  GraduationCap, KanbanSquare, LayoutGrid, Mail, PenLine, Settings2, ShieldCheck, UserPlus, Zap, type LucideIcon,
+  Award, BookOpen, Briefcase, Building2, CalendarDays, Check, ChevronsUpDown, ClipboardCheck, DoorOpen, Euro, FileText,
+  GraduationCap, KanbanSquare, LayoutGrid, Mail, Megaphone, PenLine, Presentation, Settings2, ShieldCheck, UserCheck, UserPlus,
+  UsersRound, School, Zap, type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { authClient } from "@/lib/auth-client";
-import type { NavIcon, NavSection } from "@/lib/app/nav";
+import { activeNav, type NavIcon, type NavSection } from "@/lib/app/nav";
 import { Popover } from "./popover";
 import { useToast } from "./toaster";
 
 const ICONS: Record<NavIcon, LucideIcon> = {
-  dashboard: LayoutGrid, fil: KanbanSquare, boost: Zap, recrutement: UserPlus, apprenants: GraduationCap,
-  entreprises: Building2, contrats: Briefcase, planning: CalendarDays, emargement: ClipboardCheck, evaluations: PenLine,
-  examens: Award, qualiopi: ShieldCheck, documents: FileText, facturation: Euro, catalogue: BookOpen, messagerie: Mail,
-  parametres: Settings2,
+  dashboard: LayoutGrid, fil: KanbanSquare, boost: Zap, messagerie: Mail,
+  catalogue: BookOpen, recrutement: UserPlus, offres: Megaphone,
+  entreprises: Building2, tuteurs: UserCheck, contrats: Briefcase,
+  apprenants: GraduationCap, promotions: School, planning: CalendarDays, emargement: ClipboardCheck, evaluations: PenLine,
+  examens: Award,
+  qualiopi: ShieldCheck, documents: FileText, facturation: Euro,
+  equipe: UsersRound, formateurs: Presentation, salles: DoorOpen, parametres: Settings2,
 };
 
-export type SpaceOption = { id: string; name: string; role: string; current: boolean };
+export type SpaceOption = { id: string; name: string; role: string; current: boolean; logo: string | null };
 
-export function Sidebar({ nav, counts, spaces, orgName, tenantType }: {
+/** Logo de l'organisation s'il existe, sinon ses initiales. */
+function SpaceMark({ name, logo, size, ink }: { name: string; logo: string | null; size: number; ink?: boolean }) {
+  if (logo) {
+    return (
+      <img src={logo} alt="" width={size} height={size} className="avatar-sq" style={{ width: size, height: size, borderRadius: 6, objectFit: "contain", background: "var(--bg)", border: "1px solid var(--line)", flex: "none" }} />
+    );
+  }
+  return <span className={cn("avatar avatar-sq", ink && "avatar-ink")} style={{ width: size, height: size, fontSize: size < 26 ? 10 : undefined }}>{initiales(name)}</span>;
+}
+
+export function Sidebar({ nav, counts, spaces, orgName, orgLogo, tenantType }: {
   nav: NavSection[];
   counts: Partial<Record<NavIcon, { n: number; alert?: boolean }>>;
   spaces: SpaceOption[];
   orgName: string;
+  orgLogo: string | null;
   tenantType: string;
 }) {
   const pathname = usePathname();
-  const isOn = (href: string) => (href === "/app" ? pathname === "/app" : pathname === href || pathname.startsWith(`${href}/`));
+  const active = activeNav(nav, pathname)?.item.key;
+  const navRef = useRef<HTMLElement>(null);
+  // Garde l'entrée active visible quand le menu défile (petits écrans, menu complet).
+  useEffect(() => {
+    navRef.current?.querySelector<HTMLElement>("[aria-current=page]")?.scrollIntoView({ block: "nearest" });
+  }, [active]);
   return (
     <aside className="side" aria-label="Barre latérale" style={{ position: "sticky", top: 0, alignSelf: "flex-start", height: "100vh", overflowY: "auto" }}>
       <div className="row between" style={{ padding: "0 6px 10px" }}>
@@ -40,15 +60,15 @@ export function Sidebar({ nav, counts, spaces, orgName, tenantType }: {
         </Link>
         <span className="badge badge-outline">Équipe</span>
       </div>
-      <SpaceSwitcher spaces={spaces} orgName={orgName} tenantType={tenantType} />
-      <nav className="col g2" aria-label="Menu principal">
+      <SpaceSwitcher spaces={spaces} orgName={orgName} orgLogo={orgLogo} tenantType={tenantType} />
+      <nav ref={navRef} className="col g2" aria-label="Menu principal">
         {nav.map((sec) => (
-          <div key={sec.title} className="col g2">
+          <div key={sec.key} className="col g2" role="group" aria-label={sec.title}>
             <span className="nav-sec">{sec.title}</span>
             {sec.items.map((it) => {
               const Icon = ICONS[it.key];
               const c = counts[it.key];
-              const on = isOn(it.href);
+              const on = active === it.key;
               return (
                 <Link key={it.key} href={it.href} className={cn("nav-item", on && "on")} aria-current={on ? "page" : undefined}>
                   <Icon className={cn("i", it.key === "boost" && "c-mauve")} />
@@ -71,13 +91,13 @@ export function Sidebar({ nav, counts, spaces, orgName, tenantType }: {
 
 const TYPE_LABEL: Record<string, string> = { cfa: "CFA", of: "Organisme de formation", cfa_of: "CFA & OF" };
 
-function SpaceSwitcher({ spaces, orgName, tenantType }: { spaces: SpaceOption[]; orgName: string; tenantType: string }) {
+function SpaceSwitcher({ spaces, orgName, orgLogo, tenantType }: { spaces: SpaceOption[]; orgName: string; orgLogo: string | null; tenantType: string }) {
   const router = useRouter();
   const toast = useToast();
   const [busy, setBusy] = useState<string | null>(null);
   const inner = (
     <>
-      <span className="avatar avatar-ink avatar-sq" style={{ width: 28, height: 28 }}>{initiales(orgName)}</span>
+      <SpaceMark name={orgName} logo={orgLogo} size={28} ink />
       <span className="col grow" style={{ lineHeight: 1.2, minWidth: 0, textAlign: "left" }}>
         <span className="strong small truncate">{orgName}</span>
         <span className="xs faint truncate">{spaces.length > 1 ? "Changer d'espace" : TYPE_LABEL[tenantType] ?? "Espace"}</span>
@@ -111,7 +131,7 @@ function SpaceSwitcher({ spaces, orgName, tenantType }: { spaces: SpaceOption[];
                 router.refresh();
               }}
             >
-              <span className="avatar avatar-sq" style={{ width: 24, height: 24, fontSize: 10 }}>{initiales(s.name)}</span>
+              <SpaceMark name={s.name} logo={s.logo} size={24} />
               <span className="col grow" style={{ lineHeight: 1.2, minWidth: 0 }}>
                 <span className="small strong truncate" style={{ color: "var(--text)" }}>{s.name}</span>
                 <span className="xs faint">{roleLabel(s.role)}</span>

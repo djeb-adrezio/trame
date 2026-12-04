@@ -1,9 +1,10 @@
-import { dateCourte, nombre, OPCOS } from "@trame/core";
-import { and, asc, company, count, db, eq, formation, ilike, isNotNull, jobOffer, learner, or } from "@trame/db";
+import { nombre, OPCOS } from "@trame/core";
+import { and, asc, company, count, db, eq, ilike, isNotNull, jobOffer, learner, or } from "@trame/db";
 import { Badge, Empty, Kpi } from "@trame/ui";
 import { Briefcase, Building2, GraduationCap, Plus, Save, UserX } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import type { SQL } from "drizzle-orm";
 import { staffPage } from "@/lib/app/ctx";
 import { matchingData } from "@/lib/app/entreprises";
@@ -15,7 +16,6 @@ import { SearchParamInput, SelectParam } from "../../_components/url-filters";
 import { saveCompany } from "./actions";
 import { CompanyFields } from "./_components/fields";
 import { MatchingList } from "./_components/matching";
-import { OfferStatusMenu } from "./_components/offer-status";
 
 export const metadata: Metadata = { title: "Entreprises" };
 
@@ -27,11 +27,12 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
   const ctx = await staffPage();
   const sp = await searchParams;
   const org = ctx.org.id;
-  const tab = ["offres", "rapprochement"].includes(one(sp.onglet)) ? one(sp.onglet) : "entreprises";
+  // Les offres d'alternance ont leur propre page : les anciens liens y mènent directement.
+  if (one(sp.onglet) === "offres") redirect(one(sp.statut) ? `/app/offres?statut=${encodeURIComponent(one(sp.statut))}` : "/app/offres");
+  const tab = one(sp.onglet) === "rapprochement" ? "rapprochement" : "entreprises";
   const q = one(sp.q).trim();
   const sector = one(sp.secteur);
   const opco = one(sp.opco);
-  const offerStatus = one(sp.statut);
   const page = pageOf({ page: one(sp.page) });
 
   const [placedRows, openRows, sectors, matching, [{ n: companiesTotal } = { n: 0 }]] = await Promise.all([
@@ -46,7 +47,7 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
   const placedTotal = placedRows.reduce((a, r) => a + r.n, 0);
   const openTotal = openRows.reduce((a, r) => a + r.n, 0);
 
-  const params = { onglet: tab === "entreprises" ? undefined : tab, q: q || undefined, secteur: sector || undefined, opco: opco || undefined, statut: offerStatus || undefined };
+  const params = { onglet: tab === "entreprises" ? undefined : tab, q: q || undefined, secteur: sector || undefined, opco: opco || undefined, };
   const tabHref = (t: string) => (t === "entreprises" ? "/app/entreprises" : `/app/entreprises?onglet=${t}`);
 
   return (
@@ -74,7 +75,7 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
 
       <nav className="tabs" aria-label="Sections">
         <Link href={tabHref("entreprises")} className={`tab${tab === "entreprises" ? " on" : ""}`} aria-current={tab === "entreprises" ? "page" : undefined}>Entreprises</Link>
-        <Link href={tabHref("offres")} className={`tab${tab === "offres" ? " on" : ""}`} aria-current={tab === "offres" ? "page" : undefined}>Offres d'alternance <Badge>{openTotal}</Badge></Link>
+        {ctx.tenant.type !== "of" || openTotal ? <Link href="/app/offres" className="tab">Offres d'alternance <Badge>{openTotal}</Badge></Link> : null}
         <Link href={tabHref("rapprochement")} className={`tab${tab === "rapprochement" ? " on" : ""}`} aria-current={tab === "rapprochement" ? "page" : undefined}>
           Rapprochement {matching.candidates.length ? <Badge tone="rouge">{matching.candidates.length}</Badge> : null}
         </Link>
@@ -82,8 +83,6 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
 
       {tab === "entreprises" ? (
         <CompaniesTable org={org} q={q} sector={sector} opco={opco} page={page} params={params} placed={placed} open={open} sectors={sectors.map((s) => s.sector!).filter(Boolean)} />
-      ) : tab === "offres" ? (
-        <OffersTable org={org} q={q} status={offerStatus} />
       ) : (
         <section className="card card-flush">
           <div className="row between g12 wrap" style={{ padding: "14px 16px", borderBottom: "1px solid var(--line)" }}>
@@ -153,52 +152,3 @@ async function CompaniesTable({ org, q, sector, opco, page, params, placed, open
     </section>
   );
 }
-
-async function OffersTable({ org, q, status }: { org: string; q: string; status: string }) {
-  const where: SQL[] = [eq(jobOffer.organizationId, org)];
-  if (status) where.push(eq(jobOffer.status, status));
-  if (q) {
-    const like = `%${q.replace(/[%_]/g, "")}%`;
-    where.push(or(ilike(jobOffer.title, like), ilike(company.name, like), ilike(jobOffer.city, like))!);
-  }
-  const rows = await db.select({
-    id: jobOffer.id, title: jobOffer.title, city: jobOffer.city, startDate: jobOffer.startDate, status: jobOffer.status, createdAt: jobOffer.createdAt,
-    companyId: company.id, companyName: company.name, formationTitle: formation.title,
-  })
-    .from(jobOffer)
-    .innerJoin(company, eq(company.id, jobOffer.companyId))
-    .leftJoin(formation, eq(formation.id, jobOffer.formationId))
-    .where(and(...where))
-    .orderBy(asc(jobOffer.status), asc(jobOffer.startDate));
-  return (
-    <section className="card card-flush">
-      <div className="row g8 wrap" style={{ padding: "12px 16px", borderBottom: "1px solid var(--line)" }}>
-        <SearchParamInput placeholder="Poste, entreprise, commune" label="Rechercher une offre" />
-        <SelectParam param="statut" label="Statut de l'offre" allLabel="Tous les statuts" options={[{ value: "ouverte", label: "Ouvertes" }, { value: "pourvue", label: "Pourvues" }, { value: "fermee", label: "Fermées" }]} />
-        <span className="xs muted" style={{ marginLeft: "auto" }}>Pour publier une offre, ouvrez la fiche de l'entreprise.</span>
-      </div>
-      {rows.length === 0 ? (
-        <div style={{ padding: 24 }}><Empty icon={Briefcase} title="Aucune offre d'alternance">Publiez des offres depuis la fiche d'une entreprise partenaire.</Empty></div>
-      ) : (
-        <div className="table-wrap">
-          <table className="table">
-            <thead><tr><th>Poste</th><th>Entreprise</th><th>Formation</th><th>Commune</th><th>Début</th><th>Statut</th></tr></thead>
-            <tbody>
-              {rows.map((o) => (
-                <tr key={o.id}>
-                  <td className="strong">{o.title}</td>
-                  <td><Link href={`/app/entreprises/${o.companyId}`}>{o.companyName}</Link></td>
-                  <td className="muted">{o.formationTitle ?? "Toutes formations"}</td>
-                  <td className="muted">{o.city ?? "—"}</td>
-                  <td className="num muted">{dateCourte(o.startDate)}</td>
-                  <td><OfferStatusMenu id={o.id} status={o.status} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </section>
-  );
-}
-

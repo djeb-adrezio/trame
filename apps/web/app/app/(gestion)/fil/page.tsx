@@ -6,6 +6,7 @@ import Link from "next/link";
 import { learnerOptions } from "@/lib/app/apprenants";
 import { staffPage } from "@/lib/app/ctx";
 import { isFilStep } from "@/lib/app/fil";
+import { TrameSteps } from "../../_components/nav-context";
 import { PageHeader } from "../../_components/page-header";
 import { SearchParamInput, SelectParam } from "../../_components/url-filters";
 import { NewLearnerDialog } from "../apprenants/forms";
@@ -136,6 +137,8 @@ export default async function FilPage({ searchParams }: { searchParams: Promise<
         <Link href={alertHref} className={sp.alerte === "1" ? "chip on" : "chip"} aria-pressed={sp.alerte === "1"}><span className="dot dot-rouge" />En alerte{alerts ? ` (${alerts})` : ""}</Link>
         {(sp.q || sp.formation || sp.session || sp.alerte) ? <Link href="/app/fil" className="btn btn-ghost btn-sm"><Filter className="i i-sm" />Réinitialiser</Link> : null}
       </div>
+
+      <TrameSteps />
 
       {total === 0 ? (
         <div className="empty">

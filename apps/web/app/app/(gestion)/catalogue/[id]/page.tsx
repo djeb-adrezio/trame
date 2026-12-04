@@ -141,7 +141,7 @@ export default async function FormationPage({ params }: { params: Params }) {
                   const ratio = s.capacity ? n / s.capacity : 0;
                   return (
                     <tr key={s.id}>
-                      <td className="strong">{s.name}</td>
+                      <td className="strong"><Link href={`/app/promotions/${s.id}`} style={{ color: "var(--text)" }}>{s.name}</Link></td>
                       <td className="muted">{s.siteId ? siteName.get(s.siteId) ?? "—" : "—"}</td>
                       <td className="muted num">{dateCourte(s.startDate)} → {dateCourte(s.endDate)}</td>
                       <td><div className="col g4"><span className="xs"><span className="strong num">{n}</span> <span className="muted">/ {s.capacity} places</span></span><Progress value={ratio * 100} tone={ratio > 1 ? "rouge" : ratio >= 0.9 ? "emeraude" : undefined} /></div></td>

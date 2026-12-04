@@ -130,7 +130,7 @@ export default async function EntreprisePage({ params }: { params: Promise<{ id:
                     <div key={o.id} className="col g10" style={{ padding: "14px 20px", borderBottom: "1px solid var(--line-2)" }}>
                       <div className="row g10 wrap" style={{ alignItems: "flex-start" }}>
                         <div className="col g2 grow" style={{ minWidth: 220 }}>
-                          <span className="small strong">{o.title}</span>
+                          <Link href={`/app/offres/${o.id}`} className="small strong" style={{ color: "var(--text)" }}>{o.title}</Link>
                           <span className="xs muted">{formationTitle ?? "Toutes formations"}{o.city ? ` · ${o.city}` : ""}{o.startDate ? ` · dès le ${dateCourte(o.startDate)}` : ""}</span>
                           {o.description ? <span className="xs faint" style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{o.description}</span> : null}
                         </div>

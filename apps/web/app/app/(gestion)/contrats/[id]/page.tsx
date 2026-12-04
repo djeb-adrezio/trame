@@ -3,6 +3,7 @@ import { and, asc, company, db, desc, eq, invoice, tutor } from "@trame/db";
 import { Alert, Avatar, Card, CardHeader, Fil, StatusBadge, cn } from "@trame/ui";
 import { AlertTriangle, Building2, Check, ChevronDown, FilePlus2, GraduationCap, Pencil, Send, X, Zap } from "lucide-react";
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hasModule, modulePage } from "@/lib/app/ctx";
@@ -116,17 +117,17 @@ export default async function ContratPage({ params }: { params: Promise<{ id: st
               </Dialog>
             } />
             <dl className="col g10" style={{ margin: 0 }}>
-              {[
+              {([
                 ["Type", CONTRACT_TYPES[c.type as keyof typeof CONTRACT_TYPES] ?? c.type],
                 ["Financeur", c.funder ?? "À préciser"],
                 ["NPEC annuel", c.npecCents ? euros(c.npecCents) : "—"],
                 ["Coût total du parcours", c.totalCents ? euros(c.totalCents) : "—"],
                 ["Période", `${dateCourte(c.startDate)} → ${dateCourte(c.endDate)}`],
                 ["Fin de période d'essai", dateCourte(c.trialEndDate)],
-                ["Formation", f?.title ?? "—"],
-                ["Session", s?.name ?? "—"],
+                ["Formation", f ? (hasModule(ctx, "catalogue") ? <Link href={`/app/catalogue/${f.id}`}>{f.title}</Link> : f.title) : "—"],
+                [ctx.tenant.type === "of" ? "Session" : "Promotion", s ? <Link href={`/app/promotions/${s.id}`}>{s.name}</Link> : "—"],
                 ["Âge au début", age !== null ? `${age} ans${minPct !== null && c.type === "apprentissage" ? ` · minimum ${minPct} % du SMIC en 1ʳᵉ année` : ""}` : "—"],
-              ].map(([k, v]) => (
+              ] as [string, ReactNode][]).map(([k, v]) => (
                 <div key={k} className="row between g12" style={{ alignItems: "flex-start" }}><dt className="small muted">{k}</dt><dd className="small strong" style={{ margin: 0, textAlign: "right" }}>{v}</dd></div>
               ))}
             </dl>
@@ -139,7 +140,7 @@ export default async function ContratPage({ params }: { params: Promise<{ id: st
                 </Link>
               ) : <span className="small muted">Aucune entreprise rattachée.</span>}
               {t ? (
-                <div className="row g10"><Avatar name={fullName(t)} /><span className="col" style={{ lineHeight: 1.3 }}><span className="small strong">{fullName(t)}</span><span className="xs faint">{[t.jobTitle ?? "Maître d'apprentissage", t.email].filter(Boolean).join(" · ")}</span></span></div>
+                <div className="row g10"><Avatar name={fullName(t)} /><span className="col" style={{ lineHeight: 1.3 }}><Link href={`/app/tuteurs?entreprise=${t.companyId}`} className="small strong" style={{ color: "var(--text)" }}>{fullName(t)}</Link><span className="xs faint">{[t.jobTitle ?? "Maître d'apprentissage", t.email].filter(Boolean).join(" · ")}</span></span></div>
               ) : <span className="small muted">Aucun maître d'apprentissage désigné.</span>}
             </div>
           </Card>

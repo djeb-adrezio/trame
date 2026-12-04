@@ -6,6 +6,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { staffPage } from "@/lib/app/ctx";
 import { navFor, type NavIcon } from "@/lib/app/nav";
+import { NavProvider } from "./_components/nav-context";
 import { Sidebar, type SpaceOption } from "./_components/sidebar";
 import { Toaster } from "./_components/toaster";
 import { Topbar } from "./_components/topbar";
@@ -16,10 +17,10 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   const ctx = await staffPage();
   const org = ctx.org.id;
   const modules = ctx.tenant.modules ?? [];
-  const nav = navFor(modules);
+  const nav = navFor({ modules, role: ctx.role, tenantType: ctx.tenant.type });
 
   const [spaces, notifs, [newApps], [filAlerts], [contractsTodo], [unread], [cyclone]] = await Promise.all([
-    db.select({ id: organization.id, name: organization.name, role: member.role }).from(member)
+    db.select({ id: organization.id, name: organization.name, logo: organization.logo, role: member.role }).from(member)
       .innerJoin(organization, eq(organization.id, member.organizationId))
       .where(eq(member.userId, ctx.user.id)).orderBy(organization.name),
     db.select().from(notification)
@@ -38,7 +39,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     contrats: { n: contractsTodo?.n ?? 0 },
     messagerie: { n: unread?.n ?? 0 },
   };
-  const spaceOptions: SpaceOption[] = spaces.map((s) => ({ id: s.id, name: s.name, role: s.role, current: s.id === org }));
+  const spaceOptions: SpaceOption[] = spaces.map((s) => ({ id: s.id, name: s.name, role: s.role, current: s.id === org, logo: s.logo ?? null }));
 
   const t = ctx.tenant;
   const trialDays = t.status === "essai" && t.trialEndsAt ? Math.ceil((new Date(t.trialEndsAt).getTime() - Date.now()) / 86_400_000) : null;
@@ -46,8 +47,9 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
 
   return (
     <Toaster>
+      <NavProvider nav={nav}>
       <div className="shell">
-        <Sidebar nav={nav} counts={counts} spaces={spaceOptions} orgName={ctx.org.name} tenantType={t.type} />
+        <Sidebar nav={nav} counts={counts} spaces={spaceOptions} orgName={ctx.org.name} orgLogo={ctx.org.logo} tenantType={t.type} />
         <div className="main">
           {cyclone ? (
             <div className="alert alert-rouge" role="alert" style={{ borderRadius: 0, border: 0, borderBottom: "1px solid var(--rouge-line)", padding: "10px 28px", alignItems: "center" }}>
@@ -91,6 +93,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           <main className="content" id="contenu">{children}</main>
         </div>
       </div>
+      </NavProvider>
     </Toaster>
   );
 }

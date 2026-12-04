@@ -189,7 +189,7 @@ async function SessionsTab({ org, sp, formationOpts, siteOpts }: { org: string; 
                   <tr key={s.id}>
                     <td style={{ whiteSpace: "normal", minWidth: 240 }}>
                       <div className="col" style={{ lineHeight: 1.3 }}>
-                        <span className="strong">{s.name}</span>
+                        <Link href={`/app/promotions/${s.id}`} className="strong" style={{ color: "var(--text)" }}>{s.name}</Link>
                         <Link href={`/app/catalogue/${s.formationId}`} className="xs">{fTitle}</Link>
                       </div>
                     </td>

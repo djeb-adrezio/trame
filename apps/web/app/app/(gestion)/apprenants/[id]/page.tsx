@@ -18,6 +18,7 @@ import type { ReactNode } from "react";
 import { learnerOptions, SOURCES, splitNotes } from "@/lib/app/apprenants";
 import { hasModule, staffPage } from "@/lib/app/ctx";
 import { ActionButton } from "../../../_components/action-button";
+import { InfoRow } from "../../../_components/info-row";
 import { PageHeader } from "../../../_components/page-header";
 import { advanceLearner, clearFilAlert } from "../actions";
 import { EditIdentityDialog } from "../forms";
@@ -258,8 +259,8 @@ export default async function FichePage({ params, searchParams }: { params: Prom
           <Card>
             <CardHeader title="Formation & entreprise" icon={Building2} actions={<ParcoursDialog l={l} options={options} />} />
             <dl className="col g8 small" style={{ margin: 0 }}>
-              <Row k="Formation" v={row.formation} />
-              <Row k="Session" v={row.session ? `${row.session.name}` : null} />
+              <InfoRow k="Formation">{row.formation && l.formationId ? (hasModule(ctx, "catalogue") ? <Link href={`/app/catalogue/${l.formationId}`}>{row.formation}</Link> : row.formation) : null}</InfoRow>
+              <InfoRow k={ctx.tenant.type === "of" ? "Session" : "Promotion"}>{row.session ? <Link href={`/app/promotions/${row.session.id}`}>{row.session.name}</Link> : null}</InfoRow>
               {row.session ? <Row k="Dates" v={`${dateCourte(row.session.startDate)} → ${dateCourte(row.session.endDate)}`} /> : null}
               <Row k="Financement" v={fundingLabel(l.funding)} />
             </dl>
@@ -274,14 +275,14 @@ export default async function FichePage({ params, searchParams }: { params: Prom
             ) : (
               <div className="card-sunk small muted row g8 wrap">
                 <Building2 className="i i-sm" />Aucune entreprise d'accueil.
-                {step === "entreprise" || step === "admission" ? <Link href="/app/entreprises" className="strong">Voir les offres d'alternance</Link> : null}
+                {(step === "entreprise" || step === "admission") && ctx.tenant.type !== "of" ? <Link href={l.formationId ? `/app/offres?formation=${l.formationId}` : "/app/offres"} className="strong">Voir les offres d'alternance</Link> : null}
               </div>
             )}
             {row.tutor ? (
               <div className="card-sunk row g10">
                 <Avatar name={fullName(row.tutor)} />
                 <div className="col grow" style={{ lineHeight: 1.3, minWidth: 0 }}>
-                  <span className="small strong">{fullName(row.tutor)}</span>
+                  <Link href={`/app/tuteurs?entreprise=${row.tutor.companyId}`} className="small strong" style={{ color: "var(--text)" }}>{fullName(row.tutor)}</Link>
                   <span className="xs faint truncate">{row.tutor.jobTitle ?? "Maître d'apprentissage"}{row.tutor.email ? ` · ${row.tutor.email}` : ""}</span>
                 </div>
                 {row.tutor.phone ? <a className="btn btn-icon btn-sm" href={`tel:${row.tutor.phone.replace(/\s/g, "")}`} aria-label={`Appeler ${fullName(row.tutor)}`}><Phone className="i i-sm" /></a> : null}
