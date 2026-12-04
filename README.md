@@ -43,13 +43,17 @@ http://localhost:3000/dev/mails.
 
 ## Déploiement (Vercel)
 
-Importer le dépôt **deux fois** sur Vercel :
-- Root Directory `apps/web` (application web) ;
-- Root Directory `apps/admin` (console Super Admin).
+Deux projets Vercel, déployés depuis la racine du dépôt :
+- `trame-web` : Root Directory `apps/web` (application web) ;
+- `trame-admin` : Root Directory `apps/admin` (console Super Admin).
 
-Copier les variables de `.env.local` dans Settings › Environment Variables de chaque projet,
-en adaptant `NEXT_PUBLIC_WEB_URL` et `NEXT_PUBLIC_ADMIN_URL` aux domaines de production, et
-ajouter les URL de rappel OAuth de production (Google, Microsoft).
+Variables : celles de `.env.local`, plus `TRAME_APP` (`web` ou `admin`). `NEXT_PUBLIC_WEB_URL` et
+`NEXT_PUBLIC_ADMIN_URL` désignent les domaines de production ; sans elles, chaque app utilise
+son domaine Vercel. Ajoutez les URL de rappel OAuth de production (Google, Microsoft).
+`.vercelignore` empêche l'envoi des secrets et des données locales.
+
+> Tant que les comptes de démo existent, gardez la protection Vercel active sur tous les
+> domaines (Settings › Deployment Protection) : leur mot de passe figure dans ce dépôt.
 
 ## Documentation
 
