@@ -73,9 +73,15 @@ application d'authentification (ou cliquez sur « Plus tard », disponible seule
   `trame-bureau-windows`).
   - Sur Mac : ouvrez le `.dmg`, glissez trame dans Applications, puis clic droit › Ouvrir (version non
     signée par Apple). Sur macOS 15 : Réglages Système › Confidentialité et sécurité › « Ouvrir quand même ».
-  - Adresse du serveur : `https://trame-web.vercel.app` (ou `http://localhost:3000` si le web tourne
-    sur le même ordinateur avec `pnpm dev`).
-  - Clés de licence de démo : `npx tsx scripts/demo-licences.ts` dans `apps/desktop` (une clé `active` rattache le poste à Lékol Pro).
+  - Premier lancement : l'adresse du serveur est déjà remplie (`https://trame-web.vercel.app`) et le
+    nom du poste est celui de l'ordinateur. Connectez-vous avec un compte d'équipe : la licence de
+    l'espace est prise automatiquement et le back-office s'ouvre déjà connecté.
+    - Compte à deux espaces : l'écran demande lequel choisir.
+    - Compte apprenant, tuteur ou candidat : refusé (pas d'accès au bureau).
+    - Espace sans licence de bureau : l'écran propose de saisir une clé.
+  - Clés de licence de démo (lien « J'ai une clé de licence ») : `npx tsx scripts/demo-licences.ts`
+    dans `apps/desktop` (une clé `active` rattache le poste à Lékol Pro).
+  - Bouton globe de la barre de titre : ouvre le catalogue public du centre.
 
 ## 4. Vérifié automatiquement avant livraison
 

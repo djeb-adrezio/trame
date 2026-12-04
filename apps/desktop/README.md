@@ -61,14 +61,24 @@ la webview du back-office** (`cookies_for_url`) : pas de second identifiant à s
 
 ### Licence
 
-1. Au premier lancement : adresse du serveur (défaut `http://localhost:3000` en développement,
-   `https://app.trame.re` en production), puis clé `TRM-XXXX-XXXX-XXXX` + nom du poste.
-2. `POST /api/desktop/activate` (identifiant d'appareil stable = SHA-256 du MachineGuid Windows ou de l'IOPlatformUUID du Mac,
-   nom du poste, système, version). Si la clé ouvre un nouvel espace (`autoCreateTenant`), l'écran
-   demande le nom du centre et le responsable ; l'espace est créé avec les quotas et modules du plan.
-3. Le serveur renvoie un **jeton de poste** signé (HMAC-SHA256). Il reste dans le processus Rust
+1. Au premier lancement, l'adresse du serveur est déjà remplie : `http://localhost:3000` en
+   développement, `https://trame-web.vercel.app` en production, ou `TRAME_DEFAULT_SERVER_URL` à la
+   compilation. Elle reste modifiable (« Modifier »). Le nom du poste est celui du système.
+2. **Connexion par compte (cas normal)** : e-mail + mot de passe du back-office →
+   `POST /api/desktop/login`. Le serveur vérifie le compte, propose de choisir l'espace s'il y en a
+   plusieurs (les comptes apprenant, tuteur et candidat n'ont pas accès au bureau), puis **prend la
+   licence rattachée à l'espace** (poste déjà activé, sinon licence avec des postes libres) et
+   active le poste. Il renvoie un lien de passage à usage unique (120 s,
+   `/api/desktop/session?code=…`) qui ouvre la session dans le back-office : pas de seconde connexion.
+   Sans licence pour l'espace, ou avec le double facteur, l'écran passe à la saisie d'une clé.
+3. **Avec une clé** (« J'ai une clé de licence ») : `POST /api/desktop/activate` avec la clé
+   `TRM-XXXX-XXXX-XXXX` (identifiant d'appareil stable = SHA-256 du MachineGuid Windows ou de
+   l'IOPlatformUUID du Mac, nom du poste, système, version). Si la clé ouvre un nouvel espace
+   (`autoCreateTenant`), l'écran demande le nom du centre et le responsable ; l'espace est créé avec
+   les quotas et modules du plan.
+4. Le serveur renvoie un **jeton de poste** signé (HMAC-SHA256). Il reste dans le processus Rust
    (jamais transmis à la coquille).
-4. `POST /api/desktop/heartbeat` toutes les 30 minutes et au retour du réseau. Poste révoqué,
+5. `POST /api/desktop/heartbeat` toutes les 30 minutes et au retour du réseau. Poste révoqué,
    licence suspendue ou expirée → écran bloquant (nouvelle clé possible). Sans vérification
    réussie pendant 30 jours → blocage jusqu'à reconnexion.
 
@@ -97,6 +107,9 @@ la webview du back-office** (`cookies_for_url`) : pas de second identifiant à s
 | Alt ← / Alt → | ⌘ [ / ⌘ ] | Page précédente / suivante |
 | Ctrl + / Ctrl − / Ctrl 0 | ⌘ + / ⌘ − / ⌘ 0 | Zoom du back-office |
 | F11 | ⌃ ⌘ F | Plein écran |
+
+Le **catalogue public** du centre (`/c/<espace>`) s'ouvre dans la même fenêtre depuis le bouton globe
+de la barre de titre ou l'entrée « Catalogue public » du menu de l'icône.
 
 Fermer la fenêtre la **réduit dans la zone de notification** (Windows) ou **la barre des menus**
 (macOS) : la synchronisation continue. « Quitter trame » se trouve dans le menu de l'icône
