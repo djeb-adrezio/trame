@@ -2,7 +2,7 @@
 import { depuis, roleLabel } from "@trame/core";
 import { Avatar, cn, Spinner } from "@trame/ui";
 import {
-  AlertTriangle, ArrowRight, Bell, BookOpen, Building2, Check, CheckCheck, CornerDownLeft, GraduationCap, Info, LogOut, Search, Settings2, Zap,
+  AlertTriangle, ArrowRight, Bell, BookOpen, Briefcase, Building2, Check, CheckCheck, CornerDownLeft, GraduationCap, Info, LogOut, Megaphone, School, Search, Settings2, Zap,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
@@ -37,8 +37,10 @@ export function Topbar({ user, role, notifications, nav }: {
 }
 
 /* ---------- Recherche globale (⌘K) ---------- */
-const KIND_ICON = { apprenant: GraduationCap, entreprise: Building2, formation: BookOpen } as const;
-const KIND_LABEL = { apprenant: "Apprenants", entreprise: "Entreprises", formation: "Formations" } as const;
+const KIND_ICON = { apprenant: GraduationCap, entreprise: Building2, contrat: Briefcase, formation: BookOpen, session: School, offre: Megaphone } as const;
+const KIND_LABEL = { apprenant: "Apprenants", entreprise: "Entreprises", contrat: "Contrats", formation: "Formations", session: "Promotions et sessions", offre: "Offres d'alternance" } as const;
+const PLACEHOLDER = "Rechercher un apprenant, une entreprise, un contrat, une promotion, une page…";
+const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 function CommandPalette({ nav }: { nav: NavSection[] }) {
   const [open, setOpen] = useState(false);
@@ -72,14 +74,19 @@ function CommandPalette({ nav }: { nav: NavSection[] }) {
   }, [q]);
 
   const pages = useMemo(() => {
-    const term = q.trim().toLowerCase();
-    const all = nav.flatMap((s) => s.items);
-    return (term ? all.filter((i) => i.label.toLowerCase().includes(term)) : all.slice(0, 6)).slice(0, 6);
+    const term = fold(q.trim());
+    const all = nav.flatMap((s) => s.items.map((i) => ({ ...i, section: s.title })));
+    return term ? all.filter((i) => fold(i.label).includes(term) || fold(i.section).includes(term)).slice(0, 8) : all;
   }, [nav, q]);
   const results = useMemo(() => [
     ...hits.map((h) => ({ key: `${h.kind}-${h.id}`, group: KIND_LABEL[h.kind], title: h.title, sub: h.sub, href: h.href, icon: KIND_ICON[h.kind] })),
-    ...pages.map((p) => ({ key: `page-${p.key}`, group: "Aller à", title: p.label, sub: p.href, href: p.href, icon: ArrowRight })),
+    ...pages.map((p) => ({ key: `page-${p.key}`, group: "Aller à", title: p.label, sub: p.section, href: p.href, icon: ArrowRight })),
   ], [hits, pages]);
+
+  const activeKey = results[active]?.key;
+  useEffect(() => {
+    if (activeKey) document.getElementById(`cmdk-${activeKey}`)?.scrollIntoView({ block: "nearest" });
+  }, [activeKey]);
 
   const go = useCallback((href: string) => { setOpen(false); router.push(href); }, [router]);
 
@@ -90,7 +97,7 @@ function CommandPalette({ nav }: { nav: NavSection[] }) {
         style={{ flex: "1 1 280px", maxWidth: 460, border: 0, background: "none", padding: 0, cursor: "text" }}>
         <Search className="i" aria-hidden="true" />
         <span className="input row" style={{ paddingLeft: 36, color: "var(--text-4)", justifyContent: "space-between" }}>
-          <span className="truncate">Rechercher un apprenant, une entreprise, une formation…</span>
+          <span className="truncate">{PLACEHOLDER}</span>
           <span className="kbd">{mac ? "⌘" : "Ctrl"} K</span>
         </span>
       </button>
@@ -112,7 +119,7 @@ function CommandPalette({ nav }: { nav: NavSection[] }) {
                     aria-expanded="true"
                     aria-controls="cmdk-list"
                     aria-activedescendant={results[active] ? `cmdk-${results[active].key}` : undefined}
-                    placeholder="Rechercher un apprenant, une entreprise, une formation…"
+                    placeholder={PLACEHOLDER}
                     value={q}
                     onChange={(e) => setQ(e.target.value)}
                     onKeyDown={(e) => {
@@ -126,7 +133,7 @@ function CommandPalette({ nav }: { nav: NavSection[] }) {
                 </div>
                 <div id="cmdk-list" role="listbox" style={{ maxHeight: 420, overflowY: "auto", padding: 8 }}>
                   {q.trim().length >= 2 && hits.length === 0 && !pending ? (
-                    <p className="small muted" style={{ padding: "14px 12px" }}>Aucun apprenant, entreprise ou formation ne correspond à « {q.trim()} ».</p>
+                    <p className="small muted" style={{ padding: "14px 12px" }}>Aucun apprenant, entreprise, contrat, formation ou promotion ne correspond à « {q.trim()} ».</p>
                   ) : null}
                   {results.map((r, i) => {
                     const header = r.group !== lastGroup ? (lastGroup = r.group) : null;

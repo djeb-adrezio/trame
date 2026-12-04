@@ -123,7 +123,7 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
     <div className="col g20">
       <PageHeader
         title={row.formationTitle}
-        breadcrumb={[{ label: "Pédagogie" }, { label: "Examens", href: "/app/examens" }, { label: row.sessionName }]}
+        breadcrumb={[{ label: "Examens", href: "/app/examens" }, { label: row.sessionName, href: `/app/promotions/${exam.trainingSessionId}` }, { label: exam.title.replace(/ — .*$/, "") }]}
         subtitle={<>{exam.title.replace(/ — .*$/, "")} · {fmtYmd(exam.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}{row.certifier ? ` · ${row.certifier}` : ""}{row.rncp ? ` · ${row.rncp}` : ""}</>}
         actions={headerActions}
       />
