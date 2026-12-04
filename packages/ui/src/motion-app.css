@@ -126,6 +126,15 @@
 .app-shell a.card-sunk { transition: background-color var(--t-fast) var(--ease-out), transform var(--t) var(--ease-spring); }
 .app-shell a.card-sunk:hover { background: var(--bg-3); }
 .app-shell a.card-sunk:active { transform: scale(.985); }
+/* En-tête de fiche : léger halo de marque et grand avatar en relief */
+.app-shell .fiche-hero {
+  background:
+    radial-gradient(520px 220px at 100% 0%, color-mix(in srgb, var(--mauve) 6%, transparent), transparent 70%),
+    radial-gradient(420px 200px at 0% 100%, color-mix(in srgb, var(--roi) 4%, transparent), transparent 70%),
+    var(--bg);
+}
+.app-shell .fiche-hero .avatar-xl, .app-shell .fiche-hero .avatar-lg { box-shadow: 0 10px 24px -12px rgba(10, 10, 11, .45); animation: trame-pop var(--t-slow) var(--ease-spring) both; }
+
 /* Bandeau d'outils d'une carte « flush » (filtres, recherche) */
 .card-bar { padding: 12px 16px; border-bottom: 1px solid var(--line-2); }
 .card-sec { padding: 16px 20px; }
@@ -145,6 +154,41 @@
 .kanban-card:active { cursor: grabbing; }
 .kanban-card.is-alert { border-color: var(--rouge-line); box-shadow: var(--app-sh-card), inset 3px 0 0 var(--rouge); }
 .kanban-drop { padding: 14px 6px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; }
+
+/* Messagerie : boîte de réception en panneaux, bulles façon iOS */
+.inbox {
+  display: flex; flex-wrap: wrap; align-items: stretch; min-height: 560px; overflow: hidden;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--app-r-card); box-shadow: var(--app-sh-card);
+}
+.inbox-pane { display: flex; flex-direction: column; min-width: 0; }
+.inbox-list { flex: 1 1 300px; border-right: 1px solid var(--line-2); }
+.inbox-thread { flex: 999 1 520px; }
+.inbox-side { flex: 1 1 260px; gap: 14px; padding: 16px; border-left: 1px solid var(--line-2); background: color-mix(in srgb, var(--bg-2) 55%, var(--bg)); }
+.inbox-head { padding: 12px; border-bottom: 1px solid var(--line-2); }
+.inbox-scroll { overflow-y: auto; max-height: 640px; padding: 6px; }
+.app-shell .inbox-row { align-items: flex-start; gap: 12px; padding: 12px; border-bottom: 0; border-radius: 12px; color: var(--text); }
+.inbox-bar { padding: 14px 18px; border-bottom: 1px solid var(--line-2); }
+.inbox-msgs { flex: 1; padding: 20px 18px; background: var(--bg-2); overflow-y: auto; max-height: 520px; }
+.inbox-compose { padding: 12px 18px 16px; border-top: 1px solid var(--line-2); }
+.bubble-row { display: flex; gap: 10px; align-items: flex-end; max-width: 80%; }
+.bubble-row.out { align-self: flex-end; flex-direction: row-reverse; }
+.bubble {
+  display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 10px 14px;
+  background: var(--bg); color: var(--text); border: 1px solid var(--line);
+  border-radius: 18px 18px 18px 6px; box-shadow: 0 1px 2px rgba(10, 10, 11, .05);
+  animation: trame-pop var(--t) var(--ease-spring) both;
+}
+.bubble-row.out .bubble { background: var(--ink); color: var(--on-ink); border-color: var(--ink); border-radius: 18px 18px 6px 18px; }
+.bubble-meta { color: var(--text-4); }
+.bubble-row.out .bubble-meta { color: inherit; opacity: .7; }
+.badge-xs { height: 18px; font-size: 10.5px; }
+
+/* Barre d'enregistrement collante, en verre */
+.save-bar {
+  position: sticky; bottom: 12px; z-index: 5; align-items: center; padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px);
+  border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--app-sh-raise);
+}
 
 /* Pastilles d'icônes compactes */
 .ic-box-sm { width: 28px; height: 28px; border-radius: 8px; }
@@ -231,6 +275,15 @@
 .app-shell .bars > i:nth-child(3n) { animation-delay: 80ms; }
 .app-shell .bars > i:nth-child(4n) { animation-delay: 120ms; }
 .app-shell .kpi { gap: 4px; }
+/* Le Fil (composant signature) : le trait se remplit étape par étape, l'étape en cours respire deux fois */
+@keyframes app-fil-now { 0%, 100% { box-shadow: 0 0 0 4px var(--mauve-tint); } 50% { box-shadow: 0 0 0 7px var(--mauve-tint); } }
+.app-shell .fil-step.done::before { transform-origin: left center; animation: app-fill-x 520ms var(--ease-ios) both; }
+.app-shell .fil-step:nth-child(2)::before { animation-delay: 60ms; }
+.app-shell .fil-step:nth-child(3)::before { animation-delay: 120ms; }
+.app-shell .fil-step:nth-child(4)::before { animation-delay: 180ms; }
+.app-shell .fil-step:nth-child(5)::before { animation-delay: 240ms; }
+.app-shell .fil-step:nth-child(n+6)::before { animation-delay: 300ms; }
+.app-shell .fil-step.now .fil-node { animation: app-fil-now 1.6s var(--ease-out) 400ms 2; }
 .app-shell .kpi-label .i { color: var(--text-4); }
 
 /* ================= Feuilles modales ================= */
@@ -308,6 +361,9 @@
 .t-root a.link-quiet:hover .strong { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 
 } /* fin @layer components */
+
+/* Conversation active : la teinte mauve tient aussi au survol (motion.css colore le survol hors couche) */
+.t-root .app-shell a.list-item.inbox-row[aria-current="true"] { background: var(--mauve-tint); }
 
 /* ---------- Hors couche : ajustements de motion.css pour l'app ---------- */
 .t-root .app-shell .side a.nav-item.on { box-shadow: none; }

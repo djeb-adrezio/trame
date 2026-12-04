@@ -79,9 +79,8 @@ export default async function EmargementPage({ searchParams }: { searchParams: S
           <>
             <nav className="seg" aria-label="Vue">
               {([["jour", "Feuilles du jour"], ["absences", "Absences"], ["assiduite", "Assiduité"]] as const).map(([k, l]) => (
-                <Link key={k} href={hrefBase({ vue: k === "jour" ? undefined : k, cours: undefined })} aria-current={vue === k ? "page" : undefined}
-                  style={{ height: 28, padding: "0 11px", borderRadius: 7, display: "inline-flex", alignItems: "center", fontSize: 12.5, fontWeight: 500, color: vue === k ? "var(--text)" : "var(--text-3)", background: vue === k ? "var(--bg)" : "transparent", boxShadow: vue === k ? "var(--sh-1)" : "none" }}>
-                  {l}{k === "absences" && toValidate.length ? <span className="badge badge-rouge" style={{ marginLeft: 6, height: 18 }}>{toValidate.length}</span> : null}
+                <Link key={k} href={hrefBase({ vue: k === "jour" ? undefined : k, cours: undefined })} aria-current={vue === k ? "page" : undefined} className={vue === k ? "on" : undefined}>
+                  {l}{k === "absences" && toValidate.length ? <span className="badge badge-rouge h-[18px]">{toValidate.length}</span> : null}
                 </Link>
               ))}
             </nav>
@@ -109,8 +108,8 @@ export default async function EmargementPage({ searchParams }: { searchParams: S
 function ExportMenu({ sessions, month }: { sessions: { id: string; name: string }[]; month: string }) {
   return (
     <details className="relative">
-      <summary className={buttonClass("default", "md")} style={{ listStyle: "none" }}><Download className="i i-sm" />Exporter pour l&apos;OPCO</summary>
-      <div className="card" style={{ position: "absolute", right: 0, top: 42, zIndex: 20, width: 340, boxShadow: "var(--sh-2)", gap: 10 }}>
+      <summary className={buttonClass("default", "md", "list-none")}><Download className="i i-sm" />Exporter pour l&apos;OPCO</summary>
+      <div className="app-pop col gap-2.5 p-4 right-0 top-[42px] w-[340px] anim-pop">
         <span className="small strong">Relevé mensuel d&apos;assiduité (PDF)</span>
         <form method="get" action="/app/emargement/releve" target="_blank" className="col g10">
           <label className="col g6"><span className="label">Session</span>

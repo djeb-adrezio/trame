@@ -116,8 +116,7 @@ export default async function PlanningPage({ searchParams }: { searchParams: SP 
               </div>
               <nav className="seg" aria-label="Vue du planning">
                 {VIEWS.map((v) => (
-                  <Link key={v} href={href({ vue: v === "semaine" ? undefined : v })} className={cn("seg-link", view === v && "on")} aria-current={view === v ? "page" : undefined}
-                    style={{ height: 28, padding: "0 11px", borderRadius: 7, display: "inline-flex", alignItems: "center", fontSize: 12.5, fontWeight: 500, color: view === v ? "var(--text)" : "var(--text-3)", background: view === v ? "var(--bg)" : "transparent", boxShadow: view === v ? "var(--sh-1)" : "none" }}>
+                  <Link key={v} href={href({ vue: v === "semaine" ? undefined : v })} className={cn("seg-link", view === v && "on")} aria-current={view === v ? "page" : undefined}>
                     {v === "semaine" ? "Semaine" : v === "mois" ? "Mois" : "Alternance"}
                   </Link>
                 ))}

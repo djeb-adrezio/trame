@@ -108,7 +108,7 @@ function Modules({ ctx }: { ctx: OrgContext }) {
           const on = active.has(k);
           return (
             <div key={k} className="card-sunk row g10 p-3">
-              <span className={`ic-box ${on ? "ic-soft-emeraude" : "ic-soft"}`} style={{ width: 30, height: 30, borderRadius: 8 }}>
+              <span className={`ic-box ic-box-md ${on ? "ic-soft-emeraude" : "ic-soft"}`}>
                 {on ? <Check className="i i-sm" /> : <Lock className="i i-sm" />}
               </span>
               <span className="small grow">{label}</span>

@@ -192,7 +192,7 @@ export default async function FichePage({ params, searchParams }: { params: Prom
       />
 
       {/* En-tête de fiche */}
-      <section className="card" style={{ gap: 22 }}>
+      <section className="card fiche-hero gap-[22px]">
         <div className="row g16 wrap items-start">
           <Avatar name={fullName(l)} size="xl" ink />
           <div className="col g6 grow min-w-[260px]">

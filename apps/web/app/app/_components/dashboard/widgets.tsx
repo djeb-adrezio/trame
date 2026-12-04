@@ -161,7 +161,7 @@ export function renderWidget(type: Exclude<WidgetType, "boost_briefing">, size: 
             <div className="col">
               {shown.map((a) => (
                 <div key={a.key} className="list-item items-start py-2.5">
-                  <span className={cn("ic-box", a.tone === "rouge" ? "ic-soft-rouge" : "ic-soft-roi")} style={{ width: 28, height: 28, borderRadius: 8 }}><a.icon className="i i-sm" /></span>
+                  <span className={cn("ic-box ic-box-sm", a.tone === "rouge" ? "ic-soft-rouge" : "ic-soft-roi")}><a.icon className="i i-sm" /></span>
                   <div className="col grow min-w-0"><span className="small strong truncate">{a.title}</span><span className="xs muted">{a.sub}</span></div>
                   <Link className="btn btn-sm" href={a.href}>{a.cta}</Link>
                 </div>

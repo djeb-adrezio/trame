@@ -122,7 +122,7 @@ export default async function FilPage({ searchParams }: { searchParams: Promise<
           <>
             <div className="seg" role="tablist" aria-label="Affichage">
               <button type="button" className="on" role="tab" aria-selected="true">Colonnes</button>
-              <Link href="/app/apprenants" role="tab" aria-selected="false" className="row g4" style={{ height: 28, padding: "0 11px", borderRadius: 7, color: "var(--text-3)", fontSize: 12.5, fontWeight: 500 }}><List className="i i-sm" />Liste</Link>
+              <Link href="/app/apprenants" role="tab" aria-selected="false"><List className="i i-sm" />Liste</Link>
             </div>
             <a className="btn" href="/app/apprenants/export"><Download className="i i-sm" />Exporter</a>
             <NewLearnerDialog options={options} />

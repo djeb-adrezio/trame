@@ -1,7 +1,7 @@
 import { dateCourte, dateHeure, fullName, nombre, pourcent } from "@trame/core";
 import { and, application, asc, db, desc, eq, formation, ilike, learner, or, trainingSession } from "@trame/db";
 import type { SQL } from "drizzle-orm";
-import { Avatar, Badge, Empty, Kpi, StatusBadge, type Tone } from "@trame/ui";
+import { Avatar, Badge, cn, Empty, Kpi, StatusBadge, type Tone } from "@trame/ui";
 import { CalendarClock, FileWarning, Inbox, KanbanSquare, List, Plus, Sparkles, UserPlus, Users, Zap } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -211,7 +211,7 @@ function ScoreBar({ score }: { score: number | null }) {
   if (score == null) return <span className="xs faint">À analyser</span>;
   return (
     <div className="row g8 justify-end">
-      <div className="progress mauve" style={{ width: 64 }}><span style={{ width: `${score}%` }} /></div>
+      <div className="progress mauve w-16"><span style={{ width: `${score}%` }} /></div>
       <span className="num strong">{score}</span>
     </div>
   );
@@ -228,19 +228,19 @@ function Pipeline({ rows, statuses }: { rows: Row[]; statuses: ApplicationStatus
   const closed = statuses ? [] : rows.filter((r) => CLOSED_STATUSES.includes(r.status as ApplicationStatus));
   return (
     <div className="col g12 p-4">
-      <div style={{ display: "grid", gridAutoFlow: "column", gridAutoColumns: "minmax(250px, 1fr)", gap: 12, overflowX: "auto", paddingBottom: 4 }}>
+      <div className="grid grid-flow-col auto-cols-[minmax(250px,1fr)] gap-3 overflow-x-auto pb-1">
         {cols.map((st) => {
           const items = rows.filter((r) => r.status === st);
           const meta = APPLICATION_STATUSES[st];
           return (
-            <section key={st} className="col g8" aria-label={`${meta.label} : ${items.length}`} style={{ background: "var(--bg-2)", border: "1px solid var(--line-2)", borderRadius: 12, padding: 10, minHeight: 120, alignSelf: "start" }}>
-              <div className="row between" style={{ padding: "2px 4px 4px" }}>
+            <section key={st} className="kanban-lane w-auto g8 min-h-[120px] self-start" aria-label={`${meta.label} : ${items.length}`}>
+              <div className="row between px-1 pt-0.5 pb-1">
                 <span className="row g8 small strong"><span className={`dot dot-${meta.tone === "neutral" || meta.tone === "outline" ? "mute" : meta.tone}`} />{meta.label}</span>
-                <span className="badge">{items.length}</span>
+                <span className="badge kanban-count">{items.length}</span>
               </div>
-              {items.length === 0 ? <span className="xs faint" style={{ padding: "8px 4px" }}>Aucune candidature</span> : null}
+              {items.length === 0 ? <span className="xs faint kanban-drop">Aucune candidature</span> : null}
               {items.slice(0, 40).map((r) => <AppCard key={r.id} r={r} />)}
-              {items.length > 40 ? <span className="xs faint" style={{ padding: 4 }}>+ {items.length - 40} autres : utilisez la vue Liste ou les filtres.</span> : null}
+              {items.length > 40 ? <span className="xs faint p-1">+ {items.length - 40} autres : utilisez la vue Liste ou les filtres.</span> : null}
             </section>
           );
         })}
@@ -248,7 +248,7 @@ function Pipeline({ rows, statuses }: { rows: Row[]; statuses: ApplicationStatus
       {closed.length > 0 ? (
         <details className="card-sunk">
           <summary className="small strong cursor-pointer">Refusées et désistements ({closed.length})</summary>
-          <div className="grid cols-auto" style={{ marginTop: 12 }}>
+          <div className="grid cols-auto mt-3">
             {closed.map((r) => <AppCard key={r.id} r={r} />)}
           </div>
         </details>
@@ -262,10 +262,10 @@ function AppCard({ r }: { r: Row }) {
   const a = age(r.birthDate);
   const soon = r.interviewAt && r.interviewAt.getTime() >= Date.now();
   return (
-    <article className="card card-tight" style={{ gap: 8, padding: 12, borderColor: r.filAlert ? "var(--rouge-line)" : undefined }}>
+    <article className={cn("card card-tight kanban-card cursor-auto gap-2 p-3", r.filAlert && "is-alert")}>
       <div className="row g8 items-start">
         <Avatar name={name} />
-        <Link href={`/app/recrutement/${r.id}`} className="col grow" style={{ minWidth: 0, lineHeight: 1.3, color: "var(--text)" }}>
+        <Link href={`/app/recrutement/${r.id}`} className="col grow leading-[1.3] link-quiet">
           <span className="small strong truncate">{name}</span>
           <span className="xs faint truncate">{[a != null ? `${a} ans` : null, r.city].filter(Boolean).join(" · ") || "—"}</span>
         </Link>
@@ -275,7 +275,7 @@ function AppCard({ r }: { r: Row }) {
       <div className="row g8">
         {r.score != null ? (
           <>
-            <div className="progress mauve" style={{ height: 4 }}><span style={{ width: `${r.score}%` }} /></div>
+            <div className="progress mauve h-1"><span style={{ width: `${r.score}%` }} /></div>
             <span className="xs num strong c-mauve">{r.score}</span>
           </>
         ) : <span className="xs faint row g4"><Zap className="i i-sm c-mauve size-3" />À analyser</span>}

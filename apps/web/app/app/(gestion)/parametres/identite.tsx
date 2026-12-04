@@ -185,7 +185,7 @@ export function IdentityEditor({ initial, assets, slug, kindLabel, showUai, canA
           </section>
         </fieldset>
         {canAdmin ? (
-          <div className="card row between wrap g8" style={{ position: "sticky", bottom: 12, zIndex: 5, padding: "10px 14px", boxShadow: "var(--sh-2)", flexDirection: "row", alignItems: "center" }}>
+          <div className="save-bar row between wrap g8">
             <span className="small muted">Les images sont enregistrées dès leur envoi ; les autres réglages avec ce bouton.</span>
             <SubmitButton pendingLabel="Enregistrement…">Enregistrer l'identité</SubmitButton>
           </div>

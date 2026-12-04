@@ -187,7 +187,7 @@ export function DashboardGrid({ initial, nodes, library, isDefault }: {
                   <span className="eyebrow">{g.cat}</span>
                   {g.items.map((w) => (
                     <div key={w.type} className="card card-tight" style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-                      <span className={cn("ic-box", w.type === "boost_briefing" ? "ic-soft-mauve" : "ic-soft")} style={{ width: 30, height: 30, borderRadius: 8 }}>
+                      <span className={cn("ic-box ic-box-md", w.type === "boost_briefing" ? "ic-soft-mauve" : "ic-soft")}>
                         {w.type === "boost_briefing" ? <Zap className="i i-sm" /> : <LayoutGrid className="i i-sm" />}
                       </span>
                       <div className="col grow min-w-0"><span className="small strong">{w.label}</span><span className="xs muted">{w.description}</span></div>
