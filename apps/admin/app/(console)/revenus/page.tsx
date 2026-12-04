@@ -124,12 +124,12 @@ export default async function RevenusPage({ searchParams }: { searchParams: Prom
           {canWrite ? (
             <FormModal trigger="Facture manuelle" triggerVariant="primary" triggerIcon="Plus" title="Facture manuelle" description="Pour un contrat signé hors ligne, une prestation ponctuelle ou un avoir. Elle est inscrite au journal d’audit." action={creerFacture} submitLabel="Créer">
               <Field label="Espace" htmlFor="f-org"><select id="f-org" name="organizationId" className="select" required defaultValue=""><option value="" disabled>Choisir un espace…</option>{orgs.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</select></Field>
-              <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label="Type" htmlFor="f-kind"><select id="f-kind" name="kind" className="select" defaultValue="facture"><option value="facture">Facture</option><option value="avoir">Avoir</option></select></Field>
                 <Field label="Moyen de paiement" htmlFor="f-method"><select id="f-method" name="method" className="select" defaultValue="virement">{Object.entries(METHOD_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
               </div>
               <Field label="Libellé" htmlFor="f-label"><input id="f-label" name="label" className="input" required placeholder="Accompagnement au démarrage — 2 demi-journées" /></Field>
-              <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label="Montant HT (€)" htmlFor="f-amount"><input id="f-amount" name="amount" className="input num" inputMode="decimal" required placeholder="349,00" /></Field>
                 <Field label="Échéance" htmlFor="f-due"><input id="f-due" name="dueAt" type="date" className="input" required defaultValue={today()} /></Field>
               </div>
@@ -182,8 +182,8 @@ export default async function RevenusPage({ searchParams }: { searchParams: Prom
       </div>
 
       <div className="card card-flush" id="factures">
-        <div className="card-h" style={{ padding: "16px 20px" }}>
-          <div className="tabs" style={{ border: 0 }} role="tablist">
+        <div className="card-h px-5 py-4">
+          <div className="tabs border-0" role="tablist">
             {TABS.map((t) => {
               const n = t.value === "impayees" ? counts.impayee?.n : t.value === "a_venir" ? counts.en_attente?.n : t.value === "avoirs" ? counts.avoir?.n : undefined;
               return (
@@ -196,12 +196,12 @@ export default async function RevenusPage({ searchParams }: { searchParams: Prom
           <form className="row g8" action="/revenus">
             {onglet ? <input type="hidden" name="onglet" value={onglet} /> : null}
             {periode !== "mois" ? <input type="hidden" name="periode" value={periode} /> : null}
-            <div className="input-wrap" style={{ width: 240 }}><Search className="i i-sm" /><input name="q" className="input" defaultValue={q} aria-label="Rechercher une facture" placeholder="N°, espace, libellé…" /></div>
+            <div className="input-wrap w-[240px]"><Search className="i i-sm" /><input name="q" className="input" defaultValue={q} aria-label="Rechercher une facture" placeholder="N°, espace, libellé…" /></div>
             {q ? <Link className="btn btn-sm btn-ghost" href={hrefWith("/revenus", params, { q: null })}>Effacer</Link> : null}
           </form>
         </div>
         {list.length === 0 ? (
-          <div style={{ padding: 20 }}><Empty icon={FileText} title="Aucune facture">{q ? "Aucune facture ne correspond à cette recherche." : "Rien dans cette catégorie."}</Empty></div>
+          <div className="p-5"><Empty icon={FileText} title="Aucune facture">{q ? "Aucune facture ne correspond à cette recherche." : "Rien dans cette catégorie."}</Empty></div>
         ) : (
           <div className="table-wrap">
             <table className="table">
@@ -213,14 +213,14 @@ export default async function RevenusPage({ searchParams }: { searchParams: Prom
                     <tr key={inv.id}>
                       <td className="mono">{inv.number}</td>
                       <td><Link href={`/espaces/${inv.organizationId}`} className="row-link"><span className="strong">{org}</span></Link><div className="xs faint">{plan ? planLabel(plan) : ""}{hosting === "dedie" ? " · dédié" : ""}</div></td>
-                      <td className="muted truncate" style={{ maxWidth: 260 }} title={inv.label}>{inv.label}</td>
+                      <td className="muted truncate max-w-[260px]" title={inv.label}>{inv.label}</td>
                       <td>{inv.method ? METHOD_LABEL[inv.method] ?? inv.method : "—"}</td>
                       <td>{dateCourte(inv.dueAt)}{inv.paidAt ? <div className="xs faint">payée le {dateCourte(inv.paidAt)}</div> : null}</td>
                       <td className="r num">{euros(inv.amountCents, { decimals: true })}</td>
                       <td><Badge tone={INVOICE_TONE[inv.status] ?? "neutral"} dot>{INVOICE_LABEL[inv.status] ?? inv.status}{late ? ` · J+${late}` : ""}</Badge></td>
                       <td className="r">
                         {canWrite && (inv.status === "impayee" || inv.status === "en_attente") ? (
-                          <div className="row g4" style={{ justifyContent: "flex-end" }}>
+                          <div className="row g4 justify-end">
                             {inv.status === "impayee" ? <ActionButton action={relancerFacture.bind(null, inv.id)} icon="Mail">Relancer</ActionButton> : null}
                             <ConfirmButton action={marquerPayee.bind(null, inv.id)} icon="Check" variant="ghost" title={`Marquer ${inv.number} comme payée ?`} body={`${org} · ${euros(inv.amountCents, { decimals: true })}. À utiliser pour un virement reçu hors Stripe. Si c’était le dernier impayé, l’espace repasse en actif.`} confirmLabel="Marquer payée" confirmVariant="emeraude">Payée</ConfirmButton>
                           </div>
@@ -271,7 +271,7 @@ export default async function RevenusPage({ searchParams }: { searchParams: Prom
                 <div className="list">
                   {stripe.payments.map((p) => (
                     <div key={p.id} className="list-item">
-                      <div className="grow" style={{ minWidth: 0 }}><p className="small strong truncate">{p.description || p.email || p.id}</p><p className="xs faint">{dateHeure(p.created)}{p.method ? ` · ${p.method === "card" ? "carte" : p.method === "sepa_debit" ? "SEPA" : p.method}` : ""}</p></div>
+                      <div className="grow min-w-0"><p className="small strong truncate">{p.description || p.email || p.id}</p><p className="xs faint">{dateHeure(p.created)}{p.method ? ` · ${p.method === "card" ? "carte" : p.method === "sepa_debit" ? "SEPA" : p.method}` : ""}</p></div>
                       <span className="small num strong">{euros(p.amount, { decimals: true })}</span>
                       <Badge tone={p.refunded ? "outline" : p.status === "succeeded" ? "emeraude" : p.status === "pending" ? "roi" : "rouge"}>{p.refunded ? "Remboursé" : p.status === "succeeded" ? "Réussi" : p.status === "pending" ? "En cours" : "Échoué"}</Badge>
                     </div>
@@ -292,7 +292,7 @@ export default async function RevenusPage({ searchParams }: { searchParams: Prom
                 <div key={p} className="list-item">
                   <i className="sw" style={{ background: `var(--${p === "pro" ? "ink" : p === "reseau" ? "roi" : p === "essentiel" ? "text-4" : "bg-4"})` }} />
                   <div className="grow"><p className="small strong">{planLabel(p)}</p><p className="xs muted">{row?.n ?? 0} espace{(row?.n ?? 0) > 1 ? "s" : ""}{p in PLANS && PLANS[p as keyof typeof PLANS].priceCents ? ` × ${euros(PLANS[p as keyof typeof PLANS].priceCents)}` : p === "reseau" ? " sur devis" : ""}</p></div>
-                  <div className="col" style={{ alignItems: "flex-end" }}><span className="small num strong">{euros(row?.mrr ?? 0)}</span><span className="xs faint">{mrr.mrr ? pourcent((row?.mrr ?? 0) / mrr.mrr) : "—"}</span></div>
+                  <div className="col items-end"><span className="small num strong">{euros(row?.mrr ?? 0)}</span><span className="xs faint">{mrr.mrr ? pourcent((row?.mrr ?? 0) / mrr.mrr) : "—"}</span></div>
                 </div>
               );
             })}

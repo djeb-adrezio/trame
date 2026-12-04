@@ -3,7 +3,7 @@ import { initiales } from "@trame/core";
 import { Badge, Spinner, type Tone } from "@trame/ui";
 import { ChevronRight, Mail } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { authClient, organization } from "@/lib/auth-client";
 import { authErrorMessage } from "@/lib/public/auth-ui";
 import { setPreferredSpace } from "@/lib/public/spaces";
@@ -28,20 +28,19 @@ export function SpacePicker({ items, invites, preferred }: { items: SpaceItem[];
     <div className="col g16">
       {error ? <div className="alert alert-rouge" role="alert">{error}</div> : null}
       {items.length ? (
-        <ul className="col g10" style={{ listStyle: "none", margin: 0, padding: 0 }} aria-label="Vos espaces">
+        <ul className="ios-group inset-icon" style={{ "--ios-inset": "68px" } as CSSProperties} aria-label="Vos espaces">
           {items.map((s) => (
             <li key={s.orgId}>
-              <button type="button" className="card" onClick={() => open(s)} disabled={!!busy} aria-busy={busy === s.orgId || undefined}
-                style={{ width: "100%", textAlign: "left", flexDirection: "row", alignItems: "center", gap: 14, cursor: busy ? "progress" : "pointer", font: "inherit", color: "inherit",
-                  outline: preferred === s.orgId ? "2px solid var(--ink)" : undefined, outlineOffset: -1 }}>
-                <span className="avatar avatar-sq avatar-lg avatar-ink" aria-hidden="true">{initiales(s.name)}</span>
+              <button type="button" className="ios-row" onClick={() => open(s)} disabled={!!busy} aria-busy={busy === s.orgId || undefined}
+                style={{ gap: 12, minHeight: 72, cursor: busy ? "progress" : "pointer", ...(preferred === s.orgId ? { boxShadow: "inset 3px 0 0 var(--ink)" } : {}) }}>
+                <span className="avatar avatar-sq avatar-ink" style={{ width: 40, height: 40, borderRadius: 11, fontSize: 13 }} aria-hidden="true">{initiales(s.name)}</span>
                 <span className="col grow" style={{ minWidth: 0 }}>
                   <span className="strong">{s.name}</span>
                   <span className="small muted">{s.meta}</span>
                   <span className="xs faint">Vous y êtes : {s.role}</span>
                 </span>
                 {s.badge ? <Badge tone={s.badge.tone}>{s.badge.label}</Badge> : null}
-                {busy === s.orgId ? <Spinner /> : <ChevronRight className="i faint" aria-hidden="true" />}
+                {busy === s.orgId ? <Spinner /> : <ChevronRight className="i ios-chev" style={{ marginLeft: 0 }} aria-hidden="true" />}
               </button>
             </li>
           ))}
@@ -49,18 +48,22 @@ export function SpacePicker({ items, invites, preferred }: { items: SpaceItem[];
       ) : null}
 
       {invites.length ? (
-        <section className="col g10" aria-labelledby="invitations">
-          <h2 id="invitations" className="eyebrow">Invitations en attente</h2>
-          {invites.map((i) => (
-            <div key={i.id} className="card row g12 wrap" style={{ alignItems: "center" }}>
-              <span className="ic-box ic-soft-mauve" aria-hidden="true"><Mail className="i" /></span>
-              <div className="col grow" style={{ minWidth: 200 }}>
-                <span className="strong">{i.orgName}</span>
-                <span className="small muted">{i.inviter} vous invite{i.role ? ` comme ${i.role.toLowerCase()}` : ""}.</span>
-              </div>
-              <Link className="btn btn-primary btn-sm" href={`/invitation/${i.id}`}>Voir l'invitation</Link>
-            </div>
-          ))}
+        <section className="col" aria-labelledby="invitations">
+          <h2 id="invitations" className="ios-group-title">Invitations en attente</h2>
+          <ul className="ios-group inset-icon">
+            {invites.map((i) => (
+              <li key={i.id}>
+                <div className="ios-row wrap">
+                  <span className="ic-box ic-soft-mauve" aria-hidden="true"><Mail className="i" /></span>
+                  <div className="col grow" style={{ minWidth: 180 }}>
+                    <span className="strong">{i.orgName}</span>
+                    <span className="small muted">{i.inviter} vous invite{i.role ? ` comme ${i.role.toLowerCase()}` : ""}.</span>
+                  </div>
+                  <Link className="btn btn-primary btn-sm" href={`/invitation/${i.id}`}>Voir l'invitation</Link>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
 

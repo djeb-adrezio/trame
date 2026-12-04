@@ -44,9 +44,9 @@ const STATUS_LABEL: Record<string, string> = {
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="row between g16" style={{ padding: "10px 0", borderBottom: "1px solid var(--line-2)" }}>
+    <div className="set-row">
       <span className="small muted">{label}</span>
-      <span className="small strong selectable" style={{ textAlign: "right" }}>{children}</span>
+      <span className="small strong selectable text-right">{children}</span>
     </div>
   );
 }
@@ -90,8 +90,8 @@ export function Settings({ snap, onBackToWeb, onOffline, onReset }: {
   const l = snap.licence;
 
   return (
-    <div className="screen t-root">
-      <div className="content" style={{ maxWidth: 980, margin: "0 auto" }}>
+    <div className="screen t-root app-shell">
+      <div className="content screen-narrow">
         <div className="page-h">
           <div className="col g6">
             <span className="eyebrow">Application de bureau · version {snap.appVersion}</span>
@@ -110,7 +110,7 @@ export function Settings({ snap, onBackToWeb, onOffline, onReset }: {
             } />
             <div className="col">
               <Row label="Espace">{snap.org?.name ?? "—"}</Row>
-              <Row label="Clé">{<span className="mono" style={{ fontWeight: 500 }}>{snap.keyHint ?? "—"}</span>}</Row>
+              <Row label="Clé">{<span className="mono font-medium">{snap.keyHint ?? "—"}</span>}</Row>
               <Row label="Offre">{l?.planLabel || l?.plan || "—"}</Row>
               <Row label="Valable jusqu'au">{l?.expiresAt ? dateCourte(l.expiresAt) : "Sans échéance"}</Row>
               {l?.maxActivations != null && <Row label="Postes activés">{l.activeDevices ?? "?"} / {l.maxActivations}</Row>}
@@ -129,9 +129,9 @@ export function Settings({ snap, onBackToWeb, onOffline, onReset }: {
             <div className="col">
               <Row label="Nom du poste">{snap.deviceName ?? snap.device.hostname}</Row>
               <Row label="Système">{snap.device.os}</Row>
-              <Row label="Serveur">{<span className="mono" style={{ fontWeight: 500 }}>{snap.serverUrl ?? "—"}</span>}</Row>
+              <Row label="Serveur">{<span className="mono font-medium">{snap.serverUrl ?? "—"}</span>}</Row>
               <Row label="Réseau">{offline ? <span className="c-rouge">Hors ligne</span> : "En ligne"}</Row>
-              <Row label="Identifiant">{<span className="mono" style={{ fontWeight: 500 }} title={snap.device.id}>{snap.device.id.slice(0, 20)}…</span>}</Row>
+              <Row label="Identifiant">{<span className="mono font-medium" title={snap.device.id}>{snap.device.id.slice(0, 20)}…</span>}</Row>
               <Row label="Activé le">{snap.activatedAtMs ? dateHeure(new Date(snap.activatedAtMs)) : "—"}</Row>
             </div>
           </Card>
@@ -159,7 +159,7 @@ export function Settings({ snap, onBackToWeb, onOffline, onReset }: {
             <CardHeader title="Raccourcis clavier" icon={Keyboard} />
             <div className="col">
               {SHORTCUTS.map(([k, label]) => (
-                <div key={k} className="row between g16" style={{ padding: "7px 0" }}>
+                <div key={k} className="set-row py-2">
                   <span className="small">{label}</span>
                   <span className="row g4">{k.split(" · ").map((x) => <span key={x} className="kbd">{x}</span>)}</span>
                 </div>

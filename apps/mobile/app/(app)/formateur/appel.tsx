@@ -1,22 +1,26 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { CalendarDays, CloudOff, Lock, WifiOff } from "lucide-react-native";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Alert as RNAlert, Pressable, StyleSheet, View } from "react-native";
+import { Alert as RNAlert, StyleSheet, View } from "react-native";
+import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring } from "react-native-reanimated";
 import type { PlanningCourse, PlanningResponse, QrResponse, RollCallResult, RosterEntry, RosterResponse } from "@api/types";
+import { Appear } from "@/components/Appear";
 import { Avatar } from "@/components/Avatar";
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { Seg } from "@/components/Controls";
 import { Alert, Empty, ErrorState, OfflineBanner, Skeleton } from "@/components/Feedback";
+import { PressableScale } from "@/components/Pressable";
 import { QrMatrix } from "@/components/QrMatrix";
 import { Body, Foot, HeaderBar, Screen } from "@/components/Screen";
 import { T } from "@/components/Text";
 import { api, ApiError, invalidate, useApi } from "@/lib/api";
 import { heure, jourCourt, pluriel, ymd } from "@/lib/format";
+import { useReducedMotion } from "@/lib/motion";
 import { enqueue, useQueue } from "@/lib/offline";
 import { useToast } from "@/lib/toast";
-import { colors, fonts } from "@/theme";
+import { colors, fonts, motion } from "@/theme";
 
 type Status = "present" | "retard" | "absent";
 type Local = Record<string, { status: Status; recordedAt: string }>;
@@ -185,30 +189,34 @@ export default function FormateurAppel() {
 
   return (
     <Screen>
-      <HeaderBar title={course ? `Appel · ${heure(course.startsAt)}` : "Appel"} />
-      <View style={{ paddingHorizontal: 20, paddingBottom: 12, gap: 12 }}>
-        {course ? (
-          <T v="small" c="text3" numberOfLines={1}>
-            {[course.title, course.sessionName, course.day !== today ? jourCourt(course.day) : null, course.room ? `Salle ${course.room}` : null].filter(Boolean).join(" · ")}
-          </T>
-        ) : null}
-        <Seg
-          options={[
-            { key: "list", label: "Liste d'appel" },
-            { key: "qr", label: "QR en salle" },
-          ]}
-          value={tab}
-          onChange={setTab}
-        />
-        <View style={{ flexDirection: "row", gap: 8 }}>
-          <Counter label="Présents" value={counts.p} />
-          <Counter label="Retards" value={counts.r} color={colors.roi} />
-          <Counter label="Absents" value={counts.a} color={colors.rouge} />
-        </View>
-      </View>
+      <HeaderBar
+        title={course ? `Appel · ${heure(course.startsAt)}` : "Appel"}
+        accessory={
+          <View style={{ gap: 12 }}>
+            {course ? (
+              <T v="small" c="text3" numberOfLines={1}>
+                {[course.title, course.sessionName, course.day !== today ? jourCourt(course.day) : null, course.room ? `Salle ${course.room}` : null].filter(Boolean).join(" · ")}
+              </T>
+            ) : null}
+            <Seg
+              options={[
+                { key: "list", label: "Liste d'appel" },
+                { key: "qr", label: "QR en salle" },
+              ]}
+              value={tab}
+              onChange={setTab}
+            />
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              <Counter label="Présents" value={counts.p} />
+              <Counter label="Retards" value={counts.r} color={colors.roi} />
+              <Counter label="Absents" value={counts.a} color={colors.rouge} />
+            </View>
+          </View>
+        }
+      />
 
       {tab === "list" ? (
-        <Body flush gap={0} onRefresh={() => void roster.reload()} refreshing={roster.refreshing} style={{ borderTopWidth: 1, borderTopColor: colors.line }}>
+        <Body flush gap={0} onRefresh={() => void roster.reload()} refreshing={roster.refreshing}>
           <View style={{ paddingHorizontal: 20, paddingTop: 10, gap: 10 }}>
             <OfflineBanner />
             {queuedForCourse ? (
@@ -229,7 +237,7 @@ export default function FormateurAppel() {
               const s = effective(e);
               const l = local[e.learnerId];
               return (
-                <View key={e.learnerId} style={styles.row}>
+                <Appear key={e.learnerId} style={styles.row}>
                   <Avatar initials={e.initials} size={36} />
                   <View style={{ flex: 1, gap: 1 }}>
                     <T v="rowTitle" style={{ fontSize: 14 }} numberOfLines={1}>
@@ -248,9 +256,11 @@ export default function FormateurAppel() {
                         const on = s === b.key;
                         const bg = on ? (b.key === "absent" ? colors.rouge : b.key === "retard" ? colors.roi : colors.ink) : colors.bg;
                         return (
-                          <Pressable
+                          <PressableScale
                             key={b.key}
                             disabled={closed}
+                            haptic={on ? false : b.key === "absent" ? "light" : "selection"}
+                            scaleTo={0.9}
                             onPress={() => mark(e.learnerId, b.key)}
                             accessibilityRole="radio"
                             accessibilityLabel={`${e.name} : ${b.label}`}
@@ -258,12 +268,12 @@ export default function FormateurAppel() {
                             style={[styles.rate, on && { backgroundColor: bg, borderColor: bg }, closed && !on && { opacity: 0.4 }]}
                           >
                             <T style={{ fontFamily: fonts.semibold, fontSize: 14, color: on ? colors.onInk : colors.text2 }}>{b.letter}</T>
-                          </Pressable>
+                          </PressableScale>
                         );
                       })}
                     </View>
                   )}
-                </View>
+                </Appear>
               );
             })
           ) : (
@@ -286,15 +296,29 @@ export default function FormateurAppel() {
   );
 }
 
+/** Compteur de l'appel : le chiffre rebondit à ressort quand il change. */
 function Counter({ label, value, color }: { label: string; value: number; color?: string }) {
+  const reduce = useReducedMotion();
+  const scale = useSharedValue(1);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    if (!reduce) scale.value = withSequence(withSpring(1.18, motion.snappy), withSpring(1, motion.spring));
+  }, [value, reduce, scale]);
+  const pop = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
   return (
     <Card tone="sunk" padding={10} gap={2} style={{ flex: 1, paddingHorizontal: 12 }}>
       <T v="xs" c="text4">
         {label}
       </T>
-      <T v="h2" num style={color ? { color } : undefined}>
-        {value}
-      </T>
+      <Animated.View style={[{ alignSelf: "flex-start", transformOrigin: "left center" }, pop]} accessible accessibilityLabel={`${label} : ${value}`}>
+        <T v="h2" num style={color ? { color } : undefined}>
+          {value}
+        </T>
+      </Animated.View>
     </Card>
   );
 }
@@ -379,7 +403,7 @@ function QrPanel({ courseId, closed, room, online }: { courseId: string; closed:
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 58, paddingVertical: 8, paddingHorizontal: 20, borderBottomWidth: 1, borderBottomColor: colors.line2 },
-  rate: { width: 44, height: 44, borderRadius: 12, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.bg, alignItems: "center", justifyContent: "center" },
+  row: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 58, paddingVertical: 8, paddingHorizontal: 20, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
+  rate: { width: 44, height: 44, borderRadius: 12, borderCurve: "continuous", borderWidth: 1, borderColor: colors.line, backgroundColor: colors.bg, alignItems: "center", justifyContent: "center" },
   qrBox: { padding: 18, borderRadius: 24, borderWidth: 1, borderColor: colors.line, backgroundColor: "#FFFFFF" },
 });

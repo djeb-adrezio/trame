@@ -11,7 +11,7 @@ export default function NotFound() {
     <main className="col" style={{ minHeight: "100dvh", padding: 24, gap: 28, alignItems: "center", justifyContent: "center", textAlign: "center" }}>
       <Link href="/" aria-label="Vue d’ensemble de la console"><Logo tag="Console" inverse /></Link>
       <div className="card" style={{ maxWidth: 440, width: "100%", padding: 32 }}>
-        <div className="col g12" style={{ alignItems: "center" }}>
+        <div className="col g12 items-center">
           <span className="ic-box ic-soft"><Compass className="i" aria-hidden="true" /></span>
           <p className="eyebrow">Erreur 404</p>
           <h1 className="h2">Cette page est introuvable</h1>

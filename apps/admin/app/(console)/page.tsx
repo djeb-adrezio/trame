@@ -139,8 +139,8 @@ export default async function VueEnsemble({ searchParams }: { searchParams: Prom
       {upsell.length ? (
         <div className="boost" style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 14 }}>
           <BoostMark />
-          <div className="grow" style={{ minWidth: 260 }}>
-            <p className="strong" style={{ color: "var(--mauve-2)" }}>Boost a repéré {upsell.length} espace{upsell.length > 1 ? "s" : ""} au-delà de 90 % de leur quota d’apprenants.</p>
+          <div className="grow min-w-[260px]">
+            <p className="strong text-[var(--mauve-2)]">Boost a repéré {upsell.length} espace{upsell.length > 1 ? "s" : ""} au-delà de 90 % de leur quota d’apprenants.</p>
             <p className="small muted">{upsell.map((t) => `${t.name} (${t.n}/${t.quota}, ${planLabel(t.plan)})`).join(", ")}.{upsellGain > 0 ? ` Une montée vers Pro représenterait +${euros(upsellGain)}/mois.` : ""}</p>
           </div>
           <Link className={buttonClass("default", "sm")} href={upsell.length === 1 ? `/espaces/${upsell[0]!.id}` : "/espaces?tri=quota"}>Voir {upsell.length > 1 ? "les espaces" : "l’espace"}</Link>
@@ -152,7 +152,7 @@ export default async function VueEnsemble({ searchParams }: { searchParams: Prom
           <div className="card-h"><h2 className="h3">Activité récente</h2><Link className="small" href="/securite">Journal complet</Link></div>
           <div className="list">
             {activity.length === 0 ? <p className="small muted">Aucune action enregistrée.</p> : activity.map((a) => (
-              <div key={a.id} className="list-item" style={{ alignItems: "flex-start" }}>
+              <div key={a.id} className="list-item items-start">
                 <span className="faint xs mono" style={{ width: 44, paddingTop: 2 }} title={dateCourte(a.at)}>{heure(a.at)}</span>
                 <div className="grow small">
                   <span className="strong">{a.org ?? (looksLikeId(a.target) ? a.actor : a.target ?? a.actor)}</span> — {actionLabel(a.action)}{a.org && a.target && !looksLikeId(a.target) && a.target !== a.org ? ` (${a.target})` : ""}
@@ -201,7 +201,7 @@ function Todo({ icon, tone, title, sub, href, cta }: { icon: React.ReactNode; to
   return (
     <div className="list-item">
       <span className={`ic-box ${tone ? `ic-soft-${tone}` : "ic-soft"}`}>{icon}</span>
-      <div className="grow" style={{ minWidth: 0 }}><p className="small strong">{title}</p><p className="xs muted truncate">{sub}</p></div>
+      <div className="grow min-w-0"><p className="small strong">{title}</p><p className="xs muted truncate">{sub}</p></div>
       <Link className={buttonClass("default", "sm")} href={href}>{cta}</Link>
     </div>
   );

@@ -42,8 +42,7 @@ export function ThreadView({ messages, meUserId, emptyText = "Aucun message pour
             <div className="col g4" style={{ maxWidth: "min(560px, 85%)", alignItems: mine ? "flex-end" : "flex-start" }}>
               <span className="xs faint">{mine ? "Vous" : m.fromName} · {depuis(m.createdAt)}</span>
               <div
-                className="card card-tight small"
-                style={mine ? { background: "var(--ink)", color: "var(--on-ink)", borderColor: "var(--ink)", whiteSpace: "pre-wrap" } : { whiteSpace: "pre-wrap" }}
+                className={mine ? "bubble bubble-mine" : "bubble bubble-theirs"}
               >
                 {m.subject ? <span className="strong">{m.subject}</span> : null}
                 {m.body}

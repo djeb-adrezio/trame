@@ -4,7 +4,7 @@ import { Alert, Badge, Empty } from "@trame/ui";
 import { Inbox, Lock, MessageCircle, Search } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChipLink, hrefWith, str } from "@/components/page";
+import { ChipLink, PageHeader, hrefWith, str } from "@/components/page";
 import { ActionForm, SubmitButton } from "@/components/ui";
 import { APP_LABEL, PRIORITY_LABEL, TICKET_STATUS, TICKET_TONE, TYPE_SHORT, planLabel, statusLabel, STATUS_TONE } from "@/lib/labels";
 import { requireConsole } from "@/lib/session";
@@ -92,18 +92,21 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="col g24">
-      <div className="page-h">
-        <div className="col g6"><span className="eyebrow">Plateforme</span><h1 className="h1">Support & prise en main</h1></div>
-        <div className="row g10 wrap">
-          <Badge>{medianDelay !== null ? <>Délai médian de 1re réponse : {duree(medianDelay)}</> : <>Délai de 1re réponse : pas encore mesurable</>}</Badge>
-          <Badge tone={activeCount ? "roi" : "emeraude"} dot>{nombre(activeCount)} ticket{activeCount > 1 ? "s" : ""} actif{activeCount > 1 ? "s" : ""}</Badge>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Plateforme"
+        title="Support & prise en main"
+        actions={
+          <>
+            <Badge>{medianDelay !== null ? <>Délai médian de 1re réponse : {duree(medianDelay)}</> : <>Délai de 1re réponse : pas encore mesurable</>}</Badge>
+            <Badge tone={activeCount ? "roi" : "emeraude"} dot>{nombre(activeCount)} ticket{activeCount > 1 ? "s" : ""} actif{activeCount > 1 ? "s" : ""}</Badge>
+          </>
+        }
+      />
 
       <div className="row g16 wrap" style={{ alignItems: "stretch" }}>
         {/* ---------- Liste ---------- */}
         <section className="card card-flush" style={{ flex: "1 1 300px", maxWidth: 380, minWidth: 0 }} aria-label="Tickets">
-          <form method="get" action={base} className="col g10" style={{ padding: "14px 16px", borderBottom: "1px solid var(--line)" }} role="search">
+          <form method="get" action={base} className="col g10 card-bar py-3.5" role="search">
             {view !== "actifs" ? <input type="hidden" name="statut" value={view} /> : null}
             {mine ? <input type="hidden" name="mine" value="1" /> : null}
             <div className="input-wrap">
@@ -134,7 +137,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
                   <Link key={t.id} href={hrefWith(base, params, { ticket: t.id })} scroll={false} aria-current={on ? "true" : undefined} className="col g4"
                     aria-label={`Ticket ${t.number} : ${t.subject} · ${t.orgName} · priorité ${(PRIORITY_LABEL[t.priority] ?? t.priority).toLowerCase()} · ${(TICKET_STATUS[t.status] ?? t.status).toLowerCase()}`}
                     style={{ padding: "12px 16px", borderBottom: "1px solid var(--line-2)", background: on ? "var(--bg-3)" : "transparent", color: "var(--text)" }}>
-                    <div className="row between g8"><span className="xs faint truncate">#{t.number} · {t.orgName}</span><span className="xs faint" style={{ flex: "none" }}>{depuis(t.lastAt ?? t.updatedAt)}</span></div>
+                    <div className="row between g8"><span className="xs faint truncate">#{t.number} · {t.orgName}</span><span className="xs faint flex-none">{depuis(t.lastAt ?? t.updatedAt)}</span></div>
                     <span className="small strong" style={{ lineHeight: 1.35 }}>{t.subject}</span>
                     <div className="row g6 wrap">
                       <Badge tone={PRIORITY_TONE[t.priority] ?? "neutral"}>{PRIORITY_LABEL[t.priority] ?? t.priority}</Badge>
@@ -147,7 +150,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
               })}
             </nav>
           ) : (
-            <div style={{ padding: 16 }}>
+            <div className="p-4">
               <Empty icon={Inbox} title="Aucun ticket" action={<Link className="btn btn-sm" href={base}>Réinitialiser les filtres</Link>}>
                 {q || priorite || espace || mine ? "Aucun ticket ne correspond à ces filtres." : "Aucune demande dans cette vue. Tout est traité."}
               </Empty>
@@ -159,8 +162,8 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
         {detail ? (
           <>
             <section className="card" style={{ flex: "999 1 420px", minWidth: 0, gap: 16 }} aria-label={`Ticket #${detail.t.number}`}>
-              <div className="card-h" style={{ alignItems: "flex-start" }}>
-                <div className="col g2" style={{ minWidth: 0 }}>
+              <div className="card-h items-start">
+                <div className="col g2 min-w-0">
                   <span className="xs faint mono">#{detail.t.number} · {detail.org?.name ?? "Espace supprimé"}</span>
                   <h2 className="h3">{detail.t.subject}</h2>
                   <span className="xs muted">Ouvert {depuis(detail.t.createdAt)} par {detail.t.authorName} · {APP_LABEL[detail.t.app] ?? detail.t.app}</span>
@@ -178,7 +181,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
 
               <ol className="col g12" aria-label="Fil de la conversation" style={{ listStyle: "none", padding: 0, margin: 0 }}>
                 {detail.messages.length ? detail.messages.map((m) => (
-                  <li key={m.id} className="row g10" style={{ alignItems: "flex-start" }}>
+                  <li key={m.id} className="row g10 items-start">
                     {m.internal ? (
                       <span className="avatar" style={{ background: "var(--bg-3)", border: "1px dashed var(--line)" }} aria-hidden="true"><Lock className="i i-sm" /></span>
                     ) : (
@@ -186,7 +189,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
                     )}
                     <div className="card-sunk grow col g6" style={m.internal ? { borderStyle: "dashed", background: "transparent" } : m.fromStaff ? { borderColor: "var(--roi-line)" } : undefined}>
                       <div className="row between g8 wrap">
-                        <span className="small strong row g6" style={{ alignItems: "center" }}>
+                        <span className="small strong row g6 items-center">
                           {m.internal ? <>Note interne · {m.authorName}</> : <>{m.authorName}{m.fromStaff ? " · support trame" : detail.t.authorName === m.authorName ? " · auteur" : ""}</>}
                           {m.internal ? <Badge tone="outline">Invisible pour le client</Badge> : null}
                         </span>
@@ -203,12 +206,12 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
 
             {/* ---------- Contexte ---------- */}
             <aside className="col g16" style={{ flex: "1 1 280px", maxWidth: 340, minWidth: 0 }} aria-label="Contexte du ticket">
-              <div className="card" style={{ gap: 14 }}>
+              <div className="card gap-3.5">
                 {detail.org ? (
                   <>
                     <div className="row g10">
                       <span className="avatar avatar-sq avatar-lg" aria-hidden="true">{initiales(detail.org.name)}</span>
-                      <div className="col" style={{ minWidth: 0 }}>
+                      <div className="col min-w-0">
                         <span className="strong truncate">{detail.org.name}</span>
                         <span className="xs muted">{[detail.org.type ? TYPE_SHORT[detail.org.type] : null, detail.org.plan ? planLabel(detail.org.plan) : null, detail.org.city].filter(Boolean).join(" · ")}</span>
                       </div>
@@ -222,7 +225,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
                 ) : <p className="small muted">L’espace de ce ticket n’existe plus.</p>}
               </div>
 
-              <div className="card" style={{ gap: 14 }}>
+              <div className="card gap-3.5">
                 <div className="col g2"><h2 className="h3">Traitement</h2><p className="xs muted">Statut, priorité et personne en charge.</p></div>
                 <ActionForm action={updateTicket.bind(null, detail.t.id)} className="col g12" reset={false} key={`${detail.t.id}-${detail.t.updatedAt.toISOString()}`}>
                   <div className="field">
@@ -250,9 +253,9 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
               </div>
 
               <div className="card" style={{ gap: 4 }}>
-                <h2 className="h3" style={{ marginBottom: 6 }}>Demande</h2>
+                <h2 className="h3 mb-1.5">Demande</h2>
                 <div className="list">
-                  <div className="list-item"><span className="grow small muted">Auteur</span><span className="small strong" style={{ textAlign: "right" }}>{detail.t.authorName}</span></div>
+                  <div className="list-item"><span className="grow small muted">Auteur</span><span className="small strong text-right">{detail.t.authorName}</span></div>
                   <div className="list-item"><span className="grow small muted">E-mail</span><span className="small" style={{ textAlign: "right", wordBreak: "break-all" }}>{detail.author?.email ?? <span className="faint">Aucun compte relié</span>}</span></div>
                   <div className="list-item"><span className="grow small muted">Application</span><span className="small strong">{APP_LABEL[detail.t.app] ?? detail.t.app}</span></div>
                   <div className="list-item"><span className="grow small muted">Créé le</span><span className="small num">{dateHeure(detail.t.createdAt)}</span></div>

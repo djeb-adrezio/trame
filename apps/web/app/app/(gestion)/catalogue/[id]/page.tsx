@@ -80,7 +80,7 @@ export default async function FormationPage({ params }: { params: Params }) {
           <BoostCheck action={boostCheckFormation.bind(null, f.id)} />
         </section>
 
-        <aside className="col g16" style={{ flex: "1 1 320px", minWidth: 0 }}>
+        <aside className="col g16 flex-[1_1_320px] min-w-0">
           <div className="card-sunk col g10">
             <span className="h3">Publication</span>
             <div className="row between small g8">
@@ -123,7 +123,7 @@ export default async function FormationPage({ params }: { params: Params }) {
       </div>
 
       <section className="card card-flush">
-        <div className="row between wrap g12" style={{ padding: 16, borderBottom: "1px solid var(--line)" }}>
+        <div className="row between wrap g12 card-bar p-4">
           <div className="col g2"><span className="h3">Sessions et promotions</span><span className="xs faint">Remplissage calculé à partir des apprenants rattachés à chaque session.</span></div>
           <Dialog trigger={<><Plus className="i i-sm" />Nouvelle session</>} triggerClassName="btn btn-sm btn-primary" title="Nouvelle session" description={f.title}>
             <SessionForm sessionId={null} formations={[{ id: f.id, label: f.title }]} sites={siteOpts} defaults={{ formationId: f.id, name: `${f.title} — ` }} lockFormation />
@@ -134,7 +134,7 @@ export default async function FormationPage({ params }: { params: Params }) {
         ) : (
           <div className="table-wrap">
             <table className="table">
-              <thead><tr><th>Session</th><th>Site</th><th>Dates</th><th style={{ minWidth: 180 }}>Remplissage</th><th>Statut</th><th className="r">Actions</th></tr></thead>
+              <thead><tr><th>Session</th><th>Site</th><th>Dates</th><th className="min-w-[180px]">Remplissage</th><th>Statut</th><th className="r">Actions</th></tr></thead>
               <tbody>
                 {sessions.map((s) => {
                   const n = fm.get(s.id) ?? 0;
@@ -146,7 +146,7 @@ export default async function FormationPage({ params }: { params: Params }) {
                       <td className="muted num">{dateCourte(s.startDate)} → {dateCourte(s.endDate)}</td>
                       <td><div className="col g4"><span className="xs"><span className="strong num">{n}</span> <span className="muted">/ {s.capacity} places</span></span><Progress value={ratio * 100} tone={ratio > 1 ? "rouge" : ratio >= 0.9 ? "emeraude" : undefined} /></div></td>
                       <td><span className={SESSION_STATUS_TONE[s.status] ?? "badge"}>{SESSION_STATUS_LABEL[s.status] ?? s.status}</span></td>
-                      <td className="r" style={{ whiteSpace: "nowrap" }}>
+                      <td className="r whitespace-nowrap">
                         <Dialog trigger={<Pencil className="i i-sm" />} triggerLabel={`Modifier la session ${s.name}`} triggerClassName="btn btn-ghost btn-icon btn-sm" title="Modifier la session">
                           <SessionForm sessionId={s.id} formations={[{ id: f.id, label: f.title }]} sites={siteOpts} lockFormation
                             defaults={{ formationId: f.id, name: s.name, siteId: s.siteId, startDate: s.startDate, endDate: s.endDate, capacity: s.capacity, status: s.status }} />

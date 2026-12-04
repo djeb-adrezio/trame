@@ -112,11 +112,11 @@ export default async function EvaluationsPage({ searchParams }: { searchParams: 
         {blocks.map((b) => <Link key={b} href={href({ bloc: b })} className={cn("tab", bloc === b && "on")} aria-current={bloc === b ? "page" : undefined}>{b}</Link>)}
       </nav>
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start" }}>
+      <div className="flex flex-wrap gap-4 items-start">
         {learners.length === 0 ? (
-          <Card style={{ flex: "999 1 640px" }}><Empty icon={GraduationCap} title="Aucun apprenant dans cette session">Les apprenants à l&apos;étape « Formation » apparaissent ici.</Empty></Card>
+          <Card className="flex-[999_1_640px]"><Empty icon={GraduationCap} title="Aucun apprenant dans cette session">Les apprenants à l&apos;étape « Formation » apparaissent ici.</Empty></Card>
         ) : shown.length === 0 ? (
-          <Card style={{ flex: "999 1 640px" }}>
+          <Card className="flex-[999_1_640px]">
             <Empty icon={GraduationCap} title="Aucune évaluation sur cette période" action={<EvaluationButton sessionId={sessionId} blocks={blocks} defaultDate={today} />}>
               Créez une première évaluation : elle apparaîtra comme une colonne de la grille de saisie.
             </Empty>
@@ -132,18 +132,18 @@ export default async function EvaluationsPage({ searchParams }: { searchParams: 
             {toValidate.slice(0, 3).map((c) => (
               <div key={c.id} className="card card-tight" style={{ gap: 6, borderColor: "var(--mauve-line)" }}>
                 <div className="row between"><span className="small strong">{learnerName.get(c.learnerId)}</span><Badge tone="outline">{noteFr(c.average === null ? null : Number(c.average), 2)}</Badge></div>
-                <span className="small" style={{ color: "var(--text-2)" }}>{c.appreciation}</span>
+                <span className="small text-text-2">{c.appreciation}</span>
                 <div className="row g6">
                   <ActionButton action={setPublished.bind(null, c.id, true)} variant="mauve" icon={<Check className="i i-sm" />}>Valider</ActionButton>
                   <AppreciationEditor id={c.id} name={learnerName.get(c.learnerId)!} average={noteFr(c.average === null ? null : Number(c.average), 2)} text={c.appreciation ?? ""} />
                 </div>
               </div>
             ))}
-            {toValidate.length === 0 ? <span className="small" style={{ color: "var(--text-2)" }}>{written ? "Toutes les appréciations rédigées par Boost ont été validées." : "Générez les bulletins : Boost rédige une appréciation par apprenant à partir des notes et de l'assiduité."}</span> : null}
+            {toValidate.length === 0 ? <span className="small text-text-2">{written ? "Toutes les appréciations rédigées par Boost ont été validées." : "Générez les bulletins : Boost rédige une appréciation par apprenant à partir des notes et de l'assiduité."}</span> : null}
             <span className="xs faint">Valider publie le bulletin sur le portail de l&apos;apprenant. Le formateur relit chaque appréciation.</span>
           </section>
 
-          <Card style={{ gap: 10 }}>
+          <Card className="gap-2.5">
             <h2 className="h3">Répartition des moyennes</h2>
             {avgs.length ? (
               <>
@@ -158,7 +158,7 @@ export default async function EvaluationsPage({ searchParams }: { searchParams: 
       </div>
 
       <Card flush>
-        <div className="row between wrap g10" style={{ padding: "14px 16px", borderBottom: "1px solid var(--line)" }}>
+        <div className="row between wrap g10 card-bar py-3.5">
           <div className="col g2"><h2 className="h3">Bulletins · {period}</h2><span className="xs faint">{cardRows.length} bulletin{cardRows.length > 1 ? "s" : ""} · {cardRows.length - unpublished} publié{cardRows.length - unpublished > 1 ? "s" : ""}</span></div>
           {unpublished ? (
             <ActionButton action={publishAll.bind(null, sessionId, period)} variant="primary" size="md" icon={<Send className="i i-sm" />}
@@ -168,7 +168,7 @@ export default async function EvaluationsPage({ searchParams }: { searchParams: 
           ) : null}
         </div>
         {cardRows.length === 0 ? (
-          <div style={{ padding: 16 }}><Empty icon={FileText} title="Aucun bulletin pour cette période">Utilisez « Générer les bulletins » pour calculer les moyennes et rédiger les appréciations.</Empty></div>
+          <div className="p-4"><Empty icon={FileText} title="Aucun bulletin pour cette période">Utilisez « Générer les bulletins » pour calculer les moyennes et rédiger les appréciations.</Empty></div>
         ) : (
           <div className="table-wrap">
             <table className="table">
@@ -181,11 +181,11 @@ export default async function EvaluationsPage({ searchParams }: { searchParams: 
                       <td><span className="strong">{learnerName.get(c.learnerId)}</span></td>
                       <td className="r"><span className="strong num" style={{ color: avg !== null && avg < 10 ? "var(--rouge-ink)" : undefined }}>{noteFr(avg, 2)}</span></td>
                       <td style={{ whiteSpace: "normal", minWidth: 280, maxWidth: 520 }} className="small">
-                        {c.appreciation ? <>{c.boostGenerated ? <span className="row g4 xs c-mauve strong" style={{ marginBottom: 2 }}><Zap className="i" style={{ width: 12, height: 12 }} />Boost</span> : null}{c.appreciation}</> : <span className="faint">À rédiger</span>}
+                        {c.appreciation ? <>{c.boostGenerated ? <span className="row g4 xs c-mauve strong" style={{ marginBottom: 2 }}><Zap className="i size-3" />Boost</span> : null}{c.appreciation}</> : <span className="faint">À rédiger</span>}
                       </td>
                       <td>{c.publishedAt ? <Badge tone="emeraude" dot>Publié</Badge> : <Badge tone="outline">Brouillon</Badge>}</td>
                       <td className="r">
-                        <div className="row g6" style={{ justifyContent: "flex-end" }}>
+                        <div className="row g6 justify-end">
                           {!c.publishedAt ? <AppreciationEditor id={c.id} name={learnerName.get(c.learnerId)!} average={noteFr(avg, 2)} text={c.appreciation ?? ""} label={c.appreciation ? "Modifier" : "Rédiger"} /> : null}
                           <a className={buttonClass("ghost", "sm", "btn-icon")} href={`/app/evaluations/bulletin/${c.id}`} target="_blank" rel="noreferrer" aria-label={`Bulletin PDF de ${learnerName.get(c.learnerId)}`} title="Bulletin PDF"><Download className="i i-sm" /></a>
                           {c.publishedAt

@@ -69,7 +69,7 @@ export function GenerateKeys({ action, plans, orgs, channels }: {
   };
 
   return (
-    <div className="card" style={{ gap: 16 }}>
+    <div className="card gap-4">
       <div className="card-h">
         <h2 className="h3">Générer des clés</h2>
         <div className="seg" role="group" aria-label="Mode de génération">
@@ -131,8 +131,8 @@ export function GenerateKeys({ action, plans, orgs, channels }: {
             <input id={`${id}-e`} name="expiresOn" className="input" type="date" required min={new Date(Date.now() + 86_400_000).toISOString().slice(0, 10)} />
           </div>
         ) : null}
-        <fieldset className="field" style={{ border: 0, padding: 0, margin: 0 }}>
-          <legend className="label" style={{ marginBottom: 6 }}>À l’activation</legend>
+        <fieldset className="field border-0 p-0 m-0">
+          <legend className="label mb-1.5">À l’activation</legend>
           <div className="col g6">
             <label className="check"><input type="radio" name="activation" value="auto" checked={activation === "auto"} onChange={() => setActivation("auto")} />Créer automatiquement l’espace à l’activation</label>
             <label className="check"><input type="radio" name="activation" value="rattacher" checked={activation === "rattacher"} onChange={() => setActivation("rattacher")} />Rattacher à un espace existant</label>

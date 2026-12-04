@@ -59,7 +59,7 @@ export default async function CataloguePage({ params, searchParams }: { params: 
   if (centre.tenant.status === "suspendu") {
     return (
       <CentrePage centre={centre}>
-        <div style={{ maxWidth: 720, margin: "64px auto", padding: "0 24px", width: "100%" }}>
+        <div className="page-w-s anim-rise-lg" style={{ paddingBlock: 64 }}>
           <Empty icon={GraduationCap} title="Catalogue momentanément indisponible">Le catalogue de {centre.org.name} n'est pas accessible pour le moment. Contactez directement le centre pour toute question.</Empty>
         </div>
       </CentrePage>
@@ -165,22 +165,22 @@ export default async function CataloguePage({ params, searchParams }: { params: 
         <div
           role="img"
           aria-label={`Bannière de ${centre.org.name}`}
-          style={{ height: "clamp(150px, 22vw, 300px)", backgroundImage: `url("${centre.tenant.bannerUrl.replace(/"/g, "%22")}")`, backgroundSize: "cover", backgroundPosition: "center", borderBottom: "1px solid var(--line)" }}
+          className="centre-banner" style={{ backgroundImage: `url("${centre.tenant.bannerUrl.replace(/"/g, "%22")}")` }}
         />
       ) : null}
-      <section style={{ background: "var(--bg)", borderBottom: "1px solid var(--line)" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: centre.tenant.bannerUrl ? "40px 24px 40px" : "56px 24px 40px", display: "flex", flexDirection: "column", gap: 22 }}>
+      <section>
+        <div className="page-w-l col anim-rise-lg" style={{ paddingBlock: centre.tenant.bannerUrl ? "36px 36px" : "clamp(40px, 7vw, 72px) 36px", gap: 22 }}>
           <div className="row g8 wrap">
             {centre.tenant.qualiopiExpiresAt ? <span className="badge badge-outline"><ShieldCheck className="i i-sm" aria-hidden="true" />Certifié Qualiopi</span> : null}
             <span className="badge badge-outline">{centre.sites.length > 1 ? `${centre.sites.length} sites à La Réunion` : `${centre.tenant.city ?? "La Réunion"}`}</span>
             <span className="badge badge-outline">{all.length} formation{all.length > 1 ? "s" : ""}</span>
           </div>
-          <h1 className="display" style={{ fontSize: "clamp(34px, 5vw, 56px)", lineHeight: 1.04, fontWeight: 600, maxWidth: 820 }}>{centre.tenant.catalogTitle?.trim() || DEFAULT_CATALOG_TITLE}</h1>
-          <p className="muted" style={{ fontSize: 17, maxWidth: 640 }}>{centre.tenant.tagline ? `${centre.tenant.tagline.replace(/[.!?…\s]+$/, "")}. ` : ""}Comparez les parcours, vérifiez vos financements et pré-inscrivez-vous en quelques minutes.</p>
+          <h1 className="title-xl" style={{ maxWidth: 860 }}>{centre.tenant.catalogTitle?.trim() || DEFAULT_CATALOG_TITLE}</h1>
+          <p className="lead" style={{ maxWidth: 640 }}>{centre.tenant.tagline ? `${centre.tenant.tagline.replace(/[.!?…\s]+$/, "")}. ` : ""}Comparez les parcours, vérifiez vos financements et pré-inscrivez-vous en quelques minutes.</p>
           {centre.tenant.catalogIntro?.trim() ? (
             <p className="muted" style={{ fontSize: 15, maxWidth: 760, whiteSpace: "pre-line", marginTop: -8 }}>{centre.tenant.catalogIntro.trim()}</p>
           ) : null}
-          <form action={base} method="get" className="card" style={{ padding: 10, flexDirection: "row", flexWrap: "wrap", gap: 10, alignItems: "center", boxShadow: "var(--sh-2)", maxWidth: 980 }} role="search">
+          <form action={base} method="get" className="glass-card search-bar" role="search">
             <div className="input-wrap grow" style={{ minWidth: 240 }}>
               <Search className="i" aria-hidden="true" />
               <label htmlFor="q" className="sr-only">Rechercher une formation</label>
@@ -202,15 +202,15 @@ export default async function CataloguePage({ params, searchParams }: { params: 
             {quick.filter((c) => c.value !== "cpf" || anyCpf).map((c) => {
               const on = c.key === "debut" ? debut === c.value : arr(sp[c.key]).includes(c.value);
               const href = c.key === "debut" ? hrefWith((p) => (on ? p.delete("debut") : p.set("debut", c.value))) : toggle(c.key, c.value);
-              return <Link key={c.label} className={cn("chip", on && "on")} href={href} scroll={false} aria-pressed={on}>{c.label}</Link>;
+              return <Link key={c.label} className={cn("chip tap", on && "on")} href={href} scroll={false} aria-pressed={on}>{c.label}</Link>;
             })}
           </div>
         </div>
       </section>
 
       {ind.reussite != null ? (
-        <section aria-labelledby="resultats-titre" style={{ background: "var(--bg)", borderBottom: "1px solid var(--line)" }}>
-          <div style={{ maxWidth: 1280, margin: "0 auto", padding: "22px 24px", display: "flex", flexWrap: "wrap", gap: "14px 32px", alignItems: "center" }}>
+        <section aria-labelledby="resultats-titre" className="band">
+          <div className="page-w-l row wrap reveal" style={{ paddingBlock: 22, gap: "14px 32px" }}>
             <div className="col g2" style={{ minWidth: 200 }}>
               <h2 id="resultats-titre" className="h3">Nos résultats{ind.annee ? ` ${ind.annee}` : ""}</h2>
               <span className="xs faint">Moyenne des {ind.n} formations publiées · détail sur chaque fiche</span>
@@ -233,8 +233,8 @@ export default async function CataloguePage({ params, searchParams }: { params: 
         </section>
       ) : null}
 
-      <div id="formations" style={{ maxWidth: 1280, width: "100%", margin: "0 auto", padding: "32px 24px 56px", display: "flex", flexWrap: "wrap", gap: 28, alignItems: "flex-start" }}>
-        <aside style={{ flex: "1 1 260px", maxWidth: 300, display: "flex", flexDirection: "column", gap: 22 }} aria-label="Filtres">
+      <div id="formations" className="page-w-l row wrap" style={{ paddingBlock: "32px 56px", gap: 28, alignItems: "flex-start" }}>
+        <aside className="card card-lg filters-card" style={{ flex: "1 1 260px", maxWidth: 320, gap: 22 }} aria-label="Filtres">
           <div className="row between">
             <h2 className="h3">Filtres</h2>
             {activeChips.length ? <Link className="btn btn-ghost btn-sm" href={base} scroll={false}>Réinitialiser</Link> : null}
@@ -277,7 +277,7 @@ export default async function CataloguePage({ params, searchParams }: { params: 
             <AutoSubmitForm action={base} className="row g8" ariaLabel="Trier">
               {[...current_qs.entries()].filter(([k]) => k !== "tri").map(([k, v], i) => <input key={`${k}-${i}`} type="hidden" name={k} value={v} />)}
               <label className="small muted" htmlFor="tri">Trier par</label>
-              <select id="tri" name="tri" className="select" style={{ width: 200, height: 34 }} defaultValue={tri}>
+              <select id="tri" name="tri" className="select" style={{ width: 200 }} defaultValue={tri}>
                 <option value="prochaine">Prochaine session</option>
                 <option value="titre">Ordre alphabétique</option>
                 <option value="duree">Durée</option>
@@ -294,15 +294,15 @@ export default async function CataloguePage({ params, searchParams }: { params: 
           ) : null}
 
           {shown.length ? (
-            <div className="grid cols-auto-l">
+            <div className="grid cols-auto-l reveal-stagger">
               {shown.map((f) => (
-                <article key={f.id} className="card" style={{ gap: 14 }}>
+                <article key={f.id} className="card card-lg card-link" style={{ gap: 14 }}>
                   <div className="row between g8">
                     <span className="eyebrow">{f.domain}</span>
                     {seatsBadge(f)}
                   </div>
                   <div className="col g6">
-                    <h3 className="h2" style={{ fontSize: 19 }}><Link href={`${base}/${f.slug}`} style={{ color: "var(--text)" }}>{f.title}</Link></h3>
+                    <h3 className="h2" style={{ fontSize: 19 }}><Link className="stretch" href={`${base}/${f.slug}`} style={{ color: "var(--text)" }}>{f.title}</Link></h3>
                     <p className="small muted">{pitchOf(f)}</p>
                   </div>
                   <div className="row g6 wrap">
@@ -340,13 +340,13 @@ export default async function CataloguePage({ params, searchParams }: { params: 
         </main>
       </div>
 
-      <section style={{ background: "var(--ink)", color: "var(--on-ink)" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "40px 24px", display: "flex", flexWrap: "wrap", gap: 24, alignItems: "center", justifyContent: "space-between" }}>
+      <section className="page-w-l" style={{ paddingBottom: 56 }}>
+        <div className="panel-ink reveal row wrap between" style={{ gap: 24, alignItems: "center" }}>
           <div className="col g6" style={{ maxWidth: 640 }}>
             <h2 className="h2">Vous êtes une entreprise et vous recrutez un alternant ?</h2>
-            <p style={{ opacity: 0.75 }}>Nos chargés de relations entreprises vous présentent des candidats déjà positionnés et s'occupent du contrat avec votre OPCO.</p>
+            <p className="muted-ink">Nos chargés de relations entreprises vous présentent des candidats déjà positionnés et s'occupent du contrat avec votre OPCO.</p>
           </div>
-          <Link className="btn btn-lg" href={`${base}/offres`} style={{ background: "#fff", color: "#0A0A0B", borderColor: "#fff" }}>Voir les offres d'alternance</Link>
+          <Link className="btn btn-lg btn-light" href={`${base}/offres`}>Voir les offres d'alternance</Link>
         </div>
       </section>
     </CentrePage>

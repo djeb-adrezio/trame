@@ -85,7 +85,7 @@ export function LoginForm({ initialError, initialStep = "email", initialEmail = 
             <Button type="button" variant="ghost" size="sm" icon={ArrowLeft} style={{ alignSelf: "flex-start" }} onClick={() => { setStep("email"); setError(undefined); }}>Changer d’adresse</Button>
             <div className="col g8">
               <h2 className="h1">Saisissez votre code</h2>
-              <p className="muted">Envoyé à <span className="strong" style={{ color: "var(--text)" }}>{email}</span>. Valable 10 minutes.</p>
+              <p className="muted">Envoyé à <span className="strong text-text">{email}</span>. Valable 10 minutes.</p>
               {info ? <p className="xs faint">{info}</p> : null}
             </div>
             <OtpInput label="Code à 6 chiffres" value={code} onChange={setCode} onComplete={(c) => submitOtp(c)} disabled={pending} />
@@ -97,7 +97,7 @@ export function LoginForm({ initialError, initialStep = "email", initialEmail = 
             <p className="small muted">
               Pas reçu ?{" "}
               {cooldown > 0 ? <span>Renvoyer le code dans 0:{String(cooldown).padStart(2, "0")}</span> : (
-                <button type="button" className="link" style={{ background: "none", border: 0, padding: 0 }} onClick={() => start(async () => handle(await sendOtp(email)))}>Renvoyer le code</button>
+                <button type="button" className="link bg-transparent border-0 p-0" onClick={() => start(async () => handle(await sendOtp(email)))}>Renvoyer le code</button>
               )}
             </p>
           </motion.form>

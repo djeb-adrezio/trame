@@ -2,7 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { ArrowRight, Mail } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import Svg, { Path, Rect } from "react-native-svg";
 import { Avatar } from "@/components/Avatar";
 import { Logo } from "@/components/Brand";
@@ -12,10 +12,12 @@ import { Alert } from "@/components/Feedback";
 import { Field, Input } from "@/components/Field";
 import { Icon } from "@/components/Icon";
 import { Link } from "@/components/List";
+import { PressableScale } from "@/components/Pressable";
 import { Body, Screen } from "@/components/Screen";
 import { T } from "@/components/Text";
 import { authClient } from "@/lib/auth";
 import { authMessage, EMAIL_RE } from "@/lib/authErrors";
+import { haptic } from "@/lib/haptics";
 import { LAST_ACCOUNT_KEY, useMe, type LastAccount } from "@/lib/session";
 import { colors, fonts } from "@/theme";
 
@@ -52,6 +54,11 @@ export default function Connexion() {
   const [busy, setBusy] = useState<null | "code" | "password" | "google" | "microsoft">(null);
   const [error, setError] = useState<string | null>(null);
   const [last, setLast] = useState<LastAccount | null>(null);
+
+  // Retour haptique d'erreur quand une tentative échoue.
+  useEffect(() => {
+    if (error) haptic.error();
+  }, [error]);
 
   useEffect(() => {
     void AsyncStorage.getItem(LAST_ACCOUNT_KEY)
@@ -131,7 +138,7 @@ export default function Connexion() {
         </View>
 
         <View style={{ gap: 6, marginTop: 6 }}>
-          <T v="mTitle" accessibilityRole="header">
+          <T v="largeTitle" accessibilityRole="header" maxFontSizeMultiplier={1.35}>
             {"Bon retour\nparmi nous."}
           </T>
           <T v="sub">Connectez-vous à votre espace de formation.</T>
@@ -221,25 +228,25 @@ export default function Connexion() {
         </View>
 
         <View style={{ gap: 10 }}>
-          <Pressable style={({ pressed }) => [styles.sso, pressed && { backgroundColor: colors.bg3 }]} onPress={() => void sso("google")} disabled={!!busy} accessibilityRole="button" accessibilityLabel="Continuer avec Google">
+          <PressableScale style={({ pressed }) => [styles.sso, pressed && { backgroundColor: colors.bg3 }]} haptic="light" onPress={() => void sso("google")} disabled={!!busy} accessibilityRole="button" accessibilityLabel="Continuer avec Google">
             <GoogleMark />
             <T style={styles.ssoText}>Google</T>
-          </Pressable>
-          <Pressable style={({ pressed }) => [styles.sso, pressed && { backgroundColor: colors.bg3 }]} onPress={() => void sso("microsoft")} disabled={!!busy} accessibilityRole="button" accessibilityLabel="Continuer avec Microsoft">
+          </PressableScale>
+          <PressableScale style={({ pressed }) => [styles.sso, pressed && { backgroundColor: colors.bg3 }]} haptic="light" onPress={() => void sso("microsoft")} disabled={!!busy} accessibilityRole="button" accessibilityLabel="Continuer avec Microsoft">
             <MicrosoftMark />
             <T style={styles.ssoText}>Microsoft</T>
-          </Pressable>
+          </PressableScale>
         </View>
 
         <View style={{ marginTop: "auto", flexDirection: "row", justifyContent: "center", flexWrap: "wrap", gap: 4 }}>
           <T v="small" c="text4">
             Pas encore inscrit·e ?
           </T>
-          <Pressable onPress={() => router.push("/catalogue")} accessibilityRole="link" hitSlop={10}>
+          <PressableScale onPress={() => router.push("/catalogue")} accessibilityRole="link" hitSlop={12} scaleTo={0.95} style={({ pressed }) => pressed && { opacity: 0.6 }}>
             <T v="small" style={{ fontFamily: fonts.semibold, textDecorationLine: "underline" }}>
               Découvrir les formations
             </T>
-          </Pressable>
+          </PressableScale>
         </View>
       </Body>
     </Screen>
@@ -252,6 +259,6 @@ const styles = StyleSheet.create({
   inputIcon: { position: "absolute", left: 14, top: 0, bottom: 0, justifyContent: "center", zIndex: 1 },
   or: { flexDirection: "row", alignItems: "center", gap: 12 },
   hr: { flex: 1, height: 1, backgroundColor: colors.line },
-  sso: { height: 52, borderRadius: 14, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.bg, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10 },
+  sso: { height: 52, borderRadius: 14, borderCurve: "continuous", borderWidth: 1, borderColor: colors.line, backgroundColor: colors.bg, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10 },
   ssoText: { fontFamily: fonts.medium, fontSize: 15, color: colors.text },
 });

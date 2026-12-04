@@ -47,7 +47,7 @@ export function TwoFactorSetup({ email, canPostpone }: { email: string; canPostp
       <div className="col g8">
         <span className="ic-box ic-soft-mauve"><ShieldCheck className="i" /></span>
         <h2 className="h1">Activez le double facteur</h2>
-        <p className="muted">Premier accès à la console avec <span className="strong" style={{ color: "var(--text)" }}>{email}</span> : associez une application d’authentification (Google Authenticator, Microsoft Authenticator, 1Password…). Elle vous sera demandée à chaque connexion.</p>
+        <p className="muted">Premier accès à la console avec <span className="strong text-text">{email}</span> : associez une application d’authentification (Google Authenticator, Microsoft Authenticator, 1Password…). Elle vous sera demandée à chaque connexion.</p>
       </div>
       {error ? <Alert tone="rouge" title="Vérification impossible">{error}</Alert> : null}
 
@@ -61,9 +61,9 @@ export function TwoFactorSetup({ email, canPostpone }: { email: string; canPostp
         </form>
       ) : (
         <form className="col g16" onSubmit={(e) => { e.preventDefault(); verify(); }}>
-          <div className="row g16 wrap" style={{ alignItems: "flex-start" }}>
+          <div className="row g16 wrap items-start">
             <QrCode text={uri} />
-            <div className="col g8 grow" style={{ minWidth: 180 }}>
+            <div className="col g8 grow min-w-[180px]">
               <span className="small strong">1. Scannez le QR code</span>
               <span className="xs muted">Ou saisissez la clé manuellement :</span>
               <span className="mono" style={{ wordBreak: "break-all", color: "var(--text)" }}>{secret.replace(/(.{4})/g, "$1 ").trim()}</span>
@@ -85,12 +85,12 @@ export function TwoFactorSetup({ email, canPostpone }: { email: string; canPostp
 
       <div className="row between wrap g8">
         {canPostpone ? (
-          <button type="button" className="link small" style={{ background: "none", border: 0, padding: 0 }} disabled={pending}
+          <button type="button" className="link small bg-transparent border-0 p-0" disabled={pending}
             onClick={() => start(async () => { const r = await postponeTwoFactor(); if (!r.ok) { setError(r.error); return; } router.replace("/"); router.refresh(); })}>
             Plus tard (développement uniquement)
           </button>
         ) : <span className="xs faint">Obligatoire en production.</span>}
-        <button type="button" className="link small" style={{ background: "none", border: 0, padding: 0 }} onClick={async () => { await authClient.signOut(); router.replace("/connexion"); }}>Se déconnecter</button>
+        <button type="button" className="link small bg-transparent border-0 p-0" onClick={async () => { await authClient.signOut(); router.replace("/connexion"); }}>Se déconnecter</button>
       </div>
     </div>
   );

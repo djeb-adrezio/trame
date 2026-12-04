@@ -66,14 +66,14 @@ export default async function CommunicationPage({ searchParams }: { searchParams
   const drafts = upcoming.filter((a) => !a.scheduledAt);
 
   const tabs = (
-    <nav className="tabs" style={{ border: 0 }} aria-label="Sections de la communication">
+    <nav className="tabs border-0" aria-label="Sections de la communication">
       <Link href={BASE} className={`tab${onglet === "nouvelle" ? " on" : ""}`} aria-current={onglet === "nouvelle" ? "page" : undefined}>{edit ? "Modifier l’annonce" : "Nouvelle annonce"}</Link>
       <Link href={`${BASE}?onglet=historique`} className={`tab${onglet === "historique" ? " on" : ""}`} aria-current={onglet === "historique" ? "page" : undefined}>Historique</Link>
     </nav>
   );
 
   const rowActions = (a: Row, opts: { edit?: boolean } = {}) => writable ? (
-    <div className="row g4" style={{ justifyContent: "flex-end" }}>
+    <div className="row g4 justify-end">
       {!a.sentAt && opts.edit !== false ? <Link className="btn btn-sm" href={`${BASE}?modifier=${a.id}#composer`}>Modifier<span className="sr-only"> « {a.title} »</span></Link> : null}
       {!a.sentAt ? (
         <ConfirmButton action={sendAnnouncementNow.bind(null, a.id)} ariaLabel={`Envoyer « ${a.title} » maintenant`} title="Envoyer cette annonce maintenant ?" confirmLabel="Envoyer maintenant"
@@ -94,7 +94,7 @@ export default async function CommunicationPage({ searchParams }: { searchParams
             const state = a.sentAt ? null : a.scheduledAt ? "Programmée" : "Brouillon";
             return (
               <tr key={a.id}>
-                <td style={{ whiteSpace: "normal", minWidth: 240 }}>
+                <td className="whitespace-normal min-w-60">
                   <div className="col g2"><span className="strong">{a.title}</span>{state ? <span className="xs faint">{state}</span> : null}</div>
                 </td>
                 <td><Badge tone={KIND_TONE[a.kind] ?? "neutral"}>{ANNOUNCEMENT_KIND[a.kind] ?? a.kind}</Badge></td>
@@ -132,7 +132,7 @@ export default async function CommunicationPage({ searchParams }: { searchParams
           </div>
 
           <div className="card card-flush">
-            <div className="card-h" style={{ padding: "16px 20px" }}>
+            <div className="card-h px-5 py-4">
               <div className="col g2"><h2 className="h3">À venir</h2><span className="small muted">{scheduled.length} programmée{scheduled.length > 1 ? "s" : ""} · {drafts.length} brouillon{drafts.length > 1 ? "s" : ""}</span></div>
             </div>
             {upcoming.length ? (
@@ -140,9 +140,9 @@ export default async function CommunicationPage({ searchParams }: { searchParams
                 {[...scheduled, ...drafts].map((a) => {
                   const est = estimate(tenants, a.target);
                   return (
-                    <div key={a.id} className="list-item" style={{ alignItems: "center", flexWrap: "wrap" }}>
+                    <div key={a.id} className="list-item items-center flex-wrap">
                       <span className={`ic-box ${a.scheduledAt ? "ic-soft-roi" : "ic-soft"}`}>{a.scheduledAt ? <CalendarClock className="i i-sm" /> : <FileText className="i i-sm" />}</span>
-                      <div className="grow col g2" style={{ minWidth: 220 }}>
+                      <div className="grow col g2 min-w-[220px]">
                         <p className="small strong">{a.title}</p>
                         <p className="xs muted">
                           {a.scheduledAt ? `Programmée le ${dateHeure(a.scheduledAt)}` : "Brouillon"} · {ANNOUNCEMENT_KIND[a.kind] ?? a.kind} · {targetLabel(a.target, names)} ({est.spaces} espace{est.spaces > 1 ? "s" : ""}) · {a.channels.map((c) => CHANNEL_NAME[c] ?? c).join(", ")}
@@ -155,23 +155,23 @@ export default async function CommunicationPage({ searchParams }: { searchParams
                 })}
               </div>
             ) : (
-              <div style={{ padding: 20 }}><Empty icon={CalendarClock} title="Rien de prévu">Les annonces programmées et les brouillons apparaîtront ici.</Empty></div>
+              <div className="p-5"><Empty icon={CalendarClock} title="Rien de prévu">Les annonces programmées et les brouillons apparaîtront ici.</Empty></div>
             )}
           </div>
 
           <div className="card card-flush">
-            <div className="card-h" style={{ padding: "16px 20px" }}>
+            <div className="card-h px-5 py-4">
               <h2 className="h3">Derniers envois</h2>
               <Link className="small" href={`${BASE}?onglet=historique&statut=envoyees`}>Tout l’historique</Link>
             </div>
             {sent.length ? sentTable(sent, "Dernières annonces envoyées") : (
-              <div style={{ padding: 20 }}><Empty icon={Megaphone} title="Aucun envoi">Les annonces envoyées apparaîtront ici.</Empty></div>
+              <div className="p-5"><Empty icon={Megaphone} title="Aucun envoi">Les annonces envoyées apparaîtront ici.</Empty></div>
             )}
           </div>
         </>
       ) : (
         <div className="card card-flush">
-          <div className="col g10" style={{ padding: "16px 20px", borderBottom: "1px solid var(--line)" }}>
+          <div className="col g10 card-bar px-5 py-4">
             <div className="row g8 wrap" role="group" aria-label="Filtrer par statut">
               {STATUTS.map((s) => <ChipLink key={s.value} href={hrefWith(BASE, sp, { statut: s.value || null })} on={statut === s.value}>{s.label}</ChipLink>)}
             </div>
@@ -181,7 +181,7 @@ export default async function CommunicationPage({ searchParams }: { searchParams
             </div>
           </div>
           {all.length ? sentTable(all, "Historique des annonces") : (
-            <div style={{ padding: 20 }}>
+            <div className="p-5">
               <Empty icon={Megaphone} title="Aucune annonce" action={statut || kind ? <Link className="btn btn-sm" href={`${BASE}?onglet=historique`}>Effacer les filtres</Link> : undefined}>
                 {statut || kind ? "Aucune annonce ne correspond à ces filtres." : "Rédigez une première annonce depuis l’onglet « Nouvelle annonce »."}
               </Empty>

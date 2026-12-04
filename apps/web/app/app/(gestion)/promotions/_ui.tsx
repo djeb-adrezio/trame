@@ -40,7 +40,7 @@ export function PromotionForm({ id, options, defaults }: { id: string | null; op
       <Field label="Nom de la promotion" htmlFor={`${p}-name`} hint="Par exemple « BTS MCO 2027-2029 » ou « SST — mars 2027 ».">
         <input id={`${p}-name`} name="name" className="input" defaultValue={d.name ?? ""} required minLength={3} maxLength={120} />
       </Field>
-      <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Field label="Début" htmlFor={`${p}-start`}><input id={`${p}-start`} name="startDate" type="date" className="input" defaultValue={d.startDate ?? ""} required /></Field>
         <Field label="Fin" htmlFor={`${p}-end`}><input id={`${p}-end`} name="endDate" type="date" className="input" defaultValue={d.endDate ?? ""} required /></Field>
         <Field label="Site" htmlFor={`${p}-site`}>
@@ -60,7 +60,7 @@ export function PromotionForm({ id, options, defaults }: { id: string | null; op
           </select>
         </Field>
       </div>
-      <div className="row g8" style={{ justifyContent: "flex-end" }}>
+      <div className="row g8 justify-end">
         <SubmitButton pendingLabel="Enregistrement…"><Save className="i i-sm" />{id ? "Enregistrer la promotion" : "Créer la promotion"}</SubmitButton>
       </div>
     </ActionForm>

@@ -14,6 +14,13 @@
   --glass: color-mix(in srgb, var(--bg) 78%, transparent);
   --glass-2: color-mix(in srgb, var(--bg-2) 72%, transparent);
   --sh-float: 0 1px 2px rgba(10, 10, 11, .04), 0 8px 24px -6px rgba(10, 10, 11, .10), 0 24px 48px -12px rgba(10, 10, 11, .08);
+  /* Ombres douces en couches (cartes au repos, cartes mises en avant) et rayons des grandes cartes */
+  --sh-soft: 0 1px 2px rgba(10, 10, 11, .04), 0 2px 6px -2px rgba(10, 10, 11, .05), 0 12px 28px -14px rgba(10, 10, 11, .10);
+  --sh-lift: 0 1px 2px rgba(10, 10, 11, .05), 0 10px 24px -8px rgba(10, 10, 11, .12), 0 32px 64px -24px rgba(10, 10, 11, .18);
+  --r-card: 18px;
+  --r-card-lg: 22px;
+  /* Hauteur de la barre collante de la page (mesurée en direct quand la page en a une) */
+  --bar-h: 0px;
 }
 
 html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
@@ -87,9 +94,11 @@ a.card:active, button.card:active { transform: translateY(0) scale(.99); }
 a.list-item:hover, button.list-item:hover { background: var(--bg-2); }
 
 /* ---------- Apparitions ---------- */
-@keyframes trame-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@keyframes trame-pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
-@keyframes trame-slide-up { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+/* Propriétés `translate` et `scale` (et non `transform`) : une fois finie, l'animation ne bloque pas
+   les effets d'appui ou de survol posés sur `transform` (cartes qui se soulèvent, boutons pressés). */
+@keyframes trame-rise { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: none; } }
+@keyframes trame-pop { from { opacity: 0; scale: .94; } to { opacity: 1; scale: none; } }
+@keyframes trame-slide-up { from { opacity: 0; translate: 0 16px; scale: .98; } to { opacity: 1; translate: none; scale: none; } }
 @keyframes trame-fade { from { opacity: 0; } to { opacity: 1; } }
 
 /* Contenu d'une page : les blocs arrivent en cascade à chaque navigation */
@@ -103,9 +112,16 @@ a.list-item:hover, button.list-item:hover { background: var(--bg-2); }
 .anim-rise { animation: trame-rise var(--t-slow) var(--ease-ios) both; }
 .anim-pop { animation: trame-pop var(--t-slow) var(--ease-spring) both; }
 .anim-fade { animation: trame-fade var(--t) var(--ease-out) both; }
+/* Arrivée plus ample (titres d'accueil) et décalages pour enchaîner plusieurs éléments */
+.anim-rise-lg { animation: trame-reveal 700ms var(--ease-ios) both; }
+.anim-d1 { animation-delay: 60ms; }
+.anim-d2 { animation-delay: 120ms; }
+.anim-d3 { animation-delay: 180ms; }
+.anim-d4 { animation-delay: 240ms; }
+.anim-d5 { animation-delay: 300ms; }
 
 /* Menus flottants (listes de choix, menus contextuels) : verre et apparition à ressort */
-@keyframes trame-menu { from { opacity: 0; transform: scale(.96) translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes trame-menu { from { opacity: 0; scale: .96; translate: 0 -4px; } to { opacity: 1; scale: none; translate: none; } }
 .menu-pop {
   background: color-mix(in srgb, var(--bg) 92%, transparent);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -121,9 +137,242 @@ a.list-item:hover, button.list-item:hover { background: var(--bg-2); }
 /* Pastille de notification : petit battement à l'apparition */
 .count, .badge-rouge { animation: trame-pop var(--t-slow) var(--ease-spring) both; }
 
+/* =====================================================================
+ * Vibe iOS : classes génériques (site public, connexion, portails…)
+ * ===================================================================== */
+
+/* Fond subtil : halos mauve et bleu roi très légers en haut de page */
+.ios-bg {
+  background:
+    radial-gradient(900px 480px at 12% -10%, color-mix(in srgb, var(--mauve) 8%, transparent), transparent 60%),
+    radial-gradient(800px 420px at 100% 0%, color-mix(in srgb, var(--roi) 6%, transparent), transparent 60%),
+    var(--bg-2);
+}
+.ios-bg-white {
+  background:
+    radial-gradient(900px 520px at 8% -12%, color-mix(in srgb, var(--mauve) 7%, transparent), transparent 62%),
+    radial-gradient(760px 420px at 100% -4%, color-mix(in srgb, var(--roi) 6%, transparent), transparent 60%),
+    var(--bg);
+}
+
+/* Barre translucide floutée et collante (en-têtes de pages, barres d'onglets) */
+.glass-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 76%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+/* Variante collante seulement à partir de la tablette : sur téléphone, elle défile avec la page */
+@media (max-width: 759px) { .glass-bar-md { position: relative; } }
+
+/* Carte en verre dépoli (à poser sur un fond .ios-bg) */
+.glass-card {
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  border-radius: var(--r-card-lg);
+  box-shadow: var(--sh-float);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-bar, .glass-card { background: var(--bg); }
+}
+
+/* Grandes cartes très arrondies */
+.card-lg { border-radius: var(--r-card-lg); padding: 24px; box-shadow: var(--sh-soft); }
+.card-lift { box-shadow: var(--sh-lift); }
+
+/* Typographie aérée : gros titres et chapeau */
+.title-xl { font-family: var(--display); font-size: clamp(36px, 5.6vw, 64px); line-height: 1.03; font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
+.title-lg { font-family: var(--display); font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; font-weight: 600; letter-spacing: -.028em; text-wrap: balance; }
+.title-md { font-family: var(--display); font-size: clamp(24px, 2.8vw, 34px); line-height: 1.12; font-weight: 600; letter-spacing: -.022em; text-wrap: balance; }
+.lead { font-size: clamp(16px, 1.35vw, 18px); line-height: 1.55; color: var(--text-3); text-wrap: pretty; }
+
+/* Largeurs de page, avec des marges latérales sûres sur iPhone en paysage */
+.page-w, .page-w-l, .page-w-m, .page-w-s {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 760px) {
+  .page-w, .page-w-l, .page-w-m, .page-w-s { padding-inline: max(24px, env(safe-area-inset-left, 0px)) max(24px, env(safe-area-inset-right, 0px)); }
+}
+.page-w { max-width: 1200px; }
+.page-w-l { max-width: 1280px; }
+.page-w-m { max-width: 880px; }
+.page-w-s { max-width: 760px; }
+.section { padding-block: clamp(56px, 8vw, 96px); }
+.section-sm { padding-block: clamp(32px, 5vw, 56px); }
+
+/* Boutons sur fond sombre */
+.btn-light, .t-root a.btn-light { background: #FFFFFF; border-color: #FFFFFF; color: #0A0A0B; }
+.btn-light:hover { background: #F4F4F5; }
+.btn-outline-light, .t-root a.btn-outline-light { background: transparent; border-color: rgba(255, 255, 255, .28); color: #FFFFFF; }
+.btn-outline-light:hover { background: rgba(255, 255, 255, .08); }
+
+/* Retour tactile à l'appui pour n'importe quel élément cliquable */
+.tap { transition: transform var(--t) var(--ease-spring), background-color var(--t-fast) var(--ease-out), box-shadow var(--t) var(--ease-out); }
+.tap:active { transform: scale(.97); transition-duration: 80ms; }
+
+/* Contrôle segmenté : segments en liens comme en boutons, grande taille et pleine largeur */
+.seg button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; white-space: nowrap; }
+.seg a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 28px; padding: 0 11px; border-radius: 7px;
+  font-size: 12.5px; font-weight: 500; white-space: nowrap; text-decoration: none;
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), box-shadow var(--t) var(--ease-out), transform var(--t) var(--ease-spring);
+}
+.t-root .seg a { color: var(--text-3); }
+.t-root .seg a:hover, .seg button:hover { color: var(--text); }
+.seg a:active { transform: scale(.97); transition-duration: 80ms; }
+.t-root .seg a[aria-current], .t-root .seg a.on, .seg button[aria-pressed="true"], .seg button[aria-selected="true"], .seg button[aria-checked="true"] {
+  background: var(--bg); color: var(--text);
+  box-shadow: 0 1px 2px rgba(10, 10, 11, .06), 0 2px 8px -2px rgba(10, 10, 11, .10);
+}
+.seg-lg { padding: 4px; border-radius: 12px; }
+.seg-lg button, .seg-lg a { height: 34px; padding: 0 16px; font-size: 13.5px; border-radius: 9px; }
+.seg-block { display: flex; width: 100%; }
+.seg-block > * { flex: 1 1 0; min-width: 0; }
+
+/* Listes groupées façon Réglages iOS */
+.ios-group {
+  display: flex; flex-direction: column;
+  margin: 0; padding: 0; list-style: none;
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border-radius: 16px;
+  box-shadow: var(--sh-soft);
+  overflow: hidden;
+}
+.ios-group-title { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-4); padding: 0 16px 8px; }
+.ios-group-foot { font-size: 12px; color: var(--text-4); padding: 8px 16px 0; }
+.ios-row {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; min-height: 52px; padding: 10px 16px;
+  background: transparent; border: 0; color: var(--text); font: inherit; text-align: left;
+}
+.t-root a.ios-row { color: var(--text); }
+/* Séparateur en retrait, comme dans Réglages */
+.ios-group > .ios-row + .ios-row::before,
+.ios-group > li + li > .ios-row::before {
+  content: ""; position: absolute; top: 0; right: 0; left: 16px; height: 1px; background: var(--line-2);
+}
+.ios-group.inset-icon > .ios-row + .ios-row::before,
+.ios-group.inset-icon > li + li > .ios-row::before { left: var(--ios-inset, 64px); }
+a.ios-row, button.ios-row, label.ios-row { cursor: pointer; transition: background-color var(--t-fast) var(--ease-out); }
+a.ios-row:hover, button.ios-row:hover, label.ios-row:hover { background: var(--bg-2); }
+a.ios-row:active, button.ios-row:active, label.ios-row:active { background: var(--bg-3); transition-duration: 60ms; }
+.t-root button.ios-row:disabled { cursor: progress; opacity: 1; }
+.t-root button.ios-row:disabled:not([aria-busy="true"]) { opacity: .55; }
+.ios-row:focus-visible { outline: 2px solid var(--roi); outline-offset: -2px; }
+.ios-chev { margin-left: auto; flex: none; color: var(--text-4); }
+/* Volets dépliables dans une liste groupée (questions fréquentes, programme) */
+.ios-group > details { position: relative; }
+.ios-group > details + details::before { content: ""; position: absolute; top: 0; right: 0; left: 16px; height: 1px; background: var(--line-2); }
+.ios-group > details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 52px; padding: 12px 16px; cursor: pointer; list-style: none;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+.ios-group > details > summary::-webkit-details-marker { display: none; }
+.ios-group > details > summary:hover { background: var(--bg-2); }
+.ios-group > details > summary:focus-visible { outline: 2px solid var(--roi); outline-offset: -2px; }
+.ios-group > details > :not(summary) { padding: 0 16px 16px; }
+.ios-group > details[open] > :not(summary) { animation: trame-rise var(--t) var(--ease-ios) both; }
+
+/* Carte entièrement cliquable : le lien principal (.stretch) couvre la carte, les autres liens restent au-dessus */
+.card-link { position: relative; transition: transform var(--t) var(--ease-spring), box-shadow var(--t) var(--ease-out), border-color var(--t-fast) var(--ease-out); }
+.card-link .stretch::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.card-link :is(a, button, summary, input, label):not(.stretch) { position: relative; z-index: 1; }
+.card-link:hover { transform: translateY(-2px); box-shadow: var(--sh-float); }
+.card-link:active { transform: scale(.99); transition-duration: 80ms; }
+.card-link .stretch:focus-visible { outline: none; }
+.card-link:has(.stretch:focus-visible) { outline: 2px solid var(--roi); outline-offset: 2px; }
+
+/* Carte de choix (bouton radio ou case à cocher à l'intérieur) : contour net quand elle est cochée */
+.choice { cursor: pointer; transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t) var(--ease-out), transform var(--t) var(--ease-spring); }
+.choice:active { transform: scale(.985); transition-duration: 80ms; }
+.choice:has(input:checked) { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink), var(--sh-soft); }
+.centre-brand .choice:has(input:checked) { border-color: var(--brand, var(--ink)); box-shadow: 0 0 0 1px var(--brand, var(--ink)), var(--sh-soft); }
+.choice:has(input:focus-visible) { outline: 2px solid var(--roi); outline-offset: 2px; }
+/* Même principe pour un lien de liste maître-détail : l'élément ouvert porte aria-current */
+.choice-link { transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t) var(--ease-out), transform var(--t) var(--ease-spring); }
+.choice-link:hover { box-shadow: var(--sh-float); }
+.choice-link:active { transform: scale(.985); transition-duration: 80ms; }
+.choice-link[aria-current="true"], .choice-link[aria-current="page"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink), var(--sh-soft); }
+.centre-brand .choice-link[aria-current="true"], .centre-brand .choice-link[aria-current="page"] { border-color: var(--brand, var(--ink)); box-shadow: 0 0 0 1px var(--brand, var(--ink)), var(--sh-soft); }
+
+/* Barres de progression : remplissage fluide */
+.progress > span { transition: width var(--t-slow) var(--ease-ios); }
+
+/* Apparition au défilement : CSS `animation-timeline: view()` quand le navigateur sait le faire,
+   sinon un petit script (IntersectionObserver) pose .rv-hide puis .rv-in sur les blocs. */
+@keyframes trame-reveal { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal, .reveal-stagger > * {
+      animation: trame-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .reveal-stagger > :nth-child(3n + 2) { animation-range: entry 6% entry 66%; }
+    .reveal-stagger > :nth-child(3n + 3) { animation-range: entry 12% entry 72%; }
+  }
+  .rv-hide { opacity: 0; translate: 0 22px; }
+  .rv-in { transition: opacity 600ms var(--ease-ios), translate 700ms var(--ease-ios); transition-delay: var(--rv-delay, 0ms); }
+}
+
+/* Écrans « vibe iOS » : classe à poser sur la racine (.t-root.ios) des pages concernées */
+.ios .card { border-radius: var(--r-card); border-color: color-mix(in srgb, var(--line) 80%, transparent); box-shadow: var(--sh-soft); }
+.ios .card .card { box-shadow: none; }
+.ios .card-tight, .ios .card-sunk { border-radius: 14px; }
+/* `clip` plutôt que `hidden` : coins arrondis nets sans empêcher une barre d'actions collante à l'intérieur */
+.ios .card-flush { overflow: clip; }
+.ios .card-ink { border-color: var(--ink); }
+.ios .card-lg, .ios .glass-card { border-radius: var(--r-card-lg); }
+.ios .alert { border-radius: 14px; }
+.ios .empty { border-radius: var(--r-card); border-style: solid; border-color: color-mix(in srgb, var(--line) 75%, transparent); background: color-mix(in srgb, var(--bg) 60%, transparent); }
+.ios .boost { border-radius: var(--r-card); }
+.ios .btn { border-radius: 11px; }
+.ios .btn-sm { border-radius: 9px; }
+.ios .btn-lg { border-radius: 14px; }
+.ios .input, .ios .select, .ios .textarea { border-radius: 11px; }
+.ios .input-lg { border-radius: 13px; }
+.ios .otp .input { border-radius: 14px; }
+.ios .h1 { font-size: clamp(26px, 3vw, 34px); line-height: 1.12; letter-spacing: -.026em; text-wrap: balance; }
+.ios .h2 { text-wrap: balance; }
+.ios .table th { background: color-mix(in srgb, var(--bg-2) 70%, transparent); }
+.ios a:focus-visible, .ios button:focus-visible, .ios summary:focus-visible, .ios [tabindex]:focus-visible {
+  outline: 2px solid var(--roi);
+  outline-offset: 2px;
+}
+/* Volets dépliables : chevron qui pivote à l'ouverture */
+details > summary:has(.sum-chev) { list-style: none; }
+details > summary:has(.sum-chev)::-webkit-details-marker { display: none; }
+.sum-chev { flex: none; color: var(--text-4); transition: transform var(--t) var(--ease-ios); }
+details[open] > summary .sum-chev { transform: rotate(90deg); }
+
+/* Écran tactile : zones de 44 px minimum, champs à 16 px (pas de zoom automatique sur iPhone) */
+@media (pointer: coarse) {
+  .ios .btn, .ios .nav-item, .ios .chip, .ios .tab { min-height: 44px; }
+  .ios .btn-icon { min-width: 44px; }
+  .ios .seg button, .ios .seg a { min-height: 38px; }
+  .ios .input, .ios .select { min-height: 44px; font-size: 16px; }
+  .ios .textarea { font-size: 16px; }
+  .ios .otp .input { font-size: 24px; min-height: 0; }
+  .ios .check { min-height: 44px; }
+  .ios .check input { width: 20px; height: 20px; }
+  .ios .ios-row { min-height: 56px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .t-root *, .t-root *::before, .t-root *::after, .content > *, .toasts > * {
+  .t-root *, .t-root *::before, .t-root *::after, .content > *, .toasts > *, .reveal, .reveal-stagger > * {
     animation-duration: .01ms !important;
     animation-delay: 0ms !important;
     transition-duration: .01ms !important;

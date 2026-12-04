@@ -1,7 +1,7 @@
 import { useRouter } from "expo-router";
 import { ArrowDown, ArrowUp, ChevronDown, Plus, Tornado, X } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import type { DirectionKpiResponse, DirectionWidget } from "@api/types";
 import { BoostCard, BoostMark } from "@/components/Brand";
 import { Button } from "@/components/Button";
@@ -11,6 +11,7 @@ import { HeaderActions } from "@/components/HeaderActions";
 import { Icon } from "@/components/Icon";
 import { IconButton } from "@/components/IconButton";
 import { Link, List, Row } from "@/components/List";
+import { PressableScale } from "@/components/Pressable";
 import { Body, Header, Screen } from "@/components/Screen";
 import { Sheet } from "@/components/Sheet";
 import { TabBar } from "@/components/TabBar";
@@ -77,10 +78,10 @@ export default function DirectionTableau() {
       <Header
         overline={
           me && me.memberships.length > 1 ? (
-            <Pressable onPress={() => router.push("/espace")} accessibilityRole="button" accessibilityLabel="Changer d'espace" style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 24 }}>
+            <PressableScale onPress={() => router.push("/espace")} accessibilityRole="button" accessibilityLabel="Changer d'espace" hitSlop={10} style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 24, alignSelf: "flex-start", opacity: pressed ? 0.6 : 1 })}>
               <T v="sub">{[me.org.name, state.data?.siteLabel].filter(Boolean).join(" · ")}</T>
               <Icon as={ChevronDown} size={15} c="text3" />
-            </Pressable>
+            </PressableScale>
           ) : (
             [me?.org.name, state.data?.siteLabel].filter(Boolean).join(" · ")
           )
@@ -88,7 +89,7 @@ export default function DirectionTableau() {
         title="Pilotage"
         right={
           editing ? (
-            <Button label="Terminer" variant="primary" size="sm" loading={saving} onPress={() => void finish()} />
+            <Button label="Terminer" variant="primary" size="sm" loading={saving} onPress={() => void finish()} haptic />
           ) : (
             <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
               <Button label="Personnaliser" size="sm" onPress={() => setEditing(true)} disabled={!state.data} />
@@ -118,9 +119,9 @@ export default function DirectionTableau() {
             const edit = (i: number) =>
               editing ? (
                 <View style={{ flexDirection: "row", gap: 4, marginTop: 6 }}>
-                  <IconButton icon={ArrowUp} size={32} iconSize={15} label="Monter le widget" onPress={() => move(i, -1)} disabled={i === 0} />
-                  <IconButton icon={ArrowDown} size={32} iconSize={15} label="Descendre le widget" onPress={() => move(i, 1)} disabled={i === widgets.length - 1} />
-                  <IconButton icon={X} size={32} iconSize={15} tone="ink" label="Retirer le widget" onPress={() => setWidgets((w) => w.filter((_, k) => k !== i))} />
+                  <IconButton icon={ArrowUp} size={32} iconSize={15} label="Monter le widget" haptic="selection" onPress={() => move(i, -1)} disabled={i === 0} />
+                  <IconButton icon={ArrowDown} size={32} iconSize={15} label="Descendre le widget" haptic="selection" onPress={() => move(i, 1)} disabled={i === widgets.length - 1} />
+                  <IconButton icon={X} size={32} iconSize={15} tone="ink" label="Retirer le widget" haptic="light" onPress={() => setWidgets((w) => w.filter((_, k) => k !== i))} />
                 </View>
               ) : null;
             return (
@@ -223,6 +224,7 @@ export default function DirectionTableau() {
               subtitle={c.size === "s" ? "Indicateur" : "Bloc pleine largeur"}
               right={<Icon as={Plus} size={18} c="text3" />}
               chevron={false}
+              haptic="light"
               onPress={() => {
                 setWidgets((w) => [...w, { id: `w${Date.now().toString(36).slice(-6)}`, type: c.type, size: c.size }]);
                 setAdding(false);

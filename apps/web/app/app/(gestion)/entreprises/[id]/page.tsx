@@ -14,6 +14,7 @@ import { saveCompany, saveOffer, saveTutor } from "../actions";
 import { CompanyFields, OfferFields, TutorFields } from "../_components/fields";
 import { OfferStatusMenu } from "../_components/offer-status";
 import { PlaceDialog } from "../_components/place-dialog";
+import { KpiValue } from "@trame/ui/app-motion";
 
 export const metadata: Metadata = { title: "Fiche entreprise" };
 
@@ -72,13 +73,13 @@ export default async function EntreprisePage({ params }: { params: Promise<{ id:
             <Dialog title="Modifier l'entreprise" triggerClassName="btn" trigger={<><Pencil className="i i-sm" />Modifier</>} width={640}>
               <ActionForm action={saveCompany} className="col g12">
                 <CompanyFields c={c} prefix="edit" />
-                <div className="row g8" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Enregistrement…"><Save className="i i-sm" />Enregistrer</SubmitButton></div>
+                <div className="row g8 justify-end"><SubmitButton pendingLabel="Enregistrement…"><Save className="i i-sm" />Enregistrer</SubmitButton></div>
               </ActionForm>
             </Dialog>
             <Dialog title="Nouvelle offre d'alternance" description={`Offre publiée pour ${c.name}.`} triggerClassName="btn btn-primary" trigger={<><Plus className="i i-sm" />Nouvelle offre</>} width={620}>
               <ActionForm action={saveOffer} className="col g12" resetOnSuccess>
                 <OfferFields companyId={c.id} formations={formations} prefix="new-offer" />
-                <div className="row g8" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Publication…"><Briefcase className="i i-sm" />Publier l'offre</SubmitButton></div>
+                <div className="row g8 justify-end"><SubmitButton pendingLabel="Publication…"><Briefcase className="i i-sm" />Publier l'offre</SubmitButton></div>
               </ActionForm>
             </Dialog>
           </>
@@ -86,18 +87,18 @@ export default async function EntreprisePage({ params }: { params: Promise<{ id:
       />
 
       <div className="grid cols-auto-s">
-        <div className="card card-tight kpi"><span className="kpi-label"><GraduationCap className="i i-sm" />Apprentis placés</span><span className="kpi-value">{nombre(apprentices.length)}</span></div>
-        <div className="card card-tight kpi"><span className="kpi-label"><Users className="i i-sm" />Tuteurs</span><span className="kpi-value">{nombre(tutors.length)}</span></div>
-        <div className="card card-tight kpi"><span className="kpi-label"><FileSignature className="i i-sm" />Contrats</span><span className="kpi-value">{nombre(contracts.length)}</span></div>
-        <div className="card card-tight kpi"><span className="kpi-label"><Briefcase className="i i-sm" />Offres ouvertes</span><span className="kpi-value">{nombre(openCount)}</span></div>
+        <div className="card card-tight kpi"><span className="kpi-label"><GraduationCap className="i i-sm" />Apprentis placés</span><span className="kpi-value"><KpiValue value={nombre(apprentices.length)} /></span></div>
+        <div className="card card-tight kpi"><span className="kpi-label"><Users className="i i-sm" />Tuteurs</span><span className="kpi-value"><KpiValue value={nombre(tutors.length)} /></span></div>
+        <div className="card card-tight kpi"><span className="kpi-label"><FileSignature className="i i-sm" />Contrats</span><span className="kpi-value"><KpiValue value={nombre(contracts.length)} /></span></div>
+        <div className="card card-tight kpi"><span className="kpi-label"><Briefcase className="i i-sm" />Offres ouvertes</span><span className="kpi-value"><KpiValue value={nombre(openCount)} /></span></div>
       </div>
 
       <div className="split-2-1">
         <div className="col g16">
           {/* Apprentis */}
           <section className="card card-flush">
-            <div style={{ padding: "16px 20px 12px" }}><CardHeader title="Apprentis placés" icon={GraduationCap} actions={matching.candidates.length ? <PlaceDialog company={{ id: c.id, name: c.name }} tutors={tutorOpts} candidates={nearby.map((x) => x.cd)} triggerClassName="btn btn-sm" label="Placer un candidat" /> : null} /></div>
-            {apprentices.length === 0 ? <div style={{ padding: "0 20px 20px" }}><Empty icon={GraduationCap} title="Aucun apprenti placé">Utilisez le rapprochement pour proposer des candidats admis.</Empty></div> : (
+            <div className="px-5 pt-4 pb-3"><CardHeader title="Apprentis placés" icon={GraduationCap} actions={matching.candidates.length ? <PlaceDialog company={{ id: c.id, name: c.name }} tutors={tutorOpts} candidates={nearby.map((x) => x.cd)} triggerClassName="btn btn-sm" label="Placer un candidat" /> : null} /></div>
+            {apprentices.length === 0 ? <div className="px-5 pb-5"><Empty icon={GraduationCap} title="Aucun apprenti placé">Utilisez le rapprochement pour proposer des candidats admis.</Empty></div> : (
               <div className="table-wrap">
                 <table className="table">
                   <thead><tr><th>Apprenant</th><th>Formation</th><th>Étape du Fil</th><th>Tuteur</th></tr></thead>
@@ -106,7 +107,7 @@ export default async function EntreprisePage({ params }: { params: Promise<{ id:
                       const name = fullName(a);
                       return (
                         <tr key={a.id}>
-                          <td><Link href={`/app/apprenants/${a.id}`} className="row g10" style={{ color: "var(--text)" }}><Avatar name={name} /><span className="strong">{name}</span></Link></td>
+                          <td><Link href={`/app/apprenants/${a.id}`} className="row g10 text-text"><Avatar name={name} /><span className="strong">{name}</span></Link></td>
                           <td className="muted">{a.formationTitle ?? "—"}</td>
                           <td>{a.alert ? <Badge tone="rouge" dot>{FIL_STEPS.find((s) => s.key === a.step)?.label ?? a.step}</Badge> : <Badge tone="mauve">{FIL_STEPS.find((s) => s.key === a.step)?.label ?? a.step}</Badge>}</td>
                           <td className="muted">{a.tutorFirst ? `${a.tutorFirst} ${a.tutorLast}` : "À désigner"}</td>
@@ -121,24 +122,24 @@ export default async function EntreprisePage({ params }: { params: Promise<{ id:
 
           {/* Offres */}
           <section className="card card-flush">
-            <div style={{ padding: "16px 20px 12px" }}><CardHeader title="Offres d'alternance" icon={Briefcase} subtitle={`${openCount} ouverte${openCount > 1 ? "s" : ""} sur ${offers.length}`} /></div>
-            {offers.length === 0 ? <div style={{ padding: "0 20px 20px" }}><Empty icon={Briefcase} title="Aucune offre">Publiez une offre pour la proposer aux candidats admis.</Empty></div> : (
+            <div className="px-5 pt-4 pb-3"><CardHeader title="Offres d'alternance" icon={Briefcase} subtitle={`${openCount} ouverte${openCount > 1 ? "s" : ""} sur ${offers.length}`} /></div>
+            {offers.length === 0 ? <div className="px-5 pb-5"><Empty icon={Briefcase} title="Aucune offre">Publiez une offre pour la proposer aux candidats admis.</Empty></div> : (
               <div className="list list-pad" style={{ borderTop: "1px solid var(--line)" }}>
                 {offers.map(({ o, formationTitle }) => {
                   const match = perOffer.find((p) => p.offer.id === o.id);
                   return (
                     <div key={o.id} className="col g10" style={{ padding: "14px 20px", borderBottom: "1px solid var(--line-2)" }}>
-                      <div className="row g10 wrap" style={{ alignItems: "flex-start" }}>
-                        <div className="col g2 grow" style={{ minWidth: 220 }}>
-                          <Link href={`/app/offres/${o.id}`} className="small strong" style={{ color: "var(--text)" }}>{o.title}</Link>
+                      <div className="row g10 wrap items-start">
+                        <div className="col g2 grow min-w-[220px]">
+                          <Link href={`/app/offres/${o.id}`} className="small strong text-text">{o.title}</Link>
                           <span className="xs muted">{formationTitle ?? "Toutes formations"}{o.city ? ` · ${o.city}` : ""}{o.startDate ? ` · dès le ${dateCourte(o.startDate)}` : ""}</span>
-                          {o.description ? <span className="xs faint" style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{o.description}</span> : null}
+                          {o.description ? <span className="xs faint line-clamp-2">{o.description}</span> : null}
                         </div>
                         <OfferStatusMenu id={o.id} status={o.status} />
                         <Dialog title="Modifier l'offre" triggerClassName="btn btn-ghost btn-icon btn-sm" triggerLabel={`Modifier l'offre ${o.title}`} trigger={<Pencil className="i i-sm" />} width={620}>
                           <ActionForm action={saveOffer} className="col g12">
                             <OfferFields companyId={c.id} o={o} formations={formations} prefix={`offer-${o.id.slice(0, 8)}`} />
-                            <div className="row g8" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Enregistrement…"><Save className="i i-sm" />Enregistrer</SubmitButton></div>
+                            <div className="row g8 justify-end"><SubmitButton pendingLabel="Enregistrement…"><Save className="i i-sm" />Enregistrer</SubmitButton></div>
                           </ActionForm>
                         </Dialog>
                       </div>
@@ -147,13 +148,13 @@ export default async function EntreprisePage({ params }: { params: Promise<{ id:
                           <div className="col g6">
                             <span className="eyebrow">Candidats compatibles</span>
                             {match.cands.map(({ cd, score, reasons }) => (
-                              <div key={cd.id} className="card-sunk row g10 wrap" style={{ padding: 10 }}>
+                              <div key={cd.id} className="card-sunk row g10 wrap p-2.5">
                                 <Avatar name={cd.name} />
-                                <div className="col g2 grow" style={{ minWidth: 180 }}>
-                                  <Link href={`/app/apprenants/${cd.id}`} className="small strong" style={{ color: "var(--text)" }}>{cd.name}</Link>
+                                <div className="col g2 grow min-w-[180px]">
+                                  <Link href={`/app/apprenants/${cd.id}`} className="small strong text-text">{cd.name}</Link>
                                   <span className="row g4 wrap">{reasons.map((r) => <span key={r.label} className="badge badge-outline">{r.label}</span>)}</span>
                                 </div>
-                                <div className="row g6"><div className="progress mauve" style={{ width: 56 }}><span style={{ width: `${score}%` }} /></div><span className="xs num strong c-mauve">{score}</span></div>
+                                <div className="row g6"><div className="progress mauve w-[56px]"><span style={{ width: `${score}%` }} /></div><span className="xs num strong c-mauve">{score}</span></div>
                                 <PlaceDialog candidate={cd} offer={match.offer} tutors={tutorOpts} />
                               </div>
                             ))}
@@ -169,8 +170,8 @@ export default async function EntreprisePage({ params }: { params: Promise<{ id:
 
           {/* Contrats */}
           <section className="card card-flush">
-            <div style={{ padding: "16px 20px 12px" }}><CardHeader title="Contrats" icon={FileSignature} /></div>
-            {contracts.length === 0 ? <div style={{ padding: "0 20px 20px" }}><span className="small muted">Aucun contrat avec cette entreprise.</span></div> : (
+            <div className="px-5 pt-4 pb-3"><CardHeader title="Contrats" icon={FileSignature} /></div>
+            {contracts.length === 0 ? <div className="px-5 pb-5"><span className="small muted">Aucun contrat avec cette entreprise.</span></div> : (
               <div className="table-wrap">
                 <table className="table">
                   <thead><tr><th>Apprenant</th><th>Type</th><th>Statut</th><th>Période</th><th>Financeur</th><th className="r">Montant</th></tr></thead>
@@ -195,7 +196,7 @@ export default async function EntreprisePage({ params }: { params: Promise<{ id:
         <div className="col g16">
           <Card>
             <CardHeader title="Coordonnées" icon={Building2} />
-            <dl className="col g8 small" style={{ margin: 0 }}>
+            <dl className="col g8 small m-0">
               <Row label="SIRET"><span className="mono">{c.siret ?? "—"}</span></Row>
               <Row label="OPCO">{c.opco ?? "—"}</Row>
               <Row label="Commune">{c.city ? <span className="row g4"><MapPin className="i i-sm faint" />{c.city}</span> : "—"}</Row>
@@ -211,7 +212,7 @@ export default async function EntreprisePage({ params }: { params: Promise<{ id:
               <Dialog title="Nouveau tuteur" description={`Maître d'apprentissage ou tuteur chez ${c.name}.`} triggerClassName="btn btn-sm" trigger={<><UserPlus className="i i-sm" />Ajouter</>}>
                 <ActionForm action={saveTutor} className="col g12" resetOnSuccess>
                   <TutorFields companyId={c.id} prefix="new-tutor" />
-                  <div className="row g8" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Enregistrement…"><Save className="i i-sm" />Ajouter le tuteur</SubmitButton></div>
+                  <div className="row g8 justify-end"><SubmitButton pendingLabel="Enregistrement…"><Save className="i i-sm" />Ajouter le tuteur</SubmitButton></div>
                 </ActionForm>
               </Dialog>
             } />
@@ -223,7 +224,7 @@ export default async function EntreprisePage({ params }: { params: Promise<{ id:
                   return (
                     <div key={t.id} className="list-item">
                       <Avatar name={name} />
-                      <div className="col g2 grow" style={{ minWidth: 0 }}>
+                      <div className="col g2 grow min-w-0">
                         <span className="small strong truncate">{name}</span>
                         <span className="xs muted truncate">{[t.jobTitle, t.email, t.phone].filter(Boolean).join(" · ") || "—"}</span>
                         <span className="xs faint">{n ? `${n} apprenti${n > 1 ? "s" : ""} suivi${n > 1 ? "s" : ""}` : "Aucun apprenti suivi"}{t.userId ? " · accès au portail entreprise" : ""}</span>
@@ -231,7 +232,7 @@ export default async function EntreprisePage({ params }: { params: Promise<{ id:
                       <Dialog title={`Modifier ${name}`} triggerClassName="btn btn-ghost btn-icon btn-sm" triggerLabel={`Modifier ${name}`} trigger={<Pencil className="i i-sm" />}>
                         <ActionForm action={saveTutor} className="col g12">
                           <TutorFields companyId={c.id} t={t} prefix={`tutor-${t.id.slice(0, 8)}`} />
-                          <div className="row g8" style={{ justifyContent: "flex-end" }}><SubmitButton pendingLabel="Enregistrement…"><Save className="i i-sm" />Enregistrer</SubmitButton></div>
+                          <div className="row g8 justify-end"><SubmitButton pendingLabel="Enregistrement…"><Save className="i i-sm" />Enregistrer</SubmitButton></div>
                         </ActionForm>
                       </Dialog>
                     </div>
@@ -248,8 +249,8 @@ export default async function EntreprisePage({ params }: { params: Promise<{ id:
                 {nearby.slice(0, 5).map(({ cd, reasons }) => (
                   <div key={cd.id} className="row g10">
                     <Avatar name={cd.name} />
-                    <div className="col g2 grow" style={{ minWidth: 0 }}>
-                      <Link href={`/app/apprenants/${cd.id}`} className="small strong truncate" style={{ color: "var(--text)" }}>{cd.name}</Link>
+                    <div className="col g2 grow min-w-0">
+                      <Link href={`/app/apprenants/${cd.id}`} className="small strong truncate text-text">{cd.name}</Link>
                       <span className="xs muted truncate">{cd.formationTitle ?? "—"}{reasons[0] ? ` · ${reasons[0].label}` : cd.city ? ` · ${cd.city}` : ""}</span>
                     </div>
                     <PlaceDialog candidate={cd} company={{ id: c.id, name: c.name }} tutors={tutorOpts} triggerClassName="btn btn-sm" />
@@ -266,7 +267,7 @@ export default async function EntreprisePage({ params }: { params: Promise<{ id:
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="row g12" style={{ alignItems: "flex-start" }}>
+    <div className="row g12 items-start">
       <dt className="muted" style={{ width: 88, flex: "none" }}>{label}</dt>
       <dd style={{ margin: 0, minWidth: 0, overflowWrap: "anywhere" }}>{children}</dd>
     </div>

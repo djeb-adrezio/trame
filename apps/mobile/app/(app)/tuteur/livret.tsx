@@ -15,6 +15,7 @@ import { TabBar } from "@/components/TabBar";
 import { T } from "@/components/Text";
 import { api, ApiError, invalidate, useApi } from "@/lib/api";
 import { dateLongue } from "@/lib/format";
+import { haptic } from "@/lib/haptics";
 import { useToast } from "@/lib/toast";
 import { colors } from "@/theme";
 
@@ -30,7 +31,19 @@ export default function TuteurLivret() {
 
   return (
     <Screen keyboard>
-      <HeaderBar title="Livret d'apprentissage" hideBack={!params.learnerId} />
+      <HeaderBar
+        title="Livret d'apprentissage"
+        hideBack={!params.learnerId}
+        accessory={
+          id && list.length > 1 ? (
+            <HScroll>
+              {list.map((a) => (
+                <Pill key={a.id} label={a.name} on={a.id === id} onPress={() => setLearnerId(a.id)} />
+              ))}
+            </HScroll>
+          ) : undefined
+        }
+      />
       {apprentices.data === undefined && !params.learnerId ? (
         <Body>{apprentices.error ? <ErrorState error={apprentices.error} onRetry={() => void apprentices.reload()} /> : <Skeleton rows={4} />}</Body>
       ) : !id ? (
@@ -38,18 +51,7 @@ export default function TuteurLivret() {
           <Empty icon={BookOpen} title="Aucun apprenti" text="Aucun livret à évaluer pour le moment." />
         </Body>
       ) : (
-        <>
-          {list.length > 1 ? (
-            <View style={{ paddingHorizontal: 20, paddingBottom: 10 }}>
-              <HScroll>
-                {list.map((a) => (
-                  <Pill key={a.id} label={a.name} on={a.id === id} onPress={() => setLearnerId(a.id)} />
-                ))}
-              </HScroll>
-            </View>
-          ) : null}
-          <Evaluation key={id} learnerId={id} withTabs={!params.learnerId} />
-        </>
+        <Evaluation key={id} learnerId={id} withTabs={!params.learnerId} />
       )}
       {!params.learnerId ? <TabBar /> : null}
     </Screen>
@@ -105,6 +107,7 @@ function Evaluation({ learnerId, withTabs }: { learnerId: string; withTabs: bool
       if (router.canGoBack()) router.back();
       else router.replace("/tuteur");
     } catch (e) {
+      haptic.error();
       setError(e instanceof ApiError ? (e.offline ? "Pas de réseau : votre évaluation reste à l'écran, réessayez une fois connecté·e." : e.message) : "Envoi impossible.");
     } finally {
       setBusy(null);

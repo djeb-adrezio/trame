@@ -32,7 +32,7 @@ export function SessionForm({ sessionId, formations, sites, defaults, lockFormat
       <Field label="Nom de la session" htmlFor="s-name" hint="Par exemple « BTS MCO 2027-2029 » ou « SST — mars 2027 ».">
         <input id="s-name" name="name" className="input" defaultValue={d.name ?? ""} required minLength={3} />
       </Field>
-      <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Field label="Début" htmlFor="s-start"><input id="s-start" name="startDate" type="date" className="input" defaultValue={d.startDate ?? ""} required /></Field>
         <Field label="Fin" htmlFor="s-end"><input id="s-end" name="endDate" type="date" className="input" defaultValue={d.endDate ?? ""} required /></Field>
         <Field label="Site" htmlFor="s-site">
@@ -46,7 +46,7 @@ export function SessionForm({ sessionId, formations, sites, defaults, lockFormat
           {Object.entries(SESSION_STATUS_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
       </Field>
-      <div className="row g8" style={{ justifyContent: "flex-end" }}>
+      <div className="row g8 justify-end">
         <SubmitButton pendingLabel="Enregistrement…">{sessionId ? "Enregistrer la session" : "Créer la session"}</SubmitButton>
       </div>
     </ActionForm>
@@ -58,12 +58,12 @@ export function SiteForm({ siteId, defaults }: { siteId: string | null; defaults
   return (
     <ActionForm action={saveSite.bind(null, siteId)} className="col g12">
       <Field label="Nom du site" htmlFor="site-name"><input id="site-name" name="name" className="input" defaultValue={d.name ?? ""} required placeholder="Antenne Sud" /></Field>
-      <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Field label="Commune" htmlFor="site-city"><input id="site-city" name="city" className="input" defaultValue={d.city ?? ""} required placeholder="Saint-Pierre" /></Field>
         <Field label="Adresse" htmlFor="site-address"><input id="site-address" name="address" className="input" defaultValue={d.address ?? ""} /></Field>
       </div>
       <label className="check"><input type="checkbox" name="isHeadquarters" defaultChecked={d.isHeadquarters} />Siège de l'organisme</label>
-      <div className="row g8" style={{ justifyContent: "flex-end" }}><SubmitButton>{siteId ? "Enregistrer" : "Ajouter le site"}</SubmitButton></div>
+      <div className="row g8 justify-end"><SubmitButton>{siteId ? "Enregistrer" : "Ajouter le site"}</SubmitButton></div>
     </ActionForm>
   );
 }
@@ -73,14 +73,14 @@ export function RoomForm({ roomId, siteId, sites, defaults }: { roomId: string |
   return (
     <ActionForm action={saveRoom.bind(null, roomId)} className="col g12">
       <Field label="Nom de la salle" htmlFor="room-name"><input id="room-name" name="name" className="input" defaultValue={d.name ?? ""} required placeholder="Salle Vanille" /></Field>
-      <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Field label="Site" htmlFor={`room-site-${roomId ?? siteId}`}>
           <CreatableSelect id={`room-site-${roomId ?? siteId}`} name="siteId" defaultValue={siteId} required placeholder="Choisir un site"
             options={sites.map((s) => ({ value: s.id, label: s.label }))} create={{ kind: "site" }} />
         </Field>
         <Field label="Capacité (places)" htmlFor="room-cap"><input id="room-cap" name="capacity" type="number" min={1} max={500} className="input" defaultValue={d.capacity ?? 20} /></Field>
       </div>
-      <div className="row g8" style={{ justifyContent: "flex-end" }}><SubmitButton>{roomId ? "Enregistrer" : "Ajouter la salle"}</SubmitButton></div>
+      <div className="row g8 justify-end"><SubmitButton>{roomId ? "Enregistrer" : "Ajouter la salle"}</SubmitButton></div>
     </ActionForm>
   );
 }

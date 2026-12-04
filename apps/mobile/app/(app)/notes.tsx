@@ -38,17 +38,19 @@ export default function Notes() {
 
   return (
     <Screen soft>
-      <Header title="Notes & résultats" />
-      <View style={{ paddingHorizontal: 20, paddingBottom: 14 }}>
-        <Seg
-          options={[
-            { key: "notes", label: "Mes notes" },
-            { key: "exam", label: "Examens & relevés" },
-          ]}
-          value={tab}
-          onChange={setTab}
-        />
-      </View>
+      <Header
+        title="Notes & résultats"
+        accessory={
+          <Seg
+            options={[
+              { key: "notes", label: "Mes notes" },
+              { key: "exam", label: "Examens & relevés" },
+            ]}
+            value={tab}
+            onChange={setTab}
+          />
+        }
+      />
       <Body gap={14} onRefresh={() => void state.reload()} refreshing={state.refreshing}>
         <OfflineBanner />
         {me && me.area !== "apprenant" ? (

@@ -3,6 +3,7 @@
  * Briques d'interface interactives de la console : modales, boutons
  * d'action (Server Actions + toasts), confirmations, formulaires.
  */
+import { sheetMotion } from "@trame/ui/app-motion";
 import { Button, Spinner, buttonClass, cn, type ButtonVariant } from "@trame/ui";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -57,19 +58,19 @@ export function Modal({ open, onClose, title, description, children, footer, wid
     <AnimatePresence>
       {open ? (
         <motion.div className="modal-back" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}
-          onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }} style={{ background: "rgba(0,0,0,.6)" }}>
-          <motion.div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby={titleId} className="modal"
-            style={{ width: `min(${width}px, 100%)`, outline: "none" }}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.98 }} transition={{ duration: 0.16 }}>
-            <div className="row between g12" style={{ alignItems: "flex-start" }}>
+          onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+          <motion.div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby={titleId} className="modal app-sheet outline-none"
+            style={{ width: `min(${width}px, 100%)` }}
+            {...sheetMotion(reduce)}>
+            <div className="row between g12 items-start">
               <div className="col g4">
-                <h2 className="h2" id={titleId} style={{ fontSize: 19 }}>{title}</h2>
+                <h2 className="h2" id={titleId}>{title}</h2>
                 {description ? <p className="small muted">{description}</p> : null}
               </div>
               <button className="btn btn-ghost btn-icon btn-sm" aria-label="Fermer" onClick={onClose}><X className="i i-sm" /></button>
             </div>
             {children}
-            {footer ? <div className="row g8" style={{ justifyContent: "flex-end", flexWrap: "wrap" }}>{footer}</div> : null}
+            {footer ? <div className="row g8 justify-end flex-wrap">{footer}</div> : null}
           </motion.div>
         </motion.div>
       ) : null}
@@ -127,7 +128,7 @@ export function ConfirmButton({ action, children, title, body, confirmLabel = "C
         </>}>
         {typeToConfirm ? (
           <div className="field">
-            <label className="label" htmlFor={inputId}>Pour confirmer, saisissez <span className="mono strong" style={{ color: "var(--text)" }}>{typeToConfirm}</span></label>
+            <label className="label" htmlFor={inputId}>Pour confirmer, saisissez <span className="mono strong text-text">{typeToConfirm}</span></label>
             <input id={inputId} className="input mono" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" spellCheck={false} />
           </div>
         ) : null}
@@ -183,7 +184,7 @@ export function FormModal({ trigger, title, description, action, children, submi
       <Modal open={open} onClose={close} title={title} description={description} width={width}>
         <ActionForm id={formId} action={action} className="col g16" onDone={(r) => { if (r.ok) close(); onDone?.(r); }}>
           {typeof children === "function" ? children(close) : children}
-          <div className="row g8" style={{ justifyContent: "flex-end" }}>
+          <div className="row g8 justify-end">
             <Button type="button" onClick={close}>Annuler</Button>
             <SubmitButton variant={submitVariant} size="md">{submitLabel}</SubmitButton>
           </div>

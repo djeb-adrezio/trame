@@ -131,7 +131,7 @@ function QuickForm({ spec, initial, onCreated }: { spec: QuickCreateSpec; initia
       fields = (
         <>
           <Fld id={id("name")} label="Raison sociale"><input id={id("name")} name="name" className="input" required minLength={2} maxLength={120} defaultValue={initial} /></Fld>
-          <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Fld id={id("city")} label="Commune"><input id={id("city")} name="city" className="input" placeholder="Saint-Denis" maxLength={80} /></Fld>
             <Fld id={id("opco")} label="OPCO">
               <select id={id("opco")} name="opco" className="select" defaultValue="">
@@ -149,7 +149,7 @@ function QuickForm({ spec, initial, onCreated }: { spec: QuickCreateSpec; initia
       fields = (
         <>
           {!spec.context?.companyId ? <p className="small c-rouge" role="alert">Choisissez d'abord l'entreprise du tuteur.</p> : null}
-          <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Fld id={id("first")} label="Prénom"><input id={id("first")} name="firstName" className="input" required maxLength={80} defaultValue={name.first} /></Fld>
             <Fld id={id("last")} label="Nom"><input id={id("last")} name="lastName" className="input" required maxLength={80} defaultValue={name.last} /></Fld>
             <Fld id={id("email")} label="E-mail"><input id={id("email")} name="email" type="email" className="input" defaultValue={name.email} /></Fld>
@@ -163,7 +163,7 @@ function QuickForm({ spec, initial, onCreated }: { spec: QuickCreateSpec; initia
       fields = (
         <>
           <Fld id={id("title")} label="Intitulé"><input id={id("title")} name="title" className="input" required minLength={3} maxLength={160} defaultValue={initial} placeholder="BTS Management commercial opérationnel" /></Fld>
-          <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Fld id={id("kind")} label="Type">
               <select id={id("kind")} name="kind" className="select" defaultValue="apprentissage">
                 <option value="apprentissage">Apprentissage</option>
@@ -201,7 +201,7 @@ function QuickForm({ spec, initial, onCreated }: { spec: QuickCreateSpec; initia
           <Fld id={id("name")} label="Nom de la session" hint="Par exemple « BTS MCO 2027-2029 » ou « SST — mars 2027 ».">
             <input id={id("name")} name="name" className="input" required minLength={3} maxLength={160} defaultValue={initial} />
           </Fld>
-          <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Fld id={id("start")} label="Début"><input id={id("start")} name="startDate" type="date" className="input" required /></Fld>
             <Fld id={id("end")} label="Fin"><input id={id("end")} name="endDate" type="date" className="input" required /></Fld>
             {spec.sites?.length ? (
@@ -219,7 +219,7 @@ function QuickForm({ spec, initial, onCreated }: { spec: QuickCreateSpec; initia
       break;
     case "site":
       fields = (
-        <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Fld id={id("name")} label="Nom du site"><input id={id("name")} name="name" className="input" required minLength={2} maxLength={120} defaultValue={initial} placeholder="Antenne Sud" /></Fld>
           <Fld id={id("city")} label="Commune"><input id={id("city")} name="city" className="input" required minLength={2} maxLength={80} placeholder="Saint-Pierre" /></Fld>
         </div>
@@ -229,7 +229,7 @@ function QuickForm({ spec, initial, onCreated }: { spec: QuickCreateSpec; initia
       fields = (
         <>
           <Fld id={id("name")} label="Nom de la salle"><input id={id("name")} name="name" className="input" required minLength={2} maxLength={120} defaultValue={initial} placeholder="Salle Vanille" /></Fld>
-          <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {spec.context?.siteId ? null : (
               <Fld id={id("site")} label="Site">
                 <select id={id("site")} name="siteId" className="select" defaultValue={spec.sites?.length === 1 ? spec.sites[0]!.id : ""} required>
@@ -246,11 +246,11 @@ function QuickForm({ spec, initial, onCreated }: { spec: QuickCreateSpec; initia
     case "apprenant":
       fields = (
         <>
-          <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Fld id={id("first")} label="Prénom"><input id={id("first")} name="firstName" className="input" required maxLength={80} defaultValue={name.first} autoComplete="off" /></Fld>
             <Fld id={id("last")} label="Nom"><input id={id("last")} name="lastName" className="input" required maxLength={80} defaultValue={name.last} autoComplete="off" /></Fld>
           </div>
-          <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Fld id={id("email")} label="E-mail" error={error?.fields?.email}><input id={id("email")} name="email" type="email" className="input" required defaultValue={name.email} autoComplete="off" /></Fld>
             <Fld id={id("phone")} label="Téléphone"><input id={id("phone")} name="phone" type="tel" className="input" placeholder="0692 00 00 00" maxLength={30} /></Fld>
           </div>
@@ -288,7 +288,7 @@ function QuickForm({ spec, initial, onCreated }: { spec: QuickCreateSpec; initia
           <AlertTriangle className="i i-sm" aria-hidden="true" style={{ flex: "none", marginTop: 2 }} />{error.message}
         </p>
       ) : null}
-      <div className="row g8" style={{ justifyContent: "flex-end" }}>
+      <div className="row g8 justify-end">
         <button type="button" className="btn" onClick={() => dialog?.close()}>Annuler</button>
         <button type="submit" className="btn btn-primary" disabled={pending} aria-busy={pending}>
           {pending ? <Spinner /> : null}{pending ? "Création…" : meta.submit}

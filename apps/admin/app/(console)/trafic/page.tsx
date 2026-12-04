@@ -156,7 +156,7 @@ export default async function TraficPage({ searchParams }: { searchParams: Promi
 
       <div className="split">
         <div className="card card-flush">
-          <div className="card-h" style={{ padding: "16px 20px" }}><h2 className="h3">Catalogues les plus performants</h2><Link className="small" href="/espaces">Tous les espaces</Link></div>
+          <div className="card-h px-5 py-4"><h2 className="h3">Catalogues les plus performants</h2><Link className="small" href="/espaces">Tous les espaces</Link></div>
           {top.length ? (
             <div className="table-wrap">
               <table className="table">
@@ -176,7 +176,7 @@ export default async function TraficPage({ searchParams }: { searchParams: Promi
                 </tbody>
               </table>
             </div>
-          ) : <div style={{ padding: 20 }}><Empty title="Aucun catalogue visité" /></div>}
+          ) : <div className="p-5"><Empty title="Aucun catalogue visité" /></div>}
         </div>
         <div className="card">
           <div className="card-h"><h2 className="h3">Heures de pointe</h2><span className="small muted">Connexions aux apps, 90 jours, heure de La Réunion</span></div>

@@ -1,8 +1,9 @@
-import * as Haptics from "expo-haptics";
 import type { ReactNode } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { ActivityIndicator, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import type { HapticKind } from "@/lib/haptics";
 import { colors, fonts } from "@/theme";
 import { Icon, type LucideIcon } from "./Icon";
+import { PressableScale } from "./Pressable";
 import { T } from "./Text";
 
 export type ButtonVariant =
@@ -52,27 +53,30 @@ export type ButtonProps = {
   block?: boolean;
   grow?: boolean;
   align?: "center" | "left";
-  haptic?: boolean;
+  /**
+   * Retour haptique à l'appui : `true` = impact léger (actions principales),
+   * non renseigné = sélection (discret), `false` = aucun, ou un type précis.
+   */
+  haptic?: boolean | HapticKind;
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
   children?: ReactNode;
 };
 
-/** Bouton trame (cible tactile ≥ 44 px, états appuyé / désactivé / chargement). */
+/** Bouton trame (cible tactile ≥ 44 px, appui à ressort 0,97, retour haptique, états désactivé / chargement). */
 export function Button({ label, onPress, variant = "secondary", size = "lg", icon, iconRight, loading, disabled, block, grow, align = "center", haptic, style, accessibilityLabel }: ButtonProps) {
   const v = V[variant];
   const s = SIZES[size];
   const off = disabled || loading;
+  const kind: HapticKind | false = haptic === true ? "light" : haptic === undefined ? "selection" : haptic;
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ disabled: !!off, busy: !!loading }}
       disabled={off}
-      onPress={() => {
-        if (haptic) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
-        onPress?.();
-      }}
+      haptic={kind}
+      onPress={() => onPress?.()}
       style={({ pressed }) => [
         styles.base,
         {
@@ -94,16 +98,18 @@ export function Button({ label, onPress, variant = "secondary", size = "lg", ico
       ) : (
         <View style={styles.inner}>
           {icon ? <Icon as={icon} size={18} color={v.fg} /> : null}
-          <T style={{ color: v.fg, fontFamily: fonts.semibold, fontSize: s.font, textAlign: align === "left" ? "left" : "center", flexShrink: 1 }}>{label}</T>
+          <T style={{ color: v.fg, fontFamily: fonts.semibold, fontSize: s.font, textAlign: align === "left" ? "left" : "center", flexShrink: 1 }} maxFontSizeMultiplier={1.4}>
+            {label}
+          </T>
           {iconRight ? <Icon as={iconRight} size={18} color={v.fg} /> : null}
         </View>
       )}
-    </Pressable>
+    </PressableScale>
   );
 }
 
 const styles = StyleSheet.create({
-  base: { borderWidth: 1, flexDirection: "row", alignItems: "center", paddingVertical: 8 },
+  base: { borderWidth: 1, flexDirection: "row", alignItems: "center", paddingVertical: 8, borderCurve: "continuous" },
   inner: { flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 1 },
   block: { alignSelf: "stretch" },
   grow: { flex: 1 },

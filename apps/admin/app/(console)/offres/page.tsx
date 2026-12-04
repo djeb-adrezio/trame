@@ -81,7 +81,7 @@ export default async function OffresPage() {
         <KpiCard label="Modules par espace" value={nombre(avgModules, 1)} foot={`sur ${Object.keys(MODULES).length} modules au catalogue`} />
       </div>
 
-      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))" }}>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))]">
         {PLAN_ORDER.map((p) => {
           const plan = PLANS[p];
           const hot = p === favorite;
@@ -113,7 +113,7 @@ export default async function OffresPage() {
 
       <div className="split">
         <div className="card card-flush" style={{ alignSelf: "start" }}>
-          <div className="card-h" style={{ padding: "16px 20px" }}>
+          <div className="card-h px-5 py-4">
             <div className="col g2"><h2 className="h3">Modules par offre</h2><span className="small muted">Adoption = part des espaces où le module est activé</span></div>
             <div className="legend"><span><Badge tone="emeraude">Inclus</Badge></span><span><Badge tone="mauve">Option</Badge></span></div>
           </div>
@@ -170,7 +170,7 @@ export default async function OffresPage() {
             </div>
           </div>
 
-          <div className="card" style={{ gap: 12 }}>
+          <div className="card gap-3">
             <div className="row g10"><span className="ic-box ic-soft-mauve" style={{ width: 30, height: 30 }}><Lightbulb className="i i-sm" /></span><h2 className="h3">Pistes commerciales</h2></div>
             {extras.length || trials.length ? (
               <div className="list">
@@ -202,7 +202,7 @@ export default async function OffresPage() {
       </div>
 
       <div className="card card-flush" id="drapeaux">
-        <div className="card-h" style={{ padding: "16px 20px" }}>
+        <div className="card-h px-5 py-4">
           <div className="col g2"><h2 className="h3">Drapeaux de fonctionnalité</h2><span className="small muted">Déploiement progressif, bêta ouverte à quelques espaces, coupure en un clic. Lecture seule ici.</span></div>
           <Link className="btn btn-sm" href="/securite#drapeaux">Modifier dans Sécurité<ArrowUpRight className="i i-sm" /></Link>
         </div>
@@ -222,9 +222,9 @@ export default async function OffresPage() {
                   return (
                     <tr key={f.key}>
                       <td className="mono">{f.key}</td>
-                      <td className="small" style={{ whiteSpace: "normal", minWidth: 220 }}>{f.description}</td>
-                      <td style={{ minWidth: 160 }}><div className="col g4"><span className="xs">{mode}</span><Progress value={pct} tone={beta ? "roi" : f.rollout < 100 ? "mauve" : undefined} /></div></td>
-                      <td className="small muted" style={{ whiteSpace: "normal" }}>{who}</td>
+                      <td className="small whitespace-normal min-w-[220px]">{f.description}</td>
+                      <td className="min-w-40"><div className="col g4"><span className="xs">{mode}</span><Progress value={pct} tone={beta ? "roi" : f.rollout < 100 ? "mauve" : undefined} /></div></td>
+                      <td className="small muted whitespace-normal">{who}</td>
                       <td><span className={`switch${f.enabled ? " on" : ""}`} role="img" aria-label={f.enabled ? `${f.key} activé` : `${f.key} désactivé`} style={{ display: "inline-block", opacity: 0.85 }} /></td>
                     </tr>
                   );
@@ -233,7 +233,7 @@ export default async function OffresPage() {
             </table>
           </div>
         ) : (
-          <div style={{ padding: 20 }}><Empty icon={Flag} title="Aucun drapeau">Les drapeaux de fonctionnalité se créent dans Sécurité & RGPD.</Empty></div>
+          <div className="p-5"><Empty icon={Flag} title="Aucun drapeau">Les drapeaux de fonctionnalité se créent dans Sécurité & RGPD.</Empty></div>
         )}
       </div>
     </>

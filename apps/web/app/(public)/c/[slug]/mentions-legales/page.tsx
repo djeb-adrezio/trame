@@ -33,12 +33,12 @@ export default async function CentreMentionsPage({ params }: { params: Promise<{
   ];
   return (
     <CentrePage centre={centre}>
-      <article style={{ maxWidth: 820, width: "100%", margin: "0 auto", padding: "48px 24px 64px", display: "flex", flexDirection: "column", gap: 20 }}>
-        <header className="col g8">
+      <article className="page-w col" style={{ maxWidth: 820, paddingBlock: "clamp(40px, 7vw, 72px) 72px", gap: 20 }}>
+        <header className="col g10 anim-rise-lg" style={{ marginBottom: 8 }}>
           <span className="eyebrow">Informations légales</span>
-          <h1 className="h1">Mentions légales</h1>
+          <h1 className="title-lg">Mentions légales</h1>
         </header>
-        <section className="card" aria-labelledby="editeur">
+        <section className="card card-lg reveal" aria-labelledby="editeur">
           <h2 id="editeur" className="h2">Éditeur du catalogue</h2>
           <dl className="col g8 small" style={{ margin: 0 }}>
             {rows.map(([k, v]) => (
@@ -52,12 +52,12 @@ export default async function CentreMentionsPage({ params }: { params: Promise<{
           ) : null}
         </section>
         {t.legalNotice?.trim() ? (
-          <section className="card" aria-labelledby="mentions">
+          <section className="card card-lg reveal" aria-labelledby="mentions">
             <h2 id="mentions" className="h2">Mentions</h2>
             <p className="small muted" style={{ whiteSpace: "pre-line" }}>{t.legalNotice.trim()}</p>
           </section>
         ) : null}
-        <section className="card" aria-labelledby="plateforme">
+        <section className="card card-lg reveal" aria-labelledby="plateforme">
           <h2 id="plateforme" className="h2">Hébergement et données personnelles</h2>
           <p className="small muted">
             Ce catalogue est publié par {centre.org.name} sur la plateforme trame, qui en assure l'hébergement. Les conditions d'hébergement et le traitement des données personnelles sont décrits dans les{" "}

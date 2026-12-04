@@ -21,14 +21,14 @@ export async function Referents({ ctx, canAdmin }: { ctx: OrgContext; canAdmin: 
       </div>
       <ActionForm action={updateReferents} closeOnSuccess={false} className="col g12">
         <datalist id="team-names">{team.map((m) => <option key={`${m.name}-${m.role}`} value={m.name}>{roleLabel(m.role)}</option>)}</datalist>
-        <fieldset disabled={!canAdmin} className="col g12" style={{ border: 0, padding: 0, margin: 0 }}>
+        <fieldset disabled={!canAdmin} className="col g12 border-0 p-0 m-0">
           {items.map((i) => (
             <Field key={i.key} label={i.label} htmlFor={`ref-${i.key}`} hint={i.hint}>
               <input id={`ref-${i.key}`} name={i.key} list="team-names" className="input" defaultValue={i.v ?? ""} placeholder="Nom et prénom" />
             </Field>
           ))}
         </fieldset>
-        {canAdmin ? <div className="row" style={{ justifyContent: "flex-end" }}><SubmitButton>Enregistrer les référents</SubmitButton></div> : null}
+        {canAdmin ? <div className="row justify-end"><SubmitButton>Enregistrer les référents</SubmitButton></div> : null}
       </ActionForm>
     </section>
   );
@@ -44,13 +44,13 @@ export async function Preferences({ ctx }: { ctx: OrgContext }) {
           <div className="col g2"><h2 className="h3">Mon profil</h2><span className="xs faint">{ctx.user.email} · {roleLabel(ctx.role)}</span></div>
         </div>
         <ActionForm action={updateProfile} closeOnSuccess={false} className="col g12">
-          <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 12 }}>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-3">
             <Field label="Nom affiché" htmlFor="pr-name"><input id="pr-name" name="name" className="input" defaultValue={ctx.user.name} required /></Field>
             <Field label="Téléphone" htmlFor="pr-phone" hint="Utilisé pour les rappels et les alertes cycloniques.">
               <input id="pr-phone" name="phone" type="tel" className="input" defaultValue={me?.phone ?? ""} placeholder="0692 00 00 00" />
             </Field>
           </div>
-          <div className="row" style={{ justifyContent: "flex-end" }}><SubmitButton>Enregistrer mon profil</SubmitButton></div>
+          <div className="row justify-end"><SubmitButton>Enregistrer mon profil</SubmitButton></div>
         </ActionForm>
       </section>
       <section className="card">

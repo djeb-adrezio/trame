@@ -53,10 +53,10 @@ export function TrameSteps() {
   if (steps.length === 0) return null;
   return (
     <nav aria-label="Écrans par étape du parcours" className="card card-tight" style={{ padding: "10px 14px" }}>
-      <div className="row g6 wrap" style={{ alignItems: "center" }}>
+      <div className="row g6 wrap items-center">
         <span className="xs faint" style={{ marginRight: 4 }}>Par étape :</span>
         {steps.map((s, i) => (
-          <span key={s.step} className="row g4 wrap" style={{ alignItems: "center" }}>
+          <span key={s.step} className="row g4 wrap items-center">
             {i > 0 ? <ChevronRight className="i i-sm faint" aria-hidden="true" /> : null}
             <span className="xs strong muted">{s.label}</span>
             {s.links.map((l) => <Link key={l.key} href={l.href} className="chip">{l.label}</Link>)}

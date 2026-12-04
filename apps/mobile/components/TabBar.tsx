@@ -1,12 +1,18 @@
-import * as Haptics from "expo-haptics";
 import { usePathname, useRouter, type Href } from "expo-router";
 import { Award, BookOpen, CalendarDays, ClipboardCheck, House, LayoutGrid, MessageCircle, PenLine, QrCode, User, Zap } from "lucide-react-native";
-import { Pressable, StyleSheet, View } from "react-native";
+import { useCallback, useEffect, useId, useRef } from "react";
+import { StyleSheet, View, type LayoutChangeEvent } from "react-native";
+import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { MobileArea } from "@api/types";
+import { haptic } from "@/lib/haptics";
+import { useReducedMotion } from "@/lib/motion";
 import { useMe } from "@/lib/session";
-import { colors, fonts } from "@/theme";
+import { colors, fonts, motion } from "@/theme";
 import { Icon, type LucideIcon } from "./Icon";
+import { Material } from "./Material";
+import { PressableScale } from "./Pressable";
+import { useScreen } from "./Screen";
 import { T } from "./Text";
 
 type Tab = { key: string; label: string; icon: LucideIcon; href: string; fab?: boolean; match?: RegExp };
@@ -48,28 +54,67 @@ export function tabsFor(area: MobileArea | undefined) {
   return SETS.apprenant;
 }
 
-/** Barre d'onglets (m-tabbar) affichée en bas des écrans principaux. */
+/** Icône d'onglet : petit rebond à ressort quand l'onglet devient actif. */
+function TabIcon({ tab, on, count }: { tab: Tab; on: boolean; count: number }) {
+  const reduce = useReducedMotion();
+  const scale = useSharedValue(1);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    if (on && !reduce) scale.value = withSequence(withSpring(1.14, motion.snappy), withSpring(1, motion.spring));
+  }, [on, reduce, scale]);
+  const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+  return (
+    <Animated.View style={style}>
+      <Icon as={tab.icon} size={23} color={on ? colors.text : colors.text4} strokeWidth={on ? 2.2 : 1.75} />
+      {count ? <View style={styles.pip} /> : null}
+    </Animated.View>
+  );
+}
+
+/**
+ * Barre d'onglets (m-tabbar) en bas des écrans principaux : translucide floutée
+ * sur iOS (le contenu glisse dessous), fond opaque sur Android ; retour haptique
+ * de sélection au changement d'onglet, appui à ressort sur le bouton central.
+ */
 export function TabBar({ badges }: { badges?: Partial<Record<string, number>> }) {
   const { me } = useMe();
   const router = useRouter();
   const path = usePathname();
   const insets = useSafeAreaInsets();
+  const screen = useScreen();
+  const id = useId();
+  const setBar = screen?.setBar;
+  useEffect(() => () => setBar?.(id, null), [id, setBar]);
+  const onLayout = useCallback(
+    (e: LayoutChangeEvent) => {
+      const { y, height } = e.nativeEvent.layout;
+      setBar?.(id, { kind: "bottom", top: y, bottom: y + height });
+    },
+    [id, setBar],
+  );
   const tabs = tabsFor(me?.area);
   const unread = { msg: me?.unreadMessages ?? 0, ...badges };
 
   return (
-    <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 10) + 4 }]} accessibilityRole="tablist">
+    <View onLayout={onLayout} style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 10) + 2 }]} accessibilityRole="tablist">
+      <Material soft={screen?.soft} edge="top" />
       {tabs.map((t) => {
         const on = t.match ? t.match.test(path) : path === t.href;
         const count = unread[t.key as keyof typeof unread] ?? 0;
         return (
-          <Pressable
+          <PressableScale
             key={t.key}
             accessibilityRole="tab"
             accessibilityLabel={count ? `${t.label}, ${count} non lu${count > 1 ? "s" : ""}` : t.label}
             accessibilityState={{ selected: on }}
+            scaleTo={t.fab ? 0.92 : 0.94}
             onPress={() => {
-              if (t.fab) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined);
+              if (t.fab) haptic.medium();
+              else if (!on) haptic.selection();
               if (on) return;
               if (t.fab) router.push(t.href as Href);
               else router.replace(t.href as Href);
@@ -82,16 +127,13 @@ export function TabBar({ badges }: { badges?: Partial<Record<string, number>> })
               </View>
             ) : (
               <>
-                <View>
-                  <Icon as={t.icon} size={22} color={on ? colors.text : colors.text4} strokeWidth={on ? 2.2 : 1.75} />
-                  {count ? <View style={styles.pip} /> : null}
-                </View>
-                <T style={{ fontFamily: fonts.medium, fontSize: 10.5, lineHeight: 13, color: on ? colors.text : colors.text4 }} maxFontSizeMultiplier={1.2}>
+                <TabIcon tab={t} on={on} count={count} />
+                <T style={{ fontFamily: on ? fonts.semibold : fonts.medium, fontSize: 10.5, lineHeight: 13, color: on ? colors.text : colors.text4 }} maxFontSizeMultiplier={1.2}>
                   {t.label}
                 </T>
               </>
             )}
-          </Pressable>
+          </PressableScale>
         );
       })}
     </View>
@@ -99,8 +141,8 @@ export function TabBar({ badges }: { badges?: Partial<Record<string, number>> })
 }
 
 const styles = StyleSheet.create({
-  bar: { flexDirection: "row", borderTopWidth: 1, borderTopColor: colors.line, backgroundColor: colors.bg, paddingTop: 6, paddingHorizontal: 6 },
-  tab: { flex: 1, minHeight: 52, alignItems: "center", justifyContent: "center", gap: 3, borderRadius: 12 },
-  fab: { width: 48, height: 48, borderRadius: 16, backgroundColor: colors.ink, alignItems: "center", justifyContent: "center", marginTop: -2 },
+  bar: { zIndex: 10, flexDirection: "row", paddingTop: 6, paddingHorizontal: 6 },
+  tab: { flex: 1, minHeight: 50, alignItems: "center", justifyContent: "center", gap: 3, borderRadius: 12 },
+  fab: { width: 50, height: 50, borderRadius: 17, backgroundColor: colors.ink, alignItems: "center", justifyContent: "center", marginTop: -4 },
   pip: { position: "absolute", top: -2, right: -4, width: 9, height: 9, borderRadius: 5, backgroundColor: colors.rouge, borderWidth: 2, borderColor: colors.bg },
 });
