@@ -32,7 +32,7 @@ export function MatchingList({ candidates, offers, tutors }: { candidates: Match
               {pairs.length === 0 ? (
                 <span className="small muted">Aucune offre ouverte compatible. Prospectez une entreprise du secteur ou publiez une offre.</span>
               ) : pairs.map((p) => (
-                <div key={p.offer.id} className="card-sunk row g10 wrap" style={{ padding: 10 }}>
+                <div key={p.offer.id} className="card-sunk row g10 wrap p-2.5">
                   <div className="col g2 grow min-w-[200px]">
                     <span className="small strong">{p.offer.title}</span>
                     <span className="xs muted">
@@ -43,7 +43,7 @@ export function MatchingList({ candidates, offers, tutors }: { candidates: Match
                   </div>
                   <div className="row g8">
                     <div className="row g6" title="Compatibilité">
-                      <div className="progress mauve" style={{ width: 56 }}><span style={{ width: `${p.score}%` }} /></div>
+                      <div className="progress mauve w-[56px]"><span style={{ width: `${p.score}%` }} /></div>
                       <span className="xs num strong c-mauve">{p.score}</span>
                     </div>
                     <PlaceDialog candidate={c} offer={p.offer} tutors={tutors} />

@@ -221,7 +221,7 @@ export default async function SantePage() {
           <p className="small" style={{ opacity: 0.75 }}>{configured} service{configured > 1 ? "s" : ""} configuré{configured > 1 ? "s" : ""} sur {totalServices} · la disponibilité historique n’est pas encore mesurée (aucune sonde externe)</p>
         </div>
         <div className="col items-end">
-          <span className="display num" style={{ fontSize: 26, fontWeight: 600 }}>{lat ? ms(lat.avg) : "—"}</span>
+          <span className="display num text-[26px] font-semibold">{lat ? ms(lat.avg) : "—"}</span>
           <span className="xs" style={{ opacity: 0.75 }}>latence moyenne de la base ({dbm.ms.length} mesure{dbm.ms.length > 1 ? "s" : ""})</span>
         </div>
       </div>
@@ -233,7 +233,7 @@ export default async function SantePage() {
         </div>
         <div className="list list-pad">
           <div className="list-item flex-wrap">
-            <div className="col" style={{ width: 230 }}><span className="small strong">Console d’administration</span><span className="xs muted">Next.js {nextPkg.version} · cette page</span></div>
+            <div className="col w-[230px]"><span className="small strong">Console d’administration</span><span className="xs muted">Next.js {nextPkg.version} · cette page</span></div>
             <span className="small grow muted min-w-[220px]">Rendue côté serveur à {heure(now)}</span>
             <Badge tone="emeraude" dot>En ligne</Badge>
           </div>
@@ -241,7 +241,7 @@ export default async function SantePage() {
             const down = s.critical && !dbOk;
             return (
               <div key={s.name} className="list-item flex-wrap">
-                <div className="col" style={{ width: 230 }}><span className="small strong">{s.name}</span><span className="xs muted">{s.sub}</span></div>
+                <div className="col w-[230px]"><span className="small strong">{s.name}</span><span className="xs muted">{s.sub}</span></div>
                 <span className="small grow muted min-w-[220px]">{s.on ? s.detail : s.offDetail}</span>
                 {down ? <Badge tone="rouge" dot><X className="i i-sm" />En panne</Badge> : s.on ? <Badge tone="emeraude" dot>Configuré</Badge> : <Badge tone="outline">Non configuré</Badge>}
               </div>

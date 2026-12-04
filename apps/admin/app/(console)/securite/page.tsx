@@ -325,7 +325,7 @@ export default async function SecuritePage({ searchParams }: { searchParams: Pro
                           <div className={`progress ${beta ? "roi" : fl.rollout < 100 ? "mauve" : ""}`} role="progressbar" aria-label={`Déploiement de ${fl.key}`} aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${pct}%` }} /></div>
                         </div>
                       </td>
-                      <td className="small" style={{ whiteSpace: "normal", maxWidth: 260 }}>
+                      <td className="small whitespace-normal max-w-[260px]">
                         {names.length ? <span title={names.join(", ")}>{names.slice(0, 2).join(", ")}{names.length > 2 ? ` +${names.length - 2}` : ""}</span> : <span className="muted">Aucun ciblage</span>}
                       </td>
                       <td className="small muted">{depuis(fl.updatedAt)}</td>

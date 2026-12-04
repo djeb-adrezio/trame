@@ -133,7 +133,7 @@ export default async function EntreprisePage({ params }: { params: Promise<{ id:
                         <div className="col g2 grow min-w-[220px]">
                           <Link href={`/app/offres/${o.id}`} className="small strong text-text">{o.title}</Link>
                           <span className="xs muted">{formationTitle ?? "Toutes formations"}{o.city ? ` · ${o.city}` : ""}{o.startDate ? ` · dès le ${dateCourte(o.startDate)}` : ""}</span>
-                          {o.description ? <span className="xs faint" style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{o.description}</span> : null}
+                          {o.description ? <span className="xs faint line-clamp-2">{o.description}</span> : null}
                         </div>
                         <OfferStatusMenu id={o.id} status={o.status} />
                         <Dialog title="Modifier l'offre" triggerClassName="btn btn-ghost btn-icon btn-sm" triggerLabel={`Modifier l'offre ${o.title}`} trigger={<Pencil className="i i-sm" />} width={620}>
@@ -148,13 +148,13 @@ export default async function EntreprisePage({ params }: { params: Promise<{ id:
                           <div className="col g6">
                             <span className="eyebrow">Candidats compatibles</span>
                             {match.cands.map(({ cd, score, reasons }) => (
-                              <div key={cd.id} className="card-sunk row g10 wrap" style={{ padding: 10 }}>
+                              <div key={cd.id} className="card-sunk row g10 wrap p-2.5">
                                 <Avatar name={cd.name} />
                                 <div className="col g2 grow min-w-[180px]">
                                   <Link href={`/app/apprenants/${cd.id}`} className="small strong text-text">{cd.name}</Link>
                                   <span className="row g4 wrap">{reasons.map((r) => <span key={r.label} className="badge badge-outline">{r.label}</span>)}</span>
                                 </div>
-                                <div className="row g6"><div className="progress mauve" style={{ width: 56 }}><span style={{ width: `${score}%` }} /></div><span className="xs num strong c-mauve">{score}</span></div>
+                                <div className="row g6"><div className="progress mauve w-[56px]"><span style={{ width: `${score}%` }} /></div><span className="xs num strong c-mauve">{score}</span></div>
                                 <PlaceDialog candidate={cd} offer={match.offer} tutors={tutorOpts} />
                               </div>
                             ))}

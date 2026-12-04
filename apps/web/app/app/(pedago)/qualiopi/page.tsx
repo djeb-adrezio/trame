@@ -132,7 +132,7 @@ export default async function QualiopiPage({ searchParams }: { searchParams: SP 
                             <span className="xs faint strong">Preuves automatiques (données de trame)</span>
                             {v.auto.map((a) => (
                               <div key={a.title} className="row g8 small">
-                                {a.ok ? <Check className="i i-sm c-emeraude" aria-label="Satisfaite" /> : <X className="i i-sm" style={{ color: "var(--rouge)" }} aria-label="Insuffisante" />}
+                                {a.ok ? <Check className="i i-sm c-emeraude" aria-label="Satisfaite" /> : <X className="i i-sm text-rouge" aria-label="Insuffisante" />}
                                 <span className="strong">{a.title}</span>
                                 <span className="muted grow">{a.detail}</span>
                                 {a.href ? <Link href={a.href} className="xs link">Voir</Link> : null}

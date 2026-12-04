@@ -81,7 +81,7 @@ export default async function OffresPage() {
         <KpiCard label="Modules par espace" value={nombre(avgModules, 1)} foot={`sur ${Object.keys(MODULES).length} modules au catalogue`} />
       </div>
 
-      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))" }}>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))]">
         {PLAN_ORDER.map((p) => {
           const plan = PLANS[p];
           const hot = p === favorite;

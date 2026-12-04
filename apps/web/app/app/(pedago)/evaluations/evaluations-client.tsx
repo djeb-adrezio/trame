@@ -76,7 +76,7 @@ export function GradeGrid({ evals, learners, initial, sessionId, blocks, today }
   };
 
   return (
-    <section className="card card-flush" style={{ flex: "999 1 640px" }} aria-label="Saisie des notes">
+    <section className="card card-flush flex-[999_1_640px]" aria-label="Saisie des notes">
       <div className="row between wrap" style={{ padding: "12px 16px", borderBottom: "1px solid var(--line)", gap: 12 }}>
         <span className="small muted">Saisie directe · enregistrement automatique · <span className="kbd">Entrée</span> pour descendre · « abs » pour une absence</span>
         <div className="row g8">

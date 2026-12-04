@@ -113,7 +113,7 @@ export default async function FormateurPage({ params }: { params: Params }) {
             {promos.length === 0 ? <p className="small muted">Aucune promotion pour l'instant.</p> : (
               <div className="list">
                 {promos.map((p) => (
-                  <Link key={p.id} href={`/app/promotions/${p.id}`} className="list-item" style={{ padding: "8px 0", color: "var(--text)" }}>
+                  <Link key={p.id} href={`/app/promotions/${p.id}`} className="list-item py-2 text-text">
                     <span className="col grow leading-[1.3] min-w-0"><span className="small strong truncate">{p.name}</span><span className="xs faint truncate">{p.formationTitle}</span></span>
                     {p.status === "terminee" ? <span className="badge">Terminée</span> : null}
                   </Link>

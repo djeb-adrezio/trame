@@ -250,7 +250,7 @@ export function Composer({ action, tenants, initial, defaultSchedule, readOnly }
               <div className="col g2 grow min-w-0">
                 <div className="row between"><span className="xs strong">trame</span><span className="xs faint">maintenant</span></div>
                 <span className="small strong truncate">{title || "Titre de l’annonce"}</span>
-                <span className="xs muted" style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{body || "Le message s’affiche ici."}</span>
+                <span className="xs muted line-clamp-2">{body || "Le message s’affiche ici."}</span>
               </div>
             </div>
           </div>

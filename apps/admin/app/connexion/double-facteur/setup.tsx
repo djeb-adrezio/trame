@@ -85,12 +85,12 @@ export function TwoFactorSetup({ email, canPostpone }: { email: string; canPostp
 
       <div className="row between wrap g8">
         {canPostpone ? (
-          <button type="button" className="link small" style={{ background: "none", border: 0, padding: 0 }} disabled={pending}
+          <button type="button" className="link small bg-transparent border-0 p-0" disabled={pending}
             onClick={() => start(async () => { const r = await postponeTwoFactor(); if (!r.ok) { setError(r.error); return; } router.replace("/"); router.refresh(); })}>
             Plus tard (développement uniquement)
           </button>
         ) : <span className="xs faint">Obligatoire en production.</span>}
-        <button type="button" className="link small" style={{ background: "none", border: 0, padding: 0 }} onClick={async () => { await authClient.signOut(); router.replace("/connexion"); }}>Se déconnecter</button>
+        <button type="button" className="link small bg-transparent border-0 p-0" onClick={async () => { await authClient.signOut(); router.replace("/connexion"); }}>Se déconnecter</button>
       </div>
     </div>
   );

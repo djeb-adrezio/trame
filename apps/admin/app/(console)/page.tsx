@@ -139,8 +139,8 @@ export default async function VueEnsemble({ searchParams }: { searchParams: Prom
       {upsell.length ? (
         <div className="boost" style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 14 }}>
           <BoostMark />
-          <div className="grow" style={{ minWidth: 260 }}>
-            <p className="strong" style={{ color: "var(--mauve-2)" }}>Boost a repéré {upsell.length} espace{upsell.length > 1 ? "s" : ""} au-delà de 90 % de leur quota d’apprenants.</p>
+          <div className="grow min-w-[260px]">
+            <p className="strong text-[var(--mauve-2)]">Boost a repéré {upsell.length} espace{upsell.length > 1 ? "s" : ""} au-delà de 90 % de leur quota d’apprenants.</p>
             <p className="small muted">{upsell.map((t) => `${t.name} (${t.n}/${t.quota}, ${planLabel(t.plan)})`).join(", ")}.{upsellGain > 0 ? ` Une montée vers Pro représenterait +${euros(upsellGain)}/mois.` : ""}</p>
           </div>
           <Link className={buttonClass("default", "sm")} href={upsell.length === 1 ? `/espaces/${upsell[0]!.id}` : "/espaces?tri=quota"}>Voir {upsell.length > 1 ? "les espaces" : "l’espace"}</Link>

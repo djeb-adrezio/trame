@@ -137,7 +137,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
                   <Link key={t.id} href={hrefWith(base, params, { ticket: t.id })} scroll={false} aria-current={on ? "true" : undefined} className="col g4"
                     aria-label={`Ticket ${t.number} : ${t.subject} · ${t.orgName} · priorité ${(PRIORITY_LABEL[t.priority] ?? t.priority).toLowerCase()} · ${(TICKET_STATUS[t.status] ?? t.status).toLowerCase()}`}
                     style={{ padding: "12px 16px", borderBottom: "1px solid var(--line-2)", background: on ? "var(--bg-3)" : "transparent", color: "var(--text)" }}>
-                    <div className="row between g8"><span className="xs faint truncate">#{t.number} · {t.orgName}</span><span className="xs faint" style={{ flex: "none" }}>{depuis(t.lastAt ?? t.updatedAt)}</span></div>
+                    <div className="row between g8"><span className="xs faint truncate">#{t.number} · {t.orgName}</span><span className="xs faint flex-none">{depuis(t.lastAt ?? t.updatedAt)}</span></div>
                     <span className="small strong" style={{ lineHeight: 1.35 }}>{t.subject}</span>
                     <div className="row g6 wrap">
                       <Badge tone={PRIORITY_TONE[t.priority] ?? "neutral"}>{PRIORITY_LABEL[t.priority] ?? t.priority}</Badge>

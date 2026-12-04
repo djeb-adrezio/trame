@@ -191,7 +191,7 @@ async function Conversations({ ctx, sp }: { ctx: { orgId: string; userId: string
                 const sep = day !== lastDay ? (lastDay = day) : null;
                 return (
                   <div key={m.id} className="col g16">
-                    {sep ? <div className="row g8 center xs faint"><span className="hr" style={{ width: 60 }} />{dateLongue(m.createdAt)}<span className="hr" style={{ width: 60 }} /></div> : null}
+                    {sep ? <div className="row g8 center xs faint"><span className="hr w-[60px]" />{dateLongue(m.createdAt)}<span className="hr w-[60px]" /></div> : null}
                     <div className="row g10" style={{ alignItems: "flex-start", maxWidth: "80%", ...(incoming ? {} : { alignSelf: "flex-end", flexDirection: "row-reverse" }) }}>
                       <span className={`avatar${incoming ? "" : " avatar-ink"}`}>{initiales(m.fromName)}</span>
                       <div className="card card-tight" style={{ gap: 4, ...(incoming ? {} : { background: "var(--ink)", color: "var(--on-ink)", borderColor: "var(--ink)" }) }}>

@@ -109,7 +109,7 @@ async function FormationsTab({ org, sp }: { org: string; sp: Awaited<SP> }) {
 
   return (
     <section className="card card-flush">
-      <div className="row between wrap g12" style={{ padding: 14, borderBottom: "1px solid var(--line)" }}>
+      <div className="row between wrap g12 card-bar p-3.5">
         <div className="row g8 wrap grow">
           <SearchParamInput placeholder="Rechercher une formation" label="Rechercher une formation" />
           <SelectParam param="etat" label="État de publication" allLabel="Toutes" options={[{ value: "publie", label: "Publiées" }, { value: "brouillon", label: "Brouillons" }]} />
@@ -130,7 +130,7 @@ async function FormationsTab({ org, sp }: { org: string; sp: Awaited<SP> }) {
                 const cities = [...new Set((r.siteIds ?? []).map((id) => siteCity.get(id)).filter(Boolean))];
                 return (
                   <tr key={r.id}>
-                    <td style={{ whiteSpace: "normal", minWidth: 260 }}>
+                    <td className="whitespace-normal min-w-[260px]">
                       <Link href={`/app/catalogue/${r.id}`} className="col" style={{ lineHeight: 1.3, color: "var(--text)" }}>
                         <span className="strong row g6">{r.title}{r.featured ? <Star className="i i-sm c-mauve" aria-label="Mise en avant" /> : null}</span>
                         <span className="xs faint">{[r.domain, r.certifier, r.rncpCode].filter(Boolean).join(" · ")}</span>
@@ -169,7 +169,7 @@ async function SessionsTab({ org, sp, formationOpts, siteOpts }: { org: string; 
   const fm = new Map(fill.map((f) => [f.id, f.n]));
   return (
     <section className="card card-flush">
-      <div className="row between wrap g12" style={{ padding: 14, borderBottom: "1px solid var(--line)" }}>
+      <div className="row between wrap g12 card-bar p-3.5">
         <SelectParam param="formation" label="Filtrer par formation" allLabel="Toutes les formations" options={formationOpts.map((f) => ({ value: f.id, label: f.label }))} style={{ maxWidth: 380 }} />
         <Dialog trigger={<><Plus className="i i-sm" />Nouvelle session</>} triggerClassName="btn btn-primary btn-sm" title="Nouvelle session" description="Une session (ou promotion) regroupe les apprenants d'une formation sur une période.">
           <SessionForm sessionId={null} formations={formationOpts} sites={siteOpts} defaults={{ formationId: sp.formation }} />
@@ -268,7 +268,7 @@ async function SitesTab({ org, sites, siteOpts }: { org: string; sites: (typeof 
               </div>
               <div className="list">
                 {rs.map((r) => (
-                  <div key={r.id} className="list-item" style={{ padding: "8px 0" }}>
+                  <div key={r.id} className="list-item py-2">
                     <DoorOpen className="i i-sm faint" />
                     <span className="small grow">{r.name}</span>
                     <span className="xs muted num">{r.capacity} places</span>

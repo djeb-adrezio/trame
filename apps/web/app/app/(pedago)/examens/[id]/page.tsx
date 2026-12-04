@@ -233,7 +233,7 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
                       <span className="small strong">{j.name}</span>
                       <span className="xs faint">{j.role}</span>
                     </div>
-                    {exam.pvSignedAt ? <Badge tone="emeraude"><Check className="i" style={{ width: 11, height: 11 }} />Signé</Badge> : <Badge tone="outline">À signer</Badge>}
+                    {exam.pvSignedAt ? <Badge tone="emeraude"><Check className="i size-[11px]" />Signé</Badge> : <Badge tone="outline">À signer</Badge>}
                   </div>
                 ))}
               </div>

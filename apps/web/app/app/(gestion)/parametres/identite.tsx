@@ -119,7 +119,7 @@ export function IdentityEditor({ initial, assets, slug, kindLabel, showUai, canA
                 <input id="id-color-picker" type="color" value={HEX_COLOR.test(color) ? color.toLowerCase() : "#0a0a0b"} onChange={(e) => pickColor(e.target.value)} style={{ width: 44, height: 34, padding: 2, border: "1px solid var(--line)", borderRadius: 8, background: "var(--bg)", cursor: "pointer" }} />
                 <label htmlFor="id-color-hex" className="sr-only">Code hexadécimal de la couleur</label>
                 <input
-                  id="id-color-hex" className="input mono" style={{ width: 120 }} value={hexDraft} placeholder="#RRGGBB" maxLength={7}
+                  id="id-color-hex" className="input mono w-[120px]" value={hexDraft} placeholder="#RRGGBB" maxLength={7}
                   aria-invalid={hexDraft !== "" && !HEX_COLOR.test(hexDraft)}
                   onChange={(e) => {
                     let v = e.target.value.trim().toUpperCase();
@@ -295,9 +295,9 @@ function CataloguePreview({ name, kindLabel, logo, banner, color, title, tagline
   return (
     <div style={{ border: "1px solid var(--line)", borderRadius: 12, overflow: "hidden", background: "var(--bg-2)" }} aria-label="Aperçu du catalogue public" role="img">
       <div className="row g6" style={{ padding: "6px 10px", background: "var(--bg-3)", borderBottom: "1px solid var(--line)", alignItems: "center" }} aria-hidden="true">
-        <span style={{ width: 8, height: 8, borderRadius: 99, background: "var(--line)" }} />
-        <span style={{ width: 8, height: 8, borderRadius: 99, background: "var(--line)" }} />
-        <span style={{ width: 8, height: 8, borderRadius: 99, background: "var(--line)" }} />
+        <span className="size-2 rounded-full bg-line" />
+        <span className="size-2 rounded-full bg-line" />
+        <span className="size-2 rounded-full bg-line" />
       </div>
       <div className="row between wrap g10" style={{ background: "var(--bg)", padding: "10px 14px", borderBottom: "1px solid var(--line)", alignItems: "center" }}>
         <div className="row g8" style={{ alignItems: "center", minWidth: 0 }}>

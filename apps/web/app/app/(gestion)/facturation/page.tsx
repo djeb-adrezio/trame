@@ -164,8 +164,8 @@ async function Factures({ orgId, sp, year }: { orgId: string; sp: SP; year: stri
           <Pagination page={page} pageSize={PAGE_SIZE} total={total} basePath="/app/facturation" params={params} />
         </section>
 
-        <aside className="col g16" style={{ flex: "1 1 320px", minWidth: 0 }}>
-          <Card style={{ gap: 10 }}>
+        <aside className="col g16 flex-[1_1_320px] min-w-0">
+          <Card className="gap-2.5">
             <CardHeader title={`Encaissements ${year}`} actions={<span className="xs faint">par mois</span>} />
             <div className="bars" style={{ height: 110 }} role="img" aria-label={`Encaissements mensuels ${year} : ${monthly.map((v, m) => `${MONTHS[m]} ${euros(v)}`).join(", ")}`}>
               {monthly.map((v, m) => <i key={m} className={m === currentMonth ? "emeraude" : m > currentMonth ? "soft" : undefined} style={{ height: `${Math.max(2, Math.round((v / maxM) * 100))}%` }} title={`${MONTHS[m]} : ${euros(v)}`} />)}
@@ -190,7 +190,7 @@ async function Factures({ orgId, sp, year }: { orgId: string; sp: SP; year: stri
               </>
             ) : <span className="small text-text-2">Aucune facture en retard : rien à relancer aujourd'hui.</span>}
           </section>
-          <Card style={{ gap: 12 }}>
+          <Card className="gap-3">
             <CardHeader title="Bilan pédagogique et financier" actions={<span className="badge badge-outline">Exercice {year}</span>} />
             <span className="small muted">trame prépare le cadre C (produits par financeur) et l'effectif formé à partir de vos factures et contrats. À transmettre avant le 31 mai {Number(year) + 1}.</span>
             <Link href={`/app/facturation?onglet=bpf&annee=${year}`} className="btn btn-sm self-start"><Landmark className="i i-sm" />Préparer le BPF</Link>

@@ -24,7 +24,7 @@ export function BoostCheck({ action }: { action: () => Promise<ActionResult<Chec
       {err ? <p className="small c-rouge">{err}</p> : null}
       {res ? (
         <div className="col g8 small text-text-2" aria-live="polite">
-          <span className="strong" style={{ color: "var(--mauve-2)" }}>{res.verdict}</span>
+          <span className="strong text-[var(--mauve-2)]">{res.verdict}</span>
           {res.missing.length ? (
             <div className="col g4"><span className="xs strong">À compléter</span><ul className="m-0 pl-[18px]">{res.missing.map((m) => <li key={m}>{m}</li>)}</ul></div>
           ) : <span className="c-emeraude">Aucune mention manquante détectée.</span>}

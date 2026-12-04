@@ -81,7 +81,7 @@ export function BoostSuggest({ indicator }: { indicator: number }) {
       <span className="row g6 xs c-mauve strong"><BoostMark />{boost ? "Suggestions de Boost" : "Pistes standard"}</span>
       {items.length === 0 ? <span className="xs faint">Aucune nouvelle piste : les preuves usuelles sont déjà listées.</span> : null}
       {items.map((s) => (
-        <div key={s.title} className="row between g8 card-sunk" style={{ padding: "8px 10px" }}>
+        <div key={s.title} className="row between g8 card-sunk px-2.5 py-2">
           <div className="col min-w-0">
             <span className="small strong">{s.title}</span>
             {s.why ? <span className="xs faint">{s.why}</span> : null}

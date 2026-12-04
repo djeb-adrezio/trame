@@ -103,7 +103,7 @@ export default async function CandidaturePage({ params }: { params: Promise<{ id
           <section className="boost" aria-label="Analyse Boost">
             <div className="row between g12 wrap">
               <div className="boost-h"><span className="boost-mark"><Zap className="i" /></span>Adéquation à la formation {f.title}</div>
-              {a.score != null ? <span className="display c-mauve" style={{ fontSize: 26, fontWeight: 600 }}>{a.score}<span className="small">/100</span></span> : null}
+              {a.score != null ? <span className="display c-mauve text-[26px] font-semibold">{a.score}<span className="small">/100</span></span> : null}
             </div>
             {a.score != null ? <div className="progress mauve"><span style={{ width: `${a.score}%` }} /></div> : null}
             {boost.summary ? <p className="small text-text-2">{boost.summary}</p> : (
@@ -114,13 +114,13 @@ export default async function CandidaturePage({ params }: { params: Promise<{ id
                 {boost.strengths.length ? (
                   <div className="col g6 small">
                     <span className="strong text-text">Points forts</span>
-                    {boost.strengths.map((x) => <span key={x} className="row g8" style={{ alignItems: "flex-start", color: "var(--text-2)" }}><Check className="i i-sm c-emeraude mt-0.5" />{x}</span>)}
+                    {boost.strengths.map((x) => <span key={x} className="row g8 items-start text-text-2"><Check className="i i-sm c-emeraude mt-0.5" />{x}</span>)}
                   </div>
                 ) : null}
                 {boost.risks.length ? (
                   <div className="col g6 small">
                     <span className="strong text-text">Points de vigilance</span>
-                    {boost.risks.map((x) => <span key={x} className="row g8" style={{ alignItems: "flex-start", color: "var(--text-2)" }}><MailWarning className="i i-sm c-rouge mt-0.5" />{x}</span>)}
+                    {boost.risks.map((x) => <span key={x} className="row g8 items-start text-text-2"><MailWarning className="i i-sm c-rouge mt-0.5" />{x}</span>)}
                   </div>
                 ) : null}
               </div>
@@ -165,7 +165,7 @@ export default async function CandidaturePage({ params }: { params: Promise<{ id
               {a.interviewAt ? (
                 <div className="card-sunk row g12">
                   <span className="ic-box ic-soft-roi"><CalendarClock className="i" /></span>
-                  <div className="col g2 grow"><span className="small strong" style={{ textTransform: "capitalize" }}>{dateLongue(a.interviewAt)}, {heure(a.interviewAt)}</span><span className="xs muted">{depuis(a.interviewAt).startsWith("il y a") && !upcoming ? `Entretien passé (${depuis(a.interviewAt)})` : "Heure de La Réunion"}</span></div>
+                  <div className="col g2 grow"><span className="small strong capitalize">{dateLongue(a.interviewAt)}, {heure(a.interviewAt)}</span><span className="xs muted">{depuis(a.interviewAt).startsWith("il y a") && !upcoming ? `Entretien passé (${depuis(a.interviewAt)})` : "Heure de La Réunion"}</span></div>
                 </div>
               ) : null}
               <ActionForm action={saveInterview} className="col g10" closeOnSuccess={false}>
@@ -302,7 +302,7 @@ export default async function CandidaturePage({ params }: { params: Promise<{ id
                     <Avatar name={m.fromName} />
                     <div className="col g2 grow min-w-0">
                       <span className="row g6 small"><span className="strong truncate">{m.subject ?? m.fromName}</span>{m.channel === "email" ? <Mail className="i i-sm faint" aria-label="E-mail" /> : null}</span>
-                      <span className="xs muted" style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{m.body}</span>
+                      <span className="xs muted line-clamp-2">{m.body}</span>
                       <span className="xs faint">{m.fromName} · {depuis(m.createdAt)}</span>
                     </div>
                   </div>

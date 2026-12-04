@@ -50,7 +50,7 @@ export function SpacesTable({ rows, canWrite, canImpersonate }: { rows: SpaceRow
         <table className="table">
           <thead>
             <tr>
-              {canWrite ? <th style={{ width: 36 }}><input type="checkbox" aria-label="Tout sélectionner" checked={all} onChange={() => setSel(all ? new Set() : new Set(rows.map((r) => r.id)))} /></th> : null}
+              {canWrite ? <th className="w-[36px]"><input type="checkbox" aria-label="Tout sélectionner" checked={all} onChange={() => setSel(all ? new Set() : new Set(rows.map((r) => r.id)))} /></th> : null}
               <th>Espace</th><th>Type</th><th>Commune</th><th>Plan</th><th>Hébergement</th><th>Apprenants</th><th className="r">Util.</th><th className="r">Revenu / mois</th><th>Statut</th><th><span className="sr-only">Actions</span></th>
             </tr>
           </thead>

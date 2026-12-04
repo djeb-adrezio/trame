@@ -202,7 +202,7 @@ async function DayView({ orgId, orgName, sender, day, today, selected, hrefBase,
 
       {current ? <Sheet orgId={orgId} c={current} learners={learners.filter((l) => l.sessionId === current.sessionId)} rows={rows.filter((r) => r.courseId === current.id)} /> : null}
 
-      <aside className="col g16" style={{ flex: "1 1 320px", minWidth: 0 }}>
+      <aside className="col g16 flex-[1_1_320px] min-w-0">
         <section className="card gap-3" aria-labelledby="abs-t">
           <div className="card-h"><h2 id="abs-t" className="h3">Absences à traiter</h2><Badge tone={toValidate.length + groupedUnjustified.length ? "rouge" : "emeraude"}>{toValidate.length + groupedUnjustified.length}</Badge></div>
           {toValidate.slice(0, 3).map((a) => (
@@ -411,7 +411,7 @@ function AbsencesView({ absences, filtre, hrefBase, orgName, sender }: { absence
               })}
             </tbody>
           </table>
-          {list.length > 150 ? <p className="xs faint" style={{ padding: "10px 16px" }}>150 premières absences affichées sur {list.length}.</p> : null}
+          {list.length > 150 ? <p className="xs faint px-4 py-2.5">150 premières absences affichées sur {list.length}.</p> : null}
         </div>
       )}
     </section>
@@ -432,14 +432,14 @@ async function AssiduiteView({ orgId, since, bySession }: { orgId: string; since
         {sessions.length === 0 ? <div className="p-4"><Empty icon={CalendarDays} title="Pas encore d'émargement sur la période" /></div> : (
           <div className="table-wrap">
             <table className="table">
-              <thead><tr><th>Session</th><th style={{ width: 200 }}>Assiduité</th><th className="r">Absences</th><th className="r">Retards</th><th className="r">Relevé</th></tr></thead>
+              <thead><tr><th>Session</th><th className="w-[200px]">Assiduité</th><th className="r">Absences</th><th className="r">Retards</th><th className="r">Relevé</th></tr></thead>
               <tbody>
                 {sessions.map((s) => {
                   const t = bySession.get(s.id)!;
                   return (
                     <tr key={s.id}>
                       <td className="whitespace-normal"><span className="strong small">{s.name}</span></td>
-                      <td><div className="row g8"><Progress value={(t.rate ?? 0) * 100} tone={(t.rate ?? 0) < 0.85 ? "rouge" : "emeraude"} /><span className="num strong small" style={{ width: 44, textAlign: "right" }}>{t.rate === null ? "—" : pourcent(t.rate)}</span></div></td>
+                      <td><div className="row g8"><Progress value={(t.rate ?? 0) * 100} tone={(t.rate ?? 0) < 0.85 ? "rouge" : "emeraude"} /><span className="num strong small w-11 text-right">{t.rate === null ? "—" : pourcent(t.rate)}</span></div></td>
                       <td className="r num">{t.absent}</td>
                       <td className="r num">{t.retard}</td>
                       <td className="r"><a className="btn btn-sm btn-ghost btn-icon" href={`/app/emargement/releve?session=${s.id}`} target="_blank" rel="noreferrer" aria-label={`Relevé mensuel PDF — ${s.name}`} title="Relevé mensuel (PDF)"><Download className="i i-sm" /></a></td>

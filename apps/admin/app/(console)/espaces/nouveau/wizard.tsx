@@ -189,7 +189,7 @@ export function Wizard({ communes, neonSimulationForced, inviterName }: { commun
       <div className="col g16" style={{ flex: "999 1 520px", minWidth: 0 }}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={step} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -6 }} transition={{ duration: 0.18 }}
-            className="card" style={{ padding: 24, gap: 18 }}>
+            className="card p-6 gap-[18px]">
             {step === 1 ? (
               <>
                 <div className="col g4"><h2 className="h2">Organisme</h2><p className="small muted">Identité légale de l’espace. Le SIRET suffit pour pré-remplir le reste.</p></div>
@@ -198,7 +198,7 @@ export function Wizard({ communes, neonSimulationForced, inviterName }: { commun
                   <Button variant="mauve" icon={Zap} onClick={prefill} loading={pending} disabled={siret.replace(/\D/g, "").length !== 14}>Pré-remplir</Button>
                 </div>
                 {lookup ? <div className={cn("alert", lookup.ok ? "alert-mauve" : "alert-roi")} role="status"><Zap className="i" /><p className="small">{lookup.text}</p></div> : null}
-                <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))" }}>
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))]">
                   <div className="field"><label className="label" htmlFor={`${uid}-name`}>Raison sociale</label><input id={`${uid}-name`} className="input" value={name} onChange={(e) => setName(e.target.value)} {...field("name")} />{err("name")}</div>
                   <div className="field"><label className="label" htmlFor={`${uid}-nda`}>N° de déclaration d’activité</label><input id={`${uid}-nda`} className="input mono" value={nda} onChange={(e) => setNda(e.target.value)} placeholder="04 97 XXXXX 97" /></div>
                   <div className="field"><label className="label" htmlFor={`${uid}-city`}>Commune du siège</label><select id={`${uid}-city`} className="select" value={city} onChange={(e) => setCity(e.target.value)}>{communes.map((c) => <option key={c}>{c}</option>)}</select></div>
@@ -235,7 +235,7 @@ export function Wizard({ communes, neonSimulationForced, inviterName }: { commun
                   {(["essentiel", "pro", "reseau"] as const).map((k) => (
                     <label key={k} className="card" style={sel(plan === k, "var(--mauve)")}>
                       <span className="row between"><span className="strong">{PLANS[k].label}</span><input type="radio" name="plan" checked={plan === k} onChange={() => setPlan(k)} /></span>
-                      <span className="display" style={{ fontSize: 26, fontWeight: 600 }}>{k === "reseau" ? "Sur devis" : <>{eur(PLANS[k].priceCents)} <span className="small muted">/ mois HT</span></>}</span>
+                      <span className="display text-[26px] font-semibold">{k === "reseau" ? "Sur devis" : <>{eur(PLANS[k].priceCents)} <span className="small muted">/ mois HT</span></>}</span>
                       <span className="xs muted">{k === "essentiel" ? "150 apprenants · 10 sièges · Boost standard" : k === "pro" ? "600 apprenants · 40 sièges · desktop · Boost étendu" : "Multi-sites, illimité, hébergement dédié possible"}</span>
                     </label>
                   ))}
@@ -294,7 +294,7 @@ export function Wizard({ communes, neonSimulationForced, inviterName }: { commun
             {step === 4 ? (
               <>
                 <div className="col g4"><h2 className="h2">Administrateur & accès</h2><p className="small muted">La première personne invitée reçoit tous les droits sur l’espace.</p></div>
-                <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))" }}>
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))]">
                   <div className="field"><label className="label" htmlFor={`${uid}-an`}>Prénom et nom</label><input id={`${uid}-an`} className="input" value={adminName} onChange={(e) => setAdminName(e.target.value)} autoComplete="off" {...field("adminName")} />{err("adminName")}</div>
                   <div className="field"><label className="label" htmlFor={`${uid}-ae`}>E-mail</label><input id={`${uid}-ae`} type="email" className="input" value={adminEmail} onChange={(e) => setAdminEmail(e.target.value)} autoComplete="off" {...field("adminEmail")} />{err("adminEmail")}</div>
                   <div className="field"><label className="label" htmlFor={`${uid}-ap`}>Téléphone (facultatif)</label><input id={`${uid}-ap`} className="input" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="0692 00 00 00" /></div>

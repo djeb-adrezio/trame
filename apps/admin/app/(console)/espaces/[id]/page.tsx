@@ -138,10 +138,10 @@ export default async function EspacePage({ params, searchParams }: { params: Pro
 
   return (
     <>
-      <div className="card" style={{ padding: 24, gap: 18 }}>
+      <div className="card p-6 gap-[18px]">
         <div className="row g16 wrap items-start">
           <span className="avatar avatar-xl avatar-sq" aria-hidden="true" style={t.brandColor ? { background: t.brandColor, color: "#fff" } : undefined}>{initials(o.name)}</span>
-          <div className="col g8 grow" style={{ minWidth: 260 }}>
+          <div className="col g8 grow min-w-[260px]">
             <div className="row g10 wrap">
               <h1 className="h1">{o.name}</h1>
               <TenantStatus status={t.status} suffix={trialLeft !== null ? (trialLeft >= 0 ? `J-${trialLeft}` : "échu") : undefined} />

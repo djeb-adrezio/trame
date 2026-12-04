@@ -215,7 +215,7 @@ export default async function PromotionPage({ params }: { params: Params }) {
               {evals.length === 0 ? <p className="small muted">Aucune évaluation pour l'instant.</p> : (
                 <div className="list">
                   {evals.slice(0, 6).map((e) => (
-                    <div key={e.id} className="list-item" style={{ padding: "8px 0" }}>
+                    <div key={e.id} className="list-item py-2">
                       <span className="col grow leading-[1.3] min-w-0"><span className="small strong truncate">{e.title}</span><span className="xs faint">{[e.block, dateCourte(e.date)].filter(Boolean).join(" · ")}</span></span>
                       <span className="xs muted num">coef. {nombre(Number(e.coefficient), 1)}</span>
                     </div>
@@ -231,7 +231,7 @@ export default async function PromotionPage({ params }: { params: Params }) {
               {exams.length === 0 ? <p className="small muted">Aucune session d'examen pour cette promotion.</p> : (
                 <div className="list">
                   {exams.map((x) => (
-                    <Link key={x.id} href={`/app/examens/${x.id}`} className="list-item" style={{ padding: "8px 0", color: "var(--text)" }}>
+                    <Link key={x.id} href={`/app/examens/${x.id}`} className="list-item py-2 text-text">
                       <span className="col grow leading-[1.3] min-w-0"><span className="small strong truncate">{x.title}</span><span className="xs faint">{dateCourte(x.date)}</span></span>
                       <StatusBadge status={x.status} label={EXAM_STATUS_LABEL[x.status] ?? x.status} />
                     </Link>

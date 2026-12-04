@@ -59,7 +59,7 @@ function TemplateFields({ tpl }: { tpl?: Tpl }) {
       ) : null}
       <details className="card-sunk small" open={!!body}>
         <summary className="strong cursor-pointer">Aperçu avec un exemple</summary>
-        <p style={{ whiteSpace: "pre-wrap", marginTop: 8, color: "var(--text-2)" }}>{preview || "—"}</p>
+        <p className="whitespace-pre-wrap mt-2 text-text-2">{preview || "—"}</p>
       </details>
     </>
   );
@@ -127,7 +127,7 @@ export function GenerateButton({ templates, sessions, presetTemplateId, label = 
       {kind === "convocation" ? (
         <div className="row g12">
           <label className="field flex-1"><span className="label">Date ({"{{date}}"})</span><input type="date" name="date" className="input" /></label>
-          <label className="field" style={{ width: 140 }}><span className="label">Heure ({"{{heure}}"})</span><input type="time" name="time" className="input" /></label>
+          <label className="field w-[140px]"><span className="label">Heure ({"{{heure}}"})</span><input type="time" name="time" className="input" /></label>
         </div>
       ) : null}
       <fieldset className="col g6 border-0 p-0 m-0">

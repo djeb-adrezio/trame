@@ -171,7 +171,7 @@ export default async function CommunicationPage({ searchParams }: { searchParams
         </>
       ) : (
         <div className="card card-flush">
-          <div className="col g10" style={{ padding: "16px 20px", borderBottom: "1px solid var(--line)" }}>
+          <div className="col g10 card-bar px-5 py-4">
             <div className="row g8 wrap" role="group" aria-label="Filtrer par statut">
               {STATUTS.map((s) => <ChipLink key={s.value} href={hrefWith(BASE, sp, { statut: s.value || null })} on={statut === s.value}>{s.label}</ChipLink>)}
             </div>

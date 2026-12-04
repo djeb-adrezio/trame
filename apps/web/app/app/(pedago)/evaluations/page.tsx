@@ -114,9 +114,9 @@ export default async function EvaluationsPage({ searchParams }: { searchParams: 
 
       <div className="flex flex-wrap gap-4 items-start">
         {learners.length === 0 ? (
-          <Card style={{ flex: "999 1 640px" }}><Empty icon={GraduationCap} title="Aucun apprenant dans cette session">Les apprenants à l&apos;étape « Formation » apparaissent ici.</Empty></Card>
+          <Card className="flex-[999_1_640px]"><Empty icon={GraduationCap} title="Aucun apprenant dans cette session">Les apprenants à l&apos;étape « Formation » apparaissent ici.</Empty></Card>
         ) : shown.length === 0 ? (
-          <Card style={{ flex: "999 1 640px" }}>
+          <Card className="flex-[999_1_640px]">
             <Empty icon={GraduationCap} title="Aucune évaluation sur cette période" action={<EvaluationButton sessionId={sessionId} blocks={blocks} defaultDate={today} />}>
               Créez une première évaluation : elle apparaîtra comme une colonne de la grille de saisie.
             </Empty>
@@ -143,7 +143,7 @@ export default async function EvaluationsPage({ searchParams }: { searchParams: 
             <span className="xs faint">Valider publie le bulletin sur le portail de l&apos;apprenant. Le formateur relit chaque appréciation.</span>
           </section>
 
-          <Card style={{ gap: 10 }}>
+          <Card className="gap-2.5">
             <h2 className="h3">Répartition des moyennes</h2>
             {avgs.length ? (
               <>

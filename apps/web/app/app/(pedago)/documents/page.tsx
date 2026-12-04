@@ -129,7 +129,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: SP
         <Card flush>
           <div className="row between wrap g12" style={{ padding: 16, borderBottom: "1px solid var(--line-2)" }}>
             <form method="get" action="/app/documents" className="row g8 wrap">
-              <div className="input-wrap" style={{ width: 240 }}>
+              <div className="input-wrap w-[240px]">
                 <Search className="i i-sm" aria-hidden="true" />
                 <input name="q" className="input" placeholder="Titre ou apprenant…" defaultValue={q} aria-label="Rechercher" />
               </div>
@@ -163,7 +163,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: SP
                     return (
                       <tr key={d.id}>
                         <td><input type="checkbox" name="ids" value={d.id} form="bulk-docs" aria-label={`Sélectionner ${d.title}`} /></td>
-                        <td style={{ whiteSpace: "normal", minWidth: 260 }}>
+                        <td className="whitespace-normal min-w-[260px]">
                           <a href={pdf} target="_blank" rel="noreferrer" className="strong link">{d.title}</a>
                           <div className="xs faint">{firstName ? fullName({ firstName, lastName }) : "Document de l'espace"}{d.signedAt ? ` · signé le ${dateCourte(d.signedAt)}` : ""}</div>
                         </td>

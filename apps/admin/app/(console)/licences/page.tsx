@@ -109,7 +109,7 @@ export default async function LicencesPage({ searchParams }: { searchParams: Pro
 
       <div className="split-2-1">
         <div className="card card-flush" style={{ alignSelf: "start" }}>
-          <div className="col g12" style={{ padding: "16px 20px", borderBottom: "1px solid var(--line)" }}>
+          <div className="col g12 card-bar px-5 py-4">
             <nav className="tabs border-0" aria-label="Statut des licences">
               {STATUT_VIEWS.map((s) => (
                 <Link key={s.value} href={hrefWith(BASE, sp, { statut: s.value || null, cle: null })} scroll={false} className={`tab${f.statut === s.value ? " on" : ""}`} aria-current={f.statut === s.value ? "page" : undefined}>{s.label}</Link>
@@ -124,8 +124,8 @@ export default async function LicencesPage({ searchParams }: { searchParams: Pro
               <AutoSubmitSelect name="plan" value={f.plan} label="Plan" width={130} options={[{ value: "", label: "Tous les plans" }, ...plans.map((p) => ({ value: p.value, label: p.label }))]} />
               <AutoSubmitSelect name="canal" value={f.canal} label="Canal" width={160} options={[{ value: "", label: "Tous les canaux" }, ...channels]} />
               <AutoSubmitSelect name="lot" value={f.lot} label="Lot" width={190} options={[{ value: "", label: "Tous les lots" }, ...batches.map((b) => ({ value: b.label!, label: `${b.label} (${b.n})` }))]} />
-              <button type="submit" className="btn btn-sm" style={{ height: 34 }}>Filtrer</button>
-              {hasFilters ? <Link href={BASE} className="btn btn-sm btn-ghost" style={{ height: 34 }}>Effacer</Link> : null}
+              <button type="submit" className="btn btn-sm h-[34px]">Filtrer</button>
+              {hasFilters ? <Link href={BASE} className="btn btn-sm btn-ghost h-[34px]">Effacer</Link> : null}
             </Form>
           </div>
 

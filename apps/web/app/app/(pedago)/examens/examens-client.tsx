@@ -138,7 +138,7 @@ export function ConvocationButton({ examId, defaultBody, count, place }: { examI
     >
       <input type="hidden" name="examId" value={examId} />
       <div className="row g12 wrap">
-        <label className="field" style={{ width: 140 }}>
+        <label className="field w-[140px]">
           <span className="label">Heure</span>
           <input type="time" name="time" className="input" defaultValue="08:00" required />
         </label>
@@ -154,7 +154,7 @@ export function ConvocationButton({ examId, defaultBody, count, place }: { examI
       </label>
       <details className="card-sunk small">
         <summary className="strong cursor-pointer">Aperçu avec un exemple</summary>
-        <p style={{ whiteSpace: "pre-wrap", marginTop: 8, color: "var(--text-2)" }}>{preview}</p>
+        <p className="whitespace-pre-wrap mt-2 text-text-2">{preview}</p>
       </details>
       <label className="check small"><input type="checkbox" name="email" defaultChecked /> Envoyer aussi chaque convocation par e-mail</label>
     </FormModal>
@@ -227,7 +227,7 @@ export function ResultRow({ examId, learnerId, name, blocks, initial }: {
         <ActionForm id={formId} action={saveExamResult} onSuccess={() => { setDirty(false); router.refresh(); }} className="g0">
           <input type="hidden" name="examId" value={examId} />
           <input type="hidden" name="learnerId" value={learnerId} />
-          {invalid ? <span className="xs" style={{ color: "var(--rouge)" }}>Note entre 0 et 20</span> : (
+          {invalid ? <span className="xs text-rouge">Note entre 0 et 20</span> : (
             <SubmitButton size="sm" variant={dirty ? "primary" : "ghost"}><Save className="i i-sm" />Enregistrer</SubmitButton>
           )}
         </ActionForm>

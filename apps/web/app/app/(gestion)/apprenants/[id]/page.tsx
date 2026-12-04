@@ -195,7 +195,7 @@ export default async function FichePage({ params, searchParams }: { params: Prom
       <section className="card" style={{ gap: 22 }}>
         <div className="row g16 wrap items-start">
           <Avatar name={fullName(l)} size="xl" ink />
-          <div className="col g6 grow" style={{ minWidth: 260 }}>
+          <div className="col g6 grow min-w-[260px]">
             <div className="row g10 wrap">
               <Badge tone={l.filAlert ? "rouge" : step === "certification" ? "emeraude" : "mauve"} dot>{filStep(step).label}</Badge>
               {l.funding ? <Badge tone="outline">{fundingLabel(l.funding, true)}</Badge> : null}

@@ -179,7 +179,7 @@ export default async function ContratsPage({ searchParams }: { searchParams: Pro
                       <td><StatusBadge status={c.status} label={CONTRACT_STATUSES[c.status as keyof typeof CONTRACT_STATUSES] ?? c.status} /></td>
                       <td>
                         <div className="row g4">
-                          {c.boostFilled && ["brouillon", "a_signer"].includes(c.status) ? <span className="badge badge-mauve"><Zap className="i" style={{ width: 11, height: 11 }} />À vérifier</span> : null}
+                          {c.boostFilled && ["brouillon", "a_signer"].includes(c.status) ? <span className="badge badge-mauve"><Zap className="i size-[11px]" />À vérifier</span> : null}
                           {late ? <span className="badge badge-rouge">Hors délai</span> : null}
                           {trial ? <span className="badge badge-rouge">Fin d'essai {dateCourte(c.trialEndDate)}</span> : null}
                           {c.depositRef ? <span className="xs faint mono">{c.depositRef}</span> : null}

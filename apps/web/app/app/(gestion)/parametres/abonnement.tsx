@@ -100,7 +100,7 @@ export async function Abonnement({ ctx }: { ctx: OrgContext }) {
               <div key={f.feature} className="row g10">
                 <span className="xs muted" style={{ width: 220 }}>{FEATURE_LABEL[f.feature] ?? f.feature}</span>
                 <span className="progress mauve"><span style={{ width: `${Math.max(4, Math.round((f.n / (used || 1)) * 100))}%` }} /></span>
-                <span className="xs num strong" style={{ width: 40, textAlign: "right" }}>{f.n}</span>
+                <span className="xs num strong w-10 text-right">{f.n}</span>
               </div>
             ))}
           </div>

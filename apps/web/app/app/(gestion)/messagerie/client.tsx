@@ -103,7 +103,7 @@ export function CampaignForm({ save, draft, audiences, max }: {
             } else if (!r.ok) toast({ tone: "erreur", title: "Boost n'a pas pu rédiger", body: r.error });
           })}>{pending ? <Spinner /> : <Zap className="i i-sm" />}Proposer un texte</button>
         </div>
-        {note ? <span className="xs" style={{ color: "var(--mauve-2)" }}>{note}</span> : null}
+        {note ? <span className="xs text-[var(--mauve-2)]">{note}</span> : null}
       </div>
       <Field label="Message" htmlFor="c-body"><textarea id="c-body" name="body" className="textarea" style={{ minHeight: 140 }} value={body} onChange={(e) => setBody(e.target.value)} /></Field>
       <Field label="Programmer l'envoi (facultatif)" htmlFor="c-when" hint="Heure de La Réunion. Utilisé par le bouton « Programmer ».">

@@ -131,7 +131,7 @@ export default async function FormateursPage({ searchParams }: { searchParams: S
           <div className="card-bar py-3.5"><span className="h3">Invitations en attente</span></div>
           <div className="list list-pad">
             {invites.map((i) => (
-              <div key={i.id} className="list-item" style={{ padding: "10px 16px" }}>
+              <div key={i.id} className="list-item px-4 py-2.5">
                 <Mail className="i i-sm faint" />
                 <span className="small grow">{i.email}</span>
                 {i.expiresAt.getTime() < now.getTime() ? <span className="badge badge-rouge">Expirée</span> : <span className="xs muted">expire le {dateHeure(i.expiresAt)}</span>}
@@ -149,7 +149,7 @@ export default async function FormateursPage({ searchParams }: { searchParams: S
           </div>
           <div className="list list-pad">
             {externals.map((x) => (
-              <div key={x.name} className="list-item" style={{ padding: "10px 16px" }}>
+              <div key={x.name} className="list-item px-4 py-2.5">
                 <Avatar name={x.name ?? "?"} />
                 <span className="small strong grow">{x.name}</span>
                 {planning ? <Link className="xs" href={`/app/planning?formateur=${encodeURIComponent(`nom:${x.name}`)}`}>{x.n} cours à venir</Link> : <span className="xs muted">{x.n} cours à venir</span>}

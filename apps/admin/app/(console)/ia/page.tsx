@@ -201,7 +201,7 @@ export default async function IaPage({ searchParams }: { searchParams: Promise<R
             <div className="card-h"><h2 className="h3">Quotas mensuels par plan</h2><Link className="btn btn-sm" href="/offres">Offres & modules</Link></div>
             <div className="grid" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 8 }}>
               {(Object.keys(PLANS) as (keyof typeof PLANS)[]).map((p) => (
-                <div key={p} className="card-sunk col g2" style={{ padding: 12 }}>
+                <div key={p} className="card-sunk col g2 p-3">
                   <span className="xs muted">{PLANS[p].label}</span>
                   <span className="strong num">{PLANS[p].boost ? nombre(PLANS[p].boost) : "Sur mesure"}</span>
                 </div>

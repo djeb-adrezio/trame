@@ -131,6 +131,21 @@
 .card-sec { padding: 16px 20px; }
 .card-foot { padding: 12px 16px; border-top: 1px solid var(--line-2); }
 
+/* Le Fil : couloirs groupés et cartes glissables */
+.kanban { display: flex; gap: 12px; align-items: flex-start; min-width: max-content; }
+.kanban-lane {
+  width: 272px; flex: none; display: flex; flex-direction: column; gap: 10px; padding: 10px; border-radius: 18px;
+  background: var(--app-seg-bg); outline: 2px solid transparent; outline-offset: -2px;
+  transition: background-color var(--t) var(--ease-out), outline-color var(--t) var(--ease-out);
+}
+.kanban-lane.is-hl { outline-color: var(--mauve); }
+.kanban-lane.is-over { background: var(--mauve-tint); outline: 2px dashed var(--mauve); }
+.kanban-count { background: var(--bg); box-shadow: var(--app-sh-pill); }
+.kanban-card { gap: 10px; cursor: grab; position: relative; }
+.kanban-card:active { cursor: grabbing; }
+.kanban-card.is-alert { border-color: var(--rouge-line); box-shadow: var(--app-sh-card), inset 3px 0 0 var(--rouge); }
+.kanban-drop { padding: 14px 6px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; }
+
 /* Pastilles d'icônes compactes */
 .ic-box-sm { width: 28px; height: 28px; border-radius: 8px; }
 .ic-box-md { width: 30px; height: 30px; border-radius: 9px; }

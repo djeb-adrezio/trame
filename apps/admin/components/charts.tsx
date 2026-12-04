@@ -347,13 +347,13 @@ export function Heatmap({ rows, cols, values, tone = "mauve", ariaLabel }: { row
     <div className="col g4" role="img" aria-label={ariaLabel}>
       {rows.map((r, i) => (
         <div key={r} className="row g4">
-          <span className="xs faint" style={{ width: 30 }}>{r}</span>
+          <span className="xs faint w-[30px]">{r}</span>
           {values[i]?.map((v, j) => (
             <span key={j} className="grow" title={`${r} ${cols[j]} : ${nombre(v)}`} style={{ height: 22, borderRadius: 4, background: color(tone), opacity: Math.max(0.06, v / max) }} />
           ))}
         </div>
       ))}
-      <div className="row g4"><span style={{ width: 30 }} /><div className="axis grow">{cols.filter((_, k) => k % Math.ceil(cols.length / 5) === 0).map((c) => <span key={c}>{c}</span>)}</div></div>
+      <div className="row g4"><span className="w-[30px]" /><div className="axis grow">{cols.filter((_, k) => k % Math.ceil(cols.length / 5) === 0).map((c) => <span key={c}>{c}</span>)}</div></div>
     </div>
   );
 }

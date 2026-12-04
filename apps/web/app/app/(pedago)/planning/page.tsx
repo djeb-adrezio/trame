@@ -265,7 +265,7 @@ function WeekGrid({ from, today, events, raw, alertDays }: { from: string; today
             {days.map((d) => (
               <div key={d} className="row between" style={{ padding: "8px 8px 8px 12px", borderLeft: "1px solid var(--line-2)" }}>
                 <div className="col" style={{ lineHeight: 1.25 }}>
-                  <span className="xs faint" style={{ textTransform: "capitalize" }}>{fmtYmd(d, { weekday: "long" })}</span>
+                  <span className="xs faint capitalize">{fmtYmd(d, { weekday: "long" })}</span>
                   <span className="strong" style={{ color: d === today ? "var(--mauve)" : "var(--text)" }}>{fmtYmd(d, { day: "numeric", month: "short" })}</span>
                 </div>
                 <NewCourseButton compact label={`Planifier un cours le ${fmtYmd(d, { weekday: "long", day: "numeric", month: "long" })}`} preset={{ date: d }} />
@@ -446,9 +446,9 @@ function Occupancy({ sites, rooms, courses, from, to }: { sites: { id: string; n
       <div className="col g2"><h2 id="occ-t" className="h3">Occupation des salles</h2><span className="xs faint">Heures réservées sur la période (base 9 h par jour ouvré)</span></div>
       {rows.map((r) => (
         <div key={r.id} className="row g10 small">
-          <span style={{ width: 120 }} className="truncate" title={r.name}>{r.name}</span>
+          <span className="truncate w-[120px]" title={r.name}>{r.name}</span>
           <Progress value={r.pct} tone={r.pct > 90 ? "rouge" : undefined} />
-          <span className="num strong" style={{ width: 44, textAlign: "right" }}>{r.pct} %</span>
+          <span className="num strong w-11 text-right">{r.pct} %</span>
         </div>
       ))}
     </section>

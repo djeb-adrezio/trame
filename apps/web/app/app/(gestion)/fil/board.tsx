@@ -49,8 +49,8 @@ export function FilBoard({ columns, highlight, moreHref }: { columns: FilColumn[
   };
 
   return (
-    <div className="table-wrap" style={{ paddingBottom: 8 }}>
-      <div style={{ display: "flex", gap: 12, alignItems: "flex-start", minWidth: "max-content" }}>
+    <div className="table-wrap pb-2">
+      <div className="kanban">
         {cols.map((c, i) => {
           const isOver = over === c.key && dragId !== null;
           return (
@@ -61,22 +61,17 @@ export function FilBoard({ columns, highlight, moreHref }: { columns: FilColumn[
               onDragOver={(e) => { if (dragId) { e.preventDefault(); e.dataTransfer.dropEffect = "move"; if (over !== c.key) setOver(c.key); } }}
               onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOver(null); }}
               onDrop={(e) => { e.preventDefault(); const id = e.dataTransfer.getData("text/plain") || dragId; setOver(null); setDragId(null); if (id) move(id, c.key); }}
-              style={{
-                width: 268, flex: "none", display: "flex", flexDirection: "column", gap: 10, borderRadius: 14, padding: 10,
-                background: isOver ? "var(--mauve-tint)" : "var(--bg-3)",
-                outline: isOver ? "2px dashed var(--mauve)" : highlight === c.key ? "2px solid var(--mauve)" : "none", outlineOffset: -2,
-                transition: "background .15s",
-              }}
+              className={cn("kanban-lane", isOver && "is-over", !isOver && highlight === c.key && "is-hl")}
             >
-              <header className="row between" style={{ padding: "4px 4px 2px" }}>
+              <header className="row between px-1 pt-1 pb-0.5">
                 <div className="row g8">
                   <span className="mono xs faint">{String(i + 1).padStart(2, "0")}</span>
                   <span className={cn("small strong", highlight === c.key && "c-mauve")}>{c.label}</span>
-                  <span className="badge" style={{ background: "var(--bg)" }}>{c.total}</span>
+                  <span className="badge kanban-count">{c.total}</span>
                 </div>
                 {c.alerts > 0 ? <span className="badge badge-rouge" title="Parcours en alerte"><span className="dot" />{c.alerts}</span> : null}
               </header>
-              <span className="xs faint" style={{ padding: "0 4px" }}>{c.hint}</span>
+              <span className="xs faint px-1">{c.hint}</span>
               <AnimatePresence initial={false}>
                 {c.cards.map((k) => (
                   <motion.div
@@ -91,8 +86,7 @@ export function FilBoard({ columns, highlight, moreHref }: { columns: FilColumn[
                       draggable
                       onDragStart={(e) => { e.dataTransfer.setData("text/plain", k.id); e.dataTransfer.effectAllowed = "move"; setDragId(k.id); }}
                       onDragEnd={() => { setDragId(null); setOver(null); }}
-                      className="card card-tight"
-                      style={{ gap: 10, borderColor: k.alert ? "var(--rouge-line)" : "var(--line)", cursor: "grab", position: "relative" }}
+                      className={cn("card card-tight kanban-card", k.alert && "is-alert")}
                     >
                       <div className="row g10">
                         <Avatar name={k.name} />
@@ -102,26 +96,25 @@ export function FilBoard({ columns, highlight, moreHref }: { columns: FilColumn[
                         </div>
                         <Popover button={<MoreHorizontal className="i i-sm" />} buttonClassName="btn btn-ghost btn-icon btn-sm" buttonLabel={`Déplacer ${k.name} vers une autre étape`} width={220}>
                           {(close) => (
-                            <div className="col" role="menu" aria-label="Déplacer vers…" style={{ padding: 6 }}>
+                            <div className="col p-1.5" role="menu" aria-label="Déplacer vers…">
                               <span className="eyebrow px-2 py-1.5">Déplacer vers…</span>
                               {FIL_STEPS.map((s) => (
-                                <button key={s.key} type="button" role="menuitem" className="nav-item" disabled={s.key === k.step}
-                                  style={{ border: 0, background: "none", width: "100%", cursor: s.key === k.step ? "default" : "pointer", minHeight: 32 }}
+                                <button key={s.key} type="button" role="menuitem" className={cn("nav-item w-full border-0 bg-transparent min-h-8", s.key === k.step ? "cursor-default" : "cursor-pointer")} disabled={s.key === k.step}
                                   onClick={() => { close(); move(k.id, s.key); }}>
                                   <ArrowRight className="i i-sm" />{s.label}{s.key === k.step ? <span className="xs faint ml-auto">actuelle</span> : null}
                                 </button>
                               ))}
-                              <Link href={`/app/apprenants/${k.id}`} className="nav-item" style={{ borderTop: "1px solid var(--line-2)", marginTop: 4 }}>Ouvrir la fiche</Link>
+                              <Link href={`/app/apprenants/${k.id}`} className="nav-item border-t border-line-2 mt-1">Ouvrir la fiche</Link>
                             </div>
                           )}
                         </Popover>
                       </div>
                       <div className="row g6 wrap">
-                        {k.company ? <span className="badge badge-outline truncate" style={{ maxWidth: 150 }}>{k.company}</span> : null}
+                        {k.company ? <span className="badge badge-outline truncate max-w-[150px]">{k.company}</span> : null}
                         {k.funding ? <span className={k.funding === "cpf" ? "badge badge-roi" : "badge"}>{FUNDING[k.funding] ?? k.funding}</span> : null}
                         <span className="xs faint row g4"><Clock className="i i-sm size-3" />{k.since}</span>
                       </div>
-                      <div className="row g6 xs" style={{ color: k.alert ? "var(--rouge-ink)" : "var(--text-3)" }}>
+                      <div className={cn("row g6 xs", k.alert ? "text-rouge-ink" : "text-text-3")}>
                         {k.alert ? <AlertTriangle className="i i-sm" /> : <ArrowRight className="i i-sm" />}
                         <span className="truncate" title={k.alert ? k.alertReason ?? "" : k.next}>{k.alert ? k.alertReason ?? "Parcours en alerte" : k.next}</span>
                       </div>
@@ -129,9 +122,9 @@ export function FilBoard({ columns, highlight, moreHref }: { columns: FilColumn[
                   </motion.div>
                 ))}
               </AnimatePresence>
-              {c.cards.length === 0 ? <div className="xs faint" style={{ padding: "14px 6px", textAlign: "center", border: "1px dashed var(--line)", borderRadius: 10 }}>Déposez une carte ici</div> : null}
+              {c.cards.length === 0 ? <div className="xs faint kanban-drop">Déposez une carte ici</div> : null}
               {c.total > c.cards.length ? (
-                <Link href={moreHref[c.key] ?? "/app/apprenants"} className="btn btn-ghost btn-sm" style={{ justifyContent: "flex-start", color: "var(--text-3)" }}>
+                <Link href={moreHref[c.key] ?? "/app/apprenants"} className="btn btn-ghost btn-sm justify-start text-text-3">
                   Voir les {c.total - c.cards.length} autres
                 </Link>
               ) : null}

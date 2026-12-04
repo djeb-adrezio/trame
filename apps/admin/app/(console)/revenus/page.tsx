@@ -196,7 +196,7 @@ export default async function RevenusPage({ searchParams }: { searchParams: Prom
           <form className="row g8" action="/revenus">
             {onglet ? <input type="hidden" name="onglet" value={onglet} /> : null}
             {periode !== "mois" ? <input type="hidden" name="periode" value={periode} /> : null}
-            <div className="input-wrap" style={{ width: 240 }}><Search className="i i-sm" /><input name="q" className="input" defaultValue={q} aria-label="Rechercher une facture" placeholder="N°, espace, libellé…" /></div>
+            <div className="input-wrap w-[240px]"><Search className="i i-sm" /><input name="q" className="input" defaultValue={q} aria-label="Rechercher une facture" placeholder="N°, espace, libellé…" /></div>
             {q ? <Link className="btn btn-sm btn-ghost" href={hrefWith("/revenus", params, { q: null })}>Effacer</Link> : null}
           </form>
         </div>

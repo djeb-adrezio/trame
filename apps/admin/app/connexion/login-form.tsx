@@ -97,7 +97,7 @@ export function LoginForm({ initialError, initialStep = "email", initialEmail = 
             <p className="small muted">
               Pas reçu ?{" "}
               {cooldown > 0 ? <span>Renvoyer le code dans 0:{String(cooldown).padStart(2, "0")}</span> : (
-                <button type="button" className="link" style={{ background: "none", border: 0, padding: 0 }} onClick={() => start(async () => handle(await sendOtp(email)))}>Renvoyer le code</button>
+                <button type="button" className="link bg-transparent border-0 p-0" onClick={() => start(async () => handle(await sendOtp(email)))}>Renvoyer le code</button>
               )}
             </p>
           </motion.form>

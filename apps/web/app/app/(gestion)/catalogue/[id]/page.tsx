@@ -80,7 +80,7 @@ export default async function FormationPage({ params }: { params: Params }) {
           <BoostCheck action={boostCheckFormation.bind(null, f.id)} />
         </section>
 
-        <aside className="col g16" style={{ flex: "1 1 320px", minWidth: 0 }}>
+        <aside className="col g16 flex-[1_1_320px] min-w-0">
           <div className="card-sunk col g10">
             <span className="h3">Publication</span>
             <div className="row between small g8">

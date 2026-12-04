@@ -98,12 +98,12 @@ export default async function ExamensPage({ searchParams }: { searchParams: SP }
                       </td>
                       <td>
                         <span className="num">{fmtYmd(exam.date, { day: "numeric", month: "short", year: "numeric" })}</span>
-                        {past ? <div className="xs" style={{ color: "var(--rouge)" }}>Date passée · délibération à ouvrir</div> : null}
+                        {past ? <div className="xs text-rouge">Date passée · délibération à ouvrir</div> : null}
                       </td>
                       <td><StatusBadge status={exam.status} label={EXAM_STATUS_LABEL[exam.status]} /></td>
                       <td className="r num">{s?.n ?? 0}</td>
                       <td className="r num">{exam.status === "preparation" ? <span className="faint">—</span> : `${s?.admis ?? 0}${s?.decided ? ` / ${s.decided}` : ""}`}</td>
-                      <td className="small muted" style={{ whiteSpace: "normal", maxWidth: 260 }}>{exam.jury.map((j) => j.name).join(", ") || "À composer"}</td>
+                      <td className="small muted whitespace-normal max-w-[260px]">{exam.jury.map((j) => j.name).join(", ") || "À composer"}</td>
                       <td className="r"><Link href={`/app/examens/${exam.id}`} className="btn btn-ghost btn-sm btn-icon" aria-label={`Ouvrir ${exam.title}`}><ChevronRight className="i i-sm" /></Link></td>
                     </tr>
                   );
