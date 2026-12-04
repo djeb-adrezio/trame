@@ -29,6 +29,8 @@ export function App() {
   const [reactivating, setReactivating] = useState(false);
   const [webLoading, setWebLoading] = useState(false);
   const [fatal, setFatal] = useState<string | null>(null);
+  /** Première ouverture après connexion : lien à usage unique qui ouvre le back-office déjà connecté. */
+  const firstPath = useRef<string | null>(null);
 
   /* État initial + abonnements aux événements Rust */
   useEffect(() => {
@@ -63,7 +65,9 @@ export function App() {
   /* Disposition des webviews : barre seule pour le back-office, plein cadre sinon */
   useEffect(() => {
     if (mode === "web") {
-      api.openBackoffice().catch((e: ApiError) => {
+      const path = firstPath.current ?? undefined;
+      firstPath.current = null;
+      api.openBackoffice(path).catch((e: ApiError) => {
         toast({ tone: "error", title: "Back-office indisponible", body: e.message });
         setView("offline");
       });
@@ -124,11 +128,12 @@ export function App() {
       case "sync": void sync(); break;
       case "licence": void checkLicence(); break;
       case "home": void go(basePath); break;
+      case "catalogue": if (snap?.org?.slug) void go(`/c/${snap.org.slug}`); break;
       case "planning": void go(basePath === "/app" ? "/app/planning" : `${basePath}/planning`); break;
       case "emargement": void go(basePath === "/app" ? "/app/emargement" : basePath); break;
       default: break;
     }
-  }, [mode, sync, checkLicence, go, basePath]);
+  }, [mode, sync, checkLicence, go, basePath, snap?.org?.slug]);
 
   const actionRef = useRef(handleAction);
   actionRef.current = handleAction;
@@ -180,6 +185,7 @@ export function App() {
         onSettings={() => setView("settings")}
         onBack={() => void api.webAction("back")}
         onReload={() => void api.webAction("reload")}
+        onCatalogue={snap?.org?.slug ? () => void go(`/c/${snap.org!.slug}`) : undefined}
         onClose={() => void api.hideToTray()}
       />
       {mode === "loading" && (
@@ -193,7 +199,11 @@ export function App() {
           snap={snap}
           reactivate={reactivating || (snap.activated && !licenceOk)}
           onCancel={reactivating ? () => setReactivating(false) : undefined}
-          onDone={(s) => { setSnap(s); setReactivating(false); setView("web"); setStarted(true); }}
+          onDone={(s, handoff) => {
+            firstPath.current = handoff ?? null;
+            setSnap(s); setReactivating(false); setView("web"); setStarted(true);
+            if (handoff && s.org) toast({ tone: "success", title: "Poste activé", body: `Ce poste est rattaché à l'espace « ${s.org.name} ».` });
+          }}
         />
       )}
       {mode === "blocked" && snap && <Blocked snap={snap} onNewKey={() => setReactivating(true)} />}
