@@ -5,6 +5,7 @@ import { Save } from "lucide-react";
 import { ActionForm, SubmitButton } from "../../_components/action-form";
 import { SESSION_STATUS_LABEL } from "../catalogue/_ui";
 import { savePromotion } from "./actions";
+import { CreatableSelect } from "../../_components/creatable-select";
 
 export type Opt = { id: string; label: string };
 export type PromotionOptions = { formations: Opt[]; sites: Opt[]; referents: Opt[] };
@@ -33,10 +34,8 @@ export function PromotionForm({ id, options, defaults }: { id: string | null; op
   return (
     <ActionForm action={savePromotion.bind(null, id)} className="col g12">
       <Field label="Formation" htmlFor={`${p}-formation`}>
-        <select id={`${p}-formation`} name="formationId" className="select" defaultValue={d.formationId ?? ""} required>
-          <option value="" disabled>Choisir une formation</option>
-          {options.formations.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
-        </select>
+        <CreatableSelect id={`${p}-formation`} name="formationId" defaultValue={d.formationId ?? ""} required placeholder="Choisir une formation"
+          options={options.formations.map((f) => ({ value: f.id, label: f.label }))} create={{ kind: "formation" }} />
       </Field>
       <Field label="Nom de la promotion" htmlFor={`${p}-name`} hint="Par exemple « BTS MCO 2027-2029 » ou « SST — mars 2027 ».">
         <input id={`${p}-name`} name="name" className="input" defaultValue={d.name ?? ""} required minLength={3} maxLength={120} />
@@ -45,10 +44,8 @@ export function PromotionForm({ id, options, defaults }: { id: string | null; op
         <Field label="Début" htmlFor={`${p}-start`}><input id={`${p}-start`} name="startDate" type="date" className="input" defaultValue={d.startDate ?? ""} required /></Field>
         <Field label="Fin" htmlFor={`${p}-end`}><input id={`${p}-end`} name="endDate" type="date" className="input" defaultValue={d.endDate ?? ""} required /></Field>
         <Field label="Site" htmlFor={`${p}-site`}>
-          <select id={`${p}-site`} name="siteId" className="select" defaultValue={d.siteId ?? ""}>
-            <option value="">Distanciel / non défini</option>
-            {options.sites.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-          </select>
+          <CreatableSelect id={`${p}-site`} name="siteId" defaultValue={d.siteId ?? ""} emptyLabel="Distanciel / non défini"
+            options={options.sites.map((s) => ({ value: s.id, label: s.label }))} create={{ kind: "site" }} />
         </Field>
         <Field label="Capacité (places)" htmlFor={`${p}-cap`}><input id={`${p}-cap`} name="capacity" type="number" min={1} max={500} className="input" defaultValue={d.capacity ?? 20} /></Field>
         <Field label="Référent pédagogique" htmlFor={`${p}-ref`}>

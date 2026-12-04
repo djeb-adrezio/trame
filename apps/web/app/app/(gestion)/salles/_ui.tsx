@@ -3,6 +3,7 @@ import { Field } from "@trame/ui";
 import { Save } from "lucide-react";
 import { ActionForm, SubmitButton } from "../../_components/action-form";
 import { saveSalle } from "./actions";
+import { CreatableSelect } from "../../_components/creatable-select";
 
 export type SiteOpt = { id: string; label: string };
 
@@ -20,10 +21,8 @@ export function SalleForm({ id, sites, defaults }: { id: string | null; sites: S
       <Field label="Nom de la salle" htmlFor={`${p}-name`}><input id={`${p}-name`} name="name" className="input" defaultValue={d.name ?? ""} required minLength={2} maxLength={80} placeholder="Salle Vanille" /></Field>
       <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
         <Field label="Site" htmlFor={`${p}-site`}>
-          <select id={`${p}-site`} name="siteId" className="select" defaultValue={d.siteId ?? sites[0]?.id ?? ""}>
-            <option value="">Sans site</option>
-            {sites.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-          </select>
+          <CreatableSelect id={`${p}-site`} name="siteId" defaultValue={d.siteId ?? sites[0]?.id ?? ""} emptyLabel="Sans site"
+            options={sites.map((s) => ({ value: s.id, label: s.label }))} create={{ kind: "site" }} />
         </Field>
         <Field label="Capacité (places)" htmlFor={`${p}-cap`}><input id={`${p}-cap`} name="capacity" type="number" min={1} max={500} className="input" defaultValue={d.capacity ?? 20} /></Field>
       </div>

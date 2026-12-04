@@ -11,6 +11,7 @@ import { Dialog } from "../../_components/dialog";
 import { PageHeader } from "../../_components/page-header";
 import { SearchParamInput, SelectParam } from "../../_components/url-filters";
 import { saveTutor } from "../entreprises/actions";
+import { CreatableSelect } from "../../_components/creatable-select";
 
 export const metadata: Metadata = { title: "Maîtres d'apprentissage" };
 
@@ -18,7 +19,7 @@ type SP = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 type Tutor = typeof tutor.$inferSelect;
 
-/** Formulaire tuteur avec choix de l'entreprise (listes de choix simples). */
+/** Formulaire tuteur avec choix de l'entreprise (entreprise créable à la volée). */
 function TutorForm({ companies, t, companyId }: { companies: { id: string; label: string }[]; t?: Tutor; companyId?: string }) {
   const p = t ? `tu-${t.id.slice(0, 8)}` : "tu-new";
   return (
@@ -26,10 +27,8 @@ function TutorForm({ companies, t, companyId }: { companies: { id: string; label
       {t ? <input type="hidden" name="id" value={t.id} /> : null}
       {t ? <input type="hidden" name="companyId" value={t.companyId} /> : (
         <Field label="Entreprise" htmlFor={`${p}-company`}>
-          <select id={`${p}-company`} name="companyId" className="select" required defaultValue={companyId ?? ""}>
-            <option value="" disabled>Choisir une entreprise</option>
-            {companies.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
-          </select>
+          <CreatableSelect id={`${p}-company`} name="companyId" required defaultValue={companyId ?? ""} placeholder="Choisir une entreprise"
+            options={companies.map((c) => ({ value: c.id, label: c.label }))} create={{ kind: "entreprise" }} />
         </Field>
       )}
       <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>

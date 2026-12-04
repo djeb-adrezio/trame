@@ -4,6 +4,7 @@ import { Briefcase, Save } from "lucide-react";
 import { OFFER_STATUSES } from "@/lib/app/entreprises";
 import { ActionForm, SubmitButton } from "../../_components/action-form";
 import { saveOffer } from "../entreprises/actions";
+import { CreatableSelect } from "../../_components/creatable-select";
 
 export type Opt = { id: string; label: string };
 
@@ -29,18 +30,14 @@ export function OfferForm({ options, defaults }: { options: { companies: Opt[]; 
     <ActionForm action={saveOffer} className="col g12">
       {d.id ? <input type="hidden" name="id" value={d.id} /> : null}
       <Field label="Entreprise" htmlFor={`${p}-company`}>
-        <select id={`${p}-company`} name="companyId" className="select" defaultValue={d.companyId ?? ""} required>
-          <option value="" disabled>Choisir une entreprise</option>
-          {options.companies.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
-        </select>
+        <CreatableSelect id={`${p}-company`} name="companyId" defaultValue={d.companyId ?? ""} required placeholder="Choisir une entreprise"
+          options={options.companies.map((c) => ({ value: c.id, label: c.label }))} create={{ kind: "entreprise" }} />
       </Field>
       <Field label="Intitulé du poste" htmlFor={`${p}-title`}><input id={`${p}-title`} name="title" className="input" required minLength={3} maxLength={140} placeholder="Alternant(e) vendeur conseil" defaultValue={d.title ?? ""} /></Field>
       <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12 }}>
         <Field label="Formation préparée" htmlFor={`${p}-formation`}>
-          <select id={`${p}-formation`} name="formationId" className="select" defaultValue={d.formationId ?? ""}>
-            <option value="">Toutes formations</option>
-            {options.formations.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
-          </select>
+          <CreatableSelect id={`${p}-formation`} name="formationId" defaultValue={d.formationId ?? ""} emptyLabel="Toutes formations"
+            options={options.formations.map((f) => ({ value: f.id, label: f.label }))} create={{ kind: "formation" }} />
         </Field>
         <Field label="Commune" htmlFor={`${p}-city`}><input id={`${p}-city`} name="city" className="input" defaultValue={d.city ?? ""} placeholder="Celle de l'entreprise" /></Field>
         <Field label="Début souhaité" htmlFor={`${p}-start`}><input id={`${p}-start`} name="startDate" type="date" className="input" defaultValue={d.startDate ?? ""} /></Field>

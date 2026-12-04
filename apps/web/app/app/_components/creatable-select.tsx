@@ -239,12 +239,12 @@ export function CreatableSelect({
           role="listbox"
           aria-label={ariaLabel ? `Choix : ${ariaLabel}` : "Choix possibles"}
           onMouseDown={(e) => e.preventDefault()}
-          className="t-root"
+          className="t-root menu-pop"
           style={{
             position: "fixed", left: rect.left, width: Math.max(rect.width, 220), zIndex: 120,
-            ...(rect.above ? { bottom: window.innerHeight - rect.top } : { top: rect.top }),
+            ...(rect.above ? { bottom: window.innerHeight - rect.top, transformOrigin: "bottom center" } : { top: rect.top, transformOrigin: "top center" }),
             maxHeight: rect.maxHeight, overflowY: "auto", padding: 6,
-            background: "var(--bg)", border: "1px solid var(--line)", borderRadius: 12, boxShadow: "var(--sh-2)",
+            border: "1px solid var(--line)", borderRadius: 14,
           }}
         >
           {items.filter((it) => it.type === "option").length === 0 && query.trim() ? (

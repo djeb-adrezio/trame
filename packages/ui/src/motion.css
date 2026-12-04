@@ -104,6 +104,20 @@ a.list-item:hover, button.list-item:hover { background: var(--bg-2); }
 .anim-pop { animation: trame-pop var(--t-slow) var(--ease-spring) both; }
 .anim-fade { animation: trame-fade var(--t) var(--ease-out) both; }
 
+/* Menus flottants (listes de choix, menus contextuels) : verre et apparition à ressort */
+@keyframes trame-menu { from { opacity: 0; transform: scale(.96) translateY(-4px); } to { opacity: 1; transform: none; } }
+.menu-pop {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--sh-float);
+  animation: trame-menu var(--t) var(--ease-spring) both;
+}
+.menu-pop [role="option"] { border-radius: 9px; transition: background-color var(--t-fast) var(--ease-out); }
+
+/* Squelettes de chargement : arrivée douce pour éviter le clignotement des pages rapides */
+.skeleton { border-radius: 10px; animation: sk 1.2s linear infinite, trame-fade var(--t) var(--ease-out) 120ms both; }
+
 /* Pastille de notification : petit battement à l'apparition */
 .count, .badge-rouge { animation: trame-pop var(--t-slow) var(--ease-spring) both; }
 
