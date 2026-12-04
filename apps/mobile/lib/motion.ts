@@ -3,7 +3,7 @@
  * ressorts. Tout est désactivé quand « Réduire les animations » est actif.
  */
 import { createContext, createElement, useContext, useMemo, useRef, useState, type ReactNode } from "react";
-import { FadeIn, FadeInDown, LinearTransition, ReduceMotion, useReducedMotion } from "react-native-reanimated";
+import { FadeIn, FadeInDown, FadeOut, LinearTransition, ReduceMotion, useReducedMotion, ZoomOut } from "react-native-reanimated";
 import { motion } from "@/theme";
 
 export { useReducedMotion };
@@ -50,6 +50,16 @@ export function useEntering() {
       .reduceMotion(ReduceMotion.System);
   });
   return anim;
+}
+
+const exit = FadeOut.duration(180).withInitialValues({ opacity: 1 }).reduceMotion(ReduceMotion.System);
+const exitZoom = ZoomOut.duration(200).reduceMotion(ReduceMotion.System);
+
+/** Animation de sortie d'un bloc retiré d'une liste (fondu et léger recul), si demandée. */
+export function useExiting(enabled: boolean) {
+  const reduce = useReducedMotion();
+  if (!enabled) return undefined;
+  return reduce ? exit : exitZoom;
 }
 
 const layout = LinearTransition.springify().damping(22).stiffness(240).reduceMotion(ReduceMotion.System);

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { StyleSheet, type StyleProp, type ViewStyle } from "react-native";
 import Animated from "react-native-reanimated";
 import type { HapticKind } from "@/lib/haptics";
-import { useEntering, useLayoutTransition } from "@/lib/motion";
+import { useEntering, useExiting, useLayoutTransition } from "@/lib/motion";
 import { colors, radius } from "@/theme";
 import { PressableScale } from "./Pressable";
 
@@ -32,6 +32,7 @@ export function Card({
   style,
   accessibilityLabel,
   haptic,
+  animateExit,
 }: {
   children: ReactNode;
   tone?: CardTone;
@@ -43,10 +44,13 @@ export function Card({
   accessibilityLabel?: string;
   /** Retour haptique à l'appui (aucun par défaut). */
   haptic?: HapticKind | false;
+  /** Disparition animée (fondu et léger recul) quand la carte est retirée d'une liste. */
+  animateExit?: boolean;
 }) {
   const t = TONES[tone];
   const entering = useEntering();
   const layout = useLayoutTransition();
+  const exiting = useExiting(!!animateExit);
   const base: StyleProp<ViewStyle> = [
     styles.card,
     { backgroundColor: t.bg, borderColor: t.border, padding, gap, borderRadius: tone === "sunk" ? radius.md : radius.card },
@@ -55,13 +59,14 @@ export function Card({
   ];
   if (!onPress)
     return (
-      <Animated.View entering={entering} layout={layout} style={base}>
+      <Animated.View entering={entering} exiting={exiting} layout={layout} style={base}>
         {children}
       </Animated.View>
     );
   return (
     <PressableScale
       entering={entering}
+      exiting={exiting}
       layout={layout}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}

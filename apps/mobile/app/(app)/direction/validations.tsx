@@ -61,15 +61,20 @@ export default function DirectionValidations() {
 
   return (
     <Screen soft>
-      <Header overline={state.data ? (items.length ? `${items.length} en attente` : "Tout est à jour") : " "} title="À valider" />
+      <Header
+        overline={state.data ? (items.length ? `${items.length} en attente` : "Tout est à jour") : " "}
+        title="À valider"
+        accessory={
+          <HScroll>
+            <Pill label="Tout" on={filter === "all"} onPress={() => setFilter("all")} />
+            <Pill label="Absences" on={filter === "absence"} onPress={() => setFilter("absence")} count={count("absence") || undefined} />
+            <Pill label="Contrats" on={filter === "contrat"} onPress={() => setFilter("contrat")} count={count("contrat") || undefined} />
+            <Pill label="Documents" on={filter === "document"} onPress={() => setFilter("document")} count={count("document") || undefined} />
+          </HScroll>
+        }
+      />
       <Body gap={12} onRefresh={() => void state.reload()} refreshing={state.refreshing}>
         <OfflineBanner />
-        <HScroll>
-          <Pill label="Tout" on={filter === "all"} onPress={() => setFilter("all")} />
-          <Pill label="Absences" on={filter === "absence"} onPress={() => setFilter("absence")} count={count("absence") || undefined} />
-          <Pill label="Contrats" on={filter === "contrat"} onPress={() => setFilter("contrat")} count={count("contrat") || undefined} />
-          <Pill label="Documents" on={filter === "document"} onPress={() => setFilter("document")} count={count("document") || undefined} />
-        </HScroll>
         <Loader state={state} rows={3}>
           {() =>
             shown.length ? (
@@ -77,7 +82,7 @@ export default function DirectionValidations() {
                 {shown.map((it) => {
                   const k = KIND[it.kind];
                   return (
-                    <Card key={it.id} gap={10} padding={14}>
+                    <Card key={it.id} gap={10} padding={14} animateExit>
                       <View style={{ flexDirection: "row", gap: 10, alignItems: "center" }}>
                         <IconBox icon={k.icon} tone={k.tone} size={34} />
                         <View style={{ flex: 1, gap: 2 }}>

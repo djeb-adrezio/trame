@@ -1,7 +1,8 @@
 import { ChevronDown, ClipboardList, Minus, Plus } from "lucide-react-native";
 import { useEffect, useMemo, useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import type { TrainerGradesResponse } from "@api/types";
+import { Appear } from "@/components/Appear";
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
@@ -10,6 +11,7 @@ import { Alert, Empty, ErrorState, OfflineBanner, Skeleton } from "@/components/
 import { Field, Input } from "@/components/Field";
 import { Icon } from "@/components/Icon";
 import { List, Row } from "@/components/List";
+import { PressableScale } from "@/components/Pressable";
 import { Body, Foot, HeaderBar, Screen } from "@/components/Screen";
 import { Sheet } from "@/components/Sheet";
 import { TabBar } from "@/components/TabBar";
@@ -96,9 +98,51 @@ export default function FormateurNotes() {
 
   const editRow = rows.find((r) => r.learnerId === editing) ?? null;
 
+  /** Évaluation affichée et indicateurs, épinglés sous la barre de navigation. */
+  const summary =
+    state.data && ev ? (
+      <View style={{ gap: 10 }}>
+        <PressableScale
+          onPress={() => setPicker(true)}
+          accessibilityRole="button"
+          accessibilityLabel={`Évaluation : ${ev.title}. Changer d'évaluation`}
+          scaleTo={0.98}
+          style={({ pressed }) => ({ gap: 2, opacity: pressed ? 0.7 : 1 })}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+            <T v="h3" style={{ fontSize: 17, flexShrink: 1 }}>
+              {ev.title}
+            </T>
+            {state.data.evaluations.length > 1 ? <Icon as={ChevronDown} size={18} c="text3" /> : null}
+          </View>
+          <T v="small" c="text3">
+            {[ev.sessionName, `sur ${ev.outOf}`, `coefficient ${nombre(ev.coefficient, 1)}`, ev.block, jourMois(ev.date)].filter(Boolean).join(" · ")}
+          </T>
+        </PressableScale>
+        <View style={{ flexDirection: "row", gap: 8 }}>
+          <Card tone="sunk" padding={10} gap={2} style={{ flex: 1, paddingHorizontal: 12 }}>
+            <T v="xs" c="text4">
+              Moyenne du groupe
+            </T>
+            <T v="h2" num>
+              {note(avg)}
+            </T>
+          </Card>
+          <Card tone="sunk" padding={10} gap={2} style={{ flex: 1, paddingHorizontal: 12 }}>
+            <T v="xs" c="text4">
+              Saisies
+            </T>
+            <T v="h2" num>
+              {done} / {rows.length}
+            </T>
+          </Card>
+        </View>
+      </View>
+    ) : undefined;
+
   return (
     <Screen>
-      <HeaderBar title="Saisie des notes" />
+      <HeaderBar title="Saisie des notes" accessory={summary} />
       {state.data === undefined ? (
         <Body>{state.error ? <ErrorState error={state.error} onRetry={() => void state.reload()} /> : <Skeleton rows={5} />}</Body>
       ) : !ev ? (
@@ -107,38 +151,7 @@ export default function FormateurNotes() {
         </Body>
       ) : (
         <>
-          <View style={{ paddingHorizontal: 20, paddingBottom: 12, gap: 10 }}>
-            <Pressable onPress={() => setPicker(true)} accessibilityRole="button" accessibilityLabel={`Évaluation : ${ev.title}. Changer d'évaluation`} style={{ gap: 2 }}>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                <T v="h3" style={{ fontSize: 17, flexShrink: 1 }}>
-                  {ev.title}
-                </T>
-                {state.data.evaluations.length > 1 ? <Icon as={ChevronDown} size={18} c="text3" /> : null}
-              </View>
-              <T v="small" c="text3">
-                {[ev.sessionName, `sur ${ev.outOf}`, `coefficient ${nombre(ev.coefficient, 1)}`, ev.block, jourMois(ev.date)].filter(Boolean).join(" · ")}
-              </T>
-            </Pressable>
-            <View style={{ flexDirection: "row", gap: 8 }}>
-              <Card tone="sunk" padding={10} gap={2} style={{ flex: 1, paddingHorizontal: 12 }}>
-                <T v="xs" c="text4">
-                  Moyenne du groupe
-                </T>
-                <T v="h2" num>
-                  {note(avg)}
-                </T>
-              </Card>
-              <Card tone="sunk" padding={10} gap={2} style={{ flex: 1, paddingHorizontal: 12 }}>
-                <T v="xs" c="text4">
-                  Saisies
-                </T>
-                <T v="h2" num>
-                  {done} / {rows.length}
-                </T>
-              </Card>
-            </View>
-          </View>
-          <Body flush gap={0} onRefresh={() => void state.reload()} refreshing={state.refreshing} style={{ borderTopWidth: 1, borderTopColor: colors.line }}>
+          <Body flush gap={0} onRefresh={() => void state.reload()} refreshing={state.refreshing}>
             <View style={{ paddingHorizontal: 20, paddingTop: rows.length ? 0 : 10 }}>
               <OfflineBanner />
             </View>
@@ -146,27 +159,47 @@ export default function FormateurNotes() {
               const low = !r.absent && r.score != null && r.score < outOf / 2;
               const sub = r.absent ? "Absent·e · rattrapage à planifier" : low ? "Sous la moyenne · un soutien est conseillé" : r.score == null ? "Non saisie" : r.dirty ? "Modifiée · à publier" : "Saisie";
               return (
-                <View key={r.learnerId} style={styles.row}>
-                  <Pressable style={{ flex: 1, gap: 1 }} onPress={() => setEditing(r.learnerId)} accessibilityRole="button" accessibilityLabel={`${r.name}, ${r.absent ? "absent" : r.score == null ? "non saisie" : `${note(r.score)} sur ${outOf}`}. Modifier`}>
+                <Appear key={r.learnerId} style={styles.row}>
+                  <PressableScale
+                    style={({ pressed }) => ({ flex: 1, gap: 1, opacity: pressed ? 0.6 : 1 })}
+                    scaleTo={false}
+                    onPress={() => setEditing(r.learnerId)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${r.name}, ${r.absent ? "absent" : r.score == null ? "non saisie" : `${note(r.score)} sur ${outOf}`}. Modifier`}
+                  >
                     <T v="rowTitle" style={{ fontSize: 14 }} numberOfLines={1}>
                       {r.name}
                     </T>
                     <T v="rowSub" style={r.absent || low ? { color: colors.rouge } : r.dirty ? { color: colors.mauve } : undefined}>
                       {sub}
                     </T>
-                  </Pressable>
+                  </PressableScale>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                    <Pressable style={styles.rate} onPress={() => step(r.learnerId, -0.5)} accessibilityRole="button" accessibilityLabel={`Retirer un demi-point à ${r.name}`}>
+                    <PressableScale
+                      style={({ pressed }) => [styles.rate, pressed && { backgroundColor: colors.bg3 }]}
+                      scaleTo={0.88}
+                      haptic="selection"
+                      onPress={() => step(r.learnerId, -0.5)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Retirer un demi-point à ${r.name}`}
+                    >
                       <Icon as={Minus} size={16} c="text2" />
-                    </Pressable>
-                    <Pressable onPress={() => setEditing(r.learnerId)} accessibilityElementsHidden importantForAccessibility="no">
+                    </PressableScale>
+                    <PressableScale onPress={() => setEditing(r.learnerId)} scaleTo={0.94} accessibilityElementsHidden importantForAccessibility="no">
                       <T style={{ width: 50, textAlign: "center", fontFamily: fonts.mono, fontSize: 16, fontWeight: "700", color: r.absent ? colors.rouge : colors.text }}>{r.absent ? "ABS" : r.score == null ? "—" : note(r.score, 2)}</T>
-                    </Pressable>
-                    <Pressable style={styles.rate} onPress={() => step(r.learnerId, 0.5)} accessibilityRole="button" accessibilityLabel={`Ajouter un demi-point à ${r.name}`}>
+                    </PressableScale>
+                    <PressableScale
+                      style={({ pressed }) => [styles.rate, pressed && { backgroundColor: colors.bg3 }]}
+                      scaleTo={0.88}
+                      haptic="selection"
+                      onPress={() => step(r.learnerId, 0.5)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Ajouter un demi-point à ${r.name}`}
+                    >
                       <Icon as={Plus} size={16} c="text2" />
-                    </Pressable>
+                    </PressableScale>
                   </View>
-                </View>
+                </Appear>
               );
             })}
           </Body>
@@ -247,6 +280,6 @@ function EditSheet({ name, outOf, initial, onClose, onSave }: { name: string; ou
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 58, paddingVertical: 6, paddingHorizontal: 20, borderBottomWidth: 1, borderBottomColor: colors.line2 },
-  rate: { width: 44, height: 44, borderRadius: 12, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.bg, alignItems: "center", justifyContent: "center" },
+  row: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 58, paddingVertical: 6, paddingHorizontal: 20, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
+  rate: { width: 44, height: 44, borderRadius: 12, borderCurve: "continuous", borderWidth: 1, borderColor: colors.line, backgroundColor: colors.bg, alignItems: "center", justifyContent: "center" },
 });

@@ -3,6 +3,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { BookOpen, Camera, CheckCircle2, MapPin, X } from "lucide-react-native";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
+import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 import type { AttendanceSubmitResult, PlanningCourse, PlanningResponse } from "@api/types";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
@@ -17,6 +18,8 @@ import { Input } from "@/components/Field";
 import { T } from "@/components/Text";
 import { api, ApiError, invalidate, useApi } from "@/lib/api";
 import { heure, jourCourt, plage, ymd } from "@/lib/format";
+import { haptic } from "@/lib/haptics";
+import { useReducedMotion } from "@/lib/motion";
 import { enqueue, useQueue } from "@/lib/offline";
 import { useMe } from "@/lib/session";
 import { useToast } from "@/lib/toast";
@@ -109,9 +112,15 @@ export default function Emargement() {
     void submit({ mode: "qr", data: `trame://emargement?c=${params.c}&k=${params.k}` }, "Émargement par QR code");
   }, [params.c, params.k, isLearner, submit]);
 
+  // Émargement refusé : retour haptique d'erreur.
+  useEffect(() => {
+    if (error) haptic.error();
+  }, [error]);
+
   const onScan = (r: BarcodeScanningResult) => {
     if (scanned.current || busy) return;
     scanned.current = true;
+    haptic.medium();
     void submit({ mode: "qr", data: r.data }, course ? `Émargement · ${course.title}` : "Émargement par QR code");
   };
 
@@ -196,7 +205,7 @@ export default function Emargement() {
                 <View style={[styles.corner, { top: 0, right: 0, borderTopWidth: 4, borderRightWidth: 4, borderTopRightRadius: 14 }]} />
                 <View style={[styles.corner, { bottom: 0, left: 0, borderBottomWidth: 4, borderLeftWidth: 4, borderBottomLeftRadius: 14 }]} />
                 <View style={[styles.corner, { bottom: 0, right: 0, borderBottomWidth: 4, borderRightWidth: 4, borderBottomRightRadius: 14 }]} />
-                <View style={styles.line} />
+                <ScanLine />
               </View>
               {busy ? (
                 <View style={styles.busy}>
@@ -271,8 +280,24 @@ export default function Emargement() {
   );
 }
 
+/** Ligne de visée qui balaie le cadre (immobile si « Réduire les animations »). */
+function ScanLine() {
+  const reduce = useReducedMotion();
+  const y = useSharedValue(0);
+  useEffect(() => {
+    if (reduce) {
+      y.value = 0;
+      return;
+    }
+    y.value = withRepeat(withTiming(1, { duration: 1600, easing: Easing.inOut(Easing.quad) }), -1, true);
+    return () => cancelAnimation(y);
+  }, [reduce, y]);
+  const style = useAnimatedStyle(() => ({ transform: [{ translateY: (y.value - 0.5) * 150 }] }));
+  return <Animated.View style={[styles.line, style]} />;
+}
+
 const styles = StyleSheet.create({
-  scan: { height: 330, borderRadius: 24, backgroundColor: colors.ink, overflow: "hidden", alignItems: "center", justifyContent: "center" },
+  scan: { height: 330, borderRadius: 24, borderCurve: "continuous", backgroundColor: colors.ink, overflow: "hidden", alignItems: "center", justifyContent: "center" },
   frame: { width: 210, height: 210 },
   corner: { position: "absolute", width: 44, height: 44, borderColor: "#FFFFFF" },
   line: { position: "absolute", left: 14, right: 14, top: "50%", height: 2, backgroundColor: colors.mauveLight },
