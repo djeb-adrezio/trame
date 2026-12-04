@@ -35,3 +35,6 @@ Thumbs.db
 # Notes privées (consignes, accès)
 CONSIGNES.local.md
 *.local.md
+
+.vercel
+.env*

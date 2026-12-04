@@ -44,6 +44,17 @@ export const LOCAL_DATABASE_URL = `postgres://postgres:postgres@127.0.0.1:${LOCA
 /** Neon fournit `sslmode=require` : on explicite `verify-full` (même comportement, sans avertissement de pg). */
 const pgUrl = (u: string | undefined) => u?.replace(/sslmode=(require|prefer|verify-ca)(?=&|$)/, "sslmode=verify-full");
 
+/**
+ * Sur Vercel, si l'URL publique n'est pas renseignée, l'app (`TRAME_APP` = web ou admin,
+ * défini dans le projet Vercel) utilise son domaine de production, ou l'adresse du
+ * déploiement en cours pour une préversion.
+ */
+const vercelUrl = (app: "web" | "admin") => {
+  if (v("TRAME_APP") !== app) return undefined;
+  const host = v("VERCEL_ENV") === "production" ? v("VERCEL_PROJECT_PRODUCTION_URL") ?? v("VERCEL_URL") : v("VERCEL_URL");
+  return host ? `https://${host}` : undefined;
+};
+
 export const env = {
   get DATABASE_URL() { return pgUrl(v("DATABASE_URL")) ?? LOCAL_DATABASE_URL; },
   get DATABASE_URL_UNPOOLED() { return pgUrl(v("DATABASE_URL_UNPOOLED") ?? v("DATABASE_URL")) ?? LOCAL_DATABASE_URL; },
@@ -61,8 +72,8 @@ export const env = {
   get MICROSOFT_CLIENT_ID() { return v("MICROSOFT_CLIENT_ID"); },
   get MICROSOFT_CLIENT_SECRET() { return v("MICROSOFT_CLIENT_SECRET"); },
   get MICROSOFT_TENANT_ID() { return v("MICROSOFT_TENANT_ID") ?? "common"; },
-  get WEB_URL() { return v("NEXT_PUBLIC_WEB_URL") ?? v("BETTER_AUTH_URL") ?? "http://localhost:3000"; },
-  get ADMIN_URL() { return v("NEXT_PUBLIC_ADMIN_URL") ?? "http://localhost:3001"; },
+  get WEB_URL() { return v("NEXT_PUBLIC_WEB_URL") ?? v("BETTER_AUTH_URL") ?? vercelUrl("web") ?? "http://localhost:3000"; },
+  get ADMIN_URL() { return v("NEXT_PUBLIC_ADMIN_URL") ?? vercelUrl("admin") ?? "http://localhost:3001"; },
   get BLOB_READ_WRITE_TOKEN() { return v("BLOB_READ_WRITE_TOKEN"); },
   get STRIPE_SECRET_KEY() { return v("STRIPE_SECRET_KEY"); },
   /** Ignoré tant que ce n'est pas un vrai secret de signature (whsec_…). */
