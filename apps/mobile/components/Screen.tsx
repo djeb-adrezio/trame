@@ -99,7 +99,22 @@ export function Screen({ children, soft, keyboard }: { children: ReactNode; soft
  * contenu passe dessous, elle devient translucide floutée avec un filet.
  * `accessory` (contrôle segmenté, recherche…) reste épinglé sous la barre.
  */
-export function Header({ title, overline, right, children, accessory }: { title?: string; overline?: ReactNode; right?: ReactNode; children?: ReactNode; accessory?: ReactNode }) {
+export function Header({
+  title,
+  overline,
+  right,
+  children,
+  accessory,
+  nav = true,
+}: {
+  title?: string;
+  overline?: ReactNode;
+  right?: ReactNode;
+  children?: ReactNode;
+  accessory?: ReactNode;
+  /** Barre de navigation de 44 pt au-dessus du grand titre (à masquer sous une `HeaderBar`). */
+  nav?: boolean;
+}) {
   const { ctx, onLayout, y } = useBar("top");
   const fallback = useSharedValue(0);
   const scrollY = ctx?.scrollY ?? fallback;
@@ -133,8 +148,8 @@ export function Header({ title, overline, right, children, accessory }: { title?
       <Animated.View pointerEvents="none" style={[styles.fill, { top: -statusH }, bgStyle]}>
         <Material soft={ctx?.soft} edge="bottom" />
       </Animated.View>
-      <View style={styles.nav} pointerEvents="box-none">
-        {title ? (
+      <View style={nav ? styles.nav : styles.navHidden} pointerEvents="box-none">
+        {title && nav ? (
           <Animated.View pointerEvents="none" style={[styles.navTitle, { left: side, right: side }, compactStyle]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
             <T v="navTitle" numberOfLines={1} center>
               {title}
@@ -170,9 +185,26 @@ export const LargeTitle = Header;
 
 /**
  * En-tête centré (m-head-c) : retour, titre, action. Barre translucide floutée
- * avec filet dès que le contenu défile dessous.
+ * avec filet dès que le contenu défile dessous. `accessory` (contrôle segmenté…)
+ * s'affiche sous la barre, dans la même matière.
  */
-export function HeaderBar({ title, subtle, onBack, right, backLabel = "Retour", hideBack }: { title?: string; subtle?: boolean; onBack?: () => void; right?: ReactNode; backLabel?: string; hideBack?: boolean }) {
+export function HeaderBar({
+  title,
+  subtle,
+  onBack,
+  right,
+  backLabel = "Retour",
+  hideBack,
+  accessory,
+}: {
+  title?: string;
+  subtle?: boolean;
+  onBack?: () => void;
+  right?: ReactNode;
+  backLabel?: string;
+  hideBack?: boolean;
+  accessory?: ReactNode;
+}) {
   const router = useRouter();
   const { ctx, onLayout, y } = useBar("top");
   const fallback = useSharedValue(0);
@@ -180,26 +212,31 @@ export function HeaderBar({ title, subtle, onBack, right, backLabel = "Retour", 
   const statusH = ctx && y <= ctx.topInset + 1 ? ctx.topInset : 0;
   const bgStyle = useAnimatedStyle(() => ({ opacity: interpolate(scrollY.value, [0, 12], [0, 1], Extrapolation.CLAMP) }));
   return (
-    <View style={styles.headC} onLayout={onLayout} pointerEvents="box-none">
+    <View style={styles.header} onLayout={onLayout} pointerEvents="box-none">
       <Animated.View pointerEvents="none" style={[styles.fill, { top: -statusH }, bgStyle]}>
         <Material soft={ctx?.soft} edge="bottom" />
       </Animated.View>
+      <View style={styles.headC} pointerEvents="box-none">
+        <HeaderBarRow title={title} subtle={subtle} right={right} hideBack={hideBack} backLabel={backLabel} onBack={onBack ?? (() => (router.canGoBack() ? router.back() : router.replace("/")))} />
+      </View>
+      {accessory ? <View style={styles.accessory}>{accessory}</View> : null}
+    </View>
+  );
+}
+
+function HeaderBarRow({ title, subtle, onBack, right, backLabel, hideBack }: { title?: string; subtle?: boolean; onBack: () => void; right?: ReactNode; backLabel: string; hideBack?: boolean }) {
+  return (
+    <>
       <View style={styles.headSide}>
         {hideBack ? null : (
-          <IconButton
-            icon={ChevronLeft}
-            iconSize={24}
-            tone="ghost"
-            label={backLabel}
-            onPress={onBack ?? (() => (router.canGoBack() ? router.back() : router.replace("/")))}
-          />
+          <IconButton icon={ChevronLeft} iconSize={24} tone="ghost" label={backLabel} onPress={onBack} />
         )}
       </View>
       <T v={subtle ? "sub" : "navTitle"} center numberOfLines={1} style={{ flex: 1 }} accessibilityRole="header">
         {title}
       </T>
       <View style={[styles.headSide, { alignItems: "flex-end" }]}>{right}</View>
-    </View>
+    </>
   );
 }
 
@@ -338,11 +375,12 @@ const styles = StyleSheet.create({
   fill: { position: "absolute", left: 0, right: 0, bottom: 0 },
   header: { zIndex: 10 },
   nav: { height: material.navBar, flexDirection: "row", alignItems: "center", justifyContent: "flex-end", paddingHorizontal: 16 },
+  navHidden: { flexDirection: "row", justifyContent: "flex-end", paddingHorizontal: 16, paddingTop: 4 },
   navTitle: { position: "absolute", top: 0, bottom: 0, justifyContent: "center" },
   navRight: { flexDirection: "row", alignItems: "center", gap: 8 },
   large: { paddingHorizontal: 20, paddingBottom: 10, gap: 2, transformOrigin: "left center" },
   accessory: { paddingHorizontal: 20, paddingBottom: 10 },
-  headC: { zIndex: 10, flexDirection: "row", alignItems: "center", paddingVertical: 4, paddingHorizontal: 8, minHeight: material.navBar + 8 },
+  headC: { flexDirection: "row", alignItems: "center", paddingVertical: 4, paddingHorizontal: 8, minHeight: material.navBar + 8 },
   headSide: { width: 52 },
   foot: { zIndex: 10, paddingTop: 12, paddingHorizontal: 20, gap: 10 },
 });

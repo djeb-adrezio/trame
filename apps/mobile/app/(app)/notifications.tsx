@@ -1,16 +1,18 @@
 import { useRouter, type Href } from "expo-router";
 import { AlertTriangle, Award, Bell, CalendarDays, CheckCheck, CheckCircle2, FileText, Info, MessageCircle, Tornado, Zap } from "lucide-react-native";
-import { useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { useState, type ReactNode } from "react";
+import { StyleSheet, View } from "react-native";
 import type { NotificationItem, NotificationsResponse } from "@api/types";
 import { Seg } from "@/components/Controls";
 import { Empty, Loader, OfflineBanner } from "@/components/Feedback";
 import { IconButton } from "@/components/IconButton";
 import { IconBox } from "@/components/List";
+import { PressableScale } from "@/components/Pressable";
 import { Body, HeaderBar, Screen } from "@/components/Screen";
 import { T } from "@/components/Text";
 import { api, invalidate, useApi } from "@/lib/api";
 import { quand, ymd } from "@/lib/format";
+import { useEntering, useLayoutTransition } from "@/lib/motion";
 import { useMe } from "@/lib/session";
 import { useToast } from "@/lib/toast";
 import { mobileHref } from "@/lib/links";
@@ -78,17 +80,17 @@ export default function Notifications() {
             }}
           />
         }
+        accessory={
+          <Seg
+            options={[
+              { key: "all", label: "Toutes" },
+              { key: "unread", label: "Non lues", count: state.data?.unread || undefined },
+            ]}
+            value={tab}
+            onChange={setTab}
+          />
+        }
       />
-      <View style={{ paddingHorizontal: 20, paddingBottom: 10 }}>
-        <Seg
-          options={[
-            { key: "all", label: "Toutes" },
-            { key: "unread", label: "Non lues", count: state.data?.unread || undefined },
-          ]}
-          value={tab}
-          onChange={setTab}
-        />
-      </View>
       <Body flush gap={0} onRefresh={() => void state.reload()} refreshing={state.refreshing}>
         <View style={{ paddingHorizontal: 20 }}>
           <OfflineBanner />
@@ -120,13 +122,7 @@ export default function Notifications() {
                       {g.items.map((n) => {
                         const l = look(n);
                         return (
-                          <Pressable
-                            key={n.id}
-                            onPress={() => open(n)}
-                            accessibilityRole="button"
-                            accessibilityLabel={`${n.read ? "" : "Non lue. "}${n.title}. ${n.body ?? ""}`}
-                            style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.bg2 }]}
-                          >
+                          <NotifRow key={n.id} onPress={() => open(n)} accessibilityLabel={`${n.read ? "" : "Non lue. "}${n.title}. ${n.body ?? ""}`}>
                             <IconBox icon={l.icon} tone={l.tone} size={34} />
                             <View style={{ flex: 1, gap: 1 }}>
                               <T v="rowTitle" style={{ fontSize: 14 }}>
@@ -140,7 +136,7 @@ export default function Notifications() {
                               </T>
                               {!n.read ? <View style={styles.dot} /> : null}
                             </View>
-                          </Pressable>
+                          </NotifRow>
                         );
                       })}
                     </View>
@@ -155,7 +151,28 @@ export default function Notifications() {
   );
 }
 
+/** Ligne de notification : surbrillance à l'appui, apparition en cascade, séparateur décalé (iOS). */
+function NotifRow({ children, onPress, accessibilityLabel }: { children: ReactNode; onPress: () => void; accessibilityLabel: string }) {
+  const entering = useEntering();
+  const layout = useLayoutTransition();
+  return (
+    <PressableScale
+      entering={entering}
+      layout={layout}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      scaleTo={false}
+      style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.highlight }]}
+    >
+      {children}
+      <View style={styles.sep} />
+    </PressableScale>
+  );
+}
+
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", alignItems: "flex-start", gap: 12, minHeight: 72, paddingVertical: 12, paddingHorizontal: 20, borderBottomWidth: 1, borderBottomColor: colors.line2 },
+  row: { flexDirection: "row", alignItems: "flex-start", gap: 12, minHeight: 72, paddingVertical: 12, paddingHorizontal: 20 },
+  sep: { position: "absolute", left: 66, right: 0, bottom: 0, height: StyleSheet.hairlineWidth, backgroundColor: colors.line },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.mauve },
 });
