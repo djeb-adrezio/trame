@@ -163,7 +163,7 @@ html { scroll-padding-top: calc(var(--bar-h) + 12px); }
   padding-left: max(14px, env(safe-area-inset-left, 0px));
 }
 .portal .side .nav-item { min-height: 38px; border-radius: 10px; }
-.portal .content { gap: 22px; padding-bottom: max(40px, env(safe-area-inset-bottom, 0px)); }
+.portal .content { gap: 22px; padding-right: max(28px, env(safe-area-inset-right, 0px)); padding-bottom: max(40px, env(safe-area-inset-bottom, 0px)); }
 .portal-org { border-radius: 14px; }
 .portal-mbar { display: none; }
 @media (max-width: 759px) {
@@ -203,6 +203,20 @@ html { scroll-padding-top: calc(var(--bar-h) + 12px); }
 }
 @media (pointer: coarse) { .portal-pill { height: 44px; } }
 
+/* Feuille d'appel du formateur */
+.roll-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
+.roll-row {
+  display: grid; grid-template-columns: minmax(180px, 1.2fr) minmax(120px, 1fr) auto;
+  align-items: center; gap: 8px 16px; padding: 12px 20px;
+  border-bottom: 1px solid var(--line-2);
+}
+.roll-row:last-child { border-bottom: 0; }
+@media (max-width: 720px) {
+  .roll-row { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
+  .roll-row .seg { display: flex; width: 100%; }
+  .roll-row .seg button { flex: 1 1 0; min-width: 0; padding: 0 6px; }
+}
+
 /* ---------- Messages : bulles arrondies ---------- */
 .bubble {
   padding: 10px 14px; border-radius: 20px; font-size: 13.5px; white-space: pre-wrap; overflow-wrap: anywhere;
@@ -214,3 +228,9 @@ html { scroll-padding-top: calc(var(--bar-h) + 12px); }
 .bubble-theirs { border-bottom-left-radius: 6px; }
 .bubble-mine { background: var(--ink); color: var(--on-ink); border-color: var(--ink); border-bottom-right-radius: 6px; }
 .centre-brand .bubble-mine { background: var(--brand); color: var(--brand-on); border-color: var(--brand); }
+/* Barre de saisie flottante (Boost), comme dans Messages */
+.composer {
+  position: sticky; bottom: max(12px, env(safe-area-inset-bottom, 0px)); z-index: 5;
+  display: flex; flex-direction: row; align-items: flex-end; gap: 10px; padding: 8px 8px 8px 10px;
+  border-radius: 24px;
+}

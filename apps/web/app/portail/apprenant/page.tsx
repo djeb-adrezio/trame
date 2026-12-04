@@ -64,7 +64,7 @@ export default async function ApprenantHome() {
       </div>
 
       <div className="split">
-        <section className="card card-ink" style={{ gap: 16 }} aria-labelledby="prochain-cours">
+        <section className="card card-ink card-lg" style={{ gap: 16 }} aria-labelledby="prochain-cours">
           <span className="eyebrow" id="prochain-cours" style={{ color: "#A1A1AA" }}>Prochain cours</span>
           {nextCourse ? (
             <>
@@ -78,10 +78,10 @@ export default async function ApprenantHome() {
                 </span>
               </div>
               <div className="row g8 wrap">
-                <Link className="btn" href="/portail/apprenant/planning" style={{ background: "#fff", color: "#0A0A0B", borderColor: "#fff" }}>
+                <Link className="btn btn-light" href="/portail/apprenant/planning">
                   <CalendarDays className="i i-sm" aria-hidden="true" />Voir mon planning
                 </Link>
-                <a className="btn" href="/portail/apprenant/planning/ics" style={{ background: "transparent", color: "#fff", borderColor: "#3F3F46" }}>
+                <a className="btn btn-outline-light" href="/portail/apprenant/planning/ics">
                   <CalendarPlus className="i i-sm" aria-hidden="true" />Ajouter à mon agenda
                 </a>
               </div>

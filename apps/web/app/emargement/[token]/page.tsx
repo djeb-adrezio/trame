@@ -90,15 +90,15 @@ function CourseInfo({ c }: { c: { course: typeof course.$inferSelect; sessionNam
 
 function Screen({ tone, icon, title, children, info }: { tone: "emeraude" | "rouge" | "roi"; icon: ReactNode; title: string; children: ReactNode; info?: ReactNode }) {
   return (
-    <main className="col center" style={{ minHeight: "100dvh", padding: 20, background: "var(--bg-2)" }}>
+    <main className="t-root ios ios-bg auth-screen">
       <div className="col g20" style={{ width: "min(440px, 100%)" }}>
-        <div className="row center"><Logo /></div>
-        <section className="card col g16" style={{ textAlign: "center", alignItems: "stretch", padding: 28 }} aria-live="polite">
-          <span className={`ic-box ic-${tone}`} style={{ width: 64, height: 64, borderRadius: 18, alignSelf: "center" }}>{icon}</span>
+        <div className="row center anim-fade"><Logo /></div>
+        <section className="glass-card auth-card anim-rise-lg" style={{ textAlign: "center", alignItems: "stretch", gap: 16, padding: 28 }} aria-live="polite">
+          <span className={`ic-box ic-${tone} anim-pop anim-d2`} style={{ width: 72, height: 72, borderRadius: 22, alignSelf: "center", boxShadow: "var(--sh-soft)" }}>{icon}</span>
           <h1 className="h2">{title}</h1>
           <p className="muted">{children}</p>
           {info}
-          <Link href="/portail/apprenant" className="btn btn-block">Aller à mon espace</Link>
+          <Link href="/portail/apprenant" className="btn btn-lg btn-block">Aller à mon espace</Link>
         </section>
         {tone === "rouge" ? <p className="xs faint row g6 center"><AlertTriangle className="i i-sm" />Besoin d&apos;aide ? Votre formateur peut vous émarger manuellement.</p> : null}
       </div>

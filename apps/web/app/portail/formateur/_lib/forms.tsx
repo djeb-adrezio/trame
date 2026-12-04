@@ -40,31 +40,25 @@ export function RollCall({ courseId, rows, editable, closed }: { courseId: strin
           <Button type="button" size="sm" onClick={() => setSt((p) => Object.fromEntries(Object.keys(p).map((k) => [k, p[k] === "excuse" ? "excuse" : "present"])))}>Tous présents</Button>
         ) : null}
       </div>
-      <div className="table-wrap">
-        <table className="table">
-          <thead><tr><th>Apprenant</th><th>Signature</th><th>Statut</th></tr></thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.id}>
-                <td><div className="row g10"><Avatar name={r.name} /><span className="strong">{r.name}</span></div></td>
-                <td className="small muted">{r.sig}</td>
-                <td>
-                  <div className="seg" role="radiogroup" aria-label={`Statut de ${r.name}`}>
-                    {OPTS.map((o) => {
-                      const on = st[r.id] === o.v;
-                      return (
-                        <button key={o.v} type="button" role="radio" aria-checked={on} className={on ? "on" : ""} disabled={!editable}
-                          style={{ color: on ? COLOR[o.v] : undefined }} onClick={() => setSt((p) => ({ ...p, [r.id]: o.v }))}>{o.t}</button>
-                      );
-                    })}
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div className="col g10" style={{ padding: "14px 20px", borderTop: "1px solid var(--line)", background: "var(--bg-2)" }}>
+      {/* Feuille d'appel en liste : une ligne par apprenant, le contrôle segmenté passe dessous sur téléphone */}
+      <ul className="roll-list" aria-label="Feuille d'appel">
+        {rows.map((r) => (
+          <li key={r.id} className="roll-row">
+            <div className="row g10" style={{ minWidth: 0 }}><Avatar name={r.name} /><span className="strong truncate">{r.name}</span></div>
+            <span className="small muted">{r.sig}</span>
+            <div className="seg" role="radiogroup" aria-label={`Statut de ${r.name}`}>
+              {OPTS.map((o) => {
+                const on = st[r.id] === o.v;
+                return (
+                  <button key={o.v} type="button" role="radio" aria-checked={on} className={on ? "on" : ""} disabled={!editable}
+                    style={{ color: on ? COLOR[o.v] : undefined }} onClick={() => setSt((p) => ({ ...p, [r.id]: o.v }))}>{o.t}</button>
+                );
+              })}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div className="col g10 glass-foot" style={{ padding: "14px 20px max(14px, env(safe-area-inset-bottom, 0px))" }}>
         {state.ok ? <Alert tone="emeraude" icon={CheckCircle2}>{state.message}</Alert> : null}
         {state.error ? <Alert tone="rouge">{state.error}</Alert> : null}
         <div className="row between wrap g8">
@@ -116,7 +110,7 @@ export function GradesForm({ evaluationId, outOf, rows }: { evaluationId: string
           </tbody>
         </table>
       </div>
-      <div className="col g10" style={{ padding: "14px 20px", borderTop: "1px solid var(--line)", background: "var(--bg-2)" }}>
+      <div className="col g10 glass-foot" style={{ padding: "14px 20px max(14px, env(safe-area-inset-bottom, 0px))" }}>
         {state.ok ? <Alert tone="emeraude" icon={CheckCircle2}>{state.message}</Alert> : null}
         {state.error ? <Alert tone="rouge">{state.error}</Alert> : null}
         <div className="row between wrap g8">

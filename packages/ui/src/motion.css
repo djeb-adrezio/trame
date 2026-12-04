@@ -229,7 +229,7 @@ a.list-item:hover, button.list-item:hover { background: var(--bg-2); }
 .t-root .seg a { color: var(--text-3); }
 .t-root .seg a:hover, .seg button:hover { color: var(--text); }
 .seg a:active { transform: scale(.97); transition-duration: 80ms; }
-.t-root .seg a[aria-current], .t-root .seg a.on, .seg button[aria-pressed="true"], .seg button[aria-selected="true"] {
+.t-root .seg a[aria-current], .t-root .seg a.on, .seg button[aria-pressed="true"], .seg button[aria-selected="true"], .seg button[aria-checked="true"] {
   background: var(--bg); color: var(--text);
   box-shadow: 0 1px 2px rgba(10, 10, 11, .06), 0 2px 8px -2px rgba(10, 10, 11, .10);
 }
@@ -331,6 +331,8 @@ a.ios-row:active, button.ios-row:active, label.ios-row:active { background: var(
 .ios .card { border-radius: var(--r-card); border-color: color-mix(in srgb, var(--line) 80%, transparent); box-shadow: var(--sh-soft); }
 .ios .card .card { box-shadow: none; }
 .ios .card-tight, .ios .card-sunk { border-radius: 14px; }
+/* `clip` plutôt que `hidden` : coins arrondis nets sans empêcher une barre d'actions collante à l'intérieur */
+.ios .card-flush { overflow: clip; }
 .ios .card-ink { border-color: var(--ink); }
 .ios .card-lg, .ios .glass-card { border-radius: var(--r-card-lg); }
 .ios .alert { border-radius: 14px; }

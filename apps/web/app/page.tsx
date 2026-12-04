@@ -4,7 +4,7 @@ import {
   ArrowRight, Award, BookOpen, Briefcase, CalendarDays, Check, ClipboardCheck, CloudLightning, FileSignature, GraduationCap, Laptop,
   MapPinned, Megaphone, QrCode, ShieldCheck, Smartphone, Users, WifiOff, Zap, type LucideIcon,
 } from "lucide-react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/lib/public/chrome";
 import { HomeMotion } from "@/lib/public/home-motion";
@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   title: { absolute: "trame — le fil conducteur de votre centre de formation" },
   description: "Logiciel de gestion pour CFA et organismes de formation à La Réunion : catalogue et pré-inscriptions, recrutement, contrats OPCO, planning, émargement, notes, examens et Qualiopi, sur un seul fil.",
 };
+/** Plein écran sur iPhone : la page gère elle-même les marges sûres (env(safe-area-inset-*)). */
+export const viewport: Viewport = { viewportFit: "cover" };
 
 
 const FEATURES: Array<{ icon: LucideIcon; title: string; text: string; tag: string }> = [
