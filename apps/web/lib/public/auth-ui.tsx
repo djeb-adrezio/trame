@@ -1,18 +1,18 @@
-import { Logo } from "@trame/ui";
+import { Logo, cn } from "@trame/ui";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-/** Écran d'authentification centré (maquettes CodeOTP, LienMagique, ChoixEspace). */
+/** Écran d'authentification centré (maquettes CodeOTP, LienMagique, ChoixEspace) : carte en verre sur fond à halos. */
 export function AuthScreen({ children, width = 460, top, footer, align = "center" }: {
   children: ReactNode; width?: number; top?: ReactNode; footer?: ReactNode; align?: "center" | "start";
 }) {
   return (
-    <div className="t-root" style={{ minHeight: "100vh", background: "var(--bg-2)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: align === "center" ? "center" : "flex-start", padding: "40px 20px", gap: 24 }}>
-      {top ?? <Link href="/" aria-label="trame, accueil" style={{ color: "inherit" }}><Logo /></Link>}
-      <main className="card" style={{ width: "100%", maxWidth: width, padding: 32, gap: 20, boxShadow: "var(--sh-2)" }}>
+    <div className={cn("t-root ios ios-bg auth-screen", align === "start" && "align-start")}>
+      {top ?? <Link href="/" aria-label="trame, accueil" className="tap anim-fade" style={{ color: "inherit", borderRadius: 10 }}><Logo /></Link>}
+      <main className="glass-card auth-card anim-rise-lg" style={{ maxWidth: width }}>
         {children}
       </main>
-      {footer}
+      {footer ? <div className="anim-fade anim-d3">{footer}</div> : null}
     </div>
   );
 }

@@ -2,13 +2,14 @@
  * Toasts (retours d'action) : sombre (succès courant), émeraude, Boost (mauve),
  * information (bleu roi), erreur (rouge), avec action optionnelle (« Annuler », « Réessayer »).
  */
-import * as Haptics from "expo-haptics";
 import { AlertTriangle, Check, Info, Zap } from "lucide-react-native";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Animated, Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon, type LucideIcon } from "@/components/Icon";
 import { T } from "@/components/Text";
+import { haptic } from "@/lib/haptics";
+import { useReducedMotion } from "@/lib/motion";
 import { colors, fonts, shadow } from "@/theme";
 
 export type ToastTone = "dark" | "emeraude" | "mauve" | "roi" | "rouge";
@@ -44,6 +45,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   /** Toasts déjà réglés (action choisie ou fermeture) : `onDismiss` n'est appelé qu'une fois. */
   const settled = useRef(new Set<number>());
   const insets = useSafeAreaInsets();
+  /** « Réduire les animations » : simple fondu, sans glissement à ressort. */
+  const reduce = useReducedMotion();
 
   const settle = useCallback((t: ToastState | null, acted: boolean) => {
     if (!t || settled.current.has(t.id)) return;
@@ -73,12 +76,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       current.current = next;
       setToast(next);
       const tone = t.tone ?? "dark";
-      if (tone === "rouge") void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => undefined);
-      else if (tone === "dark" || tone === "emeraude") void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+      if (tone === "rouge") haptic.error();
+      else if (tone === "dark" || tone === "emeraude") haptic.success();
+      else haptic.light();
       anim.setValue(0);
-      Animated.spring(anim, { toValue: 1, useNativeDriver: true, friction: 8 }).start();
+      if (reduce) Animated.timing(anim, { toValue: 1, duration: 150, useNativeDriver: true }).start();
+      else Animated.spring(anim, { toValue: 1, useNativeDriver: true, damping: 16, stiffness: 220, mass: 0.9 }).start();
     },
-    [anim, settle],
+    [anim, settle, reduce],
   );
 
   useEffect(() => {
@@ -100,7 +105,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           pointerEvents="box-none"
           style={[
             styles.wrap,
-            { top: insets.top + 8, opacity: anim, transform: [{ translateY: anim.interpolate({ inputRange: [0, 1], outputRange: [-20, 0] }) }] },
+            { top: insets.top + 8, opacity: anim, transform: [{ translateY: anim.interpolate({ inputRange: [0, 1], outputRange: [reduce ? 0 : -20, 0] }) }] },
           ]}
         >
           <View style={[styles.toast, shadow.toast, { backgroundColor: t.bg, borderColor: t.border }]} accessibilityRole="alert" accessibilityLiveRegion="polite">

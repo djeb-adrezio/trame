@@ -46,13 +46,13 @@ export function BoostChat({ userName, firstName }: { userName: string; firstName
         ) : null}
         {turns.map((t, i) => t.role === "user" ? (
           <div key={i} className="row g10" style={{ justifyContent: "flex-end", alignItems: "flex-end" }}>
-            <div className="card card-tight" style={{ maxWidth: 560, background: "var(--ink)", color: "var(--on-ink)", borderColor: "var(--ink)" }}><span className="small" style={{ whiteSpace: "pre-wrap" }}>{t.text}</span></div>
+            <div className="bubble bubble-mine anim-pop" style={{ maxWidth: 560 }}>{t.text}</div>
             <span className="avatar" aria-hidden="true">{initiales(userName)}</span>
           </div>
         ) : (
           <div key={i} className="row g10" style={{ alignItems: "flex-start" }}>
             <span className="boost-mark" style={{ width: 30, height: 30, borderRadius: 9 }} aria-hidden="true"><Zap className="i" /></span>
-            <div className="card grow" style={{ gap: 10 }}>
+            <div className="card grow anim-rise" style={{ gap: 10, borderRadius: 20, borderTopLeftRadius: 6 }}>
               <p className="small" style={{ whiteSpace: "pre-wrap" }}>{t.text}</p>
               <div className="row between g8 wrap">
                 <span className="xs faint">{t.fallback ? "Réponse générée sans IA à partir de vos données." : "Réponse de Boost à partir de vos données trame."}</span>
@@ -74,10 +74,10 @@ export function BoostChat({ userName, firstName }: { userName: string; firstName
         <div className="row g8 wrap">
           {SUGGESTIONS.map((s) => <button key={s} type="button" className="boost-chip" onClick={() => ask(s)} disabled={pending}>{s}</button>)}
         </div>
-        <form className="card" style={{ padding: 10, flexDirection: "row", alignItems: "flex-end", gap: 10, boxShadow: "var(--sh-2)" }}
+        <form className="glass-card composer"
           onSubmit={(e) => { e.preventDefault(); ask(text); }}>
           <label htmlFor="ask" className="sr-only">Demander à Boost</label>
-          <textarea id="ask" className="textarea" style={{ border: 0, minHeight: 44, resize: "none" }} maxLength={1000} value={text}
+          <textarea id="ask" className="textarea" style={{ border: 0, minHeight: 44, resize: "none", background: "transparent" }} maxLength={1000} value={text}
             onChange={(e) => setText(e.target.value)} placeholder="Demandez à Boost : mon planning, mes notes, mes absences…"
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(text); } }} />
           <Button type="submit" variant="mauve" icon={Send} iconOnly aria-label="Envoyer la question" loading={pending} disabled={!text.trim()} />

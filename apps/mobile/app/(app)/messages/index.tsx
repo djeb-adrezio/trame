@@ -1,13 +1,15 @@
 import { useRouter } from "expo-router";
 import { MessageCircle, SquarePen } from "lucide-react-native";
 import { useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import type { ReactNode } from "react";
+import { StyleSheet, View } from "react-native";
 import type { ContactsResponse, MessagesResponse } from "@api/types";
 import { Avatar } from "@/components/Avatar";
 import { Alert, Empty, Loader, OfflineBanner, Skeleton } from "@/components/Feedback";
 import { Field, Input } from "@/components/Field";
 import { IconButton } from "@/components/IconButton";
 import { List, Row } from "@/components/List";
+import { PressableScale } from "@/components/Pressable";
 import { Body, Header, Screen } from "@/components/Screen";
 import { Sheet } from "@/components/Sheet";
 import { TabBar } from "@/components/TabBar";
@@ -15,6 +17,7 @@ import { T } from "@/components/Text";
 import { Button } from "@/components/Button";
 import { api, ApiError, invalidate, useApi } from "@/lib/api";
 import { quand } from "@/lib/format";
+import { useEntering, useLayoutTransition } from "@/lib/motion";
 import { colors } from "@/theme";
 
 /** Conversations (maquette Messages, vue liste). */
@@ -25,7 +28,7 @@ export default function Messages() {
 
   return (
     <Screen>
-      <Header title="Messages" right={<IconButton icon={SquarePen} label="Nouveau message" onPress={() => setCompose(true)} />} />
+      <Header title="Messages" right={<IconButton icon={SquarePen} label="Nouveau message" haptic="light" onPress={() => setCompose(true)} />} />
       <Body flush gap={0} onRefresh={() => void state.reload()} refreshing={state.refreshing}>
         <View style={{ paddingHorizontal: 20 }}>
           <OfflineBanner />
@@ -36,12 +39,10 @@ export default function Messages() {
               data.threads.length ? (
                 <View>
                   {data.threads.map((t) => (
-                    <Pressable
+                    <ThreadRow
                       key={t.key}
-                      accessibilityRole="button"
                       accessibilityLabel={`${t.title}${t.unread ? `, ${t.unread} non lu${t.unread > 1 ? "s" : ""}` : ""}. ${t.lastBody}`}
                       onPress={() => router.push({ pathname: "/messages/[thread]", params: { thread: t.key, title: t.title, subtitle: t.subtitle ?? "", initials: t.initials } })}
-                      style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.bg2 }]}
                     >
                       <Avatar initials={t.initials} size={44} ink={t.group} />
                       <View style={{ flex: 1, gap: 1 }}>
@@ -59,7 +60,7 @@ export default function Messages() {
                         </T>
                       </View>
                       {t.unread ? <View style={styles.dot} /> : null}
-                    </Pressable>
+                    </ThreadRow>
                   ))}
                 </View>
               ) : (
@@ -74,6 +75,26 @@ export default function Messages() {
       <TabBar />
       {compose ? <Compose onClose={() => setCompose(false)} /> : null}
     </Screen>
+  );
+}
+
+/** Ligne de conversation : surbrillance à l'appui, apparition en cascade, séparateur décalé (iOS). */
+function ThreadRow({ children, onPress, accessibilityLabel }: { children: ReactNode; onPress: () => void; accessibilityLabel: string }) {
+  const entering = useEntering();
+  const layout = useLayoutTransition();
+  return (
+    <PressableScale
+      entering={entering}
+      layout={layout}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      onPress={onPress}
+      scaleTo={false}
+      style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.highlight }]}
+    >
+      {children}
+      <View style={styles.sep} />
+    </PressableScale>
   );
 }
 
@@ -137,6 +158,7 @@ function Compose({ onClose }: { onClose: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 72, paddingVertical: 12, paddingHorizontal: 20, borderBottomWidth: 1, borderBottomColor: colors.line2 },
+  row: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 72, paddingVertical: 12, paddingHorizontal: 20 },
+  sep: { position: "absolute", left: 76, right: 0, bottom: 0, height: StyleSheet.hairlineWidth, backgroundColor: colors.line },
   dot: { width: 9, height: 9, borderRadius: 5, backgroundColor: colors.mauve },
 });

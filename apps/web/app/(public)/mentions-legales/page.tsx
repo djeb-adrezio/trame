@@ -7,14 +7,14 @@ export const metadata: Metadata = { title: "Mentions légales et confidentialit�
 export default function MentionsLegalesPage() {
   return (
     <SitePage>
-      <article style={{ maxWidth: 820, margin: "0 auto", padding: "48px 24px 64px", display: "flex", flexDirection: "column", gap: 20 }}>
-        <header className="col g8">
+      <article className="page-w col" style={{ maxWidth: 820, paddingBlock: "clamp(40px, 7vw, 72px) 72px", gap: 20 }}>
+        <header className="col g10 anim-rise-lg" style={{ marginBottom: 8 }}>
           <span className="eyebrow">Informations légales</span>
-          <h1 className="h1">Mentions légales et confidentialité</h1>
+          <h1 className="title-lg">Mentions légales et confidentialité</h1>
           <p className="muted">Les éléments entre crochets sont complétés par l'éditeur avant la mise en production.</p>
         </header>
 
-        <section className="card" aria-labelledby="editeur">
+        <section className="card card-lg reveal" aria-labelledby="editeur">
           <h2 id="editeur" className="h2">Éditeur du service</h2>
           <dl className="col g8 small" style={{ margin: 0 }}>
             <div><dt className="strong">Service</dt><dd className="muted" style={{ margin: 0 }}>trame, logiciel de gestion pour centres de formation</dd></div>
@@ -26,17 +26,17 @@ export default function MentionsLegalesPage() {
           </dl>
         </section>
 
-        <section className="card" aria-labelledby="hebergement">
+        <section className="card card-lg reveal" aria-labelledby="hebergement">
           <h2 id="hebergement" className="h2">Hébergement</h2>
           <p className="small muted">Application hébergée par [HÉBERGEUR APPLICATIF] ; base de données hébergée par [HÉBERGEUR DE DONNÉES] dans l'Union européenne. Adresses complètes : [ADRESSES DES HÉBERGEURS].</p>
         </section>
 
-        <section className="card" aria-labelledby="catalogues">
+        <section className="card card-lg reveal" aria-labelledby="catalogues">
           <h2 id="catalogues" className="h2">Catalogues des centres de formation</h2>
           <p className="small muted">Les pages « /c/… » présentent l'offre d'un centre de formation client de trame. Le contenu (formations, tarifs, indicateurs de résultats, offres d'alternance) est publié sous la responsabilité de ce centre, dont les coordonnées figurent en bas de chaque page de son catalogue.</p>
         </section>
 
-        <section id="donnees" className="card" aria-labelledby="donnees-titre" style={{ scrollMarginTop: 80 }}>
+        <section id="donnees" className="card card-lg reveal" aria-labelledby="donnees-titre">
           <h2 id="donnees-titre" className="h2">Données personnelles</h2>
           <div className="col g10 small muted">
             <p><span className="strong" style={{ color: "var(--text)" }}>Responsables de traitement.</span> Pour une pré-inscription ou un parcours de formation, le responsable est le centre de formation concerné ; trame agit comme sous-traitant (article 28 du RGPD). Pour les comptes des centres clients et l'abonnement, le responsable est l'éditeur de trame.</p>
@@ -48,7 +48,7 @@ export default function MentionsLegalesPage() {
           </div>
         </section>
 
-        <section className="card" aria-labelledby="cookies">
+        <section className="card card-lg reveal" aria-labelledby="cookies">
           <h2 id="cookies" className="h2">Cookies</h2>
           <p className="small muted">trame n'utilise que des cookies nécessaires au fonctionnement du service (session de connexion, préférence d'espace). Aucun cookie publicitaire ni de mesure d'audience tierce. Les visites des catalogues sont comptées de façon agrégée, sans identifiant personnel.</p>
         </section>

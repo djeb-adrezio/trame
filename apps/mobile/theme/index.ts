@@ -45,6 +45,11 @@ export const colors = {
   inkMauveBg: "#1E1631",
   inkMauveText: "#C4B5FD",
   scrim: "rgba(10,10,11,0.45)",
+  /* Repli opaque des barres translucides (Android) */
+  glass: "rgba(255,255,255,0.97)",
+  glassSoft: "rgba(250,250,250,0.97)",
+  /* Surbrillance d'une cellule touchée (listes groupées) */
+  highlight: "#F1F1F3",
 } as const;
 
 export type ColorName = keyof typeof colors;
@@ -66,6 +71,10 @@ export const space = { safeTop: 8, pad: 20, gap: 16 } as const;
 
 /** Échelle typographique (tailles des maquettes). */
 export const type = {
+  /** Grand titre iOS (large title) : se réduit au défilement en titre de barre. */
+  largeTitle: { fontFamily: fonts.display, fontSize: 32, lineHeight: 38, letterSpacing: -0.9, color: colors.text },
+  /** Titre de barre de navigation (compact, centré). */
+  navTitle: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 21, color: colors.text },
   mTitle: { fontFamily: fonts.display, fontSize: 27, lineHeight: 30, letterSpacing: -0.67, color: colors.text },
   big: { fontFamily: fonts.display, fontSize: 40, lineHeight: 42, letterSpacing: -1.2, color: colors.text },
   h1: { fontFamily: fonts.display, fontSize: 28, lineHeight: 32, letterSpacing: -0.56, color: colors.text },
@@ -96,6 +105,33 @@ export const shadow = {
 };
 
 export const hairline = StyleSheet.hairlineWidth;
+
+/**
+ * Mouvement « vibe iOS » : ressorts (Reanimated `withSpring`), réduction à l'appui,
+ * cascade d'apparition. Les composants animés respectent « Réduire les animations ».
+ */
+export const motion = {
+  /** Ressort par défaut (apparitions, contrôles). */
+  spring: { damping: 18, stiffness: 220, mass: 0.9 },
+  /** Ressort vif (appui, curseur du contrôle segmenté, interrupteur). */
+  snappy: { damping: 22, stiffness: 380, mass: 0.7 },
+  /** Ressort des feuilles (bottom sheets). */
+  sheet: { damping: 26, stiffness: 260, mass: 1 },
+  /** Échelle d'un élément appuyé. */
+  pressScale: 0.97,
+  /** Décalage entre deux éléments d'une cascade (ms). */
+  stagger: 40,
+  /** Nombre maximal d'éléments décalés dans une cascade. */
+  staggerMax: 8,
+} as const;
+
+/** Barres translucides : flou natif sur iOS (et web), fond presque opaque sur Android. */
+export const material = {
+  tint: "systemChromeMaterialLight",
+  intensity: 90,
+  /** Hauteur d'une barre de navigation iOS. */
+  navBar: 44,
+} as const;
 
 /** Taille minimale d'une cible tactile (maquette « Boutons ≥ 44 px »). */
 export const TOUCH = 44;

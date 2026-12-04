@@ -3,14 +3,15 @@ import Constants from "expo-constants";
 import { useRouter } from "expo-router";
 import { Bell, CloudOff, Globe, Info, LogOut, RefreshCw, Server, Tornado } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import { Alert as RNAlert, Linking, Pressable, View } from "react-native";
+import { Alert as RNAlert, Linking, View } from "react-native";
 import { Avatar } from "@/components/Avatar";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { Switch } from "@/components/Controls";
 import { Icon } from "@/components/Icon";
 import { List, Row, Section } from "@/components/List";
-import { Body, HeaderBar, Screen } from "@/components/Screen";
+import { PressableScale } from "@/components/Pressable";
+import { Body, Header, HeaderBar, Screen } from "@/components/Screen";
 import { TabBar, tabsFor } from "@/components/TabBar";
 import { T } from "@/components/Text";
 import { API_URL } from "@/lib/config";
@@ -89,7 +90,8 @@ export default function Profil() {
 
   return (
     <Screen soft>
-      <HeaderBar title="Profil" hideBack={inTabs} />
+      {/* Onglet racine : grand titre iOS ; ouvert depuis un autre écran : barre avec retour. */}
+      {inTabs ? <Header title="Profil" /> : <HeaderBar title="Profil" />}
       <Body gap={14}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <Avatar initials={me.user.initials} size={52} />
@@ -149,11 +151,11 @@ export default function Profil() {
         </View>
 
         <Button label="Se déconnecter" variant="dangerGhost" size="md" icon={LogOut} loading={busy} onPress={confirmLogout} />
-        <Pressable onPress={() => router.push("/catalogue")} accessibilityRole="link" style={{ alignSelf: "center", padding: 8 }}>
+        <PressableScale onPress={() => router.push("/catalogue")} accessibilityRole="link" scaleTo={0.95} style={({ pressed }) => ({ alignSelf: "center", padding: 8, minHeight: 44, justifyContent: "center", opacity: pressed ? 0.6 : 1 })}>
           <T v="xs" c="text4">
             Voir le catalogue des formations
           </T>
-        </Pressable>
+        </PressableScale>
       </Body>
       {inTabs ? <TabBar /> : null}
     </Screen>

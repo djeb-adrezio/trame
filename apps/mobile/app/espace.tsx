@@ -2,13 +2,14 @@ import { isStaff } from "@trame/core";
 import { Redirect, useRouter, type Href } from "expo-router";
 import { BookOpen, Briefcase, Check, GraduationCap, LayoutGrid } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import type { Membership, MobileArea } from "@api/types";
 import { Avatar } from "@/components/Avatar";
 import { Button } from "@/components/Button";
 import { Alert } from "@/components/Feedback";
 import { Icon } from "@/components/Icon";
 import { IconBox, List, Row, Section } from "@/components/List";
+import { PressableScale } from "@/components/Pressable";
 import { Body, Foot, Header, HeaderBar, Screen } from "@/components/Screen";
 import { T } from "@/components/Text";
 import { ApiError } from "@/lib/api";
@@ -85,6 +86,7 @@ export default function Espace() {
     <Screen soft>
       {canGoBack ? <HeaderBar title="Changer d'espace" subtle /> : null}
       <Header
+        nav={!canGoBack}
         overline={
           <T v="eyebrow" numberOfLines={1}>
             Connecté·e · {me.user.email}
@@ -98,11 +100,12 @@ export default function Espace() {
           {spaces.map((s) => {
             const on = s.organizationId === current?.organizationId;
             return (
-              <Pressable
+              <PressableScale
                 key={s.organizationId}
                 accessibilityRole="radio"
                 accessibilityState={{ checked: on }}
                 accessibilityLabel={`${s.name}, ${s.roleLabel}`}
+                haptic={on ? false : "selection"}
                 onPress={() => setSelected(s.organizationId)}
                 style={[styles.space, { borderColor: on ? colors.ink : colors.line }]}
               >
@@ -118,7 +121,7 @@ export default function Espace() {
                     <Icon as={Check} size={14} color={colors.onInk} strokeWidth={3} />
                   </View>
                 ) : null}
-              </Pressable>
+              </PressableScale>
             );
           })}
         </View>
@@ -144,6 +147,6 @@ export default function Espace() {
 }
 
 const styles = StyleSheet.create({
-  space: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 72, padding: 14, borderRadius: 18, borderWidth: 1.5, backgroundColor: colors.bg },
+  space: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 72, padding: 14, borderRadius: 18, borderCurve: "continuous", borderWidth: 1.5, backgroundColor: colors.bg },
   check: { width: 24, height: 24, borderRadius: 12, backgroundColor: colors.ink, alignItems: "center", justifyContent: "center" },
 });

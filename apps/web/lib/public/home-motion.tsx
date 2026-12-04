@@ -20,15 +20,7 @@ export function HomeMotion() {
         gsap.from(".hero-event", { opacity: 0, x: -10, duration: 0.5, stagger: 0.18, ease: "power2.out", delay: 1.1 });
         gsap.from(".hero-boost", { opacity: 0, y: 12, duration: 0.6, ease: "power3.out", delay: 1.8 });
 
-        // Apparition au défilement
-        gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
-          const kids = el.querySelectorAll<HTMLElement>("[data-reveal-item]");
-          const targets = kids.length ? kids : [el];
-          gsap.from(targets, {
-            opacity: 0, y: 18, duration: 0.7, ease: "power3.out", stagger: 0.07,
-            scrollTrigger: { trigger: el, start: "top 85%", once: true },
-          });
-        });
+        // L'apparition des sections au défilement passe par les classes .reveal (motion.css).
 
         // Compteurs
         gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {

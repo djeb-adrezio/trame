@@ -116,11 +116,11 @@ export function PreRegistrationForm({ slug, formation, sessions, defaultSession,
   if (state.ok) {
     return (
       <>
-        <div className="card" style={{ gap: 16 }}>
+        <div className="card card-lg" style={{ gap: 16 }}>
           <div className="row between wrap g8"><span className="eyebrow">Votre parcours</span><span className="xs faint">Étape 3 sur 9</span></div>
           <Fil current="candidature" />
         </div>
-        <div className="alert alert-ink" role="status">
+        <div className="alert alert-ink anim-pop" role="status">
           <span className="ic-box" style={{ background: "#fff", color: "#0A0A0B", width: 26, height: 26, borderRadius: 8 }}><Check className="i i-sm" aria-hidden="true" /></span>
           <div className="col g2 grow">
             <span className="alert-t">{state.already ? `Vous êtes déjà pré-inscrit(e) à cette formation${state.firstName ? `, ${state.firstName}` : ""}.` : `Pré-inscription envoyée${state.firstName ? `, ${state.firstName}` : ""}.`}</span>
@@ -129,7 +129,7 @@ export function PreRegistrationForm({ slug, formation, sessions, defaultSession,
             </span>
           </div>
         </div>
-        <div className="card" style={{ gap: 18 }}>
+        <div className="card card-lg anim-rise" style={{ gap: 18 }}>
           <h1 className="h1">Et maintenant ?</h1>
           <div className="grid cols-auto">
             <div className="card-sunk col g8"><span className="ic-box ic-soft-mauve"><Upload className="i" aria-hidden="true" /></span><span className="strong">Déposez vos pièces</span><span className="small muted">Pièce d'identité, CV et dernier diplôme, depuis votre espace candidat (photo acceptée).</span></div>
@@ -152,18 +152,18 @@ export function PreRegistrationForm({ slug, formation, sessions, defaultSession,
 
   return (
     <>
-      <div className="card" style={{ gap: 16 }}>
+      <div className="card card-lg" style={{ gap: 16 }}>
         <div className="row between wrap g8"><span className="eyebrow">Votre parcours</span><span className="xs faint">Étape 2 sur 9</span></div>
         <Fil current="preinscription" />
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start" }}>
-        <form ref={formRef} action={action} onChange={onChange} noValidate className="card" style={{ flex: "999 1 560px", padding: 0, gap: 0, scrollMarginTop: 16 }} aria-labelledby="preinscription-titre">
+        <form ref={formRef} action={action} onChange={onChange} noValidate className="card card-lg" style={{ flex: "999 1 560px", padding: 0, gap: 0, scrollMarginTop: 16 }} aria-labelledby="preinscription-titre">
           <input type="hidden" name="slug" value={slug} />
           <input type="hidden" name="formationId" value={formation.id} />
           <div aria-hidden="true" style={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}>
             <label htmlFor="site_web">Ne pas remplir</label><input id="site_web" name="site_web" tabIndex={-1} autoComplete="off" />
           </div>
-          <div style={{ padding: "24px 28px 0", display: "flex", flexDirection: "column", gap: 16 }}>
+          <div style={{ padding: "24px clamp(18px, 4vw, 28px) 0", display: "flex", flexDirection: "column", gap: 16 }}>
             <div className="col g4">
               <h1 className="h1" id="preinscription-titre">Pré-inscription</h1>
               <p className="muted">Gratuite et sans engagement. Vos réponses sont enregistrées sur cet appareil au fur et à mesure.</p>
@@ -179,10 +179,10 @@ export function PreRegistrationForm({ slug, formation, sessions, defaultSession,
             </ol>
           </div>
 
-          <div style={{ padding: "24px 28px", display: "flex", flexDirection: "column", gap: 18, minHeight: 460 }}>
+          <div style={{ padding: "24px clamp(18px, 4vw, 28px)", display: "flex", flexDirection: "column", gap: 18, minHeight: 460 }}>
             {state.error && !state.ok ? <Alert tone="rouge" title={state.error} /> : null}
 
-            <fieldset hidden={step !== 0} className="col g16" style={{ border: 0, padding: 0, margin: 0 }}>
+            <fieldset hidden={step !== 0} className="col g16 anim-rise" style={{ border: 0, padding: 0, margin: 0 }}>
               <legend className="h3" style={{ marginBottom: 16 }}>Qui êtes-vous ?</legend>
               <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))" }}>
                 <div className="field"><label className="label" htmlFor="lastName">Nom</label><input id="lastName" name="lastName" className="input" autoComplete="family-name" required {...aria("lastName")} />{err("lastName")}</div>
@@ -203,11 +203,11 @@ export function PreRegistrationForm({ slug, formation, sessions, defaultSession,
               <p className="xs faint">Cette information reste confidentielle et n'est partagée qu'avec le référent handicap du centre.</p>
             </fieldset>
 
-            <fieldset hidden={step !== 1} className="col g16" style={{ border: 0, padding: 0, margin: 0 }}>
+            <fieldset hidden={step !== 1} className="col g16 anim-rise" style={{ border: 0, padding: 0, margin: 0 }}>
               <legend className="h3" style={{ marginBottom: 16 }}>Votre situation actuelle</legend>
               <div className="grid cols-auto-s" role="radiogroup" aria-label="Situation">
                 {SITUATIONS.map((o, i) => (
-                  <label key={o.key} className="card card-tight" style={{ flexDirection: "row", gap: 10, alignItems: "center", cursor: "pointer" }}>
+                  <label key={o.key} className="card card-tight choice" style={{ flexDirection: "row", gap: 10, alignItems: "center", boxShadow: "none" }}>
                     <input type="radio" name="situation" value={o.key} defaultChecked={i === 0} style={{ accentColor: "var(--ink)" }} /><span className="small strong">{o.label}</span>
                   </label>
                 ))}
@@ -236,7 +236,7 @@ export function PreRegistrationForm({ slug, formation, sessions, defaultSession,
               ) : null}
             </fieldset>
 
-            <fieldset hidden={step !== 2} className="col g16" style={{ border: 0, padding: 0, margin: 0 }}>
+            <fieldset hidden={step !== 2} className="col g16 anim-rise" style={{ border: 0, padding: 0, margin: 0 }}>
               <legend className="h3" style={{ marginBottom: 16 }}>Votre projet et son financement</legend>
               <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))" }}>
                 <div className="field"><span className="label">Formation</span><span className="input" style={{ display: "flex", alignItems: "center", background: "var(--bg-2)" }}>{formation.title}</span></div>
@@ -254,7 +254,7 @@ export function PreRegistrationForm({ slug, formation, sessions, defaultSession,
                   {[...funds, { key: "", label: "Je ne sais pas encore" }].map((f) => {
                     const on = (values.funding ?? funds[0]?.key ?? "") === f.key;
                     return (
-                      <label key={f.key || "inconnu"} className={cn("chip", on && "on")} style={{ cursor: "pointer" }}>
+                      <label key={f.key || "inconnu"} className={cn("chip tap", on && "on")} style={{ cursor: "pointer" }}>
                         <input type="radio" name="funding" value={f.key} className="sr-only" defaultChecked={f.key === funds[0]?.key} />{f.label}
                       </label>
                     );
@@ -267,7 +267,7 @@ export function PreRegistrationForm({ slug, formation, sessions, defaultSession,
               </div>
             </fieldset>
 
-            <div hidden={step !== 3} className="col g16">
+            <div hidden={step !== 3} className="col g16 anim-rise">
               <h2 className="h3">Vos pièces justificatives</h2>
               <p className="small muted">Vous les déposerez depuis votre espace candidat, juste après l'envoi de ce formulaire : PDF, JPG ou simple photo prise avec votre téléphone.</p>
               <div className="col g8">
@@ -302,7 +302,7 @@ export function PreRegistrationForm({ slug, formation, sessions, defaultSession,
             </div>
           </div>
 
-          <div className="row between wrap g12" style={{ padding: "16px 28px", borderTop: "1px solid var(--line)", background: "var(--bg-2)", borderRadius: "0 0 var(--r-lg) var(--r-lg)" }}>
+          <div className="row between wrap g12 glass-foot">
             <span className="row g6 xs faint" aria-live="polite"><Clock className="i i-sm" aria-hidden="true" />{savedAt ? `Brouillon enregistré à ${savedAt}` : "Brouillon enregistré sur cet appareil"}</span>
             <div className="row g8">
               {step > 0 ? <button className="btn" type="button" onClick={() => go(step - 1)}>Retour</button> : null}

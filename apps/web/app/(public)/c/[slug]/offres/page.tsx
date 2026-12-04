@@ -44,14 +44,14 @@ export default async function OffresPage({ params, searchParams }: Props) {
 
   return (
     <CentrePage centre={centre} active="alternance">
-      <section style={{ background: "var(--bg)", borderBottom: "1px solid var(--line)" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "40px 24px 28px", display: "flex", flexDirection: "column", gap: 18 }}>
+      <section>
+        <div className="page-w-l col anim-rise-lg" style={{ paddingBlock: "clamp(36px, 6vw, 64px) 24px", gap: 20 }}>
           <div className="col g8" style={{ maxWidth: 720 }}>
             <span className="eyebrow">Entreprises partenaires</span>
-            <h1 className="display" style={{ fontSize: "clamp(30px, 4vw, 44px)", lineHeight: 1.08, fontWeight: 600 }}>Les entreprises de l'île qui recrutent en alternance</h1>
+            <h1 className="title-lg">Les entreprises de l'île qui recrutent en alternance</h1>
             <p className="muted">Chaque offre est liée à une formation du centre. Pré-inscrivez-vous à la formation : l'équipe relations entreprises vous met en relation avec l'employeur.</p>
           </div>
-          <AutoSubmitForm action={base} className="row g10 wrap" ariaLabel="Rechercher une offre">
+          <AutoSubmitForm action={base} className="glass-card search-bar" ariaLabel="Rechercher une offre">
             <div className="input-wrap" style={{ flex: "2 1 260px" }}>
               <Search className="i" aria-hidden="true" />
               <label htmlFor="oq" className="sr-only">Rechercher une offre</label>
@@ -71,14 +71,14 @@ export default async function OffresPage({ params, searchParams }: Props) {
         </div>
       </section>
 
-      <div style={{ maxWidth: 1280, width: "100%", margin: "0 auto", padding: "24px 24px 56px", display: "flex", flexWrap: "wrap", gap: 20, alignItems: "flex-start" }}>
+      <div className="page-w-l row wrap" style={{ paddingBlock: "12px 56px", gap: 20, alignItems: "flex-start" }}>
         {filtered.length ? (
           <>
-            <div style={{ flex: "1 1 380px", maxWidth: 480, display: "flex", flexDirection: "column", gap: 10 }}>
+            <div className="col reveal-stagger" style={{ flex: "1 1 380px", maxWidth: 480, gap: 10 }}>
               <p className="small muted"><span className="strong" style={{ color: "var(--text)" }}>{filtered.length} offre{filtered.length > 1 ? "s" : ""}</span> ouvertes</p>
               {filtered.map(({ o, c, f }) => (
-                <Link key={o.id} href={qs(o.id)} scroll={false} className="card card-tight" aria-current={cur?.o.id === o.id ? "true" : undefined}
-                  style={{ color: "inherit", outline: cur?.o.id === o.id ? "2px solid var(--ink)" : "none", outlineOffset: -1 }}>
+                <Link key={o.id} href={qs(o.id)} scroll={false} className="card card-tight choice-link" aria-current={cur?.o.id === o.id ? "true" : undefined}
+                  style={{ color: "inherit" }}>
                   <div className="row g12" style={{ alignItems: "flex-start" }}>
                     <span className="avatar avatar-sq" aria-hidden="true">{initiales(c.name)}</span>
                     <div className="col g4 grow">
@@ -95,7 +95,7 @@ export default async function OffresPage({ params, searchParams }: Props) {
               ))}
             </div>
             {cur ? (
-              <article className="card" style={{ flex: "999 1 480px", minWidth: 0, position: "sticky", top: 16, gap: 18 }} aria-labelledby="offre-titre">
+              <article key={cur.o.id} className="card card-lg card-lift sticky-under-s anim-rise" style={{ flex: "999 1 480px", minWidth: 0, gap: 18 }} aria-labelledby="offre-titre">
                 <div className="row g12">
                   <span className="avatar avatar-lg avatar-sq" aria-hidden="true">{initiales(cur.c.name)}</span>
                   <div className="col g2"><h2 className="h2" id="offre-titre">{cur.o.title}</h2><span className="muted">{cur.c.name} · {cur.o.city ?? cur.c.city ?? "La Réunion"}</span></div>
@@ -127,8 +127,8 @@ export default async function OffresPage({ params, searchParams }: Props) {
         )}
       </div>
 
-      <section id="employeurs" style={{ background: "var(--bg)", borderTop: "1px solid var(--line)" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "40px 24px", display: "flex", flexWrap: "wrap", gap: 24, alignItems: "center", justifyContent: "space-between" }}>
+      <section id="employeurs" className="page-w-l" style={{ paddingBottom: 56 }}>
+        <div className="card card-lg reveal row wrap between" style={{ padding: "clamp(24px, 4vw, 40px)", gap: 24, alignItems: "center" }}>
           <div className="col g6" style={{ maxWidth: 620 }}>
             <span className="eyebrow">Employeurs</span>
             <h2 className="h2">Déposez une offre d'alternance</h2>
