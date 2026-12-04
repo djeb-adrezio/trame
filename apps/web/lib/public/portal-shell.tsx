@@ -1,0 +1,67 @@
+import "server-only";
+import { initiales } from "@trame/core";
+import { count, db, eq, member } from "@trame/db";
+import { LogoMark } from "@trame/ui";
+import { ChevronsUpDown, Zap } from "lucide-react";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import type { OrgContext } from "@/lib/session";
+import { PortalNav, SignOutButton, type PortalKey } from "./portal-nav";
+
+const ROLE_BADGE: Record<PortalKey, string> = { apprenant: "Apprenant", entreprise: "Entreprise", formateur: "Formateur", candidat: "Candidat" };
+
+/**
+ * Coquille des portails : barre latérale (maquette PortalSide) + zone de contenu.
+ * `subtitle` : ligne sous le nom (« BTS NDRC · 1re année », « Maître d'apprentissage »…).
+ */
+export async function PortalShell({ portal, ctx, subtitle, counts, boostHref, children }: {
+  portal: PortalKey; ctx: OrgContext; subtitle?: string; counts?: Record<string, number>; boostHref?: string; children: ReactNode;
+}) {
+  const [{ n }] = await db.select({ n: count() }).from(member).where(eq(member.userId, ctx.user.id));
+  const multi = Number(n) > 1;
+  return (
+    <div className="t-root shell">
+      <aside className="side md:sticky md:top-0 md:h-screen md:overflow-y-auto" aria-label="Navigation du portail">
+        <div className="row between" style={{ padding: "0 6px 10px" }}>
+          <Link className="logo" href={`/portail/${portal}`} aria-label="trame — accueil du portail">
+            <LogoMark size={28} />
+            <span className="logo-word" style={{ fontSize: 18 }}>trame</span>
+          </Link>
+          <span className="badge badge-outline">{ROLE_BADGE[portal]}</span>
+        </div>
+        {multi ? (
+          <Link className="card card-tight row g10" href="/espaces" style={{ padding: 10, color: "var(--text)", flexDirection: "row", alignItems: "center", marginBottom: 6 }}>
+            <span className="avatar avatar-ink avatar-sq" style={{ width: 28, height: 28 }} aria-hidden="true">{initiales(ctx.org.name)}</span>
+            <span className="col grow" style={{ lineHeight: 1.2 }}><span className="strong small truncate">{ctx.org.name}</span><span className="xs faint">Changer d'espace</span></span>
+            <ChevronsUpDown className="i i-sm" aria-hidden="true" />
+          </Link>
+        ) : (
+          <div className="card card-tight row g10" style={{ padding: 10, flexDirection: "row", alignItems: "center", marginBottom: 6 }}>
+            <span className="avatar avatar-ink avatar-sq" style={{ width: 28, height: 28 }} aria-hidden="true">{initiales(ctx.org.name)}</span>
+            <span className="col grow" style={{ lineHeight: 1.2 }}><span className="strong small truncate">{ctx.org.name}</span><span className="xs faint">Votre centre de formation</span></span>
+          </div>
+        )}
+        <PortalNav portal={portal} counts={counts} />
+        <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: 8, paddingTop: 16 }}>
+          {boostHref ? (
+            <Link className="boost" href={boostHref} style={{ padding: 12, flexDirection: "row", alignItems: "center", gap: 10, color: "var(--mauve-2)" }}>
+              <span className="boost-mark"><Zap className="i" aria-hidden="true" /></span>
+              <span className="col" style={{ lineHeight: 1.25 }}><span className="strong small">Boost</span><span className="xs">Votre assistant IA</span></span>
+            </Link>
+          ) : null}
+          <div className="row g10" style={{ padding: "8px 6px" }}>
+            <span className="avatar" aria-hidden="true">{initiales(ctx.user.name)}</span>
+            <span className="col grow" style={{ lineHeight: 1.25, minWidth: 0 }}>
+              <span className="strong small truncate">{ctx.user.name}</span>
+              <span className="xs faint truncate">{subtitle ?? ctx.user.email}</span>
+            </span>
+            <SignOutButton />
+          </div>
+        </div>
+      </aside>
+      <div className="main">
+        <main className="content" id="contenu">{children}</main>
+      </div>
+    </div>
+  );
+}

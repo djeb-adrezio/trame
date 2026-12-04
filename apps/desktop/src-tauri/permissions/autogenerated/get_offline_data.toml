@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-offline-data"
+description = "Enables the get_offline_data command without any pre-configured scope."
+commands.allow = ["get_offline_data"]
+
+[[permission]]
+identifier = "deny-get-offline-data"
+description = "Denies the get_offline_data command without any pre-configured scope."
+commands.deny = ["get_offline_data"]

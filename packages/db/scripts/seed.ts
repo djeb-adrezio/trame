@@ -13,6 +13,7 @@ import { env } from "@trame/env";
 import { hashPassword } from "better-auth/crypto";
 import { inArray } from "drizzle-orm";
 import { closeDb, getDb } from "../src/index";
+import { sessionLabel } from "./seed-labels";
 import * as s from "../src/schema";
 
 const db = getDb();
@@ -103,6 +104,16 @@ const FORMATIONS: Record<string, FormationSpec[]> = {
     { title: "Les bases du numérique", domain: "Numérique", level: null, kind: "continue", hours: 35, label: "5 jours", price: 45000, fundings: ["cpf", "region"], blocks: ["Utiliser un ordinateur", "Naviguer en sécurité"] },
   ],
 };
+
+/** Notes par bloc dont la moyenne vaut exactement `avg` (cohérence relevé / PV). */
+function balancedBlocks(blocks: string[], avg: number) {
+  const raw = blocks.map(() => int(-3, 3));
+  const mean = raw.reduce((a, b) => a + b, 0) / raw.length;
+  return blocks.map((b, i) => {
+    const sc = Math.round(Math.max(0, Math.min(20, avg + raw[i]! - mean)) * 2) / 2;
+    return { block: b, score: sc, validated: sc >= 10 };
+  });
+}
 
 /* Répartition sur le Fil (proportions). */
 const FIL_WEIGHTS: Record<FilStepKey, number> = {
@@ -275,7 +286,7 @@ async function seedTenant(t: TenantSpec, orgId: string, links: Array<{ email: st
       sessions.push({ id: uid(), organizationId: orgId, formationId: f.id, name: `${f.title} — ${pick(["novembre", "décembre"])} 2026`, siteId: sites[0]!.id, startDate: ymd(addDays(NOW, -20)), endDate: ymd(addDays(NOW, 25)), capacity: 12, status: "en_cours", referentUserId: trainerLinks[0]?.userId ?? null });
       sessions.push({ id: uid(), organizationId: orgId, formationId: f.id, name: `${f.title} — février 2027`, siteId: sites[0]!.id, startDate: "2027-02-08", endDate: "2027-03-19", capacity: 12, status: "ouverte" });
     } else {
-      const short = f.title.replace(/^(BTS|Titre Pro|CAP|BP|Bachelor|Diplôme d'État d')\s*/, "").split(" ").slice(0, 3).join(" ");
+      const short = sessionLabel(f.title);
       sessions.push({ id: uid(), organizationId: orgId, formationId: f.id, name: `${short} 2025-2027`, siteId: sites[0]!.id, startDate: "2025-09-08", endDate: "2027-06-30", capacity: 20, status: "en_cours", referentUserId: trainerLinks[0]?.userId ?? null });
       sessions.push({ id: uid(), organizationId: orgId, formationId: f.id, name: `${short} 2026-2028`, siteId: sites[sites.length - 1]!.id, startDate: "2026-09-07", endDate: "2028-06-30", capacity: 20, status: "en_cours", referentUserId: trainerLinks[1]?.userId ?? trainerLinks[0]?.userId ?? null });
       sessions.push({ id: uid(), organizationId: orgId, formationId: f.id, name: `${short} 2027-2029`, siteId: sites[0]!.id, startDate: "2027-09-06", endDate: "2029-06-30", capacity: 22, status: "ouverte" });
@@ -524,7 +535,7 @@ async function seedTenant(t: TenantSpec, orgId: string, links: Array<{ email: st
       examResults.push({
         organizationId: orgId, examSessionId: ex.id, learnerId: l.id!, average: ex.status === "preparation" ? null : avg.toFixed(2),
         decision: ex.status === "preparation" ? null : avg >= 10 ? "admis" : "ajourne", mention: avg >= 16 ? "Très bien" : avg >= 14 ? "Bien" : avg >= 12 ? "Assez bien" : null,
-        blocks: spec.blocks.map((b) => { const sc = Math.max(4, Math.min(20, avg + int(-3, 3))); return { block: b, score: sc, validated: sc >= 10 }; }),
+        blocks: balancedBlocks(spec.blocks, avg),
       });
     }
   }
@@ -701,7 +712,7 @@ async function seedPlatform(orgIds: Record<string, string>, adminId: string, sup
   const usage = Array.from({ length: 900 }, () => {
     const t = pick(TENANTS.filter((x) => x.status !== "suspendu"));
     const f = pick(features);
-    return { organizationId: orgIds[t.slug], feature: f, model: f === "dashboard.briefing" || f === "bulletin.appreciation" ? "llama-3.1-8b-instant" : "llama-3.3-70b-versatile", tokensIn: int(300, 2500), tokensOut: int(80, 700), latencyMs: int(250, 1800), accepted: chance(0.82), createdAt: addDays(NOW, -rnd() * 30) };
+    return { organizationId: orgIds[t.slug], feature: f, model: f === "dashboard.briefing" || f === "bulletin.appreciation" ? "openai/gpt-oss-20b" : "openai/gpt-oss-120b", tokensIn: int(300, 2500), tokensOut: int(80, 700), latencyMs: int(250, 1800), accepted: chance(0.82), createdAt: addDays(NOW, -rnd() * 30) };
   });
   await insertMany(s.aiUsage, usage);
 
@@ -724,7 +735,48 @@ async function seedPlatform(orgIds: Record<string, string>, adminId: string, sup
   console.log(`  console : ${licences.length} licences, ${pInvoices.length} factures plateforme, ${usage.length} appels Boost, ${views.length} lignes de trafic`);
 }
 
-main()
+/* =====================================================================
+ * Comptes supplémentaires pour tester les cas particuliers (idempotent)
+ * ===================================================================== */
+export async function seedExtras() {
+  const { eq } = await import("drizzle-orm");
+  const hash = await hashPassword(PASSWORD);
+  const orgs = await db.select({ id: s.organization.id, slug: s.organization.slug }).from(s.organization);
+  const bySlug = Object.fromEntries(orgs.map((o) => [o.slug, o.id]));
+  const extras: Array<{ name: string; email: string; memberships: Array<[string, string]> }> = [
+    // Consultante qualité qui intervient dans deux centres → écran de choix d'espace.
+    { name: "Laëtitia Mussard", email: "multi@demo.trame.re", memberships: [["lekol-pro", "qualite"], ["kour-formation", "direction"]] },
+    // Membres d'espaces dans des situations particulières.
+    { name: "Gaël Sinapin", email: "equipe@fanal.re", memberships: [["fanal-digital", "scolarite"]] },
+    { name: "Vanessa Gigan", email: "equipe@batisud.re", memberships: [["batisud", "scolarite"]] },
+    { name: "Rémi Vitry", email: "equipe@tipas.re", memberships: [["ti-pas-conseil", "pedagogie"]] },
+    // Formateur d'un organisme de formation continue.
+    { name: "Johan Bègue", email: "formateur2@kour.re", memberships: [["kour-formation", "formateur"]] },
+    // Compte sans aucun espace (ex. personne qui a créé un compte sans invitation).
+    { name: "Ilan Lauret", email: "sans-espace@demo.trame.re", memberships: [] },
+  ];
+  for (const x of extras) {
+    const existing = await db.select({ id: s.user.id }).from(s.user).where(eq(s.user.email, x.email));
+    let userId = existing[0]?.id;
+    if (!userId) {
+      userId = uid();
+      await db.insert(s.user).values({ id: userId, name: x.name, email: x.email, emailVerified: true, role: "user" });
+      await db.insert(s.account).values({ id: uid(), accountId: userId, providerId: "credential", userId, password: hash });
+    }
+    for (const [slug, role] of x.memberships) {
+      const orgId = bySlug[slug];
+      if (!orgId) continue;
+      const m = await db.select({ id: s.member.id }).from(s.member).where(eq(s.member.userId, userId));
+      const already = (await db.select({ o: s.member.organizationId }).from(s.member).where(eq(s.member.userId, userId))).some((r) => r.o === orgId);
+      if (!already) await db.insert(s.member).values({ id: uid(), organizationId: orgId, userId, role });
+      void m;
+    }
+  }
+  console.log(`  ${extras.length} comptes de cas particuliers prêts`);
+}
+
+const run = process.argv.includes("--extras") ? () => seedExtras() : async () => { await main(); await seedExtras(); };
+run()
   .catch((e) => { console.error("✗ Échec du jeu de démo :", e); process.exitCode = 1; })
   .finally(() => closeDb());
 

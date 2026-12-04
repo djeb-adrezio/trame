@@ -1,3 +1,32 @@
 @import "tailwindcss";
 @import "@trame/ui/styles.css";
 @source "../../../packages/ui/src";
+
+/* ---------- Console : compléments au thème ---------- */
+.t-root :focus-visible { outline: 2px solid var(--roi); outline-offset: 2px; }
+.t-root .table tbody tr:hover td { background: var(--bg-2); }
+.t-root .table tbody tr.sel td, .t-root .table tbody tr.sel:hover td { background: var(--mauve-tint); }
+.t-root a.row-link { color: var(--text); }
+.t-root a.row-link:hover .strong { text-decoration: underline; text-underline-offset: 3px; }
+.t-root a.chip { text-decoration: none; }
+.t-root a.chip:hover { background: var(--bg-3); }
+.t-root a.chip.on:hover { background: var(--ink); }
+.t-root .seg a:hover { color: var(--text) !important; }
+.t-root .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+.t-root .code { font-family: var(--mono); font-size: 12px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 9px; padding: 12px; white-space: pre-wrap; word-break: break-all; color: var(--text-2); max-height: 280px; overflow: auto; }
+.t-root .tab { cursor: pointer; text-decoration: none; }
+.t-root a.tab { color: var(--text-3); }
+.t-root a.tab.on { color: var(--text); }
+.t-root a.tab:hover { color: var(--text); }
+.t-root .select { appearance: auto; }
+.t-root .input::placeholder, .t-root .textarea::placeholder { color: var(--text-4); }
+.t-root .check input[type="radio"] { accent-color: var(--mauve); }
+.t-root label.card:has(input:checked) { border-color: var(--ink); }
+.t-root label.card.mauve:has(input:checked) { border-color: var(--mauve); }
+.t-root .boost-mark { color: #fff; }
+.toasts .toast { background: var(--bg-3); }
+@media (prefers-reduced-motion: reduce) { .t-root *, .t-root *::before, .t-root *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+/* Texte réservé aux lecteurs d'écran */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* L'utilitaire Tailwind « list-item » (display: list-item) écrasait la classe de liste du thème */
+.t-root .list-item { display: flex; }

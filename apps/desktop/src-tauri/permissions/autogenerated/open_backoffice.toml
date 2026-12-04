@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-open-backoffice"
+description = "Enables the open_backoffice command without any pre-configured scope."
+commands.allow = ["open_backoffice"]
+
+[[permission]]
+identifier = "deny-open-backoffice"
+description = "Denies the open_backoffice command without any pre-configured scope."
+commands.deny = ["open_backoffice"]

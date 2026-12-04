@@ -3,6 +3,7 @@
  * mode local (affichage console + journal .data/mails.jsonl consultable
  * sur /dev/mails dans l'app web).
  */
+import { slugify } from "@trame/core";
 import { env } from "@trame/env";
 import { appendFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -27,8 +28,18 @@ let resend: Resend | null = null;
 
 /** Adresses fictives du jeu de démo : jamais envoyées à Resend (évite les rebonds). */
 const DEMO_DOMAINS = /@(trame|lekol|kour|batisud|oisante|tipas|fanal|demo\.trame)\.re$/i;
+/** Entreprises fictives du jeu de démo (packages/db/scripts/seed.ts) : rh@<slug>.re, tuteurs, etc. */
+const DEMO_COMPANY_SLUGS = new Set([
+  "Run Market", "Ti Bazar Distribution", "Lagon Hôtel & Spa", "Cases Créoles Immobilier", "Batimax Océan Indien", "Clinique des Flamboyants",
+  "Kaz Numérik", "Transports Sud Express", "Boulangerie Ti Pain", "Pharmacie du Barachois", "Volcan Logistique", "Austral Bureautique",
+  "Saveurs Péi", "Garage Piton Auto", "Hôtel Le Récif", "Pépinières du Tampon", "Océan Assurances", "Domicile Services Réunion",
+  "Cimenterie de l'Est", "Agence Web Zarlor", "Supermarché Les Badamiers", "Café Bourbon", "Électricité Leu", "Imprimerie Dionysienne",
+].map((n) => slugify(n)));
 export function isDemoAddress(to: string): boolean {
-  return DEMO_DOMAINS.test(to.trim());
+  const email = to.trim().toLowerCase();
+  if (DEMO_DOMAINS.test(email)) return true;
+  const m = email.match(/@([a-z0-9-]+)\.re$/);
+  return !!m && DEMO_COMPANY_SLUGS.has(m[1]!);
 }
 
 function writeLocal(mail: Mail) {
@@ -60,14 +71,8 @@ export async function sendEmail(mail: Mail): Promise<{ ok: boolean; id?: string;
     }
     return { ok: true, id: data?.id };
   }
-  // Mode local
-  try {
-    const file = LOCAL_MAILBOX();
-    mkdirSync(dirname(file), { recursive: true });
-    appendFileSync(file, JSON.stringify({ ...mail, at: new Date().toISOString() }) + "\n", "utf8");
-  } catch {
-    /* lecture seule (serverless) : on se contente de la console */
-  }
+  // Mode local (déjà copié dans la boîte locale en développement)
+  if (env.isProduction) writeLocal(mail);
   console.log(`\n┌─ [trame:email local] → ${mail.to}\n│ ${mail.subject}\n│ ${mail.text.split("\n").join("\n│ ")}\n└─────────────────────────────\n`);
   return { ok: true, local: true };
 }

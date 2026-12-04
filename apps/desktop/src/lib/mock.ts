@@ -1,0 +1,124 @@
+/**
+ * Aperçu dans un navigateur (`pnpm --filter desktop vite`, développement uniquement) :
+ * simule le processus Rust pour travailler l'interface sans lancer Tauri.
+ * Ajouter `?ecran=activation|hors-ligne|parametres|blocage` à l'URL pour choisir l'écran.
+ * Ce module n'est jamais inclus dans la version construite (import dynamique sous `import.meta.env.DEV`).
+ */
+import type { Mark, OfflineData, OfflinePack, Snapshot } from "./types";
+
+type Listener = (payload: unknown) => void;
+const listeners = new Map<string, Set<Listener>>();
+export function mockListen(event: string, cb: Listener): () => void {
+  const set = listeners.get(event) ?? new Set();
+  set.add(cb);
+  listeners.set(event, set);
+  return () => set.delete(cb);
+}
+function emit(event: string, payload: unknown) {
+  listeners.get(event)?.forEach((cb) => cb(payload));
+}
+
+const screen = new URLSearchParams(location.search).get("ecran") ?? "hors-ligne";
+/** Aujourd'hui à h:m, heure de La Réunion (h ≥ 24 : jours suivants). */
+const at = (h: number, m = 0) => {
+  const ymd = new Intl.DateTimeFormat("en-CA", { timeZone: "Indian/Reunion" }).format(new Date());
+  const base = new Date(`${ymd}T00:00:00+04:00`).getTime();
+  return new Date(base + (h * 60 + m) * 60_000).toISOString();
+};
+const NAMES = [
+  ["Mathieu", "Boyer"], ["Inès", "Mussard"], ["Kévin", "Grondin"], ["Mélissa", "Maillot"],
+  ["Florian", "Valama"], ["Kelly", "Lauret"], ["Aurélien", "Turpin"], ["Dylan", "Fontaine"],
+];
+const learners = NAMES.map(([firstName, lastName], i) => ({ id: `l${i}`, firstName, lastName, disability: i === 3 }));
+const ids = learners.map((l) => l.id);
+const pack: OfflinePack = {
+  generatedAt: new Date(Date.now() - 42 * 60_000).toISOString(),
+  expiresAt: new Date(Date.now() + 10 * 86_400_000).toISOString(),
+  period: { from: at(0), to: at(72), days: 3 },
+  organization: { id: "org", name: "Lékol Pro", slug: "lekol-pro" },
+  user: { id: "u", name: "David Rivière", role: "formateur", ownCoursesOnly: true },
+  courses: [
+    { id: "c1", title: "Animer et dynamiser l'offre commerciale", module: "Bloc 2", sessionId: "s1", sessionName: "BTS MCO 1", formationTitle: "BTS MCO", trainerName: "David Rivière", roomName: "Salle Vanille", siteName: "Site de Saint-Denis", siteCity: "Saint-Denis", startsAt: at(8), endsAt: at(12), mode: "presentiel", status: "prevue", learnerIds: ids },
+    { id: "c2", title: "Gérer l'unité commerciale", module: "Bloc 3", sessionId: "s1", sessionName: "BTS MCO 1", formationTitle: "BTS MCO", trainerName: "David Rivière", roomName: "Salle Letchi", siteName: "Site de Saint-Denis", siteCity: "Saint-Denis", startsAt: at(13), endsAt: at(17), mode: "presentiel", status: "prevue", learnerIds: ids },
+    { id: "c3", title: "Relation client à distance", module: "Bloc 1", sessionId: "s1", sessionName: "BTS MCO 1", formationTitle: "BTS MCO", trainerName: "David Rivière", roomName: null, siteName: null, siteCity: null, startsAt: at(32), endsAt: at(36), mode: "distanciel", status: "prevue", learnerIds: ids },
+  ],
+  learners,
+  attendance: [{ courseId: "c1", learnerId: "l0", status: "present", method: "qr", signedAt: at(7, 54) }],
+};
+const marks: Mark[] = [
+  { clientId: "m1", courseId: "c1", learnerId: "l1", status: "present", signedAt: at(8, 2), state: "pending" },
+  { clientId: "m2", courseId: "c1", learnerId: "l5", status: "absent", signedAt: at(8, 3), state: "pending" },
+  { clientId: "m3", courseId: "c1", learnerId: "l3", status: "retard", signedAt: at(8, 22), state: "synced" },
+];
+
+let snap: Snapshot = {
+  appVersion: "0.1.0",
+  defaultServerUrl: "http://localhost:3000",
+  serverUrl: screen === "activation" ? null : "http://localhost:3000",
+  activated: screen !== "activation",
+  keyHint: "TRM-HDKN-••••-UJWY",
+  device: { id: "trm-3f1c9a0e5b7d4c2a8e6f1b3d5a7c9e0f2468ace013579bdf", hostname: "PC-ACCUEIL", os: "Windows 11 Famille (10.0.26300)", appVersion: "0.1.0" },
+  deviceName: "PC-ACCUEIL",
+  org: { id: "org", name: "Lékol Pro", slug: "lekol-pro" },
+  licence: { plan: "pro", planLabel: "Pro", expiresAt: "2027-10-16T20:00:00Z", maxActivations: 15, activeDevices: 7 },
+  licenceStatus: screen === "blocage" ? "revoque" : "actif",
+  licenceMessage: screen === "blocage" ? "Ce poste a été révoqué. Contactez l'administrateur de votre espace pour le réactiver ou saisissez une nouvelle clé." : null,
+  activatedAtMs: Date.now() - 5 * 86_400_000,
+  lastCheckMs: Date.now() - 4 * 60_000,
+  lastCheckOkMs: Date.now() - 4 * 60_000,
+  online: screen !== "hors-ligne",
+  onlineKnown: true,
+  pending: 2,
+  rejected: 0,
+  lastSyncMs: Date.now() - 12_000,
+  lastSyncMessage: null,
+  pack: { generatedAt: pack.generatedAt, expiresAt: pack.expiresAt, fetchedMs: Date.now(), courses: 3, learners: 8, userName: "David Rivière" },
+  webSession: { userName: "David Rivière", initials: "DR", email: "formateur@lekol.re", role: "formateur", roleLabel: "Formateur", orgName: "Lékol Pro", orgId: "org", unreadNotifications: 2, unreadMessages: 0 },
+  layout: "full",
+};
+
+function update(patch: Partial<Snapshot>) {
+  snap = { ...snap, ...patch, pending: marks.filter((m) => m.state === "pending").length };
+  emit("trame://state", snap);
+}
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+export async function mockCall(cmd: string, args?: Record<string, unknown>): Promise<unknown> {
+  await wait(120);
+  switch (cmd) {
+    case "get_state": return snap;
+    case "check_connectivity":
+      if (screen === "parametres") setTimeout(() => emit("trame://action", { name: "settings" }), 300);
+      return screen === "web" || screen === "parametres" ? snap.online : false;
+    case "check_server": return String(args?.url ?? "").replace(/\/+$/, "");
+    case "activate": {
+      const a = args?.args as { key: string; organization?: unknown };
+      if (a.key.endsWith("AAAA")) throw { status: 403, code: "licence_revoquee", message: "Cette clé de licence a été révoquée. Contactez votre administrateur ou le support trame." };
+      if (!a.organization && a.key.endsWith("NEUF")) throw { status: 422, code: "espace_requis", message: "Cette clé ouvre un nouvel espace.", extra: { planLabel: "Pro" } };
+      update({ activated: true, serverUrl: "http://localhost:3000" });
+      return snap;
+    }
+    case "open_backoffice": update({ layout: "bar" }); return null;
+    case "show_panel": update({ layout: "full" }); return null;
+    case "get_offline_data": return { pack, fetchedMs: Date.now(), marks, lastSyncMs: snap.lastSyncMs, lastSyncMessage: null } satisfies OfflineData;
+    case "mark_attendance": {
+      const a = args?.args as Mark;
+      const i = marks.findIndex((m) => m.courseId === a.courseId && m.learnerId === a.learnerId);
+      const m: Mark = { ...a, state: "pending" };
+      if (i >= 0) marks[i] = m; else marks.push(m);
+      update({});
+      return snap;
+    }
+    case "sync_now": {
+      marks.forEach((m) => { if (m.state === "pending") m.state = "synced"; });
+      update({ lastSyncMs: Date.now() });
+      return { sent: 2, synced: 2, rejected: 0, pending: 0, message: "2 émargements synchronisés." };
+    }
+    case "refresh_pack": return snap.pack;
+    case "check_licence": return snap;
+    case "clear_rejected": return snap;
+    case "reset_device": update({ activated: false }); return snap;
+    default: return null;
+  }
+}

@@ -1,0 +1,38 @@
+[package]
+name = "trame-desktop"
+version = "0.1.0"
+description = "trame — application de bureau (CFA et organismes de formation, La Réunion)"
+authors = ["trame"]
+edition = "2021"
+rust-version = "1.80"
+publish = false
+
+[lib]
+name = "trame_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+gethostname = "1.1.0"
+log = "0.4.35"
+machine-uid = "0.6.0"
+os_info = "3.15.0"
+reqwest = { version = "0.13.3", default-features = false, features = ["json", "http2", "rustls"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.10.9"
+tauri = { version = "2", features = ["tray-icon", "unstable", "image-png"] }
+tauri-plugin-notification = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-store = "2"
+tokio = { version = "1.53.3", features = ["time", "sync"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

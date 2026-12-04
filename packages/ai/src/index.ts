@@ -8,8 +8,12 @@ import { aiUsage, getDb } from "@trame/db";
 import { env } from "@trame/env";
 import Groq from "groq-sdk";
 
-export const BOOST_MODEL = "llama-3.3-70b-versatile";
-export const BOOST_FAST_MODEL = "llama-3.1-8b-instant";
+/** Modèles Groq disponibles (vérifiés le 4 décembre 2026 via /openai/v1/models). */
+export const BOOST_MODEL = "openai/gpt-oss-120b";
+export const BOOST_FAST_MODEL = "openai/gpt-oss-20b";
+/** Les modèles gpt-oss raisonnent avant de répondre : effort bas et marge de jetons. */
+const REASONING = { reasoning_effort: "low" as const };
+const budget = (n: number) => Math.max(600, n * 2 + 400);
 
 const SYSTEM = `Tu es Boost, l'assistant de trame, logiciel de gestion pour les CFA et organismes de formation à La Réunion.
 Tu réponds toujours en français, de façon concise, concrète et professionnelle.
@@ -48,7 +52,8 @@ export async function boostText(ctx: BoostContext, prompt: string, opts: { syste
     const res = await groq().chat.completions.create({
       model,
       temperature: 0.3,
-      max_completion_tokens: opts.maxTokens ?? 700,
+      max_completion_tokens: budget(opts.maxTokens ?? 700),
+      ...REASONING,
       messages: [
         { role: "system", content: opts.system ? `${SYSTEM}\n\n${opts.system}` : SYSTEM },
         { role: "user", content: prompt },
@@ -71,7 +76,8 @@ export async function boostJson<T>(ctx: BoostContext, prompt: string, fallback: 
     const res = await groq().chat.completions.create({
       model,
       temperature: 0.2,
-      max_completion_tokens: opts.maxTokens ?? 900,
+      max_completion_tokens: budget(opts.maxTokens ?? 900),
+      ...REASONING,
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: `${SYSTEM}\n\nRéponds uniquement avec un objet JSON valide.${opts.system ? `\n${opts.system}` : ""}` },
@@ -95,7 +101,7 @@ export async function boostStream(ctx: BoostContext, prompt: string, opts: { sys
   }
   const t0 = Date.now();
   const stream = await groq().chat.completions.create({
-    model: BOOST_MODEL, temperature: 0.3, stream: true,
+    model: BOOST_MODEL, temperature: 0.3, stream: true, ...REASONING,
     messages: [
       { role: "system", content: opts.system ? `${SYSTEM}\n\n${opts.system}` : SYSTEM },
       { role: "user", content: prompt },
