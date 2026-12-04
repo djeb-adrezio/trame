@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+# Clé privée de signature des mises à jour mobiles (voir apps/mobile/README.md)
+.cles-maj/
 
 # Dépendances et builds
 node_modules/

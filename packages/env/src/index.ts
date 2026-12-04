@@ -82,6 +82,18 @@ export const env = {
   /** Clé de test Stripe (sk_test_) : les paiements ne sont pas réels. */
   get stripeTestMode() { return !!v("STRIPE_SECRET_KEY")?.startsWith("sk_test_"); },
   get isProduction() { return process.env.NODE_ENV === "production"; },
+  /** Jeton GitHub facultatif (lecture seule suffit) : relève la limite de l'API GitHub de 60 à 5 000 requêtes par heure. */
+  get GITHUB_TOKEN() { return v("GITHUB_TOKEN"); },
+  /** Dépôt GitHub public dont les releases `mobile-<version d'exécution>-<n>` portent les mises à jour de l'app mobile. */
+  get MOBILE_MAJ_DEPOT() { return v("MOBILE_MAJ_DEPOT") ?? "djeb-adrezio/trame"; },
+  /** Adresse de l'API GitHub (à remplacer uniquement pour tester la route avec un faux serveur local). */
+  get MOBILE_MAJ_GITHUB_API() { return (v("MOBILE_MAJ_GITHUB_API") ?? "https://api.github.com").replace(/\/$/, ""); },
+  /** Clé privée PEM (RSA) de signature des manifestes, si la signature de code est activée dans l'app. */
+  get MOBILE_MAJ_CLE_PRIVEE() { return v("MOBILE_MAJ_CLE_PRIVEE")?.replace(/\\n/g, "\n"); },
+  /** Version minimale de l'application mobile installée (binaire) ; en dessous, l'app demande une nouvelle installation. */
+  get MOBILE_VERSION_MINIMALE() { return v("MOBILE_VERSION_MINIMALE") ?? "0.0.0"; },
+  /** Page où télécharger la dernière version de l'application mobile. */
+  get MOBILE_PAGE_TELECHARGEMENT() { return v("MOBILE_PAGE_TELECHARGEMENT") ?? `https://github.com/${v("MOBILE_MAJ_DEPOT") ?? "djeb-adrezio/trame"}/releases`; },
 };
 
 /** Liste des services configurés, pour l'écran Santé et les logs de démarrage. */

@@ -67,6 +67,37 @@ application d'authentification (ou cliquez sur « Plus tard », disponible seule
 ## 3. Applications mobile et bureau
 
 - **Mobile** : `pnpm dev:mobile`, puis scannez le QR avec Expo Go. Le téléphone doit être sur le même réseau que le PC. Les comptes sont les mêmes que sur le web.
+- **Mises à jour mobiles automatiques** (détails dans `apps/mobile/README.md`) :
+  - **Dans Expo Go** : Profil › Préférences › « Mises à jour » affiche « Mises à jour gérées par
+    Expo Go », sans bouton. Aucun bandeau n'apparaît. C'est normal : Expo Go recharge le code lui-même.
+  - **Prérequis pour le reste** : une installation d'un build autonome.
+    - Android : APK produit par `npx expo run:android --variant release`, avec
+      `EXPO_PUBLIC_API_URL=https://trame-web.vercel.app`.
+    - iOS : demande un compte Apple Developer.
+  - **Publication** : modifiez un texte visible de l'app sur `main`, ou lancez à la main « Mises à jour
+    mobiles » dans l'onglet « Actions ». Une release `mobile-0.1.0-<n>` doit apparaître dans
+    « Releases », avec `maj.json`, `metadata.json`, un `.bundle` par plateforme et les assets.
+  - **Réception** :
+    - Rouvrez l'app, ou ramenez-la au premier plan. Après le téléchargement, le bandeau en verre
+      « Mise à jour prête » apparaît avec un retour haptique.
+    - « Redémarrer » : l'app redémarre et le nouveau texte est visible.
+    - « Plus tard » : le bandeau disparaît. Le nouveau texte apparaît au prochain lancement à froid
+      (fermez l'app depuis le sélecteur d'apps, puis rouvrez-la).
+  - **Profil › Mises à jour** :
+    - la ligne affiche « Version 0.1.0 · mise à jour du <date> · <8 caractères> » ;
+    - « Rechercher » sans nouveauté : toast « trame est à jour » ;
+    - « Rechercher » hors ligne : toast « Recherche impossible ».
+  - **Réduire les animations** (réglage d'accessibilité du téléphone) : le bandeau apparaît en simple
+    fondu, sans glissement.
+  - **Garde-fou** :
+    - Dans Vercel, réglez `MOBILE_VERSION_MINIMALE=9.0.0`, puis rouvrez l'app. L'écran « Une nouvelle
+      version de l'application est nécessaire » bloque l'app, et « Télécharger la nouvelle version »
+      ouvre la page de téléchargement.
+    - Remettez ensuite `0.0.0`, puis touchez « Réessayer » : l'app se débloque.
+    - En mode avion, l'app ne doit jamais être bloquée.
+  - **Serveur seul** : `curl -i -H "expo-protocol-version: 1" -H "expo-platform: android" -H "expo-runtime-version: 0.1.0" https://trame-web.vercel.app/api/mobile/maj/manifeste`
+    - Avec une release publiée : 200 `multipart/mixed`.
+    - Sans release : 204.
 - **Bureau** : `pnpm dev:desktop`. Le back-office web s'ouvre dans une fenêtre native.
 - **Installateurs de bureau (Mac et Windows)** : page « Releases » du dépôt GitHub
   (`https://github.com/djeb-adrezio/trame/releases/latest`), téléchargement **sans compte GitHub**.
@@ -121,6 +152,9 @@ application d'authentification (ou cliquez sur « Plus tard », disponible seule
 - Mobile :
   - les notifications push demandent un projet EAS ;
   - le Face ID et la connexion Google ou Microsoft ne sont pas branchés ;
-  - les justificatifs se prennent en photo uniquement.
+  - les justificatifs se prennent en photo uniquement ;
+  - les mises à jour automatiques n'ont pas encore été essayées sur un téléphone avec un build
+    autonome (aucun build n'existe encore). Le serveur de mises à jour a été vérifié avec une
+    release simulée.
 - Les automatisations et les campagnes planifiées de la console n'ont pas encore de tâche planifiée (cron) qui les exécute.
 - Row Level Security : l'isolation entre espaces est faite dans le code (chaque requête filtre par espace), pas encore par des politiques Postgres.

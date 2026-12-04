@@ -14,11 +14,13 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { UpdateBanner, UpdateRequired } from "@/components/Updates";
 import { invalidate } from "@/lib/api";
 import { mobileHref } from "@/lib/links";
 import { startOfflineSync } from "@/lib/offline";
 import { SessionProvider } from "@/lib/session";
 import { ToastProvider } from "@/lib/toast";
+import { UpdatesProvider } from "@/lib/updates";
 import { colors } from "@/theme";
 
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -83,8 +85,13 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <SessionProvider>
           <ToastProvider>
-            <StatusBar style="dark" />
-            <Root />
+            <UpdatesProvider>
+              <StatusBar style="dark" />
+              <Root />
+              {/* Mises à jour OTA : bandeau « Mise à jour prête » et garde-fou de version du binaire. */}
+              <UpdateBanner />
+              <UpdateRequired />
+            </UpdatesProvider>
           </ToastProvider>
         </SessionProvider>
       </SafeAreaProvider>
