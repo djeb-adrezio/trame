@@ -9,6 +9,7 @@ import { fmtYmd, isHhmm, isYmd } from "@/lib/pedago/time";
 import type { OrgContext } from "@/lib/session";
 import { sendEmail } from "@trame/auth";
 import { layout } from "@trame/auth/email";
+import { emailBrand } from "@/lib/brand/assets";
 import { and, db, document, eq, examResult, examSession, filEvent, formation, inArray, learner, notification, trainingSession } from "@trame/db";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -162,7 +163,7 @@ export async function sendConvocations(_: ActionState, fd: FormData): Promise<Ac
         const subject = `Convocation : ${cur.exam.title}`;
         const res = await sendEmail({
           to: p.email, subject, tag: "convocation-examen", text: content,
-          html: layout({ title: "Convocation à l'examen", intro: escapeHtml(content).replace(/\n/g, "<br>"), outro: `${escapeHtml(ctx.org.name)} — envoyé via trame.` }),
+          html: layout({ brand: emailBrand(ctx), title: "Convocation à l'examen", intro: escapeHtml(content).replace(/\n/g, "<br>"), outro: `${escapeHtml(ctx.org.name)} — envoyé via trame.` }),
         });
         if (res.ok) mailed++;
       }
@@ -313,7 +314,7 @@ export async function publishResults(examId: string): Promise<ActionState> {
         await sendEmail({
           to: x.email, subject: `Résultats : ${cur.formationTitle}`, tag: "resultats-examen",
           text: `Bonjour ${x.firstName},\n\nLe jury du ${fmtYmd(cur.exam.date, { day: "numeric", month: "long", year: "numeric" })} a délibéré. Décision : ${label}${x.r.mention ? `, mention ${x.r.mention}` : ""}.\nVotre relevé de notes est disponible dans votre espace.\n\n${ctx.org.name}`,
-          html: layout({
+          html: layout({ brand: emailBrand(ctx),
             title: x.r.decision === "admis" ? `Félicitations ${escapeHtml(x.firstName)} !` : "Vos résultats sont disponibles",
             intro: `Le jury du ${fmtYmd(cur.exam.date, { day: "numeric", month: "long", year: "numeric" })} a délibéré pour <b>${escapeHtml(cur.formationTitle)}</b>.<br>Décision : <b>${escapeHtml(label)}</b>${x.r.mention ? `, mention ${escapeHtml(x.r.mention)}` : ""}.`,
             outro: "Votre relevé de notes est disponible dans votre espace apprenant.",

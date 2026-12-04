@@ -13,6 +13,7 @@ import { authClient } from "@/lib/auth-client";
 import type { NavSection } from "@/lib/app/nav";
 import { markNotificationsRead, searchAll, type SearchHit } from "../actions";
 import { Popover } from "./popover";
+import { QuickNewButton } from "./quick-new";
 
 export type NotificationItem = { id: string; kind: string; title: string; body: string | null; href: string | null; readAt: string | null; createdAt: string };
 
@@ -26,6 +27,7 @@ export function Topbar({ user, role, notifications, nav }: {
     <header className="topbar" style={{ position: "sticky", top: 0, zIndex: 40 }}>
       <CommandPalette nav={nav} />
       <div className="row g8" style={{ marginLeft: "auto" }}>
+        <QuickNewButton />
         <Link href="/app/boost" className="btn btn-soft-mauve btn-sm" style={{ height: 36 }}>
           <Zap className="i i-sm" />Demander à Boost
         </Link>

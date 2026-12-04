@@ -1,5 +1,24 @@
 import "server-only";
-import { LineCapStyle, PageSizes, PDFDocument, rgb, StandardFonts, type PDFFont, type PDFPage, type RGB } from "pdf-lib";
+import { LineCapStyle, PageSizes, PDFDocument, rgb, StandardFonts, type PDFFont, type PDFImage, type PDFPage, type RGB } from "pdf-lib";
+import { loadPdfLogo } from "@/lib/brand/assets";
+
+/** Couleur pdf-lib depuis un code #RRGGBB (couleur de marque), sinon `fallback`. */
+export function hexRgb(hex: string | null | undefined, fallback: RGB): RGB {
+  if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return fallback;
+  const n = parseInt(hex.slice(1), 16);
+  return rgb(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
+}
+
+/** Intègre le logo de l'espace (PNG ou JPEG stocké en base) ; null si absent ou illisible. */
+export async function embedOrgLogo(doc: PDFDocument, orgId: string | null | undefined): Promise<PDFImage | null> {
+  const img = await loadPdfLogo(orgId);
+  if (!img) return null;
+  try {
+    return img.mime === "image/png" ? await doc.embedPng(img.bytes) : await doc.embedJpg(img.bytes);
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Utilitaires PDF partagés (pédagogie et qualité) : en-tête aux couleurs de trame,
@@ -57,20 +76,26 @@ export function sanitize(input: string | number | null | undefined): string {
 /* ---------- Types ---------- */
 
 export type OrgInfo = {
+  /** Identifiant de l'espace : sert à charger son logo (Paramètres › Identité et personnalisation). */
+  id?: string | null;
   name: string;
+  legalName?: string | null;
   city?: string | null;
   address?: string | null;
   siret?: string | null;
   nda?: string | null;
+  uai?: string | null;
   email?: string | null;
   phone?: string | null;
+  website?: string | null;
+  brandColor?: string | null;
 };
 
 export type Column = { label: string; width: number; align?: "left" | "right" | "center" };
 
 const A4 = PageSizes.A4 as [number, number];
 const MARGIN = 48;
-const HEADER_H = 78;
+const HEADER_H = 88;
 const FOOTER_H = 42;
 
 /* ---------- Constructeur ---------- */
@@ -90,8 +115,9 @@ export class PdfBuilder {
   private readonly org: OrgInfo;
   private readonly docTitle: string;
   private readonly reference?: string;
+  private readonly logo: PDFImage | null;
 
-  private constructor(doc: PDFDocument, fonts: { font: PDFFont; bold: PDFFont; oblique: PDFFont }, org: OrgInfo, title: string, reference?: string) {
+  private constructor(doc: PDFDocument, fonts: { font: PDFFont; bold: PDFFont; oblique: PDFFont }, org: OrgInfo, title: string, reference: string | undefined, logo: PDFImage | null) {
     this.doc = doc;
     this.font = fonts.font;
     this.bold = fonts.bold;
@@ -99,6 +125,7 @@ export class PdfBuilder {
     this.org = org;
     this.docTitle = title;
     this.reference = reference;
+    this.logo = logo;
   }
 
   static async create(opts: { title: string; org: OrgInfo; subject?: string; reference?: string; keywords?: string[] }) {
@@ -118,7 +145,8 @@ export class PdfBuilder {
     const now = new Date();
     doc.setCreationDate(now);
     doc.setModificationDate(now);
-    const b = new PdfBuilder(doc, { font, bold, oblique }, opts.org, opts.title, opts.reference);
+    const logo = await embedOrgLogo(doc, opts.org.id);
+    const b = new PdfBuilder(doc, { font, bold, oblique }, opts.org, opts.title, opts.reference, logo);
     b.newPage();
     return b;
   }
@@ -149,32 +177,56 @@ export class PdfBuilder {
     this.page.drawCircle({ x: x + 23.7 * s, y: yTop - 23 * s, size: 2.1 * s, color: C.mauveSoft });
   }
 
+  /** Coupe un texte pour qu'il tienne dans `width` (points). */
+  private fit(text: string, width: number, size: number, font: PDFFont): string {
+    let t = sanitize(text);
+    if (font.widthOfTextAtSize(t, size) <= width) return t;
+    while (t.length > 1 && font.widthOfTextAtSize(`${t}...`, size) > width) t = t.slice(0, -1);
+    return `${t.trimEnd()}...`;
+  }
+
   private drawHeader() {
     const top = this.height - 30;
-    this.drawLogo(this.left, top, 26);
-    const name = sanitize(this.org.name);
-    this.page.drawText(name, { x: this.left + 36, y: top - 11, size: 12.5, font: this.bold, color: C.ink });
-    const city = this.org.city && !(this.org.address ?? "").toLowerCase().includes(this.org.city.toLowerCase()) ? this.org.city : null;
-    const sub = [this.org.address, city].filter(Boolean).join(" · ") || "Centre de formation";
-    this.page.drawText(sanitize(sub).slice(0, 80), { x: this.left + 36, y: top - 24, size: 8.5, font: this.font, color: C.text4 });
+    // Logo de l'espace s'il a été envoyé dans les paramètres, sinon la marque trame.
+    let textX = this.left + 36;
+    if (this.logo) {
+      const box = { w: 120, h: 34 };
+      const scale = Math.min(box.w / this.logo.width, box.h / this.logo.height);
+      const w = this.logo.width * scale;
+      const h = this.logo.height * scale;
+      this.page.drawImage(this.logo, { x: this.left, y: top + 4 - box.h + (box.h - h) / 2, width: w, height: h });
+      textX = this.left + w + 10;
+    } else {
+      this.drawLogo(this.left, top, 26);
+    }
     const t = sanitize(this.docTitle);
     const size = 9.5;
-    const tw = this.bold.widthOfTextAtSize(t, size);
-    this.page.drawText(t, { x: this.right - Math.min(tw, 260), y: top - 11, size, font: this.bold, color: C.text2, maxWidth: 260 });
+    const tw = Math.min(this.bold.widthOfTextAtSize(t, size), 260);
+    const avail = Math.max(80, this.right - tw - 14 - textX);
+    this.page.drawText(this.fit(this.org.name, avail, 12.5, this.bold), { x: textX, y: top - 11, size: 12.5, font: this.bold, color: C.ink });
+    const city = this.org.city && !(this.org.address ?? "").toLowerCase().includes(this.org.city.toLowerCase()) ? this.org.city : null;
+    const sub = [this.org.address, city].filter(Boolean).join(" · ") || "Centre de formation";
+    this.page.drawText(this.fit(sub, avail, 8.5, this.font), { x: textX, y: top - 23, size: 8.5, font: this.font, color: C.text4 });
+    const website = this.org.website?.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    const contact = [this.org.phone, this.org.email, website].filter(Boolean).join(" · ");
+    if (contact) this.page.drawText(this.fit(contact, avail, 7.5, this.font), { x: textX, y: top - 33, size: 7.5, font: this.font, color: C.text4 });
+    this.page.drawText(t, { x: this.right - tw, y: top - 11, size, font: this.bold, color: C.text2, maxWidth: 260 });
     if (this.reference) {
       const r = sanitize(this.reference);
       const rw = this.font.widthOfTextAtSize(r, 8.5);
-      this.page.drawText(r, { x: this.right - rw, y: top - 24, size: 8.5, font: this.font, color: C.text4 });
+      this.page.drawText(r, { x: this.right - rw, y: top - 23, size: 8.5, font: this.font, color: C.text4 });
     }
-    // Filet noir + accent mauve (marque trame).
+    // Filet noir + accent (couleur de marque de l'espace, sinon mauve trame).
     this.page.drawLine({ start: { x: this.left, y: this.height - HEADER_H + 14 }, end: { x: this.right, y: this.height - HEADER_H + 14 }, thickness: 0.8, color: C.ink });
-    this.page.drawRectangle({ x: this.left, y: this.height - HEADER_H + 12.6, width: 36, height: 2.8, color: C.mauve });
+    this.page.drawRectangle({ x: this.left, y: this.height - HEADER_H + 12.6, width: 36, height: 2.8, color: hexRgb(this.org.brandColor, C.mauve) });
   }
 
   /** Pieds de page numérotés : à appeler juste avant `save()` (via `finish`). */
   private drawFooters() {
     const pages = this.doc.getPages();
-    const legal = [this.org.name, this.org.siret ? `SIRET ${this.org.siret}` : null, this.org.nda ? `NDA ${this.org.nda}` : null].filter(Boolean).join(" · ");
+    const legal = [
+      this.org.legalName || this.org.name, this.org.siret ? `SIRET ${this.org.siret}` : null, this.org.nda ? `NDA ${this.org.nda}` : null, this.org.uai ? `UAI ${this.org.uai}` : null,
+    ].filter(Boolean).join(" · ");
     const gen = `Document généré par trame le ${new Intl.DateTimeFormat("fr-FR", { timeZone: "Indian/Reunion", dateStyle: "short", timeStyle: "short" }).format(new Date())}`;
     pages.forEach((p, i) => {
       p.drawLine({ start: { x: this.left, y: FOOTER_H }, end: { x: this.right, y: FOOTER_H }, thickness: 0.5, color: C.line });
@@ -397,6 +449,16 @@ export async function fingerprint(data: unknown): Promise<string> {
 }
 
 /** Informations légales de l'espace pour les en-têtes PDF. */
-export function orgInfo(ctx: { org: { name: string }; tenant: { city: string | null; address: string | null; siret: string | null; nda: string | null; email: string | null; phone: string | null } }): OrgInfo {
-  return { name: ctx.org.name, city: ctx.tenant.city, address: ctx.tenant.address, siret: ctx.tenant.siret, nda: ctx.tenant.nda, email: ctx.tenant.email, phone: ctx.tenant.phone };
+export function orgInfo(ctx: {
+  org: { id: string; name: string };
+  tenant: {
+    type: string; city: string | null; address: string | null; siret: string | null; nda: string | null; uai: string | null; email: string | null; phone: string | null;
+    website: string | null; legalName: string | null; brandColor: string | null;
+  };
+}): OrgInfo {
+  const t = ctx.tenant;
+  return {
+    id: ctx.org.id, name: ctx.org.name, legalName: t.legalName, city: t.city, address: t.address, siret: t.siret, nda: t.nda,
+    uai: t.type !== "of" ? t.uai : null, email: t.email, phone: t.phone, website: t.website, brandColor: t.brandColor,
+  };
 }

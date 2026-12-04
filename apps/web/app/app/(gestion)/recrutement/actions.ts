@@ -2,6 +2,7 @@
 import { summarizeApplication } from "@trame/ai";
 import { sendEmail } from "@trame/auth";
 import { layout } from "@trame/auth/email";
+import { emailBrand } from "@/lib/brand/assets";
 import { FIL_KEYS, filIndex, fullName, type FilStepKey } from "@trame/core";
 import { and, application, db, document, eq, filEvent, formation, learner, message, trainingSession } from "@trame/db";
 import { env } from "@trame/env";
@@ -183,7 +184,7 @@ export async function remindMissingDocuments(_: unknown, fd: FormData): Promise<
     const portal = `${env.WEB_URL}/portail/candidat`;
     const sent = await sendEmail({
       to: l.email, subject, tag: "relance-pieces",
-      html: layout({ title: subject, intro: esc(body).replace(/\n/g, "<br>"), cta: { label: "Déposer mes pièces", url: portal }, outro: `${ctx.org.name} — envoyé via trame.` }),
+      html: layout({ brand: emailBrand(ctx), title: subject, intro: esc(body).replace(/\n/g, "<br>"), cta: { label: "Déposer mes pièces", url: portal }, outro: `${ctx.org.name} — envoyé via trame.` }),
       text: `${body}\n\nDéposer mes pièces : ${portal}`,
     });
     if (!sent.ok) throw new ActionError("L'e-mail n'a pas pu être envoyé. Réessayez plus tard.");

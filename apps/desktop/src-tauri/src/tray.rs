@@ -25,6 +25,7 @@ pub fn create<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
         .item(&item("home", "Tableau de bord")?)
         .item(&item("planning", "Planning")?)
         .item(&item("emargement", "Émargement")?)
+        .item(&item("catalogue", "Catalogue public")?)
         .item(&PredefinedMenuItem::separator(app)?)
         .item(&item("offline", &hint("Émargement hors ligne", "Ctrl+Maj+E"))?)
         .item(&item("sync", &hint("Synchroniser maintenant", "Ctrl+Maj+S"))?)

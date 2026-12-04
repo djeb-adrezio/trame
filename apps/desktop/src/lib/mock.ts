@@ -53,8 +53,8 @@ const marks: Mark[] = [
 
 let snap: Snapshot = {
   appVersion: "0.1.0",
-  defaultServerUrl: "http://localhost:3000",
-  serverUrl: screen === "activation" ? null : "http://localhost:3000",
+  defaultServerUrl: "https://trame-web.vercel.app",
+  serverUrl: screen === "activation" ? null : "https://trame-web.vercel.app",
   activated: screen !== "activation",
   keyHint: "TRM-HDKN-••••-UJWY",
   device: { id: "trm-3f1c9a0e5b7d4c2a8e6f1b3d5a7c9e0f2468ace013579bdf", hostname: "PC-ACCUEIL", os: "Windows 11 Famille (10.0.26300)", appVersion: "0.1.0" },
@@ -98,6 +98,16 @@ export async function mockCall(cmd: string, args?: Record<string, unknown>): Pro
       if (!a.organization && a.key.endsWith("NEUF")) throw { status: 422, code: "espace_requis", message: "Cette clé ouvre un nouvel espace.", extra: { planLabel: "Pro" } };
       update({ activated: true, serverUrl: "http://localhost:3000" });
       return snap;
+    }
+    case "login": {
+      const a = args?.args as { email: string; password: string; organizationId?: string };
+      if (a.password === "faux") throw { status: 401, code: "identifiants_invalides", message: "Adresse e-mail ou mot de passe incorrect." };
+      if (a.email.startsWith("multi") && !a.organizationId) {
+        throw { status: 409, code: "choix_espace", message: "Vous faites partie de plusieurs espaces : choisissez celui de ce poste.", extra: { spaces: [{ id: "k", name: "Kour Formation", role: "direction" }, { id: "l", name: "Lékol Pro", role: "qualite" }] } };
+      }
+      if (a.email.startsWith("sanslicence")) throw { status: 403, code: "aucune_licence", message: "L'espace « Kour Formation » n'a pas de licence active pour l'application de bureau. Saisissez une clé de licence, ou demandez-en une à trame." };
+      update({ activated: true, serverUrl: "https://trame-web.vercel.app" });
+      return { snapshot: snap, handoff: "/api/desktop/session?code=apercu" };
     }
     case "open_backoffice": update({ layout: "bar" }); return null;
     case "show_panel": update({ layout: "full" }); return null;

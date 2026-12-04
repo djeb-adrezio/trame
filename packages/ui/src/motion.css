@@ -1,0 +1,117 @@
+/*
+ * Mouvement et matière — l'esprit iOS de trame.
+ * Couche commune (web, console, bureau) : transitions courtes à ressort, appui « pressé »,
+ * barres translucides floutées, apparition douce des pages. Aucune animation si le système
+ * demande de réduire les mouvements.
+ */
+:root {
+  --ease-ios: cubic-bezier(.32, .72, 0, 1);      /* décélération des feuilles iOS */
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1); /* léger rebond */
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
+  --t-fast: 140ms;
+  --t: 220ms;
+  --t-slow: 360ms;
+  --glass: color-mix(in srgb, var(--bg) 78%, transparent);
+  --glass-2: color-mix(in srgb, var(--bg-2) 72%, transparent);
+  --sh-float: 0 1px 2px rgba(10, 10, 11, .04), 0 8px 24px -6px rgba(10, 10, 11, .10), 0 24px 48px -12px rgba(10, 10, 11, .08);
+}
+
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+.t-root ::selection { background: var(--mauve-tint); color: var(--text); }
+
+/* Barres de défilement fines et arrondies */
+.t-root *::-webkit-scrollbar { width: 10px; height: 10px; }
+.t-root *::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text-4) 35%, transparent); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
+.t-root *::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--text-4) 60%, transparent); }
+.t-root *::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Matière : barres translucides ---------- */
+.topbar {
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+}
+.modal-back, .overlay {
+  -webkit-backdrop-filter: blur(6px) saturate(140%);
+  backdrop-filter: blur(6px) saturate(140%);
+}
+.modal { border-radius: 20px; box-shadow: var(--sh-float); }
+.toast { border-radius: 14px; box-shadow: var(--sh-float); background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.toast-dark { background: color-mix(in srgb, #0A0A0B 88%, transparent); }
+
+/* ---------- Commandes ---------- */
+.btn, .chip, .seg button, .tab, .nav-item, .switch, .input, .select, .textarea, .badge, .list-item, .kbd {
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out),
+    box-shadow var(--t) var(--ease-out),
+    transform var(--t) var(--ease-spring),
+    opacity var(--t-fast) var(--ease-out);
+}
+.btn:active:not(:disabled), .chip:active, .seg button:active, a.nav-item:active, button.nav-item:active { transform: scale(.97); transition-duration: 80ms; }
+.btn-primary:hover:not(:disabled), .btn-mauve:hover:not(:disabled), .btn-emeraude:hover:not(:disabled), .btn-roi:hover:not(:disabled) {
+  box-shadow: 0 6px 16px -6px rgba(10, 10, 11, .35);
+}
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+
+/* Champs : halo doux au focus */
+.input:focus, .select:focus, .textarea:focus {
+  outline: none;
+  border-color: var(--roi);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--roi) 16%, transparent);
+}
+
+/* Interrupteur iOS : le bouton s'étire à l'appui et glisse avec un ressort */
+.switch { cursor: pointer; transition: background-color var(--t) var(--ease-out); }
+.switch::after { transition: left var(--t-slow) var(--ease-spring), width var(--t) var(--ease-ios), background-color var(--t) var(--ease-out); }
+.switch:active::after { width: 20px; }
+.switch.on:active::after { left: 12px; }
+
+/* Contrôle segmenté et onglets */
+.seg button.on { box-shadow: 0 1px 2px rgba(10, 10, 11, .06), 0 2px 8px -2px rgba(10, 10, 11, .10); }
+.tab { transition: color var(--t-fast) var(--ease-out), border-color var(--t) var(--ease-ios); }
+.tab:hover { color: var(--text); }
+
+/* Menu latéral : pastille active douce */
+.t-root a.nav-item.on { box-shadow: inset 0 0 0 1px var(--line); }
+
+/* Cartes et listes cliquables : légère élévation au survol */
+a.card, button.card, .card[role="link"], .card.is-link {
+  transition: transform var(--t) var(--ease-spring), box-shadow var(--t) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+a.card:hover, button.card:hover, .card[role="link"]:hover, .card.is-link:hover { transform: translateY(-2px); box-shadow: var(--sh-float); border-color: var(--line); }
+a.card:active, button.card:active { transform: translateY(0) scale(.99); }
+.table tbody tr { transition: background-color var(--t-fast) var(--ease-out); }
+.table tbody tr:hover td { background: var(--bg-2); }
+a.list-item:hover, button.list-item:hover { background: var(--bg-2); }
+
+/* ---------- Apparitions ---------- */
+@keyframes trame-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes trame-pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes trame-slide-up { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes trame-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Contenu d'une page : les blocs arrivent en cascade à chaque navigation */
+.content > * { animation: trame-rise var(--t-slow) var(--ease-ios) both; }
+.content > *:nth-child(2) { animation-delay: 30ms; }
+.content > *:nth-child(3) { animation-delay: 60ms; }
+.content > *:nth-child(4) { animation-delay: 90ms; }
+.content > *:nth-child(n+5) { animation-delay: 120ms; }
+
+.toasts > * { animation: trame-slide-up var(--t-slow) var(--ease-spring) both; }
+.anim-rise { animation: trame-rise var(--t-slow) var(--ease-ios) both; }
+.anim-pop { animation: trame-pop var(--t-slow) var(--ease-spring) both; }
+.anim-fade { animation: trame-fade var(--t) var(--ease-out) both; }
+
+/* Pastille de notification : petit battement à l'apparition */
+.count, .badge-rouge { animation: trame-pop var(--t-slow) var(--ease-spring) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .t-root *, .t-root *::before, .t-root *::after, .content > *, .toasts > * {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: .01ms !important;
+  }
+}

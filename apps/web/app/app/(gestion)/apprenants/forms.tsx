@@ -4,6 +4,7 @@ import { Plus } from "lucide-react";
 import { SITUATIONS, SOURCES, type LearnerOptions } from "@/lib/app/apprenants";
 import { ActionForm, SubmitButton } from "../../_components/action-form";
 import { Dialog } from "../../_components/dialog";
+import { FormationSessionFields } from "../../_components/ref-fields";
 import { createLearner, updateIdentity } from "./actions";
 
 type Learner = typeof learnerTable.$inferSelect;
@@ -77,23 +78,7 @@ export function NewLearnerDialog({ options, label = "Ajouter une personne" }: { 
           </div>
         </div>
         <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-          <div className="field">
-            <label className="label" htmlFor="nl-formation">Formation</label>
-            <select id="nl-formation" name="formationId" className="select" defaultValue="">
-              <option value="">À définir</option>
-              {options.formations.map((f) => <option key={f.id} value={f.id}>{f.title}</option>)}
-            </select>
-          </div>
-          <div className="field">
-            <label className="label" htmlFor="nl-session">Session</label>
-            <select id="nl-session" name="sessionId" className="select" defaultValue="">
-              <option value="">À définir</option>
-              {options.formations.map((f) => {
-                const ss = options.sessions.filter((s) => s.formationId === f.id);
-                return ss.length ? <optgroup key={f.id} label={f.title}>{ss.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</optgroup> : null;
-              })}
-            </select>
-          </div>
+          <FormationSessionFields prefix="nl" formations={options.formations} sessions={options.sessions} />
         </div>
         <div className="row g8" style={{ justifyContent: "flex-end" }}>
           <SubmitButton pendingLabel="Création…">Créer la fiche</SubmitButton>

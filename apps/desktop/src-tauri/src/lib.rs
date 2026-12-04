@@ -77,6 +77,7 @@ pub fn run() {
             commands::check_server,
             commands::check_connectivity,
             commands::activate,
+            commands::login,
             commands::open_backoffice,
             commands::show_panel,
             commands::web_action,

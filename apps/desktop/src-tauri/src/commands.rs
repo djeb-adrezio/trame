@@ -43,9 +43,29 @@ pub async fn check_connectivity<R: Runtime>(app: AppHandle<R>) -> bool {
 pub struct ActivateArgs {
     pub server_url: String,
     pub key: String,
-    pub device_name: String,
+    /// Nom du poste : celui du système par défaut.
+    #[serde(default)]
+    pub device_name: Option<String>,
     #[serde(default)]
     pub organization: Option<Value>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LoginArgs {
+    pub server_url: String,
+    pub email: String,
+    pub password: String,
+    #[serde(default)]
+    pub organization_id: Option<String>,
+}
+
+#[derive(Debug, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LoginResult {
+    pub snapshot: Snapshot,
+    /// Chemin à usage unique qui ouvre le back-office déjà connecté.
+    pub handoff: Option<String>,
 }
 
 fn mask_key(key: &str) -> String {
@@ -57,26 +77,19 @@ fn mask_key(key: &str) -> String {
     }
 }
 
-/// Active le poste : POST /api/desktop/activate, puis enregistre le jeton et l'espace.
-#[tauri::command]
-pub async fn activate<R: Runtime>(app: AppHandle<R>, args: ActivateArgs) -> CmdResult<Snapshot> {
-    let server = api::normalize_server_url(&args.server_url)?;
-    let device_name = args.device_name.trim().to_string();
-    if device_name.is_empty() {
-        return Err(ApiError::new(400, "nom_requis", "Indiquez le nom de ce poste (ex. PC-ACCUEIL)."));
+/// Nom du poste : celui choisi, sinon le nom réseau de l'ordinateur.
+fn device_name_or_system<R: Runtime>(app: &AppHandle<R>, name: Option<&str>) -> String {
+    let n = name.map(str::trim).unwrap_or_default();
+    if n.is_empty() {
+        app.state::<AppState>().device.hostname.clone()
+    } else {
+        n.chars().take(120).collect()
     }
+}
+
+/// Enregistre le résultat d'une activation (clé ou connexion) : jeton, espace, licence.
+fn store_activation<R: Runtime>(app: &AppHandle<R>, server: &str, res: &Value, device_name: String, key_fallback: &str) -> CmdResult<()> {
     let state = app.state::<AppState>();
-    let mut body = json!({
-        "key": args.key.trim(),
-        "deviceId": state.device.id,
-        "deviceName": device_name,
-        "os": state.device.os,
-        "appVersion": state.device.app_version,
-    });
-    if let Some(org) = args.organization {
-        body["organization"] = org;
-    }
-    let res = api::send(&state.http, Req::post(api::join(&server, "/api/desktop/activate"), body)).await?;
     let token = res
         .get("token")
         .and_then(|t| t.as_str())
@@ -87,12 +100,12 @@ pub async fn activate<R: Runtime>(app: AppHandle<R>, args: ActivateArgs) -> CmdR
         .get("key")
         .and_then(|k| k.as_str())
         .map(String::from)
-        .unwrap_or_else(|| args.key.trim().to_uppercase());
+        .unwrap_or_else(|| key_fallback.trim().to_uppercase());
 
     let server_changed = {
         let mut c = state.config.lock().unwrap();
-        let changed = c.server_url.as_deref() != Some(server.as_str());
-        c.server_url = Some(server.clone());
+        let changed = c.server_url.as_deref() != Some(server);
+        c.server_url = Some(server.to_string());
         c.device_token = Some(token.to_string());
         c.key_hint = Some(mask_key(&key));
         c.device_name = Some(device_name);
@@ -106,20 +119,66 @@ pub async fn activate<R: Runtime>(app: AppHandle<R>, args: ActivateArgs) -> CmdR
         changed
     };
     if server_changed {
-        shell::close_web(&app);
+        shell::close_web(app);
         let mut o = state.offline.lock().unwrap();
         o.pack = None;
         o.pack_fetched_ms = None;
     }
     state.online.store(true, std::sync::atomic::Ordering::SeqCst);
     state.online_known.store(true, std::sync::atomic::Ordering::SeqCst);
-    state::save_config(&app);
-    state::save_offline(&app);
-    state::emit_state(&app);
+    state::save_config(app);
+    state::save_offline(app);
+    state::emit_state(app);
     if let Some(o) = org {
-        tasks::notify(&app, "trame — poste activé", &format!("Ce poste est rattaché à l'espace « {} ».", o.name));
+        tasks::notify(app, "trame — poste activé", &format!("Ce poste est rattaché à l'espace « {} ».", o.name));
     }
+    Ok(())
+}
+
+/// Active le poste avec une clé : POST /api/desktop/activate.
+#[tauri::command]
+pub async fn activate<R: Runtime>(app: AppHandle<R>, args: ActivateArgs) -> CmdResult<Snapshot> {
+    let server = api::normalize_server_url(&args.server_url)?;
+    let device_name = device_name_or_system(&app, args.device_name.as_deref());
+    let state = app.state::<AppState>();
+    let mut body = json!({
+        "key": args.key.trim(),
+        "deviceId": state.device.id,
+        "deviceName": device_name,
+        "os": state.device.os,
+        "appVersion": state.device.app_version,
+    });
+    if let Some(org) = args.organization {
+        body["organization"] = org;
+    }
+    let res = api::send(&state.http, Req::post(api::join(&server, "/api/desktop/activate"), body)).await?;
+    store_activation(&app, &server, &res, device_name, &args.key)?;
     Ok(state::snapshot(&app))
+}
+
+/// Première connexion avec un compte trame : POST /api/desktop/login. Le serveur trouve la licence
+/// de l'espace, active le poste et renvoie un code qui ouvre le back-office déjà connecté.
+/// Le mot de passe n'est jamais enregistré sur le poste.
+#[tauri::command]
+pub async fn login<R: Runtime>(app: AppHandle<R>, args: LoginArgs) -> CmdResult<LoginResult> {
+    let server = api::normalize_server_url(&args.server_url)?;
+    let device_name = device_name_or_system(&app, None);
+    let state = app.state::<AppState>();
+    let mut body = json!({
+        "email": args.email.trim(),
+        "password": args.password,
+        "deviceId": state.device.id,
+        "deviceName": device_name,
+        "os": state.device.os,
+        "appVersion": state.device.app_version,
+    });
+    if let Some(id) = args.organization_id.filter(|s| !s.trim().is_empty()) {
+        body["organizationId"] = json!(id);
+    }
+    let res = api::send(&state.http, Req::post(api::join(&server, "/api/desktop/login"), body)).await?;
+    store_activation(&app, &server, &res, device_name, "")?;
+    let handoff = res.get("handoff").and_then(|h| h.as_str()).filter(|h| h.starts_with("/api/desktop/session?")).map(String::from);
+    Ok(LoginResult { snapshot: state::snapshot(&app), handoff })
 }
 
 /// Ouvre le back-office (mode Bar) sur `path` (par défaut `/app`).

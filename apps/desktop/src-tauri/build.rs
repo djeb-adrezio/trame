@@ -7,6 +7,7 @@ fn main() {
             "check_server",
             "check_connectivity",
             "activate",
+            "login",
             "open_backoffice",
             "show_panel",
             "web_action",

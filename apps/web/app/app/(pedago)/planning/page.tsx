@@ -4,7 +4,7 @@ import { coursesBetween, detectConflicts, lanes, type PlanCourse } from "@/lib/p
 import { addDaysYmd, addMonthsYmd, atReunion, dowOf, firstOfMonth, fmtYmd, hhmmOf, hourDecimal, hoursBetween, isYmd, mondayOf, todayYmd, ymdOf } from "@/lib/pedago/time";
 import { requireOrg } from "@/lib/session";
 import { nombre } from "@trame/core";
-import { cycloneAlert, db, desc, eq } from "@trame/db";
+import { asc, cycloneAlert, db, desc, eq, formation, site } from "@trame/db";
 import { Badge, buttonClass, cn, Empty, Progress } from "@trame/ui";
 import { CalendarDays, ChevronLeft, ChevronRight, CloudLightning, MonitorSmartphone } from "lucide-react";
 import type { Metadata } from "next";
@@ -43,12 +43,15 @@ export default async function PlanningPage({ searchParams }: { searchParams: SP 
     to = addDaysYmd(from, 7);
   }
 
-  const [all, sessions, trainers, rooms, [alert]] = await Promise.all([
+  const [all, sessions, trainers, rooms, [alert], formationList, siteList] = await Promise.all([
     coursesBetween(ctx.org.id, atReunion(from), atReunion(to)),
     sessionOptions(ctx.org.id),
     trainerOptions(ctx.org.id),
     roomOptions(ctx.org.id),
     db.select().from(cycloneAlert).where(eq(cycloneAlert.active, true)).orderBy(desc(cycloneAlert.startsAt)).limit(1),
+    // Choix proposés par la création à la volée (session, salle) depuis la modale de cours.
+    db.select({ id: formation.id, label: formation.title }).from(formation).where(eq(formation.organizationId, ctx.org.id)).orderBy(asc(formation.title)),
+    db.select({ id: site.id, name: site.name, city: site.city }).from(site).where(eq(site.organizationId, ctx.org.id)).orderBy(asc(site.name)),
   ]);
 
   const conflicts = detectConflicts(all);
@@ -86,10 +89,13 @@ export default async function PlanningPage({ searchParams }: { searchParams: SP 
   const alertCourses = alert ? all.filter((c) => alertDays.has(ymdOf(c.startsAt)) && c.status === "prevue" && c.mode === "presentiel") : [];
 
   const options = {
-    sessions: sessions.filter((s) => s.status !== "terminee").map((s) => ({ id: s.id, name: s.name })),
+    sessions: sessions.filter((s) => s.status !== "terminee").map((s) => ({ id: s.id, name: s.name, group: s.formationTitle })),
     trainers, rooms: rooms.map((r) => ({ id: r.id, name: r.name, siteName: r.siteName, capacity: r.capacity })),
     defaultDate: date < today ? today : date,
     defaultSessionId: filters.session,
+    formations: formationList,
+    sites: siteList.map((s) => ({ id: s.id, label: `${s.name} (${s.city})` })),
+    externalTrainers: [...new Set(all.filter((c) => !c.trainerUserId && c.trainerName).map((c) => c.trainerName!))],
   };
   const sites = [...new Map(rooms.filter((r) => r.siteId).map((r) => [r.siteId!, { id: r.siteId!, name: r.siteName ?? "Site", city: r.city }])).values()];
   const trainerNames = [...new Set(all.filter((c) => !c.trainerUserId && c.trainerName).map((c) => c.trainerName!))];

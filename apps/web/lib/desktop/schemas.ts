@@ -63,3 +63,13 @@ export const syncSchema = z.object({
   packToken: z.string({ error: "Le jeton du pack hors ligne est requis." }).min(10, "Le jeton du pack hors ligne est invalide."),
   records: z.array(syncRecordSchema).min(1, "Aucun émargement à synchroniser.").max(1000, "1 000 émargements au plus par envoi."),
 });
+
+/** Première connexion du poste avec un compte trame : la licence de l'espace est trouvée côté serveur. */
+export const loginSchema = z.object({
+  email: z.string({ error: "L'adresse e-mail est requise." }).trim().toLowerCase().max(254, "Adresse e-mail trop longue.")
+    .pipe(z.email({ error: "Adresse e-mail invalide." })),
+  password: z.string({ error: "Le mot de passe est requis." }).min(1, "Le mot de passe est requis.").max(256, "Mot de passe trop long."),
+  organizationId: z.string().trim().min(1).max(64).optional(),
+  ...deviceFields,
+});
+export type LoginInput = z.infer<typeof loginSchema>;

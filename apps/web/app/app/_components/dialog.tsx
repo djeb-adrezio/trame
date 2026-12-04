@@ -13,6 +13,16 @@ export function useDialog(): DialogApi | null {
 }
 
 /**
+ * Vrai si `el` est la modale du dessus (la dernière ouverte dans le document).
+ * Permet d'empiler une modale de création rapide sur une modale de formulaire.
+ */
+export function isTopDialog(el: HTMLElement | null): boolean {
+  if (!el) return true;
+  const all = document.querySelectorAll('[role="dialog"][aria-modal="true"]');
+  return all.length === 0 || all[all.length - 1] === el;
+}
+
+/**
  * Modale accessible (Échap, clic sur le fond, focus piégé simplement, retour du focus).
  * Utilisable depuis un Server Component : `trigger` est le contenu du bouton.
  */
@@ -31,7 +41,10 @@ export function Dialog({
 }) {
   const [inner, setInner] = useState(false);
   const open = openProp ?? inner;
-  const setOpen = useCallback((v: boolean) => { setInner(v); onOpenChange?.(v); }, [onOpenChange]);
+  // Référence stable : un `onOpenChange` recréé à chaque rendu ne doit pas relancer l'effet d'ouverture.
+  const onOpenChangeRef = useRef(onOpenChange);
+  useEffect(() => { onOpenChangeRef.current = onOpenChange; });
+  const setOpen = useCallback((v: boolean) => { setInner(v); onOpenChangeRef.current?.(v); }, []);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -46,7 +59,11 @@ export function Dialog({
       const el = panelRef.current?.querySelector<HTMLElement>("input:not([type=hidden]),select,textarea,button:not([data-close])");
       (el ?? panelRef.current)?.focus();
     }, 30);
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onKey = (e: KeyboardEvent) => {
+      // Échap déjà traitée (liste déroulante ouverte) ou modale recouverte par une autre : on ne ferme pas.
+      if (e.key !== "Escape" || e.defaultPrevented || !isTopDialog(panelRef.current)) return;
+      setOpen(false);
+    };
     document.addEventListener("keydown", onKey);
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";

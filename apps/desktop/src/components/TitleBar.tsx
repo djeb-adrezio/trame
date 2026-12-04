@@ -7,7 +7,7 @@
  */
 import { depuis, initiales } from "@trame/core";
 import { LogoMark, cn } from "@trame/ui";
-import { ArrowLeft, Bell, ChevronDown, Copy, Minus, RotateCw, Search, Square, X, Zap } from "lucide-react";
+import { ArrowLeft, Bell, ChevronDown, Copy, Globe, Minus, RotateCw, Search, Square, X, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
 import { isMac, kbd, trayPlace } from "../lib/platform";
 import { win } from "../lib/tauri";
@@ -30,6 +30,8 @@ type Props = {
   onSettings?: () => void;
   onBack?: () => void;
   onReload?: () => void;
+  /** catalogue public de l'espace (/c/<slug>) */
+  onCatalogue?: () => void;
   onClose: () => void;
 };
 
@@ -96,6 +98,11 @@ export function TitleBar(p: Props) {
               <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label={`Recharger la page (${isMac ? "⌘R" : "F5"})`} title={`Recharger la page (${isMac ? "⌘R" : "F5"})`} onClick={p.onReload}>
                 <RotateCw className="i i-sm" aria-hidden />
               </button>
+              {p.onCatalogue && (
+                <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label="Catalogue public du centre" title="Catalogue public du centre" onClick={p.onCatalogue}>
+                  <Globe className="i i-sm" aria-hidden />
+                </button>
+              )}
             </div>
           )}
 

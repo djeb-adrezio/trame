@@ -38,8 +38,10 @@ export const api = {
   getState: () => call<Snapshot>("get_state"),
   checkServer: (url: string) => call<string>("check_server", { url }),
   checkConnectivity: () => call<boolean>("check_connectivity"),
-  activate: (args: { serverUrl: string; key: string; deviceName: string; organization?: NewTenant }) =>
+  activate: (args: { serverUrl: string; key: string; deviceName?: string; organization?: NewTenant }) =>
     call<Snapshot>("activate", { args }),
+  login: (args: { serverUrl: string; email: string; password: string; organizationId?: string }) =>
+    call<{ snapshot: Snapshot; handoff: string | null }>("login", { args }),
   openBackoffice: (path?: string) => call<void>("open_backoffice", { path: path ?? null }),
   showPanel: () => call<void>("show_panel"),
   webAction: (action: "reload" | "back" | "forward" | "search" | "focus") => call<void>("web_action", { action }),

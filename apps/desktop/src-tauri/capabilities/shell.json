@@ -18,6 +18,7 @@
     "allow-check-server",
     "allow-check-connectivity",
     "allow-activate",
+    "allow-login",
     "allow-open-backoffice",
     "allow-show-panel",
     "allow-web-action",

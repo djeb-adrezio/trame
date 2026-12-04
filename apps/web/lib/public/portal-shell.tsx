@@ -1,10 +1,11 @@
 import "server-only";
 import { initiales } from "@trame/core";
 import { count, db, eq, member } from "@trame/db";
-import { LogoMark } from "@trame/ui";
+import { LogoMark, cn } from "@trame/ui";
 import { ChevronsUpDown, Zap } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { brandVars, readableOn } from "@/lib/brand/shared";
 import type { OrgContext } from "@/lib/session";
 import { PortalNav, SignOutButton, type PortalKey } from "./portal-nav";
 
@@ -19,26 +20,44 @@ export async function PortalShell({ portal, ctx, subtitle, counts, boostHref, ch
 }) {
   const [{ n }] = await db.select({ n: count() }).from(member).where(eq(member.userId, ctx.user.id));
   const multi = Number(n) > 1;
+  // Identité de l'espace (Paramètres › Identité et personnalisation) : logo, logo carré, couleur.
+  const logo = ctx.org.logo;
+  const square = ctx.tenant.iconUrl ?? null;
+  const color = ctx.tenant.brandColor;
+  const vars = brandVars(color);
+  const orgMark = square ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={square} alt="" width={28} height={28} style={{ width: 28, height: 28, objectFit: "contain", borderRadius: 6, flex: "none" }} />
+  ) : (
+    <span className="avatar avatar-ink avatar-sq" style={{ width: 28, height: 28, ...(color ? { background: color, color: readableOn(color) } : {}) }} aria-hidden="true">{initiales(ctx.org.name)}</span>
+  );
   return (
-    <div className="t-root shell">
+    <div className={cn("t-root shell", vars["--brand"] && "centre-brand")} style={vars as CSSProperties}>
       <aside className="side md:sticky md:top-0 md:h-screen md:overflow-y-auto" aria-label="Navigation du portail">
-        <div className="row between" style={{ padding: "0 6px 10px" }}>
-          <Link className="logo" href={`/portail/${portal}`} aria-label="trame — accueil du portail">
-            <LogoMark size={28} />
-            <span className="logo-word" style={{ fontSize: 18 }}>trame</span>
-          </Link>
+        <div className="row between g8" style={{ padding: "0 6px 10px" }}>
+          {logo ? (
+            <Link href={`/portail/${portal}`} aria-label={`${ctx.org.name} — accueil du portail`} style={{ minWidth: 0 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={logo} alt={ctx.org.name} className="brand-logo" style={{ height: 34, maxWidth: 150 }} />
+            </Link>
+          ) : (
+            <Link className="logo" href={`/portail/${portal}`} aria-label="trame — accueil du portail">
+              <LogoMark size={28} />
+              <span className="logo-word" style={{ fontSize: 18 }}>trame</span>
+            </Link>
+          )}
           <span className="badge badge-outline">{ROLE_BADGE[portal]}</span>
         </div>
         {multi ? (
           <Link className="card card-tight row g10" href="/espaces" style={{ padding: 10, color: "var(--text)", flexDirection: "row", alignItems: "center", marginBottom: 6 }}>
-            <span className="avatar avatar-ink avatar-sq" style={{ width: 28, height: 28 }} aria-hidden="true">{initiales(ctx.org.name)}</span>
-            <span className="col grow" style={{ lineHeight: 1.2 }}><span className="strong small truncate">{ctx.org.name}</span><span className="xs faint">Changer d'espace</span></span>
+            {orgMark}
+            <span className="col grow" style={{ lineHeight: 1.2, minWidth: 0 }}><span className="strong small truncate">{ctx.org.name}</span><span className="xs faint">Changer d'espace</span></span>
             <ChevronsUpDown className="i i-sm" aria-hidden="true" />
           </Link>
         ) : (
           <div className="card card-tight row g10" style={{ padding: 10, flexDirection: "row", alignItems: "center", marginBottom: 6 }}>
-            <span className="avatar avatar-ink avatar-sq" style={{ width: 28, height: 28 }} aria-hidden="true">{initiales(ctx.org.name)}</span>
-            <span className="col grow" style={{ lineHeight: 1.2 }}><span className="strong small truncate">{ctx.org.name}</span><span className="xs faint">Votre centre de formation</span></span>
+            {orgMark}
+            <span className="col grow" style={{ lineHeight: 1.2, minWidth: 0 }}><span className="strong small truncate">{ctx.org.name}</span><span className="xs faint">Votre centre de formation</span></span>
           </div>
         )}
         <PortalNav portal={portal} counts={counts} />

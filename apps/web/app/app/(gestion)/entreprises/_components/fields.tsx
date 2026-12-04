@@ -1,6 +1,7 @@
 import { OPCOS } from "@trame/core";
 import type { company, jobOffer, tutor } from "@trame/db";
 import { OFFER_STATUSES } from "@/lib/app/entreprises";
+import { CreatableSelect } from "../../../_components/creatable-select";
 
 const SECTORS = ["Commerce", "Hôtellerie-restauration", "BTP", "Santé", "Numérique", "Transport-logistique", "Services à la personne", "Industrie agroalimentaire", "Banque-assurance", "Administration"];
 
@@ -25,10 +26,8 @@ export function CompanyFields({ c, prefix = "c" }: { c?: Company | null; prefix?
         </div>
         <div className="field">
           <label className="label" htmlFor={id("opco")}>OPCO</label>
-          <select id={id("opco")} name="opco" className="select" defaultValue={c?.opco ?? ""}>
-            <option value="">Non renseigné</option>
-            {OPCOS.map((o) => <option key={o} value={o}>{o}</option>)}
-          </select>
+          <CreatableSelect id={id("opco")} name="opco" defaultValue={c?.opco ?? ""} emptyLabel="Non renseigné" allowFree
+            options={[...OPCOS, ...(c?.opco && !(OPCOS as readonly string[]).includes(c.opco) ? [c.opco] : [])].map((o) => ({ value: o, label: o }))} />
         </div>
         <div className="field"><label className="label" htmlFor={id("contact")}>Contact</label><input id={id("contact")} name="contactName" className="input" placeholder="Nom du contact RH" defaultValue={c?.contactName ?? ""} /></div>
         <div className="field"><label className="label" htmlFor={id("email")}>E-mail</label><input id={id("email")} name="email" type="email" className="input" defaultValue={c?.email ?? ""} /></div>
@@ -68,10 +67,8 @@ export function OfferFields({ companyId, o, formations, prefix = "o" }: { compan
       <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12 }}>
         <div className="field">
           <label className="label" htmlFor={id("formation")}>Formation préparée</label>
-          <select id={id("formation")} name="formationId" className="select" defaultValue={o?.formationId ?? ""}>
-            <option value="">Toutes formations</option>
-            {formations.map((f) => <option key={f.id} value={f.id}>{f.title}</option>)}
-          </select>
+          <CreatableSelect id={id("formation")} name="formationId" defaultValue={o?.formationId ?? ""} emptyLabel="Toutes formations"
+            options={formations.map((f) => ({ value: f.id, label: f.title }))} create={{ kind: "formation" }} />
         </div>
         <div className="field"><label className="label" htmlFor={id("city")}>Commune</label><input id={id("city")} name="city" className="input" defaultValue={o?.city ?? ""} placeholder="Celle de l'entreprise" /></div>
         <div className="field"><label className="label" htmlFor={id("start")}>Début souhaité</label><input id={id("start")} name="startDate" type="date" className="input" defaultValue={o?.startDate ?? ""} /></div>

@@ -1,9 +1,12 @@
 "use server";
 import { ROLES, STAFF_ROLES, roleLabel } from "@trame/core";
-import { and, db, eq, invitation, member, organization, tenant } from "@trame/db";
+import { and, db, eq, invitation, member, organization, tenant, type TenantSocials } from "@trame/db";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
+import { deleteBrandAsset, saveBrandAsset } from "@/lib/brand/assets";
+import { BrandImageError, processBrandImage } from "@/lib/brand/images";
+import { BRAND_LABEL, HEX_COLOR, SOCIALS, isBrandKind, safeHttpUrl } from "@/lib/brand/shared";
 import { ActionError, staffAction, type OrgContext } from "@/lib/app/ctx";
 import type { ActionResult } from "@/lib/app/result";
 import { optStr, safe, str } from "@/lib/app/safe";
@@ -27,13 +30,37 @@ function apiMessage(e: unknown): string {
 const PHONE = /^[+0-9 ().-]{6,20}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Identité de l'espace (organization + tenant). */
+/** Champ texte facultatif limité en longueur. */
+function optText(fd: FormData, key: string, max: number, label: string): string | null {
+  const v = optStr(fd, key);
+  if (v && v.length > max) throw new ActionError(`${label} : ${max} caractères au maximum.`);
+  return v;
+}
+/** Adresse web facultative : https:// ajouté si absent, protocole http(s) obligatoire. */
+function optUrl(fd: FormData, key: string, label: string): string | null {
+  let v = optStr(fd, key);
+  if (!v) return null;
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(v)) v = `https://${v}`;
+  // Contrôle par analyse d'URL, mais la saisie est conservée telle quelle (pas de « / » ajouté).
+  if (!safeHttpUrl(v) || v.length > 300 || /\s/.test(v)) throw new ActionError(`${label} : adresse web invalide.`);
+  return v;
+}
+
+/** Les pages qui affichent l'identité de l'espace. */
+function revalidateBrand(slug: string) {
+  revalidatePath("/app", "layout");
+  revalidatePath("/portail", "layout");
+  revalidatePath(`/c/${slug}`, "layout");
+}
+
+/** Identité et personnalisation de l'espace (organization + tenant). */
 export async function updateIdentity(_: unknown, fd: FormData): Promise<ActionResult> {
   return safe(async () => {
     const ctx = await staffAction();
     requireAdmin(ctx);
     const name = str(fd, "name");
-    if (name.length < 2 || name.length > 80) throw new ActionError("Le nom de l'espace doit faire entre 2 et 80 caractères.");
+    if (name.length < 2 || name.length > 80) throw new ActionError("Le nom affiché doit faire entre 2 et 80 caractères.");
+    const legalName = optText(fd, "legalName", 120, "Raison sociale");
     // La mise en forme saisie (espaces) est conservée ; seul le nombre de chiffres est contrôlé.
     const siret = optStr(fd, "siret");
     if (siret && !/^\d{14}$/.test(siret.replace(/\s/g, ""))) throw new ActionError("Le SIRET comporte 14 chiffres.");
@@ -45,19 +72,63 @@ export async function updateIdentity(_: unknown, fd: FormData): Promise<ActionRe
     if (email && !EMAIL.test(email)) throw new ActionError("Adresse e-mail de contact invalide.");
     const phone = optStr(fd, "phone");
     if (phone && !PHONE.test(phone)) throw new ActionError("Numéro de téléphone invalide.");
-    let website = optStr(fd, "website");
-    if (website && !/^https?:\/\//.test(website)) website = `https://${website}`;
-    const brandColor = optStr(fd, "brandColor");
-    if (brandColor && !/^#[0-9a-fA-F]{6}$/.test(brandColor)) throw new ActionError("Couleur invalide (format #RRGGBB).");
+    const website = optUrl(fd, "website", "Site web");
+    const brandColor = optStr(fd, "brandColor")?.toUpperCase() ?? null;
+    if (brandColor && !HEX_COLOR.test(brandColor)) throw new ActionError("Couleur invalide (format #RRGGBB).");
+    const socials: TenantSocials = {};
+    for (const s of SOCIALS) {
+      const url = optUrl(fd, `social_${s.key}`, s.label);
+      if (url) socials[s.key] = url;
+    }
     await db.transaction(async (tx) => {
       await tx.update(organization).set({ name }).where(eq(organization.id, ctx.org.id));
       await tx.update(tenant).set({
-        siret, nda, uai, email, phone, website, brandColor,
-        address: optStr(fd, "address"), city: optStr(fd, "city"), tagline: optStr(fd, "tagline"),
+        siret, nda, uai, email, phone, website, brandColor, legalName, socials,
+        address: optText(fd, "address", 200, "Adresse"),
+        city: optText(fd, "city", 80, "Commune"),
+        tagline: optText(fd, "tagline", 140, "Accroche"),
+        catalogTitle: optText(fd, "catalogTitle", 90, "Titre du catalogue"),
+        catalogIntro: optText(fd, "catalogIntro", 1500, "Texte de présentation"),
+        legalNotice: optText(fd, "legalNotice", 6000, "Mentions légales"),
       }).where(eq(tenant.id, ctx.org.id));
     });
-    revalidatePath("/app", "layout");
+    revalidateBrand(ctx.org.slug);
     return { ok: true, message: "Identité de l'espace enregistrée." };
+  });
+}
+
+/** Envoi (ou remplacement) d'une image de marque : logo, logo carré ou bannière. */
+export async function uploadBrandAsset(fd: FormData): Promise<ActionResult> {
+  return safe(async () => {
+    const ctx = await staffAction();
+    requireAdmin(ctx);
+    const kind = fd.get("kind");
+    if (!isBrandKind(kind)) throw new ActionError("Type d'image inconnu.");
+    const file = fd.get("fichier");
+    if (!file || typeof file === "string") throw new ActionError("Choisissez une image.");
+    let img;
+    try {
+      img = await processBrandImage(file, kind);
+    } catch (e) {
+      if (e instanceof BrandImageError) throw new ActionError(e.message);
+      throw e;
+    }
+    await saveBrandAsset(ctx.org, kind, img);
+    revalidateBrand(ctx.org.slug);
+    const f = kind === "banner" ? "e" : "";
+    return { ok: true, message: `${BRAND_LABEL[kind].title} enregistré${f} (${Math.max(1, Math.round(img.data.length / 1024))} Ko après optimisation).` };
+  });
+}
+
+/** Retire une image de marque (retour aux initiales ou au visuel par défaut). */
+export async function removeBrandAsset(kind: string): Promise<ActionResult> {
+  return safe(async () => {
+    const ctx = await staffAction();
+    requireAdmin(ctx);
+    if (!isBrandKind(kind)) throw new ActionError("Type d'image inconnu.");
+    await deleteBrandAsset(ctx.org.id, kind);
+    revalidateBrand(ctx.org.slug);
+    return { ok: true, message: `${BRAND_LABEL[kind].title} retiré${kind === "banner" ? "e" : ""}.` };
   });
 }
 

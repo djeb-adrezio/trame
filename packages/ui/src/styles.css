@@ -4,6 +4,7 @@
  * puis @source "../../../packages/ui/src"; pour que les classes des composants soient vues.
  */
 @import "./trame.css";
+@import "./motion.css";
 
 @theme inline {
   --color-ink: var(--ink);
